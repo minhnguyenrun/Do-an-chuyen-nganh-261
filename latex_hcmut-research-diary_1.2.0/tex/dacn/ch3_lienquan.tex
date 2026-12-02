@@ -1,0 +1,219 @@
+\chapter{Các nghiên cứu và giải pháp liên quan}
+\label{chap:related}
+
+Chương này xác định hiện trạng giải quyết bài toán theo bốn vấn đề tương ứng với các khối của pipeline: (1) dữ liệu chuẩn và
+hệ nhãn; (2) mô hình phát hiện bố cục chỉ dùng ảnh; (3) mô hình đa phương thức và mô hình chuyên cho bảng; (4) mô hình thị
+giác–ngôn ngữ đầu-cuối và các pipeline/bộ công cụ hoàn chỉnh. Với mỗi vấn đề, nhóm nêu cách tiếp cận, kết quả, phạm vi áp dụng và hạn
+chế có liên quan đến đề tài. Cuối chương là bảng đối chiếu theo cùng tiêu chí và các khoảng trống mà đề tài nhắm tới.
+
+\section{Vấn đề 1: Bộ dữ liệu chuẩn cho phân tích bố cục}
+\label{sec:rel-datasets}
+
+\subsection{Các bộ dữ liệu bố cục trang}
+
+\textbf{PubLayNet}~\cite{zhong2019publaynet} gồm khoảng 360 nghìn trang bài báo y sinh từ PubMed Central. Nhãn được sinh tự động bằng
+cách khớp cấu trúc XML của bài báo với tệp PDF, gồm 5 lớp: Text, Title, List, Table, Figure. Ưu điểm là quy mô lớn và chi phí gán
+nhãn thấp; hạn chế là chỉ một loại tài liệu với bố cục khá đồng nhất. Các mô hình hiện đại đạt trên 95\% mAP trên PubLayNet nên bộ này
+gần như bão hòa và không còn phân biệt được các phương pháp.
+
+\textbf{DocBank}~\cite{li2020docbank} gồm 500 nghìn trang bài báo arXiv với nhãn ở \emph{mức token} (12 lớp), sinh bằng giám sát yếu từ
+mã nguồn \LaTeX. Vì nhãn gán cho từng từ chứ không cho từng vùng, DocBank phù hợp cho mô hình gán nhãn chuỗi (LayoutLM) hơn là bộ phát
+hiện hộp; muốn dùng cho phát hiện phải gom token cùng nhãn thành vùng, một bước có thể sinh sai ranh giới.
+
+\textbf{DocLayNet}~\cite{pfitzmann2022doclaynet} gồm 80.863 trang được \emph{gán nhãn thủ công}, thuộc sáu miền: báo cáo tài chính, bài báo
+khoa học, văn bản pháp luật, hồ sơ mời thầu, sách hướng dẫn, bằng sáng chế; 11 lớp. Dữ liệu được chia theo tài liệu gốc để
+train/validation/test không trùng tài liệu; một phần trang được gán nhãn hai–ba lần để đo mức đồng thuận giữa người gán nhãn. Bài báo
+gốc cho thấy mô hình huấn luyện trên PubLayNet giảm mạnh khi đánh giá trên DocLayNet, và các baseline phát hiện đối tượng (họ R-CNN,
+YOLOv5) vẫn thấp hơn mức đồng thuận giữa người gán nhãn — tức bộ dữ liệu còn chỗ để cải thiện.
+
+\textbf{IIIT-AR-13K}~\cite{mondal2020iiitar13k} gồm khoảng 13 nghìn trang báo cáo thường niên của 29 công ty, gán nhãn thủ công năm lớp
+\emph{đối tượng đồ họa}: bảng, hình, ảnh tự nhiên, logo, chữ ký. Bộ này bổ sung tốt cho DocLayNet ở mảng tài liệu doanh nghiệp, nhưng
+không có nhãn cho vùng văn bản, tiêu đề hay danh sách, nên chỉ dùng được để đánh giá riêng các lớp đồ họa.
+
+\textbf{PubTables-1M}~\cite{smock2022pubtables} gồm gần một triệu bảng từ bài báo PubMed Central với nhãn cho ba tác vụ: phát hiện bảng,
+nhận dạng cấu trúc bảng (hàng, cột, ô gộp) và phân tích chức năng (ô tiêu đề). Bộ này là nền của mô hình Table Transformer
+(mục~\ref{sec:rel-table}).
+
+Các bộ dữ liệu mới hơn nhấn mạnh tính đa dạng: \textbf{M6Doc}~\cite{cheng2023m6doc} khoảng 9 nghìn trang thuộc nhiều định dạng (ảnh quét,
+ảnh chụp, PDF), hai ngôn ngữ, 74 lớp chi tiết; \textbf{D4LA}~\cite{da2023vgt} khoảng 11 nghìn ảnh tài liệu thực tế nhiều nhiễu, 27 lớp. Ở
+mức phân tích tài liệu đầy đủ (bố cục + nội dung + thứ tự đọc), \textbf{OmniDocBench}~\cite{ouyang2025omnidocbench} gồm 981 trang thuộc 9
+loại, là bộ mà các VLM gần đây dùng để công bố kết quả.
+
+\subsection{Bộ dữ liệu hiểu biểu mẫu và hóa đơn}
+
+\textbf{FUNSD}~\cite{jaume2019funsd} gồm 199 biểu mẫu quét có nhiễu, gán nhãn thực thể (câu hỏi, trả lời, tiêu đề, khác) và liên kết giữa
+chúng. \textbf{CORD}~\cite{park2019cord} gồm khoảng 1.000 hóa đơn (bản công khai) với nhãn OCR và nhãn ngữ nghĩa nhiều cấp cho bài toán
+phân tích sau OCR. Hai bộ này phục vụ \emph{hiểu biểu mẫu} (trích xuất cặp khóa–giá trị) chứ không phải phân tích bố cục trang: đơn vị nhãn
+là từ/đoạn chữ, hệ nhãn không có bảng, hình, đề mục. Chúng hữu ích ở bước \emph{sau} DLA của một hệ thống IDP, và FUNSD có giá trị như một
+nguồn ảnh quét nhiễu để kiểm tra độ bền của mô-đun tiền xử lý. Vì vậy đề tài xếp chúng vào phần mở rộng, không dùng làm dữ liệu đánh giá
+chính.
+
+\subsection{Dữ liệu tài liệu tiếng Việt}
+\textbf{UIT-DODV}~\cite{dieu2021uitdodv} là bộ dữ liệu phát hiện đối tượng trong ảnh tài liệu tiếng Việt, xây dựng từ bài báo khoa học của
+các hội nghị trong nước; ảnh gồm cả trang chuyển từ PDF và trang chụp bằng điện thoại hoặc máy quét; bốn lớp: bảng, hình, công thức, chú
+thích. Bộ này cho phép kiểm tra mô-đun phát hiện trên chữ tiếng Việt có dấu và ảnh chụp, nhưng không có nhãn văn bản, tiêu đề, danh sách,
+và miền tài liệu hẹp (bài báo khoa học). Nhóm chưa tìm thấy bộ dữ liệu công khai có nhãn bố cục đầy đủ cho văn bản hành chính hoặc hóa
+đơn tiếng Việt; đây là lý do kế hoạch ĐATN có gói công việc tự gán nhãn một tập nhỏ (mục~\ref{sec:next-plan}). Nhận định “chưa tìm thấy”
+chỉ phản ánh phạm vi tìm kiếm của nhóm, không khẳng định bộ dữ liệu như vậy không tồn tại.
+
+\begin{longtable}{L{2.3cm}C{1.6cm}C{1.1cm}L{2.4cm}L{2.6cm}L{3.6cm}}
+\caption{So sánh các bộ dữ liệu liên quan theo nhu cầu của pipeline}\label{tab:datasets}\\
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
+\endhead
+PubLayNet & $\approx$360k trang & 5 & Tự động (XML–PDF) & Bài báo y sinh; số & Đã tải; đánh giá chéo ở ĐATN \\
+DocBank & 500k trang & 12 & Giám sát yếu, mức token & Bài báo arXiv; số & Đã tải; tham khảo \\
+DocLayNet & 80.863 trang & 11 & Thủ công & 6 miền; chủ yếu số, một phần quét & \textbf{Dữ liệu chính} \\
+IIIT-AR-13K & $\approx$13k trang & 5 & Thủ công & Báo cáo thường niên & Đánh giá lớp bảng/hình (ĐATN) \\
+PubTables-1M & $\approx$1M bảng & -- & Tự động + chuẩn hóa & Bài báo y sinh & Mô-đun bảng (mở rộng) \\
+FUNSD & 199 biểu mẫu & 4 thực thể & Thủ công & Biểu mẫu quét nhiễu & Kiểm tra độ bền tiền xử lý \\
+CORD & $\approx$1k hóa đơn & nhiều cấp & Thủ công & Hóa đơn chụp & Ngoài phạm vi (sau DLA) \\
+M6Doc / D4LA & 9k / 11k & 74 / 27 & Thủ công & Đa định dạng; ảnh thực tế & Tham khảo hệ nhãn chi tiết \\
+UIT-DODV & vài nghìn ảnh & 4 & Thủ công & Bài báo tiếng Việt; PDF + chụp & Đánh giá tiếng Việt (ĐATN) \\
+OmniDocBench & 981 trang & nhiều cấp & Thủ công & 9 loại tài liệu & Đối chiếu số liệu công bố của VLM \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Nhận xét.} Không có bộ dữ liệu nào vừa lớn, vừa đa miền, vừa gán nhãn thủ công ở mức vùng ngoài DocLayNet; vì vậy DocLayNet
+được chọn làm dữ liệu chính. Các bộ còn lại khác nhau cả về hệ nhãn lẫn đơn vị nhãn (vùng, token, thực thể), nên muốn dùng chung trong
+một pipeline cần một hệ nhãn đích và bảng ánh xạ (mục~\ref{sec:label-norm}).
+
+\section{Vấn đề 2: Phát hiện bố cục chỉ dùng ảnh}
+\label{sec:rel-detectors}
+
+\subsection{Phương pháp dựa trên quy tắc}
+Các hệ thống DLA thời kỳ đầu chiếu histogram ngang/dọc để tách cột và dòng (XY-cut~\cite{nagy1984xycut}), phân tích thành phần liên thông,
+hoặc tìm khoảng trắng tối đa. Chúng nhanh, không cần dữ liệu huấn luyện, nhưng phụ thuộc vào bố cục Manhattan và không gán được nhãn ngữ
+nghĩa phức tạp như phân biệt \textit{Caption} với \textit{Text}. Từ khi có bộ dữ liệu lớn, DLA được phát biểu lại thành bài toán phát hiện
+đối tượng trên ảnh trang.
+
+\subsection{Họ R-CNN}
+Faster R-CNN~\cite{ren2017faster}, Mask R-CNN~\cite{he2017mask} và Cascade R-CNN~\cite{cai2018cascade} với backbone ResNet và FPN là các
+baseline trong bài báo DocLayNet và PubLayNet. Chúng cho hộp khá khít nhờ bước tinh chỉnh theo vùng, nhưng cần NMS và nhiều siêu tham số
+anchor; anchor mặc định thiết kế cho ảnh tự nhiên không hợp với hộp rất dẹt của tài liệu (tỉ lệ rộng/cao trung vị của \textit{List-item}
+là 18, Bảng~\ref{tab:class-geometry}).
+
+\subsection{Họ DETR}
+Deformable DETR~\cite{zhu2021deformable} và DINO~\cite{zhang2023dino} không cần anchor hay NMS. RT-DETR~\cite{zhao2024rtdetr} và
+RT-DETRv2~\cite{lv2024rtdetrv2} đưa họ DETR về tốc độ thời gian thực. \textbf{Docling Heron}~\cite{livathinos2025heron} là RT-DETRv2 do IBM
+huấn luyện cho tài liệu với 17 lớp (11 lớp DocLayNet cộng thêm \textit{code}, \textit{form}, \textit{key\_value\_region},
+\textit{checkbox}, \textit{document\_index}\ldots), là mô hình bố cục mặc định của bộ công cụ Docling. Mô tả đề tài có nhắc tới
+“LayoutDino”; nhóm không tìm được công bố nào dưới tên này, nên hiểu đây là các bộ phát hiện bố cục dựa trên DINO, như DINO kết hợp mô-đun
+M2Doc (mục~\ref{sec:rel-multimodal}).
+
+\subsection{Họ YOLO}
+YOLO~\cite{redmon2016yolo} và các thế hệ sau (YOLOv8, YOLOv10~\cite{wang2024yolov10}, YOLO26~\cite{ultralytics2025yolo26}) là bộ phát hiện
+một giai đoạn rất nhanh. \textbf{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} tinh chỉnh YOLOv10 cho tài liệu với dữ liệu tổng hợp
+DocSynth-300K và mô-đun nhận thức đa tỷ lệ, báo cáo cải thiện so với các detector chung trên DocLayNet và D4LA.
+
+\paragraph{Nhận xét.} Họ chỉ dùng ảnh là lựa chọn mặc định khi cần tốc độ và không có lớp văn bản. Chúng xử lý từng trang độc lập và phải
+tự suy ra ngữ nghĩa (\textit{Title} hay \textit{Section-header}) từ hình thức — đây là điểm yếu mà phần thử nghiệm ngữ cảnh sách của đề tài
+nhắm tới (mục~\ref{sec:bookctx}).
+
+\section{Vấn đề 3: Mô hình đa phương thức và mô hình chuyên cho bảng}
+\label{sec:rel-multimodal}
+
+\subsection{Mô hình ảnh–văn bản–vị trí}
+LayoutLMv3~\cite{huang2022layoutlmv3} và DocFormer~\cite{appalaraju2021docformer} tiền huấn luyện Transformer trên ba kênh ảnh, chữ, vị trí;
+DiT~\cite{li2022dit} chỉ dùng ảnh nhưng tiền huấn luyện tự giám sát trên 42 triệu ảnh tài liệu; VGT~\cite{da2023vgt} thêm nhánh mã hóa lưới
+token văn bản 2D. Các mô hình này mạnh ở hiểu tài liệu (phân loại, trích xuất thực thể) và có thể làm backbone cho bộ phát hiện bố cục.
+
+\textbf{M2Doc}~\cite{zhang2024m2doc} là mô-đun kết hợp gắn vào bộ phát hiện có sẵn: văn bản được mã hóa bằng BERT~\cite{devlin2019bert}
+đa ngôn ngữ thành bản đồ \emph{chargrid} 2D; \emph{Early Fusion} trộn bản đồ này với đặc trưng ảnh ở các tầng FPN qua cổng; \emph{Late
+Fusion} trộn ở mức hộp. Gắn vào Cascade Mask R-CNN và DINO, M2Doc báo cáo lần lượt 87,2\% và 89,3\% mAP trên DocLayNet — mức cao nhất nhóm
+biết tại thời điểm thực hiện. Hạn chế: cần lớp văn bản chính xác (\code{pdf\_cells} hoặc OCR) và mô hình ngôn ngữ, nên chậm hơn; mã nguồn
+dựa trên MMDetection với toán tử C++/CUDA khó cài đặt trên Windows.
+
+\subsection{Mô hình chuyên cho bảng}
+\label{sec:rel-table}
+Bảng là lớp có cấu trúc nội tại phức tạp nhất. \textbf{CascadeTabNet}~\cite{prasad2020cascadetabnet} dùng Cascade Mask R-CNN để vừa phát
+hiện bảng vừa phân loại bảng có/không có đường kẻ, kết hợp hậu xử lý quy tắc để tìm ô. \textbf{Table Transformer} (TATR), huấn luyện trên
+PubTables-1M~\cite{smock2022pubtables}, dùng DETR cho hai tác vụ: phát hiện bảng trên trang và nhận dạng cấu trúc (hàng, cột, ô tiêu đề, ô
+gộp) trên ảnh bảng đã cắt. TableFormer là thành phần nhận dạng bảng trong Docling~\cite{auer2024docling}. Điểm chung: các mô hình này nhận
+\emph{ảnh vùng bảng đã cắt} làm đầu vào cho bước cấu trúc, tức là phụ thuộc vào chất lượng hộp \textit{Table} của bước DLA.
+
+\paragraph{Nhận xét.} Thông tin văn bản giúp phân biệt các lớp khó (một dòng bắt đầu bằng “Figure 3:” gần như chắc chắn là \textit{Caption};
+một dòng chỉ chứa số ở cuối trang là \textit{Page-footer}), nhưng đổi lại pipeline phải có văn bản trước bước bố cục. Với PDF số, lớp văn
+bản có sẵn và rẻ; với ảnh quét, phải chạy OCR toàn trang trước — làm mất một phần lý do đặt DLA trước OCR. Mô hình bảng chuyên dụng là
+bước \emph{sau} DLA, phù hợp với vai trò mô-đun mở rộng.
+
+\section{Vấn đề 4: Mô hình thị giác–ngôn ngữ đầu-cuối và pipeline hoàn chỉnh}
+\label{sec:rel-vlm}
+
+\subsection{VLM phân tích tài liệu}
+Sự phát triển của VLM (như Qwen2-VL~\cite{wang2024qwen2vl}) dẫn tới hướng “OCR-free”: một mô hình đọc ảnh trang và sinh văn bản có cấu
+trúc. Nougat~\cite{blecher2023nougat} sinh Markdown cho bài báo khoa học; GOT-OCR2.0~\cite{wei2024got} thống nhất nhiều loại nhận dạng.
+Thế hệ 2025 sinh đồng thời bố cục và nội dung:
+\begin{itemize}
+  \item \textbf{dots.ocr}~\cite{dotsocr2025}: VLM khoảng 1,7B tham số, theo một lời nhắc sinh danh sách JSON gồm hộp, loại vùng và nội
+  dung theo thứ tự đọc; \textbf{dots.mocr} là biến thể khoảng 3B.
+  \item \textbf{MinerU2.5}~\cite{niu2025mineru25}: phân tích bố cục trên ảnh thu nhỏ, rồi nhận dạng trên vùng cắt ở độ phân giải gốc.
+  \item \textbf{PaddleOCR-VL}~\cite{cui2025paddleocrvl}: tách tầng bố cục (PP-DocLayoutV2~\cite{sun2025ppdoclayout}, một detector kèm mạng
+  dự đoán thứ tự đọc) và VLM 0,9B nhận dạng từng vùng.
+  \item \textbf{Chandra}~\cite{chandra2025}: giải mã toàn trang thành HTML có thuộc tính hộp; \textbf{GLM-OCR}~\cite{glmocr2025} và
+  \textbf{DeepSeek-OCR}~\cite{wei2025deepseekocr}: VLM OCR nhỏ gọn.
+\end{itemize}
+Điểm mạnh: sinh nội dung và thứ tự đọc trong một lượt, khái quát tốt sang tài liệu mới. Điểm yếu đối với vai trò mô-đun phát hiện: (i) rất
+chậm vì sinh tự hồi quy hàng nghìn token mỗi trang; (ii) không có điểm tin cậy cho từng hộp; (iii) hệ nhãn riêng; (iv) nhạy với tham số
+sinh (mã kết thúc, giới hạn token, độ phân giải). Phần lớn công bố dùng OmniDocBench, nên số liệu khó đối chiếu trực tiếp với detector
+trên DocLayNet.
+
+\subsection{Pipeline và bộ công cụ}
+\textbf{LayoutParser}~\cite{shen2021layoutparser} là thư viện mã nguồn mở thống nhất giao diện cho phát hiện bố cục, OCR và lưu trữ kết quả,
+kèm kho mô hình huấn luyện sẵn (chủ yếu Mask/Faster R-CNN qua Detectron2) và nền tảng chia sẻ pipeline số hóa. Đây là tiền lệ gần nhất về
+mặt kiến trúc với mục tiêu của đề tài: tách mô hình khỏi định dạng dữ liệu và cho phép thay mô hình. Hạn chế: kho mô hình đã cũ so với
+2025, không có bộ đánh giá phân tích lỗi, không có mô-đun tiền xử lý chất lượng ảnh.
+
+\textbf{Docling}~\cite{auer2024docling} (IBM) chuyển PDF sang định dạng có cấu trúc: mô hình bố cục Heron, TableFormer cho bảng, OCR, và bộ
+hậu xử lý \code{LayoutPostprocessor} dựa trên quy tắc hình học (gộp hộp chồng lấn, gán ô văn bản PDF vào vùng). Đáng chú ý, bộ hậu xử lý ánh
+xạ lại \textit{Title} thành \textit{Section-header}, nên khi đánh giá theo DocLayNet lớp \textit{Title} luôn có F1 bằng 0 (nhóm xác nhận
+trong mã nguồn Docling). \textbf{MinerU}~\cite{wang2024mineru} và PP-Structure là các pipeline tương tự.
+
+\subsection{Ngữ cảnh nhiều trang}
+Hầu hết các công trình trên xử lý từng trang độc lập; DocLayNet chia dữ liệu theo tài liệu nhưng giao thức đánh giá vẫn là đơn trang. Nhóm
+chưa tìm thấy công trình DLA khai thác thông tin lặp lại giữa các trang của cùng tài liệu cho bộ phát hiện, và câu hỏi “ngữ cảnh nhiều trang
+giúp được bao nhiêu” chưa có câu trả lời định lượng trong phạm vi tìm kiếm của nhóm.
+
+\section{Tổng hợp và khoảng trống}
+\label{sec:rel-summary}
+
+Bảng~\ref{tab:related-compare} đối chiếu các nhóm giải pháp theo tiêu chí xuất phát từ nhu cầu của pipeline: có bằng chứng định lượng trên dữ
+liệu đa miền gán nhãn thủ công, chạy được trên GPU 8~GB với thông lượng đủ cho số hóa hàng loạt, không phụ thuộc lớp văn bản, có hậu xử lý và
+thứ tự đọc. Cột cuối là căn cứ; các ô “cần đo” là những điều nhóm phải tự kiểm chứng ở Chương~\ref{chap:eval} chứ không suy ra từ công bố.
+
+\begin{longtable}{L{2.5cm}L{2.4cm}L{2.2cm}L{1.6cm}L{2.0cm}L{2.5cm}}
+\caption{Đối chiếu các nhóm giải pháp theo nhu cầu của pipeline}\label{tab:related-compare}\\
+\toprule
+\textbf{Nhóm giải pháp} & \textbf{Độ chính xác trên DocLayNet} & \textbf{Chi phí / phần cứng} & \textbf{Cần văn bản?} &
+\textbf{Hậu xử lý, thứ tự đọc} & \textbf{Căn cứ} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm giải pháp} & \textbf{Độ chính xác trên DocLayNet} & \textbf{Chi phí / phần cứng} & \textbf{Cần văn bản?} &
+\textbf{Hậu xử lý, thứ tự đọc} & \textbf{Căn cứ} \\ \midrule
+\endhead
+Quy tắc (XY-cut) & Không gán được 11 lớp & Rất thấp & Không & Có thứ tự đọc & \cite{nagy1984xycut} \\
+R-CNN & Baseline trong bài báo DocLayNet & Trung bình; cần NMS & Không & Không & \cite{pfitzmann2022doclaynet} \\
+DETR / RT-DETR (Heron) & Cần đo (hệ 17 lớp) & Thấp–trung bình & Không & Qua Docling & \cite{livathinos2025heron}; đo ở Ch.~\ref{chap:eval} \\
+YOLO (DocLayout-YOLO, YOLO26) & Có công bố; cần đo lại & Rất thấp & Không & Không & \cite{zhao2024doclayoutyolo} \\
+Đa phương thức (M2Doc) & Cao nhất công bố (89,3\%) & Cao hơn; cần OCR hoặc \code{pdf\_cells} & Có & Không & \cite{zhang2024m2doc} \\
+Bảng (TATR, CascadeTabNet) & Chỉ lớp bảng & Trung bình & Không & Cấu trúc bảng & \cite{smock2022pubtables,prasad2020cascadetabnet} \\
+VLM đầu-cuối & Công bố trên OmniDocBench & Rất cao (GPU lớn) & Không & Có & \cite{dotsocr2025,niu2025mineru25} \\
+Bộ công cụ (LayoutParser, Docling) & Phụ thuộc mô hình & Tùy mô hình & Tùy & Docling có & \cite{shen2021layoutparser,auer2024docling} \\
+\bottomrule
+\end{longtable}
+
+Từ khảo sát, nhóm rút ra bốn khoảng trống có liên quan trực tiếp đến đề tài:
+\begin{enumerate}[label=(K\arabic*)]
+  \item \textbf{Thiếu so sánh trên cùng giao thức} giữa ba họ mô hình (detector, đa phương thức, VLM), có tính đến chi phí trên phần cứng phổ
+  thông. Không thể chọn mô-đun phát hiện cho pipeline chỉ từ số liệu công bố vì chúng dùng bộ dữ liệu, hệ nhãn và độ đo khác nhau.
+  \item \textbf{Thiếu chuẩn hóa nhãn và định dạng} giữa các bộ dữ liệu và mô hình, làm khó việc thay mô hình hoặc đánh giá chéo.
+  \item \textbf{Thiếu công cụ phân tích lỗi đặc thù cho tài liệu}, tách được lỗi phát hiện với lỗi phân loại và lỗi tách/gộp với lỗi lệch
+  biên — thông tin cần để thiết kế mô-đun hậu xử lý.
+  \item \textbf{Chưa khai thác ngữ cảnh cấp tài liệu} trong bộ phát hiện bố cục, dù dữ liệu có sẵn cấu trúc tài liệu.
+\end{enumerate}
+Các khoảng trống K1–K3 là của phần pipeline ứng dụng; K4 là câu hỏi nghiên cứu RQ3. Đồng thời, khảo sát cho thấy \emph{không cần} xây lại
+những gì đã có: các mô hình phát hiện huấn luyện sẵn (Heron, YOLO26-DocLayNet, M2Doc), bộ đánh giá COCO (\code{pycocotools}) và mô hình bảng
+(TATR) được kế thừa; đóng góp của nhóm tập trung vào chuẩn hóa, đánh giá, lựa chọn có căn cứ, hậu xử lý và tích hợp (mục~\ref{sec:own-work}).

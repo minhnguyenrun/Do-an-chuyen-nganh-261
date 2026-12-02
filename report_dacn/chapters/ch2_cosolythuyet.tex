@@ -1,0 +1,262 @@
+\chapter{Cơ sở lý thuyết}
+\label{chap:theory}
+
+Chương này trình bày các khái niệm và nguyên lý cần thiết để định nghĩa bài toán (Chương~\ref{chap:analysis}), thiết kế pipeline
+(Chương~\ref{chap:solution}) và đánh giá (Chương~\ref{chap:eval}). Thứ tự trình bày đi theo các khối của pipeline: ảnh tài liệu và
+bố cục $\rightarrow$ biểu diễn nhãn $\rightarrow$ tiền xử lý $\rightarrow$ phát hiện vùng $\rightarrow$ độ đo $\rightarrow$ thứ tự
+đọc. Cuối mỗi mục có ghi chú kiến thức đó được dùng ở đâu. Các công cụ hiện thực (PyTorch, OpenCV, Ultralytics\ldots) không được
+trình bày ở đây mà ở phần thiết kế.
+
+\section{Ảnh tài liệu và bố cục}
+\label{sec:th-layout}
+
+\subsection{Nguồn gốc ảnh tài liệu}
+Ảnh tài liệu có hai nguồn chính với đặc điểm chất lượng rất khác nhau:
+\begin{itemize}
+  \item \textbf{Ảnh sinh từ tài liệu số} (born-digital): trang PDF được kết xuất (render) thành ảnh. Ảnh không nghiêng, không nhiễu
+  quét, nền thường trắng tuyệt đối; tệp PDF gốc thường kèm lớp văn bản (vị trí và nội dung từng ký tự).
+  \item \textbf{Ảnh quét hoặc chụp}: tài liệu giấy qua máy quét hoặc camera. Ảnh có thể nghiêng vài độ, xoay $90^\circ$/$180^\circ$,
+  có nhiễu hạt, vết bẩn, nền xám, biến dạng phối cảnh; không có lớp văn bản sẵn.
+\end{itemize}
+Sự khác biệt này quyết định pipeline có cần tiền xử lý hay không (mục~\ref{sec:data-quality}).
+
+\subsection{Bố cục vật lý và bố cục logic}
+\emph{Bố cục vật lý} (physical layout) mô tả cách nội dung được sắp đặt hình học: cột, khối, dòng. \emph{Bố cục logic} (logical
+layout) gán vai trò ngữ nghĩa cho các khối: tiêu đề, đoạn văn, chú thích, chân trang. Bố cục \emph{Manhattan} là bố cục mà các
+khối có thể tách được bằng các đường cắt ngang và dọc xuyên suốt; bố cục \emph{phi Manhattan} có khối chồng lấn, văn bản bao quanh
+hình hoặc khối không thẳng hàng (phổ biến ở báo cáo tài chính, tạp chí). Các thuật toán quy tắc như XY-cut chỉ hoạt động tốt với bố
+cục Manhattan; đây là một lý do DLA hiện đại chuyển sang học máy.
+
+\subsection{Hệ nhãn bố cục}
+Một hệ nhãn bố cục là tập lớp $\mathcal{C}$ cùng định nghĩa ranh giới của từng lớp. Hệ nhãn DocLayNet~\cite{pfitzmann2022doclaynet}
+gồm 11 lớp, được dùng làm hệ nhãn đánh giá chính của đề tài (Bảng~\ref{tab:doclaynet-classes}).
+
+\begin{table}[H]
+\centering
+\caption{Hệ nhãn DocLayNet và đặc điểm nhận dạng}
+\label{tab:doclaynet-classes}
+\small
+\begin{tabularx}{\textwidth}{L{2.8cm}Y}
+\toprule
+\textbf{Lớp} & \textbf{Định nghĩa tóm tắt và dấu hiệu nhận dạng} \\ \midrule
+Text & Đoạn văn bản thường; một đoạn là một hộp, đoạn trải qua hai cột là hai hộp \\
+Title & Tiêu đề của cả tài liệu (thường ở trang bìa hoặc trang đầu) \\
+Section-header & Tiêu đề mục/chương bên trong tài liệu \\
+List-item & Một mục của danh sách (mỗi mục một hộp), có hoặc không có ký hiệu đầu dòng \\
+Table & Bảng, gồm cả đường kẻ và tiêu đề cột \\
+Picture & Hình ảnh, biểu đồ, sơ đồ, logo \\
+Caption & Chú thích của hình hoặc bảng \\
+Formula & Công thức toán học đứng riêng dòng \\
+Footnote & Chú thích cuối trang \\
+Page-header & Nội dung lặp lại ở lề trên (tên chương, tên tài liệu) \\
+Page-footer & Nội dung lặp lại ở lề dưới (số trang, tên công ty) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai đặc điểm của hệ nhãn ảnh hưởng trực tiếp đến thiết kế: (i) một số lớp phân biệt bằng \emph{ngữ cảnh} chứ không bằng hình thức
+(\textit{Title} và \textit{Section-header} có thể giống hệt nhau; \textit{Page-header} chỉ là \textit{Page-header} vì nó lặp lại ở
+các trang khác); (ii) ranh giới phụ thuộc \emph{quy ước} (danh sách 5 mục là 5 hộp), nên lỗi tách/gộp hộp là loại lỗi đặc trưng
+của DLA.
+
+\paragraph{Sử dụng trong đề tài.} Hệ nhãn 11 lớp là chuẩn đánh giá (Chương~\ref{chap:eval}); hệ nhãn rút gọn 6 lớp theo mô tả đề tài
+được ánh xạ từ đây (mục~\ref{sec:label-norm}).
+
+\section{Biểu diễn vùng và các định dạng nhãn}
+\label{sec:th-formats}
+
+Một vùng bố cục được biểu diễn bằng hộp chữ nhật song song trục trên ảnh kích thước $W\times H$. Ba định dạng phổ biến biểu diễn
+cùng một hộp theo ba cách:
+
+\begin{itemize}
+  \item \textbf{COCO JSON}~\cite{lin2014coco}: một tệp cho cả tập; mỗi chú thích có \code{bbox} $=[x, y, w, h]$ theo pixel, với
+  $(x,y)$ là góc trên trái; kèm \code{category\_id}, \code{image\_id}, \code{area}, \code{iscrowd}. Kết quả dự đoán dùng cùng
+  định dạng cộng trường \code{score}.
+  \item \textbf{Pascal VOC XML}~\cite{everingham2010voc}: một tệp XML cho mỗi ảnh; mỗi đối tượng có
+  $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ theo pixel và tên lớp dạng chuỗi.
+  \item \textbf{YOLO TXT}: một tệp văn bản cho mỗi ảnh; mỗi dòng là \code{class\_id cx cy w h} với tọa độ \emph{chuẩn hóa} về $[0,1]$
+  theo kích thước ảnh và tâm hộp $(c_x,c_y)$.
+\end{itemize}
+
+Phép chuyển đổi giữa các định dạng:
+\begin{align}
+\text{COCO}\rightarrow\text{VOC}:&\quad (x_{\min},y_{\min},x_{\max},y_{\max}) = (x,\; y,\; x+w,\; y+h), \label{eq:coco2voc}\\
+\text{COCO}\rightarrow\text{YOLO}:&\quad (c_x,c_y,\hat w,\hat h) = \Big(\tfrac{x+w/2}{W},\; \tfrac{y+h/2}{H},\; \tfrac{w}{W},\;
+\tfrac{h}{H}\Big). \label{eq:coco2yolo}
+\end{align}
+Các lỗi thường gặp khi chuyển đổi: nhầm quy ước góc với tâm; quên chuẩn hóa hoặc chuẩn hóa theo kích thước ảnh sau khi thu phóng;
+chỉ số lớp lệch một (COCO DocLayNet đánh số từ 1, YOLO từ 0); quy ước pixel đóng/mở ở biên ($x_{\max}=x+w$ hay $x+w-1$). Mỗi lỗi
+làm hộp lệch một vài pixel — đủ để làm giảm AP ở ngưỡng IoU cao (mục~\ref{sec:th-metrics}).
+
+\paragraph{Sử dụng trong đề tài.} COCO JSON là định dạng trao đổi trung tâm của pipeline; YOLO TXT dùng để huấn luyện các mô hình họ
+YOLO (Method 1, 9, 12); VOC được hỗ trợ cho các bộ dữ liệu như IIIT-AR-13K.
+
+\section{Tiền xử lý ảnh tài liệu}
+\label{sec:th-preproc}
+
+\subsection{Nhị phân hóa Otsu}
+Phương pháp Otsu~\cite{otsu1979} chọn ngưỡng $t$ chia histogram mức xám thành hai lớp (nền và mực) sao cho phương sai giữa hai lớp
+lớn nhất:
+\begin{equation}
+t^* = \arg\max_t\; \omega_0(t)\,\omega_1(t)\,\big[\mu_0(t)-\mu_1(t)\big]^2,
+\end{equation}
+trong đó $\omega_k$ là tỉ lệ điểm ảnh và $\mu_k$ là mức xám trung bình của lớp $k$. Ảnh nhị phân là đầu vào cho ước lượng độ
+nghiêng và thống kê thành phần liên thông.
+
+\subsection{Ước lượng và hiệu chỉnh độ nghiêng}
+Với văn bản ngang, khi ảnh được xoay đúng góc, hình chiếu ngang (tổng số điểm mực trên mỗi hàng) $p_\theta(y)$ có dạng các đỉnh
+nhọn (dòng chữ) xen kẽ khe trống (khoảng cách dòng). Phương pháp \emph{projection profile}~\cite{postl1986,hull1998skew} tìm góc làm
+hình chiếu “sắc nét” nhất:
+\begin{equation}
+\theta^* = \arg\max_{\theta\in[-\theta_{\max},\theta_{\max}]} \sum_y \big(p_\theta(y+1)-p_\theta(y)\big)^2 .
+\label{eq:skew}
+\end{equation}
+Các phương án khác gồm biến đổi Hough trên tâm các thành phần liên thông và hình chữ nhật bao nhỏ nhất của vùng mực. Projection
+profile đơn giản, ổn định với văn bản nhiều dòng nhưng không đáng tin với trang toàn hình ảnh, và chỉ phát hiện nghiêng nhỏ
+(vài độ); xoay $90^\circ$/$180^\circ$ cần bộ phân loại hướng trang riêng. Ảnh được hiệu chỉnh bằng phép xoay affine quanh tâm,
+khi đó tọa độ hộp nhãn (nếu có) cũng phải được biến đổi tương ứng.
+
+\subsection{Ước lượng và khử nhiễu}
+Độ lệch chuẩn nhiễu của ảnh xám có thể ước lượng nhanh bằng phương pháp Immerkær~\cite{immerkaer1996}: chập ảnh với mặt nạ
+Laplace bậc hai $N$ (loại bỏ phần lớn cấu trúc ảnh, giữ lại nhiễu) rồi
+\begin{equation}
+\hat\sigma = \sqrt{\frac{\pi}{2}}\;\frac{1}{6(W-2)(H-2)}\sum_{x,y}\big|(I*N)(x,y)\big|,\qquad
+N=\begin{bmatrix}1&-2&1\\-2&4&-2\\1&-2&1\end{bmatrix}.
+\label{eq:noise}
+\end{equation}
+Trên ảnh tài liệu, cạnh của ký tự cũng đóng góp vào $\hat\sigma$, nên giá trị này là chỉ số \emph{tương đối} để so sánh giữa các
+trang và miền tài liệu, không phải mức nhiễu tuyệt đối. Nhiễu hạt (salt-and-pepper) của ảnh quét thể hiện thành nhiều thành phần
+liên thông rất nhỏ (vài điểm ảnh). Các phép khử nhiễu thông dụng: lọc trung vị, phép mở hình thái học (xói mòn rồi giãn nở) trên ảnh
+nhị phân, lọc song phương giữ cạnh. Khử nhiễu quá mạnh xóa dấu câu, chỉ số trên/dưới trong công thức và nét mảnh của bảng — vì vậy
+chỉ nên áp dụng khi đo được nhiễu.
+
+\subsection{Chuẩn hóa kích thước}
+Bộ phát hiện nhận ảnh kích thước cố định (ví dụ $640\times640$). Có hai cách: thu phóng trực tiếp (méo tỉ lệ) hoặc
+\emph{letterbox} (giữ tỉ lệ, đệm phần thiếu). Mỗi mô hình huấn luyện sẵn đi kèm một \emph{preprocessor} riêng (kích thước, cách thu
+phóng, chuẩn hóa giá trị điểm ảnh); dùng sai preprocessor là lỗi khó phát hiện vì mô hình vẫn chạy nhưng kém đi.
+
+\paragraph{Sử dụng trong đề tài.} Công thức~\eqref{eq:skew} và~\eqref{eq:noise} được dùng để đo chất lượng DocLayNet
+(mục~\ref{sec:data-quality}); các phép khử nhiễu, hiệu chỉnh nghiêng và chuẩn hóa là phương án của mô-đun tiền xử lý
+(mục~\ref{sec:mod-preproc}).
+
+\section{Phát hiện đối tượng}
+\label{sec:th-detection}
+
+\subsection{Phát biểu}
+Phát hiện đối tượng ánh xạ ảnh $I$ thành tập $\{(\hat b_k,\hat c_k,\hat s_k)\}$ gồm hộp, lớp và điểm tin cậy. Mạng thường có ba phần:
+\emph{backbone} trích đặc trưng (ResNet~\cite{he2016resnet}, CSPNet\ldots), \emph{neck} tổng hợp đặc trưng đa tỷ lệ (FPN~\cite{lin2017fpn})
+thành các mức $P_3,P_4,P_5$ với bước 8, 16, 32 điểm ảnh, và \emph{head} dự đoán hộp và lớp.
+
+\subsection{Bộ phát hiện hai giai đoạn}
+Faster R-CNN~\cite{ren2017faster} dùng mạng đề xuất vùng (RPN) sinh các vùng ứng viên từ các hộp neo (anchor) đặt dày trên ảnh, rồi
+cắt đặc trưng theo từng vùng (RoI Align) để phân loại và hồi quy hộp. Mask R-CNN~\cite{he2017mask} thêm nhánh mặt nạ; Cascade
+R-CNN~\cite{cai2018cascade} xếp nhiều đầu dự đoán với ngưỡng IoU tăng dần (0,5 $\rightarrow$ 0,6 $\rightarrow$ 0,7) để hộp khít dần.
+Ưu điểm: chính xác, hộp khít. Nhược điểm: nhiều siêu tham số anchor, cần NMS, tốc độ trung bình.
+
+\subsection{Bộ phát hiện một giai đoạn}
+YOLO~\cite{redmon2016yolo} dự đoán trực tiếp hộp và lớp tại mọi vị trí trên các bản đồ đặc trưng. Các thế hệ gần đây bỏ anchor (dự
+đoán khoảng cách từ điểm tới bốn cạnh), dùng gán nhãn động; YOLOv10~\cite{wang2024yolov10} và YOLO26~\cite{ultralytics2025yolo26}
+dùng gán nhãn một-một để bỏ NMS. Ưu điểm: rất nhanh. Nhược điểm truyền thống: kém hơn ở vật thể rất nhỏ hoặc rất dẹt.
+
+\subsection{Bộ phát hiện dựa trên Transformer (DETR)}
+DETR~\cite{carion2020detr} coi phát hiện là dự đoán tập hợp: $N$ truy vấn đối tượng (object queries) đi qua decoder Transformer, mỗi
+truy vấn dự đoán một hộp hoặc “không có đối tượng”. Khi huấn luyện, dự đoán được ghép một-một với nhãn thật bằng thuật toán
+Hungarian~\cite{kuhn1955hungarian}:
+\begin{equation}
+\hat\sigma = \arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i} \Big[-\lambda_{c}\,\hat p_{\sigma(i)}(c_i) + \lambda_{1}\,\|b_i-\hat b_{\sigma(i)}\|_1
++ \lambda_{g}\,\mathcal{L}_{\mathrm{GIoU}}(b_i,\hat b_{\sigma(i)})\Big],
+\end{equation}
+nên không cần NMS. Deformable DETR~\cite{zhu2021deformable} thay chú ý toàn cục bằng chú ý biến dạng: mỗi truy vấn chỉ lấy mẫu một số
+ít điểm quanh điểm tham chiếu trên nhiều mức đặc trưng, giảm chi phí từ bậc hai xuống tuyến tính theo số điểm ảnh và hội tụ nhanh hơn
+khoảng 10 lần. DINO~\cite{zhang2023dino} thêm \emph{truy vấn khử nhiễu}: hộp nhãn thật bị làm nhiễu được đưa vào decoder khi huấn luyện
+để ổn định việc ghép; các truy vấn này phải bị che khỏi truy vấn thường bằng mặt nạ chú ý. RT-DETR~\cite{zhao2024rtdetr,lv2024rtdetrv2}
+là biến thể thời gian thực với encoder lai xử lý đa tỷ lệ hiệu quả.
+
+\subsection{Hàm mất mát cho hộp và lớp}
+\textbf{GIoU}~\cite{rezatofighi2019giou} mở rộng IoU cho hai hộp không giao nhau bằng hộp bao nhỏ nhất $C$:
+\begin{equation}
+\mathrm{GIoU}(A,B)=\mathrm{IoU}(A,B)-\frac{|C\setminus(A\cup B)|}{|C|},\qquad \mathcal{L}_{\mathrm{GIoU}}=1-\mathrm{GIoU}.
+\end{equation}
+\textbf{Focal loss} giảm trọng số mẫu dễ để xử lý mất cân bằng nền–đối tượng; \textbf{Varifocal loss}~\cite{zhang2021varifocal} dùng
+IoU giữa hộp dự đoán và nhãn thật làm mục tiêu mềm cho nhánh phân loại, để điểm tin cậy phản ánh cả chất lượng định vị:
+\begin{equation}
+\mathcal{L}_{\mathrm{VFL}}(p,q)=\begin{cases}-q\big(q\log p+(1-q)\log(1-p)\big) & q>0\\ -\alpha p^\gamma\log(1-p) & q=0\end{cases}
+\end{equation}
+với $q$ là IoU mục tiêu. Có thể nhân thêm trọng số theo lớp để bù lớp hiếm.
+
+\subsection{Loại bỏ và kết hợp hộp trùng}
+\textbf{NMS} sắp các hộp theo điểm giảm dần, giữ hộp cao nhất và loại mọi hộp cùng lớp có IoU với nó vượt ngưỡng, lặp lại.
+\textbf{Soft-NMS}~\cite{bodla2017softnms} giảm điểm thay vì loại hẳn. \textbf{Weighted Boxes Fusion}~\cite{solovyev2021wbf} gom các hộp
+chồng lấn (có thể từ nhiều mô hình) rồi lấy trung bình tọa độ có trọng số theo điểm. Với tài liệu, các hộp dẹt cạnh nhau (các dòng
+\textit{List-item}) có IoU thấp dù cùng một vùng, và hộp lồng nhau (đoạn văn trong ô bảng) có IoU thấp dù trùng nội dung; vì vậy hậu
+xử lý tài liệu thường dùng thêm \emph{IoA} (diện tích giao chia diện tích một hộp) thay vì chỉ IoU.
+
+\subsection{Gắn thêm thông tin điều kiện vào mạng đã huấn luyện}
+Khi bổ sung một nhánh thông tin mới vào mạng đã huấn luyện, nhánh mới có thể phá vỡ đặc trưng đã học ở những bước đầu. ControlNet~\cite{zhang2023controlnet}
+dùng tích chập khởi tạo bằng 0, Flamingo~\cite{alayrac2022flamingo} dùng cổng $\tanh(\alpha)$ với $\alpha=0$, để tại bước 0 mạng mới
+trùng khớp mạng gốc và mức đóng góp của nhánh mới do gradient quyết định:
+\begin{equation}
+\tilde P = P + g\cdot f(\text{điều kiện}),\qquad g^{(0)}=0.
+\label{eq:zerogate}
+\end{equation}
+
+\paragraph{Sử dụng trong đề tài.} Các họ bộ phát hiện là ứng viên của mô-đun phát hiện (mục~\ref{sec:mod-detect}); NMS/WBF/IoA là
+phương án của mô-đun hậu xử lý (mục~\ref{sec:mod-post}); công thức~\eqref{eq:zerogate} là nguyên lý của các biến thể ngữ cảnh sách
+(mục~\ref{sec:bookctx}).
+
+\section{Mô hình đa phương thức cho tài liệu}
+\label{sec:th-multimodal}
+
+Tài liệu có ba kênh thông tin: ảnh, nội dung chữ và vị trí 2D của chữ. Các mô hình đa phương thức dùng Transformer với chú ý
+\begin{equation}
+\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\Big(\frac{QK^\top}{\sqrt{d}}+M\Big)V,
+\end{equation}
+trong đó $M$ là mặt nạ cộng ($-\infty$ ở vị trí bị chặn). LayoutLM~\cite{xu2020layoutlm} cộng nhúng vị trí 2D $(x_0,y_0,x_1,y_1)$ của
+mỗi từ vào nhúng từ của BERT~\cite{devlin2019bert}. LayoutLMv3~\cite{huang2022layoutlmv3} xử lý chung token văn bản và mảnh ảnh, tiền
+huấn luyện bằng ba nhiệm vụ: che từ (MLM), che mảnh ảnh (MIM) và căn chỉnh từ–mảnh (WPA); khi dùng làm backbone cho Cascade R-CNN,
+mô hình đạt kết quả cao trên PubLayNet. DocFormer~\cite{appalaraju2021docformer} trộn ba kênh bằng tầng tự chú ý đa phương thức và
+không cần bộ phát hiện đối tượng tiền huấn luyện. Hạn chế chung: cần văn bản và vị trí từ — tức là cần lớp văn bản PDF hoặc chạy OCR
+\emph{trước} bước bố cục — làm tăng chi phí và tạo phụ thuộc vòng với OCR trong pipeline.
+
+\paragraph{Sử dụng trong đề tài.} Giải thích vì sao M2Doc (ảnh + văn bản) chính xác hơn nhưng chậm hơn và cần \code{pdf\_cells}
+(mục~\ref{sec:res-baselines}); là cơ sở cho đánh đổi “có/không dùng văn bản” trong lựa chọn mô-đun phát hiện.
+
+\section{Độ đo đánh giá}
+\label{sec:th-metrics}
+
+\paragraph{IoU.} $\mathrm{IoU}(A,B)=|A\cap B|/|A\cup B|$. Một dự đoán khớp một nhãn thật khi IoU vượt ngưỡng $\tau$.
+
+\paragraph{Precision, Recall, F1.} Sau khi ghép một-một dự đoán với nhãn thật ở ngưỡng $\tau$:
+\begin{equation}
+P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}.
+\end{equation}
+\emph{Strict} yêu cầu cùng nhãn; \emph{Loose} chỉ xét vị trí. \emph{Micro} cộng TP/FP/FN của mọi lớp rồi tính (bị chi phối bởi lớp
+đông); \emph{macro} lấy trung bình F1 các lớp (nhạy với lớp hiếm).
+
+\paragraph{AP và mAP.} Với mỗi lớp, dự đoán được sắp theo điểm tin cậy giảm dần, tạo đường cong precision–recall; AP là diện tích dưới
+đường cong đã nội suy. Chuẩn COCO~\cite{lin2014coco} lấy mẫu 101 điểm recall:
+\begin{equation}
+\mathrm{AP}_c(\tau)=\frac{1}{101}\sum_{r\in\{0,0.01,\dots,1\}}\max_{\tilde r\ge r} P(\tilde r),\qquad
+\mathrm{mAP}=\frac{1}{|\mathcal{C}|}\sum_{c}\frac{1}{10}\sum_{\tau\in\{0.50,\dots,0.95\}}\mathrm{AP}_c(\tau).
+\end{equation}
+mAP@0,5 (AP50) chỉ dùng $\tau=0{,}5$; mAP@0,5:0,95 trung bình 10 ngưỡng và thưởng cho hộp khít. Hai lưu ý quan trọng: (i) AP cần điểm
+tin cậy có ý nghĩa xếp hạng — với VLM sinh văn bản không có điểm tin cậy, AP gần như vô nghĩa; (ii) AP ít phạt các hộp điểm thấp thừa,
+trong khi F1 tại ngưỡng điểm cố định phạt chúng. Hai độ đo có thể xếp hạng phương pháp khác nhau nên đề tài báo cáo cả hai.
+
+\paragraph{Độ đo hiệu năng.} Thời gian xử lý mỗi trang (trung bình, trung vị, phân vị 95), thông lượng (trang/giây), bộ nhớ RAM và VRAM
+đỉnh. Thời gian phải đo sau khi đồng bộ GPU và không tính thời gian nạp mô hình.
+
+\paragraph{Sử dụng trong đề tài.} Đây là bộ chỉ số đánh giá thống nhất của pipeline (mục~\ref{sec:eval-framework}); thêm các chỉ số phân
+tích lỗi tách/gộp do nhóm thiết kế.
+
+\section{Thứ tự đọc}
+\label{sec:th-reading}
+
+Thứ tự đọc là một hoán vị của các vùng văn bản trên trang. Thuật toán \textbf{XY-cut}~\cite{nagy1984xycut} chia đệ quy trang theo khe
+trắng ngang hoặc dọc lớn nhất; thứ tự đọc là thứ tự duyệt cây (trên xuống, trái sang phải). Với bố cục phức tạp, có thể biểu diễn các
+ràng buộc “vùng $a$ phải đọc trước vùng $b$” thành đồ thị có hướng và lấy \textbf{sắp xếp tô-pô} (thuật toán Kahn); nếu đồ thị có chu
+trình (ràng buộc mâu thuẫn), cần quy tắc phá chu trình tất định. Các mô hình học thứ tự đọc (như mạng con trỏ trong
+PP-DocLayoutV2~\cite{sun2025ppdoclayout}) dự đoán trực tiếp thứ hạng của từng vùng.
+
+\paragraph{Sử dụng trong đề tài.} Là phương án của bước sắp thứ tự trong mô-đun hậu xử lý (mục~\ref{sec:mod-post}); nguyên mẫu dùng
+sắp xếp tô-pô đã có trong Method 2.

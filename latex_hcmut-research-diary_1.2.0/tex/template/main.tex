@@ -1,0 +1,78 @@
+% \documentclass[11pt, defaultfont]{nguyenpandaReport}
+\documentclass[11pt, defaultfont, twocolumn]{nguyenpandaReport}
+
+% Bibliography
+\addbibresource{refs/refs.bib}
+
+% Document Metadata
+\newcommand{\docTitle}{Report Title}
+\newcommand{\docAuthor}{Ha Tuong Nguyen (nguyenpanda)}
+\newcommand{\docDate}{\today}
+\newcommand{\userName}{\docAuthor}
+\newcommand{\institution}{HCMUT}
+
+% Cover Page Setup
+\coverTitle{\docTitle}
+\coverType{Research Diary}
+\reportPlace{Ho Chi Minh City}
+\coverHeader{HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY (HCMUT)\\
+HIGH PERFORMANCE COMPUTING LABORATORY (HPCLab)\\
+NGUYENPANDA - \href{https://nguyenpanda.com}{https://nguyenpanda.com}}
+\coverImage{logo/ganggang.png}
+\coverAuthor{\docAuthor}
+\coverEmail{nguyenpanda@nguyenpanda.com}
+\reportTime{\docDate}
+
+% PDF Metadata
+\hypersetup{
+    pdftitle    ={\docTitle},
+    pdfauthor   ={\docAuthor},
+    pdfsubject  ={Research Diary},
+    pdfkeywords ={LaTeX, Research, Diary, Template},
+    pdfcreator  ={\docAuthor},
+}
+
+%%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textsc{\userName}}
+\chead{\textsc{Research Diary}}
+\rhead{\textsc{\docDate}}
+\lfoot{\textsc{\institution}}
+\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}
+\rfoot{\textit{Last modified: \today}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+    \coverpage
+
+    \pagenumbering{roman}
+    \tableofcontents
+    \newpage
+    \lstlistoflistings
+    \newpage
+    \listoffigures
+    \newpage
+    \listoftables
+    
+    \newpage
+    \pagenumbering{arabic}
+
+    % Chapters / Sections
+    % IMPORTANT: Update these paths if you rename the folder!
+    \input{tex/template/abstraction}
+    
+    \section{Introduction}
+    \lipsum[1]
+
+    \section{Main Content}
+    \lipsum[2-4]
+
+    \input{tex/template/conclusion}
+
+    \newpage
+    \printbibliography
+
+\end{document}
