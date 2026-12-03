@@ -22,7 +22,13 @@ cells = [
 - **Stage 03.2:** Nạp checkpoint `weights/best_stage02.pt`, fine-tuning tiếp trên **Book-Context nhiễu thực tế từ DINO+M2Doc** trong 3 epochs, lưu **`weights/best_stage03_2.pt`**."""
     ),
     code_cell(
-        """import sys
+        """try:
+    import pyarrow.dataset  # noqa: F401 - must be imported before torch/cv2 on Windows
+    import pyarrow.parquet  # noqa: F401
+except ImportError:
+    pass
+
+import sys
 import time
 import random
 from pathlib import Path
@@ -56,10 +62,10 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 STAGE02_CKPT = WEIGHTS_DIR / "best_stage02.pt"
 DINO_TRAIN_CACHE = CACHE_DIR / "dino_anchors_train.pt"
 
-BATCH_SIZE = 16
+BATCH_SIZE = 8
 EPOCHS_ADAPT = 3
-LR_DETECTOR = 2e-5
-LR_FUSION = 8e-5
+LR_DETECTOR = 1e-5
+LR_FUSION = 5e-5
 WEIGHT_DECAY = 1e-4
 NUM_WORKERS = 2"""
     ),
@@ -110,6 +116,7 @@ optimizer = torch.optim.AdamW([
     {"params": fusion_params, "lr": LR_FUSION, "weight_decay": WEIGHT_DECAY},
 ])
 all_trainable = det_params + fusion_params
+scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
 
 for epoch in range(1, EPOCHS_ADAPT + 1):
     t_ep = time.time()
@@ -119,20 +126,22 @@ for epoch in range(1, EPOCHS_ADAPT + 1):
 
     pbar = tqdm(enumerate(train_loader), total=len(train_loader), desc=f"Stage03.2 YOLO Adapt Epoch {epoch}/{EPOCHS_ADAPT}")
     for step_idx, (pixs, early_19, anchor_mem, anchor_mask, targets, _) in pbar:
-        pixs = gpu_photometric_augment(pixs.to(device, non_blocking=True))
+        pixs = pixs.to(device, non_blocking=True)
         early_19 = early_19.to(device, non_blocking=True)
         anchor_mem = anchor_mem.to(device, non_blocking=True)
         anchor_mask = anchor_mask.to(device, non_blocking=True)
         targets_dev = {k: v.to(device, non_blocking=True) for k, v in targets.items()}
 
         optimizer.zero_grad(set_to_none=True)
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+        with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
             out = model(pixs, early_19, anchor_mem, anchor_mask, targets=targets_dev)
             loss = out["loss"]
 
-        loss.backward()
+        scaler.scale(loss).backward()
+        scaler.unscale_(optimizer)
         torch.nn.utils.clip_grad_norm_(all_trainable, max_norm=10.0)
-        optimizer.step()
+        scaler.step(optimizer)
+        scaler.update()
 
         running_loss += float(loss.item())
         n_batches += 1

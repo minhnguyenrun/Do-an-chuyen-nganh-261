@@ -25,7 +25,13 @@ cells = [
 4. **Bước 4:** Tổng hợp `mAP`, `AP50`, `AP75`, `Strict/Loose F1`, `FPS`, `ms/page`, `Peak VRAM` so sánh trực tiếp **Stage 01**, **Stage 02 (GT Oracle)**, và **Stage 04 (90% & Overall Book)**."""
     ),
     code_cell(
-        """import sys
+        """try:
+    import pyarrow.dataset  # noqa: F401 - must be imported before torch/cv2 on Windows
+    import pyarrow.parquet  # noqa: F401
+except ImportError:
+    pass
+
+import sys
 import json
 import time
 from pathlib import Path

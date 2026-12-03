@@ -147,6 +147,29 @@ def extract_gt_anchors_by_book(
     return book_anchors
 
 
+class OcrGridMemmapStore:
+    """Memory-mapped OCR grid store (~0 MB RAM, safe for Windows DataLoader spawn workers)."""
+
+    def __init__(self, npy_path: Path, id_to_row: Dict[int, int]):
+        self.npy_path = Path(npy_path)
+        self.id_to_row = id_to_row
+        self._mmap = None
+
+    def _get_mmap(self):
+        if self._mmap is None:
+            self._mmap = np.load(self.npy_path, mmap_mode="r")
+        return self._mmap
+
+    def get(self, image_id: int) -> Optional[np.ndarray]:
+        row = self.id_to_row.get(int(image_id))
+        if row is None:
+            return None
+        return np.array(self._get_mmap()[row], copy=True)
+
+    def __len__(self) -> int:
+        return len(self.id_to_row)
+
+
 def precompute_ocr_grids(
     coco: dict,
     dataset_name: str,
@@ -154,21 +177,39 @@ def precompute_ocr_grids(
     img_640_dir: Path,
     cache_path: Path,
     max_samples: Optional[int] = None,
-) -> Dict[int, np.ndarray]:
-    """Precompute 8-channel M2Doc-style OCR grids [8, 80, 80] (float16) for fast training."""
-    if cache_path.exists():
-        data = torch.load(cache_path, weights_only=False)
-        print(f"[OCR Cache] Loaded {len(data)} OCR grids from {cache_path}")
-        return data
+) -> OcrGridMemmapStore:
+    """Precompute 8-channel M2Doc-style OCR grids [8, 80, 80] (float16 memmap on disk)."""
+    import gc
+    import json
+
+    npy_path = cache_path.with_suffix(".npy")
+    idx_path = cache_path.with_suffix(".idx.json")
+
+    if npy_path.exists() and idx_path.exists():
+        with open(idx_path, "r", encoding="utf-8") as f:
+            raw_idx = json.load(f)
+        id_to_row = {int(k): int(v) for k, v in raw_idx.items()}
+        print(f"[OCR Cache] Loaded {len(id_to_row)} OCR grids (memmap) from {npy_path}")
+        return OcrGridMemmapStore(npy_path, id_to_row)
 
     from methods.dino_m2doc.src.ocr_provider import OCRProvider
 
     ocr = OCRProvider(dataset=dataset_name)
-    grids: Dict[int, np.ndarray] = {}
     images = coco["images"][:max_samples] if max_samples is not None else coco["images"]
+    n_imgs = len(images)
 
-    for im in tqdm(images, desc=f"Precompute OCR grids ({dataset_name})"):
-        iid = im["id"]
+    npy_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_npy = npy_path.with_suffix(".tmp.npy")
+    mmap = np.lib.format.open_memmap(
+        tmp_npy,
+        mode="w+",
+        dtype=np.float16,
+        shape=(n_imgs, 8, HEATMAP_SIZE, HEATMAP_SIZE),
+    )
+
+    id_to_row: Dict[int, int] = {}
+    for row_idx, im in enumerate(tqdm(images, desc=f"Precompute OCR grids ({dataset_name})")):
+        iid = int(im["id"])
         h = float(im.get("height", 1025))
         w = float(im.get("width", 1025))
         praw = img_raw_dir / im["file_name"]
@@ -176,12 +217,22 @@ def precompute_ocr_grids(
         img_path = str(praw if praw.exists() else p640)
 
         boxes, texts = ocr.get_ocr_for_image(image_path=img_path, image_id=iid, target_size=(w, h), orig_size=(w, h))
-        grids[iid] = render_ocr_grid(boxes, texts, src_size=(w, h), grid=HEATMAP_SIZE).astype(np.float16)
+        mmap[row_idx] = render_ocr_grid(boxes, texts, src_size=(w, h), grid=HEATMAP_SIZE).astype(np.float16)
+        id_to_row[iid] = row_idx
 
-    cache_path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(grids, cache_path)
-    print(f"[OCR Cache] Saved {len(grids)} OCR grids to {cache_path}")
-    return grids
+    mmap.flush()
+    del mmap
+    del ocr
+    gc.collect()
+
+    if npy_path.exists():
+        npy_path.unlink()
+    tmp_npy.rename(npy_path)
+    with open(idx_path, "w", encoding="utf-8") as f:
+        json.dump(id_to_row, f)
+
+    print(f"[OCR Cache] Saved {len(id_to_row)} OCR grids (memmap) to {npy_path}")
+    return OcrGridMemmapStore(npy_path, id_to_row)
 
 
 class Method12YOLOFusionDataset(Dataset):
@@ -265,11 +316,17 @@ def collate_fn_yolo_fusion(batch):
 def _decode_yolo_preds_to_coco(
     raw_preds: torch.Tensor,
     metas: List[Tuple[int, int, int]],
-    conf_thres: float = 0.001,
+    conf_thres: float = 0.01,
     iou_thres: float = 0.65,
 ) -> list[dict]:
     """Decode [B, 15, 8400] YOLO output via NMS into COCO detections."""
-    nms_out = non_max_suppression(raw_preds.float(), conf_thres=conf_thres, iou_thres=iou_thres, max_det=100)
+    nms_out = non_max_suppression(
+        raw_preds.float(),
+        conf_thres=conf_thres,
+        iou_thres=iou_thres,
+        max_det=100,
+        max_time_img=0.5,
+    )
     dets = []
     for i, det in enumerate(nms_out):
         if det is None or len(det) == 0:
@@ -324,7 +381,7 @@ def evaluate_yolo_model(
                 out = model(pixs)
 
         raw = out["preds"][0] if isinstance(out["preds"], (tuple, list)) else out["preds"]
-        all_dets.extend(_decode_yolo_preds_to_coco(raw, metas, conf_thres=0.001, iou_thres=0.65))
+        all_dets.extend(_decode_yolo_preds_to_coco(raw, metas, conf_thres=0.01, iou_thres=0.65))
         n_imgs += pixs.shape[0]
 
     infer_sec = max(time.time() - t0, 1e-6)

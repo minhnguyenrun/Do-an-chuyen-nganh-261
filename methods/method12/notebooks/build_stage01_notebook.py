@@ -53,8 +53,8 @@ test_coco = load_coco(TEST_ANNO)
 val_ds = Method12YOLODataset(val_coco, VAL_IMG_640, VAL_IMG_SRC)
 test_ds = Method12YOLODataset(test_coco, TEST_IMG_640, TEST_IMG_SRC)
 
-val_loader = DataLoader(val_ds, batch_size=32, shuffle=False, num_workers=2, pin_memory=True, collate_fn=collate_fn_yolo)
-test_loader = DataLoader(test_ds, batch_size=32, shuffle=False, num_workers=2, pin_memory=True, collate_fn=collate_fn_yolo)
+val_loader = DataLoader(val_ds, batch_size=16, shuffle=False, num_workers=2, pin_memory=True, collate_fn=collate_fn_yolo)
+test_loader = DataLoader(test_ds, batch_size=16, shuffle=False, num_workers=2, pin_memory=True, collate_fn=collate_fn_yolo)
 
 model = Stage01YOLODetector(freeze_backbone=True).to(device)
 print("Params:", model.count_parameters())

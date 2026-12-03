@@ -25,7 +25,13 @@ cells = [
 - Loại bỏ hoàn toàn trang Anchor khỏi tập train/eval để **Zero Leakage**, lưu **`weights/best_stage02.pt`**."""
     ),
     code_cell(
-        """import sys
+        """try:
+    import pyarrow.dataset  # noqa: F401 - must be imported before torch/cv2 on Windows
+    import pyarrow.parquet  # noqa: F401
+except ImportError:
+    pass
+
+import sys
 import json
 import time
 import math
@@ -70,12 +76,12 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("Device:", device)
 
 STAGE01_CKPT = WEIGHTS_DIR / "best_stage01.pt"
-BATCH_SIZE = 16
-GRAD_ACCUM = 1
+BATCH_SIZE = 8
+GRAD_ACCUM = 2
 EPOCHS = 6
-LR_DETECTOR = 5e-5
-LR_FUSION = 2e-4
-MIN_LR = 1e-5
+LR_DETECTOR = 1e-5
+LR_FUSION = 1e-4
+MIN_LR = 2e-6
 WARMUP_RATIO = 0.05
 WEIGHT_DECAY = 1e-4
 NUM_WORKERS = 2
@@ -170,6 +176,7 @@ if RESUME and ckpt_last.exists():
     ),
     code_cell(
         """all_trainable = det_params + fusion_params
+scaler = torch.amp.GradScaler("cuda", enabled=(device.type == "cuda"))
 for epoch in range(start_epoch, EPOCHS + 1):
     t_ep = time.time()
     model.train()
@@ -182,23 +189,25 @@ for epoch in range(start_epoch, EPOCHS + 1):
 
     pbar = tqdm(enumerate(train_loader), total=len(train_loader), desc=f"Stage02 YOLO Epoch {epoch}/{EPOCHS}")
     for step_idx, (pixs, early_19, anchor_mem, anchor_mask, targets, _) in pbar:
-        pixs = gpu_photometric_augment(pixs.to(device, non_blocking=True))
+        pixs = pixs.to(device, non_blocking=True)
         early_19 = early_19.to(device, non_blocking=True)
         anchor_mem = anchor_mem.to(device, non_blocking=True)
         anchor_mask = anchor_mask.to(device, non_blocking=True)
         targets_dev = {k: v.to(device, non_blocking=True) for k, v in targets.items()}
 
-        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device.type == "cuda")):
+        with torch.amp.autocast("cuda", dtype=torch.float16, enabled=(device.type == "cuda")):
             out = model(pixs, early_19, anchor_mem, anchor_mask, targets=targets_dev)
             loss = out["loss"] / GRAD_ACCUM
 
-        loss.backward()
+        scaler.scale(loss).backward()
         running_loss += float(out["loss"].item())
         n_batches += 1
 
         if (step_idx + 1) % GRAD_ACCUM == 0 or (step_idx + 1) == len(train_loader):
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(all_trainable, max_norm=10.0)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             scheduler.step()
             optimizer.zero_grad(set_to_none=True)
 
