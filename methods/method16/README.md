@@ -23,3 +23,16 @@ python methods/method16/train.py --source hf --epochs 6 --batch-size 4 --grad-ac
 python methods/method16/run_inference.py --split valid
 python scripts/evaluate_predictions.py --method method16 --split valid --loose
 ```
+
+## Trọng số đã huấn luyện
+
+- **Google Drive:** <https://drive.google.com/drive/folders/1fxdJ6RY--Eo00tD2rXJzP4bt6b4lDMXm> — file `method16_align_dino_best.pth` (~950 MB), đặt vào `methods/method16/weights/best.pth`.
+- **Kết quả DocLayNet TEST (4,999 trang):** mAP 84.35 (+1.00), AP95 43.03, Strict F1 88.81, Merge 3.21% (thấp nhất trong 5 method).
+- **Bắt buộc NMS class-wise IoU 0.5** khi suy luận (chọn trên valid): huấn luyện one-to-many làm nhiều query ra box trùng; không NMS thì mAP 81.99, Strict F1 69.65.
+- Cách huấn luyện, SHA256 và bảng so sánh 5 method: xem [methods/dino_common/README.md](../dino_common/README.md#trọng-số-đã-huấn-luyện--kết-quả-doclaynet-test-4999-trang).
+
+```bash
+python -m gdown --folder https://drive.google.com/drive/folders/1fxdJ6RY--Eo00tD2rXJzP4bt6b4lDMXm -O weights_m15_19
+cp weights_m15_19/method16_align_dino_best.pth methods/method16/weights/best.pth
+python methods/dino_common/full_train.py --method method16 --eval-only --resume --train-subset 1400   # chấm lại test
+```

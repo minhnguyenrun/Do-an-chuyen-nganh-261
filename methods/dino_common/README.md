@@ -34,3 +34,57 @@ Tất cả 5 phương pháp đều phát triển trực tiếp từ `DINO_w_M2Do
    ```
 
 Thay `method15` bằng `method16`, `method17`, `method18`, `method19` cho các phương pháp tiếp theo.
+
+## Trọng số đã huấn luyện & kết quả (DocLayNet TEST, 4,999 trang)
+
+**Google Drive (cả 5 checkpoint):** <https://drive.google.com/drive/folders/1fxdJ6RY--Eo00tD2rXJzP4bt6b4lDMXm>
+
+Tải cả thư mục bằng gdown, rồi đặt mỗi file vào `methods/<method>/weights/best.pth`:
+
+```bash
+python -m gdown --folder https://drive.google.com/drive/folders/1fxdJ6RY--Eo00tD2rXJzP4bt6b4lDMXm -O weights_m15_19
+cp weights_m15_19/method15_relation_dino_best.pth       methods/method15/weights/best.pth
+cp weights_m15_19/method16_align_dino_best.pth          methods/method16/weights/best.pth
+cp weights_m15_19/method17_typoocr_dino_best.pth        methods/method17/weights/best.pth
+cp weights_m15_19/method18_hires5s_p2dec_dino_best.pth  methods/method18/weights/best.pth
+cp weights_m15_19/method19_structrel_dino_best.pth      methods/method19/weights/best.pth
+```
+
+| Method | File trên Drive | mAP | AP95 | Strict F1 | Merge ↓ | Tùy chọn suy luận |
+|---|---|---:|---:|---:|---:|---|
+| DINO+M2Doc (gốc) | `dino_m2doc_r50.pth` (xem `methods/dino_m2doc`) | 83.35 | 33.63 | 89.83 | 4.05% | — |
+| Method 15 Relation-DINO | `method15_relation_dino_best.pth` | 84.94 | 44.47 | 89.91 | 4.11% | — |
+| Method 16 Align-DINO | `method16_align_dino_best.pth` | 84.35 | 43.03 | 88.81 | 3.21% | NMS class-wise IoU 0.5 (bắt buộc) |
+| Method 17 TypoOCR-DINO | `method17_typoocr_dino_best.pth` | **91.41** | **84.19** | 89.91 | 3.99% | cell-snap theo ô text PDF |
+| Method 18 HiRes5S-DINO (P2 chỉ ở decoder) | `method18_hires5s_p2dec_dino_best.pth` | 85.01 | 45.04 | 89.97 | 4.01% | `backbone_mode=resnet50_p2dec` |
+| Method 19 StructRel-DINO | `method19_structrel_dino_best.pth` | 84.78 | 43.33 | 89.91 | 4.09% | `with_geo_bias=True` |
+
+SHA256 (kiểm tra bằng `sha256sum <file>`):
+
+```text
+19451ca92e2fe03eeee51c8a3ffb81f870c5488f2f26ce6c641d9bf7d61acfeb  method15_relation_dino_best.pth
+606e0fbdd1521b2c0c71218898535d873ae5d769708398d07fe4a07278a39b48  method16_align_dino_best.pth
+98ad76f1cd8f582955fe1f13b2814e85d57705c3c85b07a3f2b0a2722f504d81  method17_typoocr_dino_best.pth
+dd6e71224ab884cf503b0f3d9410e4e2bd0b9aa876174394f0f5bc488b5f7a04  method18_hires5s_p2dec_dino_best.pth
+35dcd4e007702e8143fd093a2e4e262caf0098e1d61028e7863d52ff26f0b973  method19_structrel_dino_best.pth
+```
+
+**Cách huấn luyện ra các checkpoint này** (`methods/dino_common/full_train.py`, ngày 03–04/12/2026, RTX 4060 8 GB):
+warm-start từ `dino_m2doc_r50.pth`, 1 lượt qua **1,400 trang train** lấy mẫu phân tầng theo `doc_category` (cùng tập trang cho cả 5 method),
+backbone ResNet đóng băng, LR transformer 1e-5 / module mới 2e-4, batch 1 × grad-accum 8, bf16 AMP.
+Checkpoint và tùy chọn suy luận (NMS của M16, cell-snap của M17) được chọn trên **300 trang valid**, không dùng test.
+Mỗi file chỉ chứa `model_state_dict` (fp32, ~950 MB) cùng tag checkpoint (`ep1_q1` = sau 700 trang).
+
+Lưu ý:
+- **M16** sinh box trùng do huấn luyện one-to-many; không có NMS: mAP 81.99, Strict F1 69.65.
+- **M17**: phần lớn mức tăng mAP đến từ cell-snap lúc suy luận (không cell-snap, trên valid subset ≈ M15/M18).
+- **M18**: bản 5-scale đầy đủ không chạy được trên GPU 8 GB, nên dùng biến thể `resnet50_p2dec` (P2 stride-4 chỉ đưa vào cross-attention của decoder, encoder giữ 4 tầng pretrained). `methods/method18/run_inference.py` chưa hỗ trợ chế độ này.
+
+**Chấm lại trên test với đúng cấu hình trên** (đọc `methods/<m>/weights/best.pth` và tùy chọn đã lưu trong `methods/<m>/report/full_train_state.json`):
+
+```bash
+python methods/dino_common/full_train.py --method method16 --eval-only --resume --train-subset 1400
+python scripts/evaluate_predictions.py --method method16 --split test --loose --plot
+```
+
+Bảng so sánh đầy đủ (16 metric, AP/F1 theo class): `outputs/reports/dino_m15_19_results.md`.

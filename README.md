@@ -68,6 +68,7 @@ Script đánh giá in rõ tập đang dùng, cảnh báo khi đánh giá trên `
 | **dots.ocr** | `methods/dots_ocr` | Qwen2-VL 1.7B VLM | RedNote HI Lab / Dots Studio |
 | **dots.mocr** | `methods/dots_mocr` | 3B Multimodal Transformer | Dots Studio / RedNote HI Lab |
 | **Chandra** | `methods/chandra` | Full-page Decoding VLM | Datalab OCR & Document Intelligence |
+| **Method 15–19 (Single-page DINO)** | `methods/method15` … `methods/method19` | DINO_w_M2Doc + Relation / Align / TypoOCR / HiRes P2 / StructRel | Test mAP 84.4–91.4 (gốc 83.35); trọng số: [Google Drive](https://drive.google.com/drive/folders/1fxdJ6RY--Eo00tD2rXJzP4bt6b4lDMXm), chi tiết ở [methods/dino_common/README.md](methods/dino_common/README.md) |
 
 ## Lưu ý quan trọng khi triển khai (Windows & Python 3.12)
 
