@@ -16,6 +16,7 @@ from typing import Optional, Union
 
 import torch
 import torch.nn as nn
+import torch.utils.checkpoint
 from torch import Tensor
 
 from methods.dino_common.dino_loader import build_base_dino_m2doc
@@ -101,8 +102,14 @@ class GeometricRelationBias2D(nn.Module):
             geo = compute_pairwise_box_geometry(ref_boxes.detach().float())
         geo = geo.to(dtype=self.mlp[0].weight.dtype)
 
+        # The pairwise MLP runs on N*N (~1.2M with DN queries) pairs with a 64-d hidden layer;
+        # storing its activations for all 6 decoder layers needs ~2.5 GB, so recompute in backward.
+        if self.training and torch.is_grad_enabled():
+            proj = torch.utils.checkpoint.checkpoint(self.mlp, geo, use_reentrant=False)
+        else:
+            proj = self.mlp(geo)
         # [B, N, N, H] -> [B, H, N, N]
-        bias = self.mlp(geo).permute(0, 3, 1, 2).contiguous() * self.rel_gate
+        bias = proj.permute(0, 3, 1, 2).contiguous() * self.rel_gate
         bias = bias.view(bs * self.num_heads, num_q, num_q)
 
         if base_self_attn_mask is not None:

@@ -1,0 +1,81 @@
+{
+  "method": "dino_m2doc",
+  "config": {
+    "method": "dino_m2doc",
+    "epochs": 1,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "train_subset": 1600,
+    "train_backbone": false,
+    "lr_backbone": 1e-06,
+    "lr_transformer": 1e-05,
+    "lr_new": 0.0002,
+    "weight_decay": 0.0001,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 0.1,
+    "img_size": 1025,
+    "num_workers": 2,
+    "seed": 261,
+    "val_subset": 300,
+    "evals_per_epoch": 2,
+    "step0_eval": false,
+    "ckpt_every": 50,
+    "log_every": 50,
+    "resume": true,
+    "eval_only": true,
+    "final_splits": [
+      "test"
+    ],
+    "max_final_eval": null,
+    "output_dir": null,
+    "extra": "{}",
+    "model_kwargs": {}
+  },
+  "curve": [
+    {
+      "tag": "pretrained",
+      "epoch": 0,
+      "pos": 0,
+      "samples_seen": 0,
+      "step": 0,
+      "metrics": {
+        "mAP": 0.85755,
+        "AP50": 0.94328,
+        "AP75": 0.93012,
+        "AP95": 0.37393,
+        "AP_small": 0.68336,
+        "AP_medium": 0.80039,
+        "AP_large": 0.80606,
+        "strict_micro_f1": 0.90862,
+        "strict_macro_f1": 0.88082,
+        "loose_micro_f1": 0.92316,
+        "cls_accuracy": 0.97706,
+        "merge_gt_rate": 0.03,
+        "split_gt_rate": 0.00358,
+        "missed_rate": 0.00537,
+        "perfect_page_rate": 0.42
+      },
+      "eval_s": 152.1
+    }
+  ],
+  "final_test": {
+    "mAP": 0.83346,
+    "AP50": 0.93624,
+    "AP75": 0.91976,
+    "AP95": 0.33633,
+    "AP_small": 0.65159,
+    "AP_medium": 0.76535,
+    "AP_large": 0.8443,
+    "strict_micro_f1": 0.89828,
+    "strict_macro_f1": 0.8816,
+    "loose_micro_f1": 0.92017,
+    "cls_accuracy": 0.96605,
+    "merge_gt_rate": 0.04048,
+    "split_gt_rate": 0.00376,
+    "missed_rate": 0.00912,
+    "perfect_page_rate": 0.43289,
+    "cell_snap": false,
+    "num_images": 4999
+  },
+  "total_minutes": 122.7
+}

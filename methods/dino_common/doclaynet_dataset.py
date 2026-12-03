@@ -50,9 +50,11 @@ class SinglePageDocLayNetDataset(Dataset):
         max_ocr_proposals: int = 64,
         hf_dataset_id: str = "docling-project/DocLayNet-v1.2",
         augment: bool = False,
+        ocr_fallback: bool = False,
     ) -> None:
         super().__init__()
         setup_dino_env()
+        self.ocr_fallback = ocr_fallback
 
         self.split_info = resolve_split(split)
         self.source = source
@@ -65,6 +67,7 @@ class SinglePageDocLayNetDataset(Dataset):
         self.augment = augment and (self.split_info.name == "train")
 
         self.ocr_provider = None
+        self.pdf_cells: Dict[int, Any] = {}
         self.hf_ds = None
         self.samples: List[Dict[str, Any]] = []
 
@@ -110,6 +113,7 @@ class SinglePageDocLayNetDataset(Dataset):
                     "img_path": img_path,
                     "width": int(img_info.get("width", 1025)),
                     "height": int(img_info.get("height", 1025)),
+                    "doc_category": img_info.get("doc_category", ""),
                     "annotations": anns_by_img.get(img_id, []),
                 }
             )
@@ -121,12 +125,26 @@ class SinglePageDocLayNetDataset(Dataset):
         print(f"[DocLayNet/{self.split_info.name}] Loaded FULL {len(self.samples)}/{len(images)} local pages.")
 
         if self.use_ocr:
-            dino_src = ROOT_DIR / "methods" / "dino_m2doc" / "src"
-            if str(dino_src) not in sys.path:
-                sys.path.insert(0, str(dino_src))
-            from ocr_provider import OCRProvider
+            # Read the page text layer (`pdf_cells`) straight from the per-split cache.
+            # NOT via `from ocr_provider import OCRProvider`: setup_m2doc_environment() puts
+            # methods/m2doc/src first on sys.path, and that OCRProvider only trusts the cache when the
+            # split's parquet shards are present -- train has none locally, so every train page
+            # silently got EMPTY text (and could fall back to RapidOCR / dummy text).
+            split_tag = {"train": "train", "valid": "validation", "test": "test"}[self.split_info.name]
+            cache_file = ROOT_DIR / "datasets" / "doclaynet" / "raw" / "data" / f".pdf_cells_cache_{split_tag}.pkl"
+            if not cache_file.exists():
+                raise FileNotFoundError(
+                    f"{cache_file} missing; run scripts/download_datasets/complete_doclaynet.py")
+            import pickle
 
-            self.ocr_provider = OCRProvider(dataset=self.split_info.dataset)
+            with open(cache_file, "rb") as f:
+                cache = pickle.load(f)["cache"]
+            ids = {s["image_id"] for s in self.samples}
+            self.pdf_cells = {k: v for k, v in cache.items() if k in ids}
+            del cache
+            if not self.pdf_cells:
+                raise RuntimeError(f"pdf_cells cache {cache_file} has no entry for {self.split_info.name} pages")
+            print(f"[DocLayNet/{self.split_info.name}] pdf_cells text for {len(self.pdf_cells)}/{len(self.samples)} pages.")
 
     def _init_hf(self, hf_dataset_id: str, max_samples: Optional[int]) -> None:
         from datasets import load_dataset
@@ -141,6 +159,17 @@ class SinglePageDocLayNetDataset(Dataset):
         if self.source == "hf":
             return len(self.hf_ds)
         return len(self.samples)
+
+    def _has_pdf_cells(self, image_id: int) -> bool:
+        """DocLayNet's `pdf_cells` are the page's text layer. A page without cells (33 of 6,489
+        valid pages, none in train/test) has no text: return empty OCR instead of letting
+        OCRProvider fall back to RapidOCR (GPU model inside DataLoader workers) or dummy text."""
+        return image_id in self.pdf_cells
+
+    def restrict_pdf_cells(self, image_ids) -> None:
+        """Keep only these pages' text (smaller pickles for DataLoader workers)."""
+        keep = set(image_ids)
+        self.pdf_cells = {k: v for k, v in self.pdf_cells.items() if k in keep}
 
     def _read_local_item(self, idx: int) -> Tuple[np.ndarray, int, str, List[List[float]], List[int], List[List[float]], List[str]]:
         item = self.samples[idx]
@@ -167,13 +196,12 @@ class SinglePageDocLayNetDataset(Dataset):
 
         ocr_boxes: List[List[float]] = []
         ocr_texts: List[str] = []
-        if self.use_ocr and self.ocr_provider is not None:
-            ocr_boxes, ocr_texts = self.ocr_provider.get_ocr_for_image(
-                str(item["img_path"]),
-                image_id=item["image_id"],
-                target_size=(tgt_w, tgt_h),
-                orig_size=(orig_w, orig_h),
-            )
+        if self.use_ocr and self._has_pdf_cells(item["image_id"]):
+            # cache boxes are xyxy in the 1025-px coco image frame (= the stored PNG size)
+            raw_boxes, raw_texts = self.pdf_cells[item["image_id"]]
+            # rounded to 2 decimals exactly like m2doc/src/ocr_provider.py (used for the baseline numbers)
+            ocr_boxes = [[round(b[0] * sw, 2), round(b[1] * sh, 2), round(b[2] * sw, 2), round(b[3] * sh, 2)] for b in raw_boxes]
+            ocr_texts = [str(t) for t in raw_texts]
 
         return img_bgr, item["image_id"], str(item["img_path"]), gt_boxes, gt_labels, ocr_boxes, ocr_texts
 
@@ -219,6 +247,9 @@ class SinglePageDocLayNetDataset(Dataset):
         return img_bgr, idx, f"hf://{self.split_info.name}/{idx}", gt_boxes, gt_labels, ocr_boxes, ocr_texts
 
     def __getitem__(self, idx: int) -> Dict[str, Any]:
+        # DataLoader workers on Windows are spawned fresh: install the mmcv shim there too,
+        # otherwise `import mmdet` asserts on the mmcv version (no-op once initialised).
+        setup_dino_env()
         from mmengine.structures import InstanceData
         from mmdet.structures import DetDataSample
 

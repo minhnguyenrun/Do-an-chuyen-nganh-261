@@ -59,6 +59,10 @@ def compute_iou_aware_and_hybrid_losses(
         bbox_preds_cxcywh: `[B, Q, 4]` normalized `(cx, cy, w, h)` predictions.
     """
     device = cls_scores.device
+    # Compute the auxiliary losses in fp32 (under AMP the head outputs are bf16/fp16 and the
+    # in-place target assignment below would mix dtypes).
+    cls_scores = cls_scores.float()
+    bbox_preds_cxcywh = bbox_preds_cxcywh.float()
     bs, num_q, num_c = cls_scores.shape
     total_vfl = cls_scores.new_tensor(0.0)
     total_o2m_cls = cls_scores.new_tensor(0.0)
@@ -170,6 +174,8 @@ def compute_merge_split_suppression_loss(
 ) -> Tensor:
     """Explicitly penalize high confidence on predicted boxes that match synthetic merged/split traps."""
     device = cls_scores.device
+    cls_scores = cls_scores.float()
+    bbox_preds_cxcywh = bbox_preds_cxcywh.float()
     bs = cls_scores.shape[0]
     loss = cls_scores.new_tensor(0.0)
 

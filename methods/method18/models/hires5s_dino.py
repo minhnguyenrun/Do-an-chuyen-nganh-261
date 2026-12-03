@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import types
 from pathlib import Path
 from typing import Dict, Optional, Tuple, Union
 
@@ -18,15 +19,29 @@ import torch.nn as nn
 
 from methods.dino_common.dino_loader import (
     get_default_dino_config_path,
+    patch_m2doc_late_fusion_for_amp,
     resolve_dino_weights,
     setup_dino_env,
 )
 
 
-def _expand_deform_attn_param(old_w: torch.Tensor, new_w: torch.Tensor, num_heads: int = 8, num_points: int = 4) -> torch.Tensor:
+P2_ATTN_LOGIT_OFFSET = -4.0
+
+
+def _expand_deform_attn_param(
+    old_w: torch.Tensor,
+    new_w: torch.Tensor,
+    num_heads: int = 8,
+    num_points: int = 4,
+    is_attn_bias: bool = False,
+) -> torch.Tensor:
     """Expand DeformableAttention `sampling_offsets` or `attention_weights` from 4 levels -> 5 levels.
 
-    Copies pretrained levels [0..3] into new levels [1..4] and zero-initializes new level 0 (P2).
+    Pretrained levels [0..3] go to new levels [1..4]. The new level 0 (P2, stride 4) copies the
+    stride-8 level so its sampling pattern / query dependence starts sensible. For the
+    attention-weight bias the P2 logits are shifted by `P2_ATTN_LOGIT_OFFSET` (exp(-4) ~ 2% of
+    the stride-8 weight): an all-zero init would NOT be neutral, because a zero logit still takes
+    a sizeable share of the softmax over levels*points.
     """
     out = torch.zeros_like(new_w)
     if old_w.ndim == 2:
@@ -36,12 +51,14 @@ def _expand_deform_attn_param(old_w: torch.Tensor, new_w: torch.Tensor, num_head
         old_view = old_w.view(num_heads, 4, per_lvl, c_in)
         new_view = out.view(num_heads, 5, per_lvl, c_in)
         new_view[:, 1:, :, :] = old_view
+        new_view[:, 0, :, :] = old_view[:, 0, :, :]
         return new_view.reshape_as(new_w)
     elif old_w.ndim == 1:
         per_lvl = old_w.shape[0] // (num_heads * 4)
         old_view = old_w.view(num_heads, 4, per_lvl)
         new_view = out.view(num_heads, 5, per_lvl)
         new_view[:, 1:, :] = old_view
+        new_view[:, 0, :] = old_view[:, 0, :] + (P2_ATTN_LOGIT_OFFSET if is_attn_bias else 0.0)
         return new_view.reshape_as(new_w)
     return out
 
@@ -81,7 +98,13 @@ def transfer_4scale_to_5scale_state_dict(
             merged[k] = out
             transferred += 1
         elif ("sampling_offsets" in k or "attention_weights" in k) and (old_v.shape[0] * 5 == new_v.shape[0] * 4):
-            merged[k] = _expand_deform_attn_param(old_v, new_v, num_heads=num_heads, num_points=num_points)
+            merged[k] = _expand_deform_attn_param(
+                old_v,
+                new_v,
+                num_heads=num_heads,
+                num_points=num_points,
+                is_attn_bias=("attention_weights" in k and k.endswith(".bias")),
+            )
             transferred += 1
 
     print(f"[method18] 4-scale -> 5-scale weight surgery transferred {transferred}/{len(merged)} tensors.")
@@ -112,6 +135,33 @@ class TimmBackboneAdapter(nn.Module):
         return self.forward(x)
 
 
+def _p2_decoder_forward_transformer(self, img_feats, batch_data_samples=None):
+    """`DINO_w_M2Doc.forward_transformer` with the P2 map appended only to the decoder memory."""
+    p2, feats = img_feats[0], tuple(img_feats[1:])
+    encoder_inputs_dict, decoder_inputs_dict = self.pre_transformer(feats, batch_data_samples)
+    encoder_outputs_dict = self.forward_encoder(**encoder_inputs_dict)
+    tmp_dec_in, head_inputs_dict = self.pre_decoder(**encoder_outputs_dict, batch_data_samples=batch_data_samples)
+    decoder_inputs_dict.update(tmp_dec_in)
+
+    bs, _, h2, w2 = p2.shape
+    p2_flat = p2.flatten(2).permute(0, 2, 1).to(decoder_inputs_dict["memory"].dtype)
+    decoder_inputs_dict["memory"] = torch.cat([p2_flat, decoder_inputs_dict["memory"]], dim=1)
+    mm = decoder_inputs_dict.get("memory_mask")
+    if mm is not None:
+        decoder_inputs_dict["memory_mask"] = torch.cat([mm.new_zeros((bs, h2 * w2)), mm], dim=1)
+    ss = decoder_inputs_dict["spatial_shapes"]
+    ss = torch.cat([ss.new_tensor([[h2, w2]]), ss], dim=0)
+    decoder_inputs_dict["spatial_shapes"] = ss
+    decoder_inputs_dict["level_start_index"] = torch.cat((ss.new_zeros((1,)), ss.prod(1).cumsum(0)[:-1]))
+    vr = decoder_inputs_dict["valid_ratios"]
+    decoder_inputs_dict["valid_ratios"] = torch.cat([vr[:, :1], vr], dim=1)
+    decoder_inputs_dict["batch_data_samples"] = batch_data_samples
+
+    decoder_outputs_dict = self.forward_decoder(**decoder_inputs_dict)
+    head_inputs_dict.update(decoder_outputs_dict)
+    return head_inputs_dict
+
+
 def build_hires5s_dino(
     backbone_mode: str = "resnet50_5scale",
     timm_backbone_name: str = "convnext_small.fb_in22k_ft_in1k_384",
@@ -136,11 +186,41 @@ def build_hires5s_dino(
     from mmdet.registry import MODELS
 
     init_default_scope("mmdet")
+    patch_m2doc_late_fusion_for_amp()
     cfg = Config.fromfile(str(get_default_dino_config_path()))
     if hasattr(cfg.model, "backbone") and "init_cfg" in cfg.model.backbone:
         cfg.model.backbone.init_cfg = None
 
-    # Upgrade DINO from 4-scale (stride 8..64) -> 5-scale (stride 4..64)
+    if backbone_mode == "resnet50_p2dec":
+        # P2 (stride 4) only as an extra *decoder* cross-attention level: the encoder keeps the
+        # pretrained 4 levels (P3-P6), so two-stage proposals are unchanged and encoder cost stays
+        # ~22k tokens instead of ~88k (the full 5-scale encoder does not fit an 8 GB GPU).
+        cfg.model.decoder.layer_cfg.cross_attn_cfg.num_levels = 5
+        cfg.model.backbone.out_indices = (0, 1, 2, 3)
+        cfg.model.neck.in_channels = [256, 512, 1024, 2048]
+        cfg.model.neck.num_outs = 5
+        model = MODELS.build(cfg.model)
+        if load_pretrained:
+            resolved = resolve_dino_weights(weights_path, auto_download=auto_download)
+            ckpt = torch.load(str(resolved), map_location="cpu", weights_only=False)
+            new_sd = transfer_4scale_to_5scale_state_dict(ckpt.get("state_dict", ckpt), model.state_dict())
+            model.load_state_dict(new_sd, strict=True)
+        if freeze_grid_bert and hasattr(model, "grid_head"):
+            for p in model.grid_head.parameters():
+                p.requires_grad = False
+            model.grid_head.eval()
+        model.forward_transformer = types.MethodType(_p2_decoder_forward_transformer, model)
+        if freeze_backbone and hasattr(model, "backbone"):
+            for p in model.backbone.parameters():
+                p.requires_grad = False
+            model.backbone.eval()
+        model.to(device)
+        return model
+
+    # Upgrade DINO from 4-scale (stride 8..64) -> 5-scale (stride 4..64).
+    # `num_feature_levels` sizes `level_embed`; without it the model keeps 4 level embeddings and
+    # crashes on the 5th level (and the 4->5 surgery silently copies them unshifted).
+    cfg.model.num_feature_levels = 5
     cfg.model.encoder.layer_cfg.self_attn_cfg.num_levels = 5
     cfg.model.decoder.layer_cfg.cross_attn_cfg.num_levels = 5
 

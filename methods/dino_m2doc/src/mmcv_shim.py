@@ -80,6 +80,29 @@ def nms(boxes, scores, iou_threshold):
     return tv_ops.nms(boxes, scores, iou_threshold)
 
 
+def sigmoid_focal_loss(input, target, gamma=2.0, alpha=0.25, weight=None, reduction="mean"):
+    """Pure PyTorch version of `mmcv.ops.sigmoid_focal_loss` (needed for training on CUDA).
+
+    mmdet's FocalLoss calls this op whenever `pred.is_cuda`; without it the AutoModule stub
+    returned None and the classification loss crashed. `target` holds class indices in
+    [0, C], where C means background. Computed in fp32 like the CUDA kernel.
+    """
+    pred = input.float()
+    num_classes = pred.size(1)
+    t = F.one_hot(target.long(), num_classes=num_classes + 1)[:, :num_classes].to(pred.dtype)
+    p = pred.sigmoid()
+    pt = (1 - p) * t + p * (1 - t)
+    focal_weight = (alpha * t + (1 - alpha) * (1 - t)) * pt.pow(gamma)
+    loss = F.binary_cross_entropy_with_logits(pred, t, reduction="none") * focal_weight
+    if weight is not None:
+        loss = loss * weight.view(1, -1)
+    if reduction == "mean":
+        return loss.mean()
+    if reduction == "sum":
+        return loss.sum()
+    return loss
+
+
 def roi_align(input, rois, output_size, spatial_scale=1.0, sampling_ratio=0, pool_mode="avg", aligned=True):
     """Torchvision backed RoIAlign implementation."""
     if isinstance(output_size, int):
@@ -125,6 +148,59 @@ class RoIAlign(nn.Module):
         )
 
 
+# Above this many queries (e.g. a 5-scale encoder with a stride-4 level: ~88k tokens at 1025 px)
+# the grid_sample intermediates no longer fit in 8 GB, so queries are processed in chunks,
+# each recomputed in backward. The default 4-scale DINO (~22k tokens) never takes this path.
+MSDA_CHUNK_QUERIES = 30000
+MSDA_CHUNK_SIZE = 8192
+
+
+def _msda_levels_accumulate(value_levels, value_spatial_shapes, sampling_locations, attention_weights):
+    """MSDA for one query chunk, accumulating level by level (no [.., L*P] stack)."""
+    bs, num_queries, num_heads, num_levels, num_points, _ = sampling_locations.shape
+    head_dims = value_levels[0].shape[1]
+    grids = 2 * sampling_locations - 1
+    # [bs*num_heads, 1, num_queries, num_levels, num_points]
+    weights = attention_weights.permute(0, 2, 1, 3, 4).reshape(bs * num_heads, 1, num_queries, num_levels, num_points)
+    out = None
+    for level in range(num_levels):
+        grid_l = grids[:, :, :, level].permute(0, 2, 1, 3, 4).reshape(bs * num_heads, num_queries, num_points, 2)
+        sampled = F.grid_sample(
+            value_levels[level], grid_l.to(value_levels[level].dtype),
+            mode="bilinear", padding_mode="zeros", align_corners=False,
+        )  # [bs*num_heads, head_dims, num_queries, num_points]
+        term = (sampled * weights[:, :, :, level].to(sampled.dtype)).sum(-1)
+        out = term if out is None else out + term
+    return out  # [bs*num_heads, head_dims, num_queries]
+
+
+def _msda_chunked(value, value_spatial_shapes, sampling_locations, attention_weights):
+    import torch.utils.checkpoint as cp
+
+    bs, _, num_heads, head_dims = value.shape
+    num_queries = sampling_locations.shape[1]
+    value_list = value.split([int(H_ * W_) for H_, W_ in value_spatial_shapes], dim=1)
+    value_levels = [
+        v.permute(0, 2, 3, 1).reshape(bs * num_heads, head_dims, int(H_), int(W_))
+        for v, (H_, W_) in zip(value_list, value_spatial_shapes)
+    ]
+    use_ckpt = torch.is_grad_enabled() and (value.requires_grad or sampling_locations.requires_grad)
+    outs = []
+    for start in range(0, num_queries, MSDA_CHUNK_SIZE):
+        loc = sampling_locations[:, start:start + MSDA_CHUNK_SIZE]
+        att = attention_weights[:, start:start + MSDA_CHUNK_SIZE]
+        if use_ckpt:
+            o = cp.checkpoint(
+                _msda_levels_accumulate, value_levels, value_spatial_shapes, loc, att, use_reentrant=False
+            )
+        else:
+            o = _msda_levels_accumulate(value_levels, value_spatial_shapes, loc, att)
+        outs.append(o)
+    output = torch.cat(outs, dim=2)  # [bs*num_heads, head_dims, num_queries]
+    output = output.view(bs, num_heads, head_dims, num_queries).permute(0, 3, 1, 2)
+    return output.reshape(bs, num_queries, num_heads * head_dims)
+
+
 def multi_scale_deformable_attn_pytorch(
     value: torch.Tensor,
     value_spatial_shapes: torch.Tensor,
@@ -144,6 +220,9 @@ def multi_scale_deformable_attn_pytorch(
     """
     bs, _, num_heads, head_dims = value.shape
     _, num_queries, _, num_levels, num_points, _ = sampling_locations.shape
+
+    if num_queries > MSDA_CHUNK_QUERIES:
+        return _msda_chunked(value, value_spatial_shapes, sampling_locations, attention_weights)
 
     value_list = value.split([int(H_ * W_) for H_, W_ in value_spatial_shapes], dim=1)
     sampling_grids = 2 * sampling_locations - 1
@@ -335,6 +414,7 @@ def setup_m2doc_environment(mmdet_dir: Optional[str] = None):
     nms_mod.nms = nms
     ops_mod.nms = nms_mod
     ops_mod.batched_nms = batched_nms
+    ops_mod.sigmoid_focal_loss = sigmoid_focal_loss
 
     roi_align_mod.roi_align = roi_align
     roi_align_mod.RoIAlign = RoIAlign

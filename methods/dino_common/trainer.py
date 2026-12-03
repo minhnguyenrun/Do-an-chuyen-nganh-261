@@ -219,6 +219,22 @@ class EpochTracker:
             self.tb_writer.close()
 
 
+def _apply_post_nms(res, post_nms):
+    """Optional post-hoc NMS on one page's predictions. post_nms = (iou_thr, class_agnostic) or None.
+
+    Needed for methods trained with one-to-many matching (M16), whose queries emit near-duplicate boxes.
+    """
+    if not post_nms or len(res.pred_instances) == 0:
+        return res
+    import torchvision
+    iou_thr, agnostic = float(post_nms[0]), bool(post_nms[1])
+    inst = res.pred_instances
+    groups = torch.zeros_like(inst.labels) if agnostic else inst.labels
+    keep = torchvision.ops.batched_nms(inst.bboxes.float(), inst.scores.float(), groups, iou_thr)
+    res.pred_instances = inst[keep]
+    return res
+
+
 @torch.no_grad()
 def evaluate_full_metrics(
     model: nn.Module,
@@ -228,6 +244,7 @@ def evaluate_full_metrics(
     coco_score_thr: float = 0.001,
     apply_cell_snap: bool = False,
     desc: str = "Evaluating",
+    post_nms=None,
 ) -> Dict[str, Any]:
     """Compute exact official project metrics on ORIGINAL image coordinates (100% matching benchmark_summary_4999.json).
 
@@ -256,6 +273,7 @@ def evaluate_full_metrics(
         elapsed = (time.perf_counter() - t0) / max(1, len(results))
 
         for ds, res in zip(batch["data_samples"], results):
+            res = _apply_post_nms(res, post_nms)
             page_times.append(elapsed)
             img_id = ds.metainfo["img_id"]
             orig_h, orig_w = ds.metainfo["ori_shape"]
@@ -358,9 +376,9 @@ def evaluate_full_metrics(
     strict_macro_f1 = float(np.mean(valid_cls_f1s)) if valid_cls_f1s else 0.0
 
     err_ov = err_res.get("overall", {})
-    pages = err_res.get("pages", {})
-    n_gt = max(1, int(err_ov.get("gt", len(gt_anns))))
-    n_pred = max(1, int(err_ov.get("pred", 0)))
+    pages = err_ov.get("pages", {})
+    n_gt = max(1, int(err_ov.get("n_gt", len(gt_anns))))
+    n_pred = max(1, int(err_ov.get("n_pred", 0)))
     n_imgs = max(1, int(pages.get("images", len(gt_images))))
 
     per_category_out = {}
@@ -377,23 +395,23 @@ def evaluate_full_metrics(
     ov = coco_res.get("overall", {})
     return {
         "num_images": len(gt_images),
-        "mAP": float(ov.get("mAP", 0.0)),
-        "AP50": float(ov.get("AP50", 0.0)),
-        "AP75": float(ov.get("AP75", 0.0)),
+        "mAP": float(ov.get("map", ov.get("mAP", 0.0))),
+        "AP50": float(ov.get("map50", ov.get("AP50", 0.0))),
+        "AP75": float(ov.get("map75", ov.get("AP75", 0.0))),
         "AP95": ap95,
-        "AP_small": float(ov.get("AP_small", 0.0)),
-        "AP_medium": float(ov.get("AP_medium", 0.0)),
-        "AP_large": float(ov.get("AP_large", 0.0)),
+        "AP_small": float(ov.get("map_small", ov.get("AP_small", 0.0))),
+        "AP_medium": float(ov.get("map_medium", ov.get("AP_medium", 0.0))),
+        "AP_large": float(ov.get("map_large", ov.get("AP_large", 0.0))),
         "strict_micro_precision": float(strict_res["overall"]["precision"]),
         "strict_micro_recall": float(strict_res["overall"]["recall"]),
         "strict_micro_f1": float(strict_res["overall"]["f1"]),
         "strict_macro_f1": strict_macro_f1,
         "loose_micro_f1": float(loose_res["overall"]["f1"]),
         "cls_accuracy": float(err_ov.get("cls_accuracy", 0.0)),
-        "merge_gt_rate": float(err_res.get("merge", {}).get("gt", 0)) / n_gt,
-        "merge_box_rate": float(err_res.get("merge", {}).get("boxes", 0)) / n_pred,
-        "split_gt_rate": float(err_res.get("split", {}).get("gt", 0)) / n_gt,
-        "split_frag_rate": float(err_res.get("split", {}).get("fragments", 0)) / n_pred,
+        "merge_gt_rate": float(err_ov.get("merge", {}).get("gt", 0)) / n_gt,
+        "merge_box_rate": float(err_ov.get("merge", {}).get("boxes", 0)) / n_pred,
+        "split_gt_rate": float(err_ov.get("split", {}).get("gt", 0)) / n_gt,
+        "split_frag_rate": float(err_ov.get("split", {}).get("fragments", 0)) / n_pred,
         "missed_rate": float(err_ov.get("gt_fates", {}).get("missed", 0)) / n_gt,
         "bg_rate": float(err_ov.get("pred_fates", {}).get("background", 0)) / n_pred,
         "perfect_page_rate": float(pages.get("perfect", 0)) / n_imgs,
@@ -636,6 +654,7 @@ def run_inference_and_export(
     f1_score_thr: float = 0.30,
     apply_cell_snap: bool = False,
     save_report_path: Optional[Path] = None,
+    post_nms=None,
 ) -> Tuple[Path, Dict[str, Any]]:
     """Run full-split inference, export standard COCO prediction JSONs, and return exact official metrics."""
     model.eval()
@@ -662,6 +681,7 @@ def run_inference_and_export(
         page_time = (time.perf_counter() - t0) / max(1, len(results))
 
         for ds, res in zip(batch["data_samples"], results):
+            res = _apply_post_nms(res, post_nms)
             page_times.append(page_time)
             img_id = ds.metainfo["img_id"]
             orig_h, orig_w = ds.metainfo["ori_shape"]
@@ -781,32 +801,32 @@ def run_inference_and_export(
             if cid in strict_res["per_category"] and strict_res["per_category"][cid]["support"] > 0
         ]
         err_ov = err_res.get("overall", {})
-        pages = err_res.get("pages", {})
-        n_gt = max(1, int(err_ov.get("gt", len(gt_anns))))
-        n_pred = max(1, int(err_ov.get("pred", 0)))
+        pages = err_ov.get("pages", {})
+        n_gt = max(1, int(err_ov.get("n_gt", len(gt_anns))))
+        n_pred = max(1, int(err_ov.get("n_pred", 0)))
         n_imgs = max(1, int(pages.get("images", len(gt_images))))
         ov = coco_res.get("overall", {})
         mean_t = float(np.mean(page_times)) if page_times else 0.0
 
         metrics = {
             "num_images": len(gt_images),
-            "mAP": float(ov.get("mAP", 0.0)),
-            "AP50": float(ov.get("AP50", 0.0)),
-            "AP75": float(ov.get("AP75", 0.0)),
+            "mAP": float(ov.get("map", ov.get("mAP", 0.0))),
+            "AP50": float(ov.get("map50", ov.get("AP50", 0.0))),
+            "AP75": float(ov.get("map75", ov.get("AP75", 0.0))),
             "AP95": ap95,
-            "AP_small": float(ov.get("AP_small", 0.0)),
-            "AP_medium": float(ov.get("AP_medium", 0.0)),
-            "AP_large": float(ov.get("AP_large", 0.0)),
+            "AP_small": float(ov.get("map_small", ov.get("AP_small", 0.0))),
+            "AP_medium": float(ov.get("map_medium", ov.get("AP_medium", 0.0))),
+            "AP_large": float(ov.get("map_large", ov.get("AP_large", 0.0))),
             "strict_micro_precision": float(strict_res["overall"]["precision"]),
             "strict_micro_recall": float(strict_res["overall"]["recall"]),
             "strict_micro_f1": float(strict_res["overall"]["f1"]),
             "strict_macro_f1": float(np.mean(valid_cls_f1s)) if valid_cls_f1s else 0.0,
             "loose_micro_f1": float(loose_res["overall"]["f1"]),
             "cls_accuracy": float(err_ov.get("cls_accuracy", 0.0)),
-            "merge_gt_rate": float(err_res.get("merge", {}).get("gt", 0)) / n_gt,
-            "merge_box_rate": float(err_res.get("merge", {}).get("boxes", 0)) / n_pred,
-            "split_gt_rate": float(err_res.get("split", {}).get("gt", 0)) / n_gt,
-            "split_frag_rate": float(err_res.get("split", {}).get("fragments", 0)) / n_pred,
+            "merge_gt_rate": float(err_ov.get("merge", {}).get("gt", 0)) / n_gt,
+            "merge_box_rate": float(err_ov.get("merge", {}).get("boxes", 0)) / n_pred,
+            "split_gt_rate": float(err_ov.get("split", {}).get("gt", 0)) / n_gt,
+            "split_frag_rate": float(err_ov.get("split", {}).get("fragments", 0)) / n_pred,
             "missed_rate": float(err_ov.get("gt_fates", {}).get("missed", 0)) / n_gt,
             "bg_rate": float(err_ov.get("pred_fates", {}).get("background", 0)) / n_pred,
             "perfect_page_rate": float(pages.get("perfect", 0)) / n_imgs,

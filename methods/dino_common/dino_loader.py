@@ -27,6 +27,28 @@ def setup_dino_env() -> None:
     setup_m2doc_environment()
 
 
+def patch_m2doc_late_fusion_for_amp() -> None:
+    """Run M2Doc late fusion in fp32 so the decoder works under torch.autocast.
+
+    `DinoTransformerDecoderWithLateFusion.pred_bboxes_with_late_fusion` writes a bf16/fp16
+    matmul result into an fp32 buffer (`layout_embeds[sen_masks] = ...`), which raises
+    "Index put requires the source and destination dtypes match" under AMP. Disabling
+    autocast inside it keeps the exact fp32 behaviour of the original model.
+    """
+    from mmdet.models.detectors.dino_w_m2doc import DinoTransformerDecoderWithLateFusion as Dec
+
+    if getattr(Dec, "_amp_patched", False):
+        return
+    orig = Dec.pred_bboxes_with_late_fusion
+
+    def pred_bboxes_with_late_fusion(self, refpoints, text_bboxes, text_embed, img_meta, iou_threash=0.5):
+        with torch.autocast(device_type=refpoints.device.type, enabled=False):
+            return orig(self, refpoints.float(), text_bboxes, text_embed.float(), img_meta, iou_threash)
+
+    Dec.pred_bboxes_with_late_fusion = pred_bboxes_with_late_fusion
+    Dec._amp_patched = True
+
+
 def resolve_dino_weights(user_weights_path: Optional[Union[str, Path]] = None, auto_download: bool = True) -> Path:
     """Locate `dino_m2doc_r50.pth` across known project directories or download via gdown."""
     candidates: List[Path] = []
@@ -103,6 +125,7 @@ def build_base_dino_m2doc(
         cfg.model.backbone.init_cfg = None
 
     model = MODELS.build(cfg.model)
+    patch_m2doc_late_fusion_for_amp()
 
     if load_pretrained:
         resolved = resolve_dino_weights(weights_path, auto_download=auto_download)
