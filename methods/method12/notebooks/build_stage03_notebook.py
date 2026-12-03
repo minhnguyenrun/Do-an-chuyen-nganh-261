@@ -19,6 +19,7 @@ cells = [
         """# Method 12 — Stage 03 (03.1 & 03.2): DINO+M2Doc Anchors & Noise Adaptation (YOLOv26)
 
 - **Stage 03.1:** Chạy `DINO + M2Doc` trên **3–5 trang/sách** của tập `train` rồi lưu cache (`dino_anchors_train.pt`).
+  - Chuẩn bị dữ liệu: `python methods/method12/prepare_stage03_train_data.py --phase meta` rồi `--phase anchors` (train.json đầy đủ 69,375 trang, pdf_cells, và chỉ ảnh của các anchor pages; ảnh lấy từ HF dataset-viewer dạng JPEG 1025x1025 vì parquet không cho đọc lẻ từng ảnh. Kiểm tra trên 60 trang test: PNG vs JPEG cho Strict F1@0.5 0.924 vs 0.926, mAP 0.850 vs 0.839).
 - **Stage 03.2:** Nạp checkpoint `weights/best_stage02.pt`, fine-tuning tiếp trên **Book-Context nhiễu thực tế từ DINO+M2Doc** trong 3 epochs, lưu **`weights/best_stage03_2.pt`**."""
     ),
     code_cell(
@@ -29,27 +30,24 @@ except ImportError:
     pass
 
 import sys
+import json
 import time
 import random
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader
 from tqdm.auto import tqdm
 
-REPO_ROOT = Path(r"d:\\Semester_261\\DoAnChuyenNganh\\DO-AN-261")
+REPO_ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "methods" / "method12").is_dir())
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from methods.method12.common import (
-    TRAIN_ANNO, TRAIN_IMG_640, TRAIN_IMG_SRC,
-    CACHE_DIR, WEIGHTS_DIR, load_coco, select_anchor_pages,
+    TRAIN_ANNO, TRAIN_IMG_640, TRAIN_IMG_SRC, REPORT_DIR,
+    CACHE_DIR, WEIGHTS_DIR, load_coco, select_anchor_pages, coco_eval, compute_strict_loose_f1,
 )
 from methods.method12.dino_anchor_runner import run_dino_m2doc_on_anchors
-from methods.method12.models.stage01_yolo import gpu_photometric_augment
-from methods.method12.models.stage02_yolo_fusion import Stage02YOLOFusionDetector
-from methods.method12.yolo_dataset import Method12YOLOFusionDataset, collate_fn_yolo_fusion, precompute_ocr_grids
 
 SEED = 42
 random.seed(SEED)
@@ -67,20 +65,24 @@ EPOCHS_ADAPT = 3
 LR_DETECTOR = 1e-5
 LR_FUSION = 5e-5
 WEIGHT_DECAY = 1e-4
-NUM_WORKERS = 2"""
+NUM_WORKERS = 2
+print(f"REPO_ROOT={REPO_ROOT} | device={device} | {torch.cuda.get_device_name(0) if device.type == 'cuda' else 'cpu'}")"""
     ),
     code_cell(
         """# === STAGE 03.1: DINO + M2Doc trên 3-5 trang/sách của tập Train ===
+# Dữ liệu cần: train.json + PNG của anchor pages + pdf_cells -> methods/method12/prepare_stage03_train_data.py
 train_coco = load_coco(TRAIN_ANNO)
 train_anchors_ids = select_anchor_pages(train_coco["images"], min_pages=3, max_pages=5, ratio=0.10, seed=SEED)
 train_anchor_set = {pid for pids in train_anchors_ids.values() for pid in pids}
-print(f"[Stage 03.1] Anchor pages: {len(train_anchor_set):,} across {len(train_anchors_ids):,} books.")
+print(f"[Stage 03.1] Train: {len(train_coco['images']):,} pages | Anchor pages: {len(train_anchor_set):,} across {len(train_anchors_ids):,} books.")
 
+t0 = time.time()
 if DINO_TRAIN_CACHE.exists():
-    train_dino_anchors = torch.load(DINO_TRAIN_CACHE, weights_only=False)["book_anchors"]
+    _cache = torch.load(DINO_TRAIN_CACHE, weights_only=False)
+    train_dino_anchors, train_anchor_dets = _cache["book_anchors"], _cache["raw_coco_dets"]
     print(f"[Stage 03.1] Loaded cached DINO+M2Doc anchors: {len(train_dino_anchors):,} books.")
 else:
-    train_dino_anchors, _ = run_dino_m2doc_on_anchors(
+    train_dino_anchors, train_anchor_dets = run_dino_m2doc_on_anchors(
         coco=train_coco,
         anchors_by_book=train_anchors_ids,
         dataset_name="doclaynet",
@@ -89,10 +91,56 @@ else:
         device=str(device),
         score_thresh=0.35,
         save_cache_path=DINO_TRAIN_CACHE,
-    )"""
+    )
+print(f"[Stage 03.1] {len(train_anchor_dets):,} anchor boxes on {sum(len(v) for v in train_dino_anchors.values()):,} pages ({(time.time() - t0) / 60:.1f} min)")"""
+    ),
+    code_cell(
+        """# === STAGE 03.1: Chất lượng anchor DINO+M2Doc so với GT (chỉ trên các anchor pages) ===
+anchor_gt = {
+    "images": [im for im in train_coco["images"] if im["id"] in train_anchor_set],
+    "annotations": [a for a in train_coco["annotations"] if a["image_id"] in train_anchor_set],
+    "categories": train_coco["categories"],
+}
+f1_res = compute_strict_loose_f1(train_anchor_dets, anchor_gt, score_thresh=0.35, iou_thresh=0.50)
+map_res = coco_eval(train_anchor_dets, anchor_gt)
+n_books_by_k = {}
+for pids in train_anchors_ids.values():
+    n_books_by_k[len(pids)] = n_books_by_k.get(len(pids), 0) + 1
+
+print(f"Strict F1@0.5 micro={f1_res['strict_micro_f1']:.4f} macro={f1_res['strict_macro_f1']:.4f} | Loose F1={f1_res['loose_micro_f1']:.4f}")
+print(f"COCO mAP={map_res['map']:.4f} mAP50={map_res['map50']:.4f} mAP75={map_res['map75']:.4f}")
+print(f"{'Class':<16}{'P':>8}{'R':>8}{'F1':>8}{'AP':>8}{'AP50':>8}")
+for name, r in f1_res["per_class"].items():
+    pc = map_res["per_category"].get(name, {})
+    print(f"{name:<16}{r['precision']:>8.4f}{r['recall']:>8.4f}{r['f1']:>8.4f}{pc.get('ap', 0):>8.4f}{pc.get('ap50', 0):>8.4f}")
+
+stage03_1_report = {
+    "stage": "03.1",
+    "detector": "DINO-4scale w/ M2Doc R50 (dino_m2doc_r50.pth), PDF-cell text",
+    "split": "doclaynet train",
+    "n_train_pages": len(train_coco["images"]),
+    "n_books": len(train_anchors_ids),
+    "n_anchor_pages": len(train_anchor_set),
+    "anchors_per_book_hist": dict(sorted(n_books_by_k.items())),
+    "n_anchor_boxes": len(train_anchor_dets),
+    "score_thresh": 0.35,
+    "image_source": "anchor pages: HF dataset-viewer 1025x1025 JPEG (prepare_stage03_train_data.py); PNG vs JPEG on 60 test pages: Strict F1 0.924 vs 0.926, mAP 0.850 vs 0.839",
+    "ocr_source": "DocLayNet pdf_cells (datasets/doclaynet/raw/data/.pdf_cells_cache_train.pkl)",
+    "cache_path": str(DINO_TRAIN_CACHE),
+    "f1": f1_res,
+    "coco": map_res,
+}
+out_json = REPORT_DIR / "stage03_1_dino_anchors_train.json"
+out_json.write_text(json.dumps(stage03_1_report, indent=2, ensure_ascii=False), encoding="utf-8")
+print(f"Saved -> {out_json}")"""
     ),
     code_cell(
         """# === STAGE 03.2: Fine-tuning thích nghi nhiễu DINO+M2Doc ===
+from torch.utils.data import DataLoader
+from methods.method12.models.stage01_yolo import gpu_photometric_augment
+from methods.method12.models.stage02_yolo_fusion import Stage02YOLOFusionDetector
+from methods.method12.yolo_dataset import Method12YOLOFusionDataset, collate_fn_yolo_fusion, precompute_ocr_grids
+
 train_ocr_grids = precompute_ocr_grids(train_coco, "doclaynet", TRAIN_IMG_SRC, TRAIN_IMG_640, CACHE_DIR / "ocr_grids_train.pt")
 train_ds = Method12YOLOFusionDataset(
     train_coco, TRAIN_IMG_640, TRAIN_IMG_SRC,

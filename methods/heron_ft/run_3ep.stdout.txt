@@ -1,0 +1,135 @@
+[16:36:38] Args: {'epochs': 3, 'bs': 4, 'accum': 4, 'lr': 5e-05, 'min_lr': 5e-06, 'warmup': 0.05, 'wd': 0.0001, 'train_backbone': False, 'workers': 2, 'max_train': 0, 'max_eval': 0, 'no_epoch0': False, 'no_test': False, 'keep_hf_dn_bug': False, 'device': 'cuda', 'out': 'methods/heron_ft/run_3ep'} | device=cuda
+[16:36:38] Đã vá mask denoising của HF (mask cộng -inf)
+[16:36:41] Tạo snapshot train: 6279 / 69375 ảnh có trên máy
+[16:36:41] Train: 6279 trang, 2308 sách, 89896 box
+[16:36:42] Val: 6000 trang | Test: 4999 trang
+[16:36:42] Tham số train: 19,287,891 / 42,761,907 (45.1%), backbone đóng băng
+[16:36:55]   Val ep0: batch 0/750
+[16:37:45]   Val ep0: batch 200/750
+[16:38:44]   Val ep0: batch 400/750
+[16:39:33]   Val ep0: batch 600/750
+[16:41:26] Epoch 0 (heron gốc) | val mAP 0.6354 AP50 0.8579 AP75 0.6533
+d:\DLA\DO-AN-261\methods\heron_ft\train_heron_ft.py:262: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:821.)
+  run[k] += float(loss_dict.get(k, 0.0))
+[16:41:59] Epoch 1/3 step 50/1570 | loss 9.2599 | lr 1.12e-05 | 6.2 ảnh/s | còn ~16.4 phút
+[16:42:12] Epoch 1/3 step 100/1570 | loss 9.2953 | lr 2.24e-05 | 8.8 ảnh/s | còn ~11.1 phút
+[16:42:25] Epoch 1/3 step 150/1570 | loss 9.0081 | lr 3.28e-05 | 10.3 ảnh/s | còn ~9.2 phút
+[16:42:38] Epoch 1/3 step 200/1570 | loss 8.8856 | lr 4.40e-05 | 11.2 ảnh/s | còn ~8.1 phút
+[16:42:53] Epoch 1/3 step 250/1570 | loss 8.7191 | lr 5.00e-05 | 11.5 ảnh/s | còn ~7.6 phút
+[16:43:25] Epoch 1/3 step 300/1570 | loss 8.5815 | lr 5.00e-05 | 10.1 ảnh/s | còn ~8.4 phút
+[16:43:39] Epoch 1/3 step 350/1570 | loss 8.4693 | lr 4.99e-05 | 10.6 ảnh/s | còn ~7.7 phút
+[16:43:52] Epoch 1/3 step 400/1570 | loss 8.4055 | lr 4.98e-05 | 11.0 ảnh/s | còn ~7.1 phút
+[16:44:05] Epoch 1/3 step 450/1570 | loss 8.2656 | lr 4.97e-05 | 11.3 ảnh/s | còn ~6.6 phút
+[16:44:19] Epoch 1/3 step 500/1570 | loss 8.1983 | lr 4.96e-05 | 11.6 ảnh/s | còn ~6.1 phút
+[16:44:41] Epoch 1/3 step 550/1570 | loss 8.1452 | lr 4.95e-05 | 11.3 ảnh/s | còn ~6.0 phút
+[16:45:13] Epoch 1/3 step 600/1570 | loss 8.1280 | lr 4.93e-05 | 10.6 ảnh/s | còn ~6.1 phút
+[16:45:32] Epoch 1/3 step 650/1570 | loss 8.0583 | lr 4.91e-05 | 10.6 ảnh/s | còn ~5.8 phút
+[16:45:46] Epoch 1/3 step 700/1570 | loss 8.0374 | lr 4.88e-05 | 10.8 ảnh/s | còn ~5.4 phút
+[16:45:59] Epoch 1/3 step 750/1570 | loss 7.9844 | lr 4.85e-05 | 11.0 ảnh/s | còn ~5.0 phút
+[16:46:12] Epoch 1/3 step 800/1570 | loss 7.9336 | lr 4.82e-05 | 11.2 ảnh/s | còn ~4.6 phút
+[16:46:28] Epoch 1/3 step 850/1570 | loss 7.8793 | lr 4.79e-05 | 11.3 ảnh/s | còn ~4.3 phút
+[16:47:02] Epoch 1/3 step 900/1570 | loss 7.8461 | lr 4.76e-05 | 10.7 ảnh/s | còn ~4.2 phút
+[16:47:27] Epoch 1/3 step 950/1570 | loss 7.8067 | lr 4.72e-05 | 10.5 ảnh/s | còn ~3.9 phút
+[16:47:40] Epoch 1/3 step 1000/1570 | loss 7.7894 | lr 4.68e-05 | 10.7 ảnh/s | còn ~3.5 phút
+[16:47:53] Epoch 1/3 step 1050/1570 | loss 7.7587 | lr 4.64e-05 | 10.9 ảnh/s | còn ~3.2 phút
+[16:48:07] Epoch 1/3 step 1100/1570 | loss 7.7438 | lr 4.60e-05 | 11.0 ảnh/s | còn ~2.8 phút
+[16:48:20] Epoch 1/3 step 1150/1570 | loss 7.7090 | lr 4.55e-05 | 11.1 ảnh/s | còn ~2.5 phút
+[16:48:42] Epoch 1/3 step 1200/1570 | loss 7.6854 | lr 4.50e-05 | 11.0 ảnh/s | còn ~2.2 phút
+[16:48:56] Epoch 1/3 step 1250/1570 | loss 7.6525 | lr 4.45e-05 | 11.1 ảnh/s | còn ~1.9 phút
+[16:49:10] Epoch 1/3 step 1300/1570 | loss 7.6168 | lr 4.40e-05 | 11.2 ảnh/s | còn ~1.6 phút
+[16:49:25] Epoch 1/3 step 1350/1570 | loss 7.5851 | lr 4.35e-05 | 11.3 ảnh/s | còn ~1.3 phút
+[16:49:43] Epoch 1/3 step 1400/1570 | loss 7.5594 | lr 4.29e-05 | 11.3 ảnh/s | còn ~1.0 phút
+[16:50:10] Epoch 1/3 step 1450/1570 | loss 7.5325 | lr 4.23e-05 | 11.1 ảnh/s | còn ~0.7 phút
+[16:50:25] Epoch 1/3 step 1500/1570 | loss 7.5136 | lr 4.17e-05 | 11.1 ảnh/s | còn ~0.4 phút
+[16:50:40] Epoch 1/3 step 1550/1570 | loss 7.4764 | lr 4.11e-05 | 11.2 ảnh/s | còn ~0.1 phút
+[16:50:46] Epoch 1/3 step 1570/1570 | loss 7.4641 | lr 4.08e-05 | 11.2 ảnh/s | còn ~0.0 phút
+[16:50:47]   Val ep1: batch 0/750
+[16:51:59]   Val ep1: batch 200/750
+[16:52:55]   Val ep1: batch 400/750
+[16:53:51]   Val ep1: batch 600/750
+[16:56:16] Epoch 1 | loss 7.4641 | val mAP 0.7543 AP50 0.9147 AP75 0.8206 | train 9.3 phút
+[16:56:16]   -> best mới (val mAP 0.7543)
+[16:56:33] Epoch 2/3 step 50/1570 | loss 6.4980 | lr 4.02e-05 | 12.0 ảnh/s | còn ~8.4 phút
+[16:56:50] Epoch 2/3 step 100/1570 | loss 6.5224 | lr 3.95e-05 | 12.0 ảnh/s | còn ~8.2 phút
+[16:57:05] Epoch 2/3 step 150/1570 | loss 6.5817 | lr 3.88e-05 | 12.2 ảnh/s | còn ~7.7 phút
+[16:57:24] Epoch 2/3 step 200/1570 | loss 6.6529 | lr 3.81e-05 | 11.8 ảnh/s | còn ~7.7 phút
+[16:57:48] Epoch 2/3 step 250/1570 | loss 6.6683 | lr 3.75e-05 | 10.9 ảnh/s | còn ~8.1 phút
+[16:58:03] Epoch 2/3 step 300/1570 | loss 6.6606 | lr 3.67e-05 | 11.2 ảnh/s | còn ~7.6 phút
+[16:58:19] Epoch 2/3 step 350/1570 | loss 6.6998 | lr 3.60e-05 | 11.4 ảnh/s | còn ~7.1 phút
+[16:58:34] Epoch 2/3 step 400/1570 | loss 6.7255 | lr 3.53e-05 | 11.6 ảnh/s | còn ~6.7 phút
+[16:58:57] Epoch 2/3 step 450/1570 | loss 6.7142 | lr 3.45e-05 | 11.2 ảnh/s | còn ~6.7 phút
+[16:59:17] Epoch 2/3 step 500/1570 | loss 6.6752 | lr 3.38e-05 | 11.1 ảnh/s | còn ~6.4 phút
+[16:59:33] Epoch 2/3 step 550/1570 | loss 6.6841 | lr 3.30e-05 | 11.2 ảnh/s | còn ~6.1 phút
+[16:59:48] Epoch 2/3 step 600/1570 | loss 6.6666 | lr 3.22e-05 | 11.3 ảnh/s | còn ~5.7 phút
+[17:00:03] Epoch 2/3 step 650/1570 | loss 6.6516 | lr 3.15e-05 | 11.5 ảnh/s | còn ~5.4 phút
+[17:00:28] Epoch 2/3 step 700/1570 | loss 6.6493 | lr 3.07e-05 | 11.1 ảnh/s | còn ~5.2 phút
+[17:00:44] Epoch 2/3 step 750/1570 | loss 6.6406 | lr 2.99e-05 | 11.2 ảnh/s | còn ~4.9 phút
+[17:00:59] Epoch 2/3 step 800/1570 | loss 6.6136 | lr 2.91e-05 | 11.3 ảnh/s | còn ~4.5 phút
+[17:01:15] Epoch 2/3 step 850/1570 | loss 6.6063 | lr 2.84e-05 | 11.4 ảnh/s | còn ~4.2 phút
+[17:01:38] Epoch 2/3 step 900/1570 | loss 6.5873 | lr 2.75e-05 | 11.2 ảnh/s | còn ~4.0 phút
+[17:01:53] Epoch 2/3 step 950/1570 | loss 6.5693 | lr 2.68e-05 | 11.3 ảnh/s | còn ~3.7 phút
+[17:02:08] Epoch 2/3 step 1000/1570 | loss 6.5617 | lr 2.60e-05 | 11.4 ảnh/s | còn ~3.3 phút
+[17:02:23] Epoch 2/3 step 1050/1570 | loss 6.5509 | lr 2.52e-05 | 11.5 ảnh/s | còn ~3.0 phút
+[17:02:38] Epoch 2/3 step 1100/1570 | loss 6.5509 | lr 2.44e-05 | 11.5 ảnh/s | còn ~2.7 phút
+[17:03:02] Epoch 2/3 step 1150/1570 | loss 6.5464 | lr 2.36e-05 | 11.3 ảnh/s | còn ~2.5 phút
+[17:03:18] Epoch 2/3 step 1200/1570 | loss 6.5391 | lr 2.28e-05 | 11.4 ảnh/s | còn ~2.2 phút
+[17:03:34] Epoch 2/3 step 1250/1570 | loss 6.5418 | lr 2.21e-05 | 11.4 ảnh/s | còn ~1.9 phút
+[17:03:49] Epoch 2/3 step 1300/1570 | loss 6.5261 | lr 2.13e-05 | 11.5 ảnh/s | còn ~1.6 phút
+[17:04:15] Epoch 2/3 step 1350/1570 | loss 6.5106 | lr 2.06e-05 | 11.3 ảnh/s | còn ~1.3 phút
+[17:04:31] Epoch 2/3 step 1400/1570 | loss 6.4981 | lr 1.98e-05 | 11.3 ảnh/s | còn ~1.0 phút
+[17:04:47] Epoch 2/3 step 1450/1570 | loss 6.4861 | lr 1.91e-05 | 11.4 ảnh/s | còn ~0.7 phút
+[17:05:02] Epoch 2/3 step 1500/1570 | loss 6.4577 | lr 1.83e-05 | 11.4 ảnh/s | còn ~0.4 phút
+[17:05:17] Epoch 2/3 step 1550/1570 | loss 6.4468 | lr 1.77e-05 | 11.5 ảnh/s | còn ~0.1 phút
+[17:05:31] Epoch 2/3 step 1570/1570 | loss 6.4423 | lr 1.73e-05 | 11.3 ảnh/s | còn ~0.0 phút
+[17:05:32]   Val ep2: batch 0/750
+[17:06:19]   Val ep2: batch 200/750
+[17:07:18]   Val ep2: batch 400/750
+[17:08:02]   Val ep2: batch 600/750
+[17:10:26] Epoch 2 | loss 6.4423 | val mAP 0.7673 AP50 0.9215 AP75 0.8376 | train 9.2 phút
+[17:10:27]   -> best mới (val mAP 0.7673)
+[17:10:40] Epoch 3/3 step 50/1570 | loss 5.8658 | lr 1.67e-05 | 15.0 ảnh/s | còn ~6.8 phút
+[17:10:53] Epoch 3/3 step 100/1570 | loss 5.8486 | lr 1.59e-05 | 15.0 ảnh/s | còn ~6.5 phút
+[17:11:07] Epoch 3/3 step 150/1570 | loss 5.8319 | lr 1.53e-05 | 15.0 ảnh/s | còn ~6.3 phút
+[17:11:21] Epoch 3/3 step 200/1570 | loss 5.8236 | lr 1.46e-05 | 14.8 ảnh/s | còn ~6.2 phút
+[17:11:50] Epoch 3/3 step 250/1570 | loss 5.8459 | lr 1.40e-05 | 12.0 ảnh/s | còn ~7.3 phút
+[17:12:03] Epoch 3/3 step 300/1570 | loss 5.8583 | lr 1.34e-05 | 12.5 ảnh/s | còn ~6.8 phút
+[17:12:16] Epoch 3/3 step 350/1570 | loss 5.8778 | lr 1.28e-05 | 12.8 ảnh/s | còn ~6.4 phút
+[17:12:29] Epoch 3/3 step 400/1570 | loss 5.8575 | lr 1.22e-05 | 13.1 ảnh/s | còn ~6.0 phút
+[17:12:42] Epoch 3/3 step 450/1570 | loss 5.8426 | lr 1.16e-05 | 13.3 ảnh/s | còn ~5.6 phút
+[17:13:08] Epoch 3/3 step 500/1570 | loss 5.8404 | lr 1.11e-05 | 12.4 ảnh/s | còn ~5.8 phút
+[17:13:30] Epoch 3/3 step 550/1570 | loss 5.8363 | lr 1.05e-05 | 12.0 ảnh/s | còn ~5.7 phút
+[17:13:43] Epoch 3/3 step 600/1570 | loss 5.8186 | lr 1.00e-05 | 12.2 ảnh/s | còn ~5.3 phút
+[17:13:56] Epoch 3/3 step 650/1570 | loss 5.8238 | lr 9.55e-06 | 12.4 ảnh/s | còn ~4.9 phút
+[17:14:09] Epoch 3/3 step 700/1570 | loss 5.8243 | lr 9.07e-06 | 12.6 ảnh/s | còn ~4.6 phút
+[17:14:21] Epoch 3/3 step 750/1570 | loss 5.8284 | lr 8.65e-06 | 12.8 ảnh/s | còn ~4.3 phút
+[17:14:50] Epoch 3/3 step 800/1570 | loss 5.8160 | lr 8.21e-06 | 12.1 ảnh/s | còn ~4.2 phút
+[17:15:05] Epoch 3/3 step 850/1570 | loss 5.7967 | lr 7.83e-06 | 12.2 ảnh/s | còn ~3.9 phút
+[17:15:18] Epoch 3/3 step 900/1570 | loss 5.7959 | lr 7.45e-06 | 12.4 ảnh/s | còn ~3.6 phút
+[17:15:31] Epoch 3/3 step 950/1570 | loss 5.7935 | lr 7.12e-06 | 12.5 ảnh/s | còn ~3.3 phút
+[17:15:44] Epoch 3/3 step 1000/1570 | loss 5.7973 | lr 6.78e-06 | 12.6 ảnh/s | còn ~3.0 phút
+[17:16:05] Epoch 3/3 step 1050/1570 | loss 5.7947 | lr 6.50e-06 | 12.4 ảnh/s | còn ~2.8 phút
+[17:16:25] Epoch 3/3 step 1100/1570 | loss 5.7865 | lr 6.22e-06 | 12.3 ảnh/s | còn ~2.5 phút
+[17:16:38] Epoch 3/3 step 1150/1570 | loss 5.7735 | lr 5.99e-06 | 12.4 ảnh/s | còn ~2.3 phút
+[17:16:51] Epoch 3/3 step 1200/1570 | loss 5.7717 | lr 5.76e-06 | 12.5 ảnh/s | còn ~2.0 phút
+[17:17:04] Epoch 3/3 step 1250/1570 | loss 5.7650 | lr 5.58e-06 | 12.6 ảnh/s | còn ~1.7 phút
+[17:17:18] Epoch 3/3 step 1300/1570 | loss 5.7667 | lr 5.41e-06 | 12.6 ảnh/s | còn ~1.4 phút
+[17:17:34] Epoch 3/3 step 1350/1570 | loss 5.7828 | lr 5.28e-06 | 12.6 ảnh/s | còn ~1.2 phút
+[17:17:47] Epoch 3/3 step 1400/1570 | loss 5.7757 | lr 5.16e-06 | 12.7 ảnh/s | còn ~0.9 phút
+[17:18:00] Epoch 3/3 step 1450/1570 | loss 5.7700 | lr 5.08e-06 | 12.8 ảnh/s | còn ~0.6 phút
+[17:18:13] Epoch 3/3 step 1500/1570 | loss 5.7587 | lr 5.03e-06 | 12.9 ảnh/s | còn ~0.4 phút
+[17:18:25] Epoch 3/3 step 1550/1570 | loss 5.7434 | lr 5.00e-06 | 12.9 ảnh/s | còn ~0.1 phút
+[17:18:31] Epoch 3/3 step 1570/1570 | loss 5.7389 | lr 5.00e-06 | 13.0 ảnh/s | còn ~0.0 phút
+[17:18:31]   Val ep3: batch 0/750
+[17:19:14]   Val ep3: batch 200/750
+[17:19:56]   Val ep3: batch 400/750
+[17:20:38]   Val ep3: batch 600/750
+[17:22:28] Epoch 3 | loss 5.7389 | val mAP 0.7681 AP50 0.9236 AP75 0.8381 | train 8.1 phút
+[17:22:29]   -> best mới (val mAP 0.7681)
+[17:22:52]   Test: batch 0/625
+[17:23:33]   Test: batch 200/625
+[17:24:16]   Test: batch 400/625
+[17:24:58]   Test: batch 600/625
+[17:26:00] TEST (best epoch 3) | mAP 0.7746 AP50 0.9158 AP75 0.8385
+[17:26:00] Per-class: Caption 0.770, Footnote 0.802, Formula 0.666, List-item 0.844, Page-footer 0.649, Page-header 0.759, Picture 0.798, Section-header 0.723, Table 0.872, Text 0.875, Title 0.763
+[17:26:00] Xong.

@@ -1,0 +1,30 @@
+\chapter{Kết luận}
+\label{chap:conclusion}
+
+\section{Những gì giai đoạn ĐACN đã xác lập}
+Đề tài “Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu” đã đi qua ba nhóm yêu cầu đã đăng ký và xác lập được các điểm sau.
+
+\begin{enumerate}
+  \item \textbf{Dữ liệu và chuẩn hóa.} DocLayNet được chọn làm dữ liệu chính sau khi so sánh với PubLayNet, DocBank, IIIT-AR-13K, FUNSD, CORD, UIT-DODV và các bộ mới hơn.
+  Hệ nhãn hai cấp (11 lớp DocLayNet và 7 nhãn rút gọn theo mô tả đề tài) cùng quy tắc ánh xạ cho phép đưa mọi mô hình về một chuẩn. Thống kê trên 4.999 trang test
+  cho thấy dữ liệu mất cân bằng mạnh (\textit{Text} gấp 171 lần \textit{Title}), đầu/chân trang là đối tượng nhỏ, và ảnh gần như không nghiêng (96,9\% trang văn bản
+  nghiêng dưới $0{,}2^\circ$), nhiễu thấp; ngoại lệ đáng kể là trang quét xoay $90^\circ$. Từ đó, tiền xử lý được thiết kế \emph{có điều kiện}, ưu tiên phát hiện hướng trang.
+  \item \textbf{Khảo sát và đánh giá giải pháp.} Bộ đánh giá thống nhất (mAP@0,5, mAP@0,5:0,95, P/R/F1 theo lớp, phân tích lỗi tách/gộp, thời gian, VRAM) được dùng để chạy
+  POC bảy mô hình có sẵn thuộc ba họ. DINO+M2Doc chính xác nhất (Strict F1 0,898; mAP 78,7\%) nhưng cần văn bản và chạy khoảng 2 trang/giây; VLM đầu-cuối ngang Docling về
+  F1 bố cục nhưng chậm hơn 70–90 lần; các detector chỉ dùng ảnh tinh chỉnh trên DocLayNet đạt F1 0,856–0,871 ở 24–51 trang/giây. Phân tích lỗi cho thấy lỗi còn lại nằm ở
+  định vị (dưới pixel, tách/gộp) chứ không ở phân loại (Cls-Acc khoảng 97\%).
+  \item \textbf{Thiết kế pipeline.} Kiến trúc năm mô-đun (nạp, tiền xử lý, phát hiện, hậu xử lý, xuất) với giao diện JSON chung, mô-đun phát hiện nhiều chế độ (mặc định: detector
+  nhanh chỉ dùng ảnh; chính xác: DINO+M2Doc), hậu xử lý nhắm vào các loại lỗi đo được, và lộ trình ĐATN có mốc kiểm tra.
+  \item \textbf{Câu hỏi nghiên cứu về ngữ cảnh sách.} Đóng góp có thật nhưng nhỏ (+0,24 điểm mAP khi tắt riêng nhánh ngữ cảnh); phần lớn cải thiện so với mô hình gốc đến từ tinh chỉnh.
+  Vì vậy ngữ cảnh sách chưa được đưa vào cấu hình mặc định.
+\end{enumerate}
+
+\section{Giới hạn}
+Mô-đun tiền xử lý, hậu xử lý chung và xuất mới ở mức thiết kế hoặc nguyên mẫu; thứ tự đọc chưa được đánh giá định lượng. Các VLM mới được đánh giá trên 50–200 trang đầu tập test.
+Các mô hình tự huấn luyện chỉ chạy một lần, chưa có khoảng tin cậy; một số số liệu (Method 9, Method 10/11 theo script thống nhất) cần tái lập; lỗi mặt nạ khử nhiễu của thư viện
+chưa được lượng hóa. Mọi kết quả mới chỉ trên DocLayNet; tính tổng quát cho tài liệu tiếng Việt và ảnh quét chưa được kiểm chứng.
+
+\section{Nội dung còn lại}
+Giai đoạn ĐATN tập trung vào: tái lập số liệu tự động; chốt mô-đun phát hiện mặc định; hiện thực và kiểm chứng tiền xử lý bằng bộ kiểm tra độ bền; tách hậu xử lý thành
+mô-đun chung và đánh giá từng bước; đánh giá thứ tự đọc; kết luận RQ3 có kiểm định thống kê; đánh giá tổng quát hóa trên dữ liệu ngoài DocLayNet và tiếng Việt; tích hợp thành
+pipeline chạy đầu-cuối (Chương~\ref{chap:plan}).

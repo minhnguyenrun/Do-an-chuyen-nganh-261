@@ -1,0 +1,547 @@
+\chapter{Giải pháp đề xuất}
+\label{chap:solution}
+
+Chương này trình bày giải pháp theo ba mức: ý tưởng giải quyết (vì sao chọn kiến trúc pipeline mô-đun), phương pháp và thiết kế cho từng
+mô-đun (các phương án, đánh đổi và lựa chọn), và thiết kế hiện thực. Với mỗi mô-đun, nhóm ghi rõ trạng thái: \emph{đã hiện thực} (có mã chạy
+và số liệu), \emph{nguyên mẫu} (chạy được trong một nhánh thử nghiệm, chưa tách thành mô-đun chung) hoặc \emph{đề xuất} (mới ở mức thiết kế).
+
+\section{Ý tưởng giải quyết}
+\label{sec:idea}
+
+\subsection{Ba phương án kiến trúc}
+Để chuyển ảnh trang thành tập vùng bố cục có thứ tự, có ba cách tổ chức hệ thống:
+
+\begin{description}
+  \item[(P1) Một VLM đầu-cuối.] Dùng một mô hình như dots.ocr hoặc MinerU2.5 sinh trực tiếp danh sách vùng, nhãn, nội dung và thứ tự đọc.
+  \item[(P2) Dùng nguyên khối một bộ công cụ có sẵn.] Ví dụ Docling: mô hình bố cục, hậu xử lý, OCR, bảng đã được tích hợp.
+  \item[(P3) Pipeline mô-đun tự lắp ghép.] Tách thành các mô-đun tiền xử lý, phát hiện, hậu xử lý với giao diện chuẩn; mô hình phát hiện thay
+  được; mỗi mô-đun được đánh giá riêng bằng một bộ đánh giá thống nhất.
+\end{description}
+
+\begin{table}[H]
+\centering
+\caption{So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref{chap:eval})}
+\label{tab:arch-options}
+\small
+\begin{tabularx}{\textwidth}{L{3.0cm}YYY}
+\toprule
+\textbf{Tiêu chí} & \textbf{P1: VLM đầu-cuối} & \textbf{P2: Docling nguyên khối} & \textbf{P3: Pipeline mô-đun} \\ \midrule
+Strict F1 bố cục & 0,857–0,863 (dots.*, 150–200 trang) & 0,858 & 0,856–0,898 tùy mô hình phát hiện \\
+Thời gian / trang & 11–109 giây & 0,16 giây & 0,02–0,51 giây tùy mô hình \\
+Điểm tin cậy theo hộp & Không (mAP vô nghĩa) & Có & Có \\
+Kiểm soát hệ nhãn & Theo lời nhắc, khó ép & Cố định 17 lớp; \textit{Title} bị gộp & Ánh xạ và đánh giá được \\
+Thay mô hình khi có mô hình tốt hơn & Thay toàn bộ & Khó (gắn với Docling) & Thay một mô-đun \\
+Sinh nội dung OCR, thứ tự đọc & Có sẵn & Có sẵn & Cần thêm mô-đun \\
+Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử lý & Khối lượng tích hợp \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Lựa chọn: P3, kế thừa thành phần của P1 và P2.} Lý do:
+\begin{enumerate}
+  \item \textbf{Chi phí}: với kho 10.000 trang, P1 cần 31–41 giờ (dots.*) đến 12 ngày (Chandra) trên một GPU 8~GB, trong khi chênh lệch F1 bố cục
+  so với detector chỉ vài phần nghìn (Bảng~\ref{tab:deploy}). Mục tiêu số hóa hàng loạt của đề tài không chấp nhận được chi phí này cho bước bố cục.
+  \item \textbf{Kiểm soát}: P2 có hành vi khó thấy từ bên ngoài — ví dụ \code{LayoutPostprocessor} của Docling gộp \textit{Title} vào
+  \textit{Section-header}, làm F1 lớp \textit{Title} bằng 0. P3 tách hậu xử lý thành bước riêng có thể đánh giá.
+  \item \textbf{Thay thế được}: lĩnh vực đang thay đổi nhanh (Chương~\ref{chap:related}); kiến trúc phải cho phép thay mô hình phát hiện mà không
+  viết lại phần còn lại. Đây cũng là nguyên lý của LayoutParser~\cite{shen2021layoutparser}.
+  \item \textbf{Kế thừa}: P3 không loại trừ P1, P2 — mô hình Heron của Docling là một ứng viên phát hiện; VLM có thể được gọi \emph{có chọn lọc}
+  cho vùng bảng/công thức ở bước sau DLA (phần mở rộng).
+\end{enumerate}
+
+\subsection{Nguyên tắc thiết kế}
+\begin{enumerate}
+  \item \textbf{Đánh giá trước, xây dựng sau}: bộ đánh giá thống nhất được xây đầu tiên; mọi lựa chọn mô-đun dựa trên số liệu của nó.
+  \item \textbf{Quyết định dựa trên dữ liệu}: tiền xử lý chỉ thêm khi đo được vấn đề (mục~\ref{sec:data-quality}); hậu xử lý nhắm vào loại lỗi đo
+  được (tách/gộp, trùng).
+  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:label-norm}).
+  \item \textbf{An toàn khi thêm thành phần}: mô-đun mới không được làm kết quả kém hơn khi không có tín hiệu (khởi tạo đóng góp bằng 0, cổng
+  chấp nhận thay đổi có ngưỡng).
+\end{enumerate}
+
+\section{Kiến trúc tổng thể}
+\label{sec:architecture}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  m/.style={draw, rounded corners=3pt, align=center, font=\small, minimum height=1.6cm, text width=2.2cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}]
+\node[m, fill=gray!12]   (in)   at (0,0)    {\textbf{Đầu vào}\\PDF / ảnh trang\\(+ \code{pdf\_cells})};
+\node[m, fill=blue!8]    (pre)  at (3.1,0)  {\textbf{M1 Tiền xử lý}\\hướng trang, nghiêng, nhiễu};
+\node[m, fill=orange!12] (det)  at (6.2,0)  {\textbf{M2 Phát hiện}\\hộp + nhãn + điểm (mô hình thay được)};
+\node[m, fill=green!10]  (post) at (9.3,0)  {\textbf{M3 Hậu xử lý}\\lọc trùng, tinh chỉnh, thứ tự đọc};
+\node[m, fill=gray!12]   (out)  at (12.4,0) {\textbf{M4 Xuất}\\JSON + ảnh cắt cho OCR / bảng};
+\draw[arr] (in) -- (pre);
+\draw[arr] (pre) -- (det);
+\draw[arr] (det) -- (post);
+\draw[arr] (post) -- (out);
+\node[m, fill=gray!8, text width=2.8cm]   (data) at (1.5,-3.0)  {\textbf{Dữ liệu chuẩn hóa}\\COCO 11 lớp / 7 nhãn rút gọn};
+\node[m, fill=red!8, text width=2.8cm]    (ctx)  at (6.2,-3.0)  {\textbf{Ngữ cảnh tài liệu}\\(tùy chọn, RQ3) các trang khác};
+\node[m, fill=yellow!15, text width=3.4cm] (eval) at (10.85,-3.0) {\textbf{Bộ đánh giá thống nhất}\\mAP, P/R/F1, phân tích lỗi, thời gian, VRAM};
+\draw[arr] (ctx) -- (det);
+\draw[arr, dashed] (det.south east) -- (eval.north west);
+\draw[arr, dashed] (post.south) -- (post.south |- eval.north);
+\draw[arr, dashed] (data.south) -- ++(0,-0.45) -| (eval.south);
+\end{tikzpicture}
+\caption{Kiến trúc pipeline phân tích bố cục. Mũi tên liền: luồng xử lý; mũi tên đứt: luồng đánh giá. Mô-đun M2 nhận thêm ngữ cảnh tài liệu ở
+các biến thể nghiên cứu.}
+\label{fig:pipeline}
+\end{figure}
+
+Hình~\ref{fig:pipeline} là sơ đồ khối. M1 chuyển cho M2 ảnh đã chuẩn hóa cùng phép biến đổi hình học $T_i$; M2 chuyển cho M3 danh sách hộp
+thô theo định dạng JSON chung. Bộ đánh giá không nằm trên đường xử lý khi triển khai, nhưng là thành phần bắt buộc khi phát triển: nó
+đo đầu ra của M2 (chất lượng mô hình) và của M3 (chất lượng sau hậu xử lý) trên cùng nhãn thật, nhờ đó đo được đóng góp riêng của hậu xử lý.
+Bảng~\ref{tab:modules} đặc tả từng mô-đun.
+
+\begin{longtable}{L{2.0cm}L{3.2cm}L{3.2cm}L{3.2cm}L{2.4cm}}
+\caption{Đặc tả và trạng thái các mô-đun}\label{tab:modules}\\
+\toprule
+\textbf{Mô-đun} & \textbf{Vào} & \textbf{Ra} & \textbf{Trách nhiệm} & \textbf{Trạng thái} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Mô-đun} & \textbf{Vào} & \textbf{Ra} & \textbf{Trách nhiệm} & \textbf{Trạng thái} \\ \midrule
+\endhead
+M0 Nạp & PDF hoặc ảnh & Ảnh từng trang, \code{pdf\_cells} nếu có & Kết xuất trang, gom trang theo tài liệu & Đã hiện thực (đọc ảnh DocLayNet,
+\code{pdf\_cells}); PDF tùy ý: đề xuất \\
+M1 Tiền xử lý & Ảnh trang & Ảnh chuẩn hóa, phép biến đổi $T_i$, chỉ số chất lượng & Phát hiện hướng, nghiêng, nhiễu; chỉ hiệu chỉnh khi vượt ngưỡng
+& Đo lường: đã hiện thực; hiệu chỉnh: đề xuất \\
+M2 Phát hiện & Ảnh (+ ngữ cảnh, + văn bản) & JSON thô 11 lớp có điểm & Bao bọc mô hình, ánh xạ nhãn & Đã hiện thực cho 7 mô hình có sẵn và các
+biến thể \\
+M3 Hậu xử lý & JSON thô, (dòng OCR) & JSON sạch, có thứ tự đọc & Lọc theo ngưỡng lớp, khử trùng IoU/IoA, tinh chỉnh hộp, sắp thứ tự & Nguyên mẫu
+trong Method 2; mô-đun chung: đề xuất \\
+M4 Xuất & JSON sạch, ảnh & JSON cuối, ảnh cắt vùng & Áp $T_i^{-1}$, cắt vùng cho OCR/bảng & Đề xuất \\
+Đánh giá & Dự đoán, nhãn thật & Báo cáo số liệu, hình & Độ đo, phân tích lỗi, đo hiệu năng & Đã hiện thực \\
+\bottomrule
+\end{longtable}
+
+\section{Mô-đun M1: tiền xử lý}
+\label{sec:mod-preproc}
+
+\paragraph{Các phương án.} (a) Không tiền xử lý; (b) luôn hiệu chỉnh nghiêng và khử nhiễu; (c) tiền xử lý có điều kiện dựa trên chỉ số chất
+lượng đo trên từng trang.
+
+\paragraph{Lập luận lựa chọn.} Số liệu ở mục~\ref{sec:data-quality} cho thấy trên DocLayNet 96,9\% trang chủ yếu là văn bản có độ nghiêng dưới
+$0{,}2^\circ$ — phương án (b) gần như không có lợi trên loại dữ liệu này mà lại có rủi ro: khử nhiễu xóa nét mảnh, xoay ảnh sinh nội suy làm mờ
+chữ nhỏ, và nếu ước lượng sai trên trang toàn hình ảnh (Hình~\ref{fig:dq-outliers}) thì xoay sai. Phương án (a) không đáp ứng phần mở rộng sang
+ảnh quét/chụp. Vì vậy nhóm chọn \textbf{(c)}, với thứ tự: hướng trang trước, nghiêng nhỏ sau, nhiễu cuối cùng (Thuật toán~\ref{alg:preproc}).
+
+\begin{figure}[H]
+\begin{algobox}
+\kw{Thuật toán 1.} Tiền xử lý có điều kiện cho một trang\\[2pt]
+\kw{Vào:} ảnh $I$; ngưỡng $\theta_{\min}$, $\rho_{\max}$, $\sigma_{\max}$ (chọn trên dữ liệu quét có nhãn).\quad
+\kw{Ra:} ảnh $I'$, phép biến đổi $T$, nhật ký quyết định.
+\begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
+  \item $T\leftarrow$ phép đồng nhất; $B\leftarrow$ nhị phân Otsu của $I$; $\rho\leftarrow$ tỉ lệ điểm mực của $B$
+  \item $o\leftarrow$ bộ phân loại hướng trang$(I)\in\{0,90,180,270\}$ \cmt{mô hình có sẵn}
+  \item \kw{if} $o\neq0$ và độ tin cậy cao \kw{then} xoay $I$ một góc $-o$; cập nhật $T$, $B$
+  \item \kw{if} $\rho<\rho_{\max}$ \kw{then} \cmt{bỏ qua trang toàn hình ảnh}
+  \item \quad $\theta\leftarrow$ ước lượng nghiêng theo~\eqref{eq:skew} trên $B$ thu nhỏ
+  \item \quad \kw{if} $|\theta|\ge\theta_{\min}$ \kw{then} xoay $I$ một góc $-\theta$ (nội suy song tuyến, nền trắng); cập nhật $T$
+  \item $\hat\sigma\leftarrow$ chỉ số nhiễu theo~\eqref{eq:noise}
+  \item \kw{if} $\hat\sigma\ge\sigma_{\max}$ \kw{then} lọc trung vị $3\times3$ \cmt{chỉ trên ảnh đưa vào bộ phát hiện}
+  \item \kw{return} $I'$, $T$, nhật ký $(o,\theta,\hat\sigma,\rho)$
+\end{enumerate}
+\end{algobox}
+\caption{Giả mã mô-đun tiền xử lý có điều kiện.}
+\label{alg:preproc}
+\end{figure}
+
+Hai chi tiết thiết kế: (i) mô-đun luôn trả về $T$ để M4 đưa hộp về tọa độ ảnh gốc — người dùng pipeline nhận tọa độ trên trang họ đưa vào, không
+phải trên ảnh đã xoay; (ii) ảnh đã khử nhiễu chỉ dùng cho bộ phát hiện, còn ảnh cắt gửi OCR lấy từ ảnh gốc (đã hiệu chỉnh hình học nhưng không lọc)
+vì OCR hiện đại thường chịu nhiễu tốt hơn chịu mất nét. Thay đổi kích thước và chuẩn hóa giá trị điểm ảnh \emph{không} thuộc M1 mà thuộc lớp bao
+của từng mô hình ở M2, vì mỗi mô hình có preprocessor riêng (bài học Heron: 57,4\% $\to$ 68,6\% mAP khi dùng đúng preprocessor).
+
+\paragraph{Trạng thái.} Phần đo (ước lượng nghiêng, nhiễu, tỉ lệ mực) đã hiện thực trong \code{eda/data\_quality\_stats.py}. Bộ phân loại hướng
+trang, bước hiệu chỉnh và việc chọn ngưỡng là công việc của ĐATN, đánh giá bằng bộ kiểm tra độ bền (mục~\ref{sec:eval-plan}).
+
+\section{Mô-đun M2: phát hiện bố cục}
+\label{sec:mod-detect}
+
+Đây là mô-đun quyết định độ chính xác và chi phí của pipeline. Nhóm khảo sát nó theo bốn hướng giải pháp, xuất phát từ các nhóm lỗi quan sát được
+khi chạy thử và từ ba giả thuyết.
+
+\subsection{Nhóm lỗi quan sát được và giả thuyết}
+\label{sec:hypotheses}
+Các lần chạy thử đầu tiên (tháng 10/2026) cho thấy ba nhóm lỗi chính của các phương pháp hiện có trên DocLayNet:
+\begin{enumerate}[label=(L\arabic*)]
+  \item \textbf{Phân loại nhầm giữa các lớp giống nhau về hình thức}: \textit{Title}$\leftrightarrow$\textit{Section-header},
+  \textit{Text}$\leftrightarrow$\textit{List-item}, \textit{Caption}$\leftrightarrow$\textit{Text}.
+  \item \textbf{Lỗi ranh giới}: hộp bị tách hoặc gộp; hộp lệch vài pixel khiến IoU không vượt ngưỡng cao.
+  \item \textbf{Chi phí}: phương pháp chính xác nhất (M2Doc, DINO+M2Doc) cần văn bản và BERT, 0,3–0,5 giây/trang; VLM 10–110 giây/trang.
+\end{enumerate}
+Từ đó nhóm đặt ba giả thuyết làm cơ sở cho các hướng giải pháp:
+\begin{description}
+  \item[H1 (tách phát hiện và phân loại).] Định vị hộp không phân lớp là bài toán dễ hơn; tách riêng, bộ phân loại có thể dùng thêm đặc trưng văn bản và
+  quan hệ giữa các hộp để giảm (L1).
+  \item[H2 (kết hợp nhiều mô hình có kiểm chứng).] Các mô hình mắc lỗi khác nhau; kết hợp chúng với bằng chứng độc lập (dòng OCR) và chỉ gọi VLM ở
+  vùng khó có thể giảm (L1), (L2) mà vẫn kiểm soát (L3).
+  \item[H3 (ngữ cảnh sách).] Bố cục lặp lại giữa các trang cùng tài liệu là tín hiệu cho các lớp vị trí (\textit{Page-header}, \textit{Page-footer})
+  và phân cấp (\textit{Title}, \textit{Section-header}); bổ sung tín hiệu này vào bộ phát hiện nhanh có thể giảm (L1) mà không vi phạm (L3).
+\end{description}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=4pt, text width=3.6cm, minimum height=1.1cm},
+  arr/.style={-{Stealth[length=2.5mm]}, thick}]
+\node[box, fill=gray!12, text width=12.5cm] (eval) {\textbf{Nền: bộ đánh giá thống nhất} — splits, ánh xạ nhãn, Strict/Loose F1, COCO mAP,
+phân tích lỗi, đo hiệu năng};
+\node[box, fill=blue!8, below left=0.9cm and -1.6cm of eval] (A) {\textbf{A. Mô hình có sẵn}\\Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc,
+dots.ocr, dots.mocr, Chandra};
+\node[box, fill=orange!10, right=0.5cm of A] (B) {\textbf{B. Hai giai đoạn (H1)}\\Method 1: YOLOv8n không phân lớp + Transformer phân loại hộp};
+\node[box, fill=green!10, right=0.5cm of B] (C) {\textbf{C. Đa mô hình (H2)}\\Method 2: Dual-Skip v4, Cascaded v1–v3};
+\node[box, fill=red!8, below=1.0cm of B, text width=12.5cm] (D) {\textbf{D. Ngữ cảnh sách (H3)} \\
+M3 $\to$ M4 (chú ý chéo vào truy vấn) $\to$ M5 (encoder 64 trang) $\to$ M6 (rò rỉ, loại) $\to$ M7/M8 (Sidecar RT-DETRv2) $\to$ M9 (Sidecar YOLO26)
+$\to$ M10/M11 (đặc trưng backbone) $\to$ M12 (anchor DINO+M2Doc, đang làm)};
+\draw[arr] (eval) -- (A); \draw[arr] (eval) -- (B); \draw[arr] (eval) -- (C);
+\draw[arr] (A.south) |- ($(D.north west)+(1.5,0.4)$) -- ($(D.north west)+(1.5,0)$);
+\draw[arr] (B) -- (D);
+\draw[arr] (C.south) |- ($(D.north east)+(-1.5,0.4)$) -- ($(D.north east)+(-1.5,0)$);
+\end{tikzpicture}
+\caption{Bốn hướng giải pháp cho mô-đun phát hiện. Kết quả hướng A (baseline, lỗi đặc trưng) định hướng cho B, C, D.}
+\label{fig:roadmap}
+\end{figure}
+
+\subsection{Hướng A: tái hiện và đánh giá các mô hình có sẵn}
+\label{sec:baselines}
+
+Nhóm chọn bảy mô hình đại diện cho ba họ ở Chương~\ref{chap:related} (Bảng~\ref{tab:baselines-config}). Đây vừa là baseline cho các hướng khác,
+vừa là ứng viên trực tiếp cho M2.
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình các mô hình có sẵn được đánh giá}
+\label{tab:baselines-config}
+\small
+\begin{tabularx}{\textwidth}{L{2.4cm}L{3.2cm}L{3.0cm}Y}
+\toprule
+\textbf{Mô hình} & \textbf{Trọng số} & \textbf{Đầu vào} & \textbf{Ghi chú cấu hình} \\ \midrule
+Docling & \code{docling-layout-heron} (RT-DETRv2) & Ảnh & Pipeline Docling đầy đủ, hậu xử lý quy tắc; 17 lớp \\
+PaddleOCR-VL & PP-DocLayoutV2 (tầng bố cục) & Ảnh & Pipeline \code{PaddleOCR-VL.yaml}: ngưỡng theo lớp, NMS, lọc chồng lấn \\
+M2Doc & Cascade Mask R-CNN R50 + mBERT & Ảnh + \code{pdf\_cells} & MMDetection, lớp thay thế PyTorch cho toán tử C++ \\
+DINO+M2Doc & DINO-4scale R50 + mBERT & Ảnh + \code{pdf\_cells} & Trọng số 12 epoch (89,3\% mAP theo công bố) \\
+dots.ocr & VLM $\approx$1,7B & Ảnh & bf16, batch 1, \code{max\_new\_tokens}=2048 \\
+dots.mocr & VLM $\approx$3B & Ảnh & Như dots.ocr; SDPA thay flash-attn \\
+Chandra & \code{chandra-ocr-2} & Ảnh & 4-bit, \code{max\_new\_tokens}=4096; transformers$\ge$5.2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Các lỗi cấu hình đã phát hiện và sửa.}
+\label{sec:baseline-fixes}
+Tái hiện không đơn giản là chạy mã mẫu. Nhóm phát hiện nhiều lỗi khiến kết quả ban đầu thấp hơn thực tế rất nhiều; nếu không sửa, việc chọn mô hình
+cho M2 sẽ sai (Bảng~\ref{tab:fixes}).
+
+\begin{longtable}{L{2.3cm}L{5.6cm}L{6.1cm}}
+\caption{Các lỗi phát hiện trong quá trình tái hiện baseline}\label{tab:fixes}\\
+\toprule
+\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
+\endhead
+dots.ocr & Strict F1 chỉ 0,413. Giới hạn 768 token cắt cụt danh sách vùng; danh sách mã kết thúc (EOS) thiếu id 151672. & Dùng tham số mặc định của
+processor (\code{max\_pixels} 11.289.600), đủ bốn EOS, 2048 token, batch 1. F1 tăng lên \textbf{0,857} (150 trang). \\
+dots.mocr & Ảnh bị thu nhỏ (\code{max\_pixels}=802.816), thiếu EOS; \code{flash\_attn} không cài được trên Windows. & Như trên; vá mã thị giác dùng
+SDPA. F1 0,863 (200 trang), $\approx$11 giây/trang. \\
+Chandra & 150–250 giây/trang, hộp bị lặp. \code{generation\_config.json} chỉ có EOS \code{<|endoftext|>} trong khi lượt hội thoại kết thúc bằng
+\code{<|im\_end|>}, nên mô hình sinh lặp lại bố cục tới khi hết token. & Truyền cả hai EOS vào \code{generate}; còn $\approx$100 giây/trang, số hộp
+khớp với nhãn thật. \\
+PaddleOCR-VL & Mã ban đầu dùng \code{PP-DocLayout\_plus-L}, \emph{không phải} mô hình bố cục của PaddleOCR-VL. & Chuyển sang pipeline chính thức với
+PP-DocLayoutV2, ngưỡng từng lớp, NMS; dự đoán ghi \code{layout\_model} để tự chạy lại dự đoán cũ. \\
+M2Doc & 1.336/4.999 trang có dự đoán rỗng vì thiếu dữ liệu \code{pdf\_cells} nên đặc trưng văn bản rỗng. & Tự tải dữ liệu \code{pdf\_cells} của tập
+test và validation; $\approx$0,3–0,5 giây/trang. \\
+M2Doc/DINO & MMDetection cần toán tử C++/CUDA. & Viết \code{mmcv\_shim.py} thay bằng \code{torchvision.ops} và \code{grid\_sample} thuần PyTorch. \\
+Docling & Lớp \textit{Title} luôn F1 = 0. & Không phải lỗi của nhóm: hậu xử lý của Docling ánh xạ \textit{Title}$\to$\textit{Section-header}; giữ
+nguyên để phản ánh hành vi thật của công cụ. \\
+Mọi mô hình & \code{cv2.imread} không đọc được đường dẫn tiếng Việt trên Windows; Docling thỉnh thoảng dừng đột ngột sau $\approx$1000 ảnh. &
+Dùng \code{cv2.imdecode(np.fromfile(...))}; script suy luận hỗ trợ \code{--skip-existing} để chạy tiếp. \\
+\bottomrule
+\end{longtable}
+
+Bài học cho thiết kế M2: với VLM, \emph{cấu hình sinh} (EOS, giới hạn token, độ phân giải) quan trọng ngang bản thân mô hình; với detector,
+\emph{preprocessor} và \emph{ánh xạ nhãn} là hai nguồn sai lệch chính. Vì vậy lớp bao mô hình của M2 phải ghi lại cấu hình này trong siêu dữ liệu
+của từng dự đoán.
+
+\subsection{Hướng B: phát hiện không phân lớp và phân loại hộp đa phương thức (Method 1)}
+\label{sec:method1}
+
+\paragraph{Ý tưởng.} Kiểm chứng H1 bằng cách chia bài toán thành hai giai đoạn độc lập.
+
+\paragraph{Giai đoạn định vị.} YOLOv8n được huấn luyện ở chế độ không phân lớp (một lớp “vùng”) trên 10.604 ảnh DocLayNet trong 25 epoch.
+
+\paragraph{Giai đoạn phân loại.} Mỗi hộp $B_i$ được mô tả bằng ba nguồn đặc trưng: ảnh cắt qua MobileNetV3-Small (128 chiều); văn bản trong hộp
+qua bộ mã hóa câu nhỏ (128 chiều); vector hình học
+\[g_i=\big(x_0,\,y_0,\,x_1,\,y_1,\,w,\,h,\,w/h,\,wh/(WH)\big)\]
+qua MLP (64 chiều). Ba vector được ghép và chiếu về 256
+chiều; chuỗi $N$ hộp của trang đi qua Transformer Encoder (3 tầng, 8 đầu chú ý) để mỗi hộp “nhìn thấy” các hộp khác — ví dụ hộp ngay dưới
+\textit{Picture} có khả năng cao là \textit{Caption}.
+
+\paragraph{Ưu, nhược điểm.} Mô-đun hóa, dễ thay từng thành phần, khai thác quan hệ giữa các hộp. Nhưng lỗi định vị của giai đoạn 1 không thể sửa ở
+giai đoạn 2; hai giai đoạn huấn luyện riêng nên không tối ưu chung; bộ phân loại cần đủ dữ liệu cho lớp hiếm.
+
+\subsection{Hướng C: pipeline đa mô hình có kiểm chứng (Method 2)}
+\label{sec:method2}
+
+Hướng này kiểm chứng H2 mà \emph{không huấn luyện} mô hình mới, chỉ kết hợp các mô hình công khai ở mức đầu ra bằng quy tắc có kiểm chứng. Đây cũng
+là nguyên mẫu đầu tiên của mô-đun hậu xử lý M3.
+
+\paragraph{Dual-Skip v4.} Kết hợp PP-DocLayoutV3 (phát hiện vùng, đa giác, thứ tự đọc) với PaddleOCR (dòng chữ) và GLM-OCR chạy cục bộ, theo bốn
+giai đoạn: (1) \emph{không gian} — phát hiện bố cục và dòng chữ; (2) \emph{OCR nhẹ} — nhận dạng nhanh từng dòng; (3) \emph{đồ thị} — dựng đồ thị
+vùng–dòng, xác định vùng nghi vấn (dòng chữ không thuộc vùng nào, vùng chồng lấn); (4) \emph{ngữ nghĩa} — chỉ gửi vùng nghi vấn cho GLM, rồi đánh giá
+các giả thuyết MERGE/SPLIT/RELABEL/REFINE\_BBOX bằng điểm chất lượng $Q$. Thay đổi chỉ được chấp nhận khi $Q_{\text{mới}}\ge Q_{\text{KEEP}}+0{,}10$
+và $Q_{\text{mới}}\ge0{,}60$; thay đổi vi phạm ràng buộc (mất dòng chữ, cắt ngang cột) bị hoàn tác. Ngân sách tối đa 30 lượt GLM mỗi trang.
+
+\paragraph{Cascaded Layout v1 $\to$ v3.} Để giảm chi phí VLM, nhóm thiết kế lại thành pipeline phân tầng (Hình~\ref{fig:m2-cascaded}):
+\begin{enumerate}
+  \item \textbf{Baseline PP}: PP-DocLayout-S hoặc PP-DocLayoutV3 cung cấp hộp có điểm $\ge0{,}45$.
+  \item \textbf{Bổ sung YOLO}: DocLayout-YOLO chạy toàn trang ở ngưỡng 0,10, chỉ được \emph{bổ sung} hộp nhỏ (diện tích $\le2\%$ trang, cao $\le8\%$)
+  đã qua kiểm tra quan hệ (cùng đối tượng, vùng con, xung đột).
+  \item \textbf{Bằng chứng OCR}: PP-OCRv5 cho đa giác dòng và văn bản; một dòng thuộc vùng nếu $\ge80\%$ diện tích nằm trong vùng.
+  \item \textbf{VLM có chọn lọc}: MinerU2.5 chỉ chạy trên tối đa 8 vùng cắt/trang tại xung đột thật hoặc nhóm dòng chưa có chủ; kết quả chỉ được nhận
+  khi $Q=0{,}45\,\text{Coverage}-0{,}30\,\text{SplitPenalty}+0{,}25\,\text{Semantic}$ vượt $Q_{\text{KEEP}}$ ít nhất 0,10.
+\end{enumerate}
+Bản v1 có lỗi thiết kế: khi PP và YOLO đề xuất hai nhãn khác nhau cho cùng vùng, \emph{cả hai} bị loại, kể cả khi PP có điểm 0,95 và YOLO chỉ 0,11.
+Bản v2 sửa bằng nguyên tắc “bảo toàn baseline”: hộp PP luôn được giữ, YOLO yếu không được phủ quyết. Bản v2.1 gán từng dòng OCR vào vùng và chọn
+phân hoạch hợp lệ. Bản v3 thêm \emph{tinh chỉnh hình học} (co hộp theo bao các dòng OCR, cắt phần không chữ), \emph{thứ tự đọc} dựng thành đồ thị có
+hướng từ thứ hạng của PP-DocLayoutV3 và sắp xếp tô-pô có phá chu trình tất định, và bộ phân loại ngữ nghĩa trên CPU (Model2Vec + LightGBM~\cite{ke2017lightgbm}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{m2_cascaded.png}
+\caption{Kiến trúc Cascaded Layout v2.1 (Method 2): kết hợp ở mức đầu ra giữa PP-DocLayout, DocLayout-YOLO, PP-OCRv5 và MinerU2.5, có kiểm chứng
+bằng dòng OCR và cơ chế giữ nguyên baseline khi không đủ bằng chứng.}
+\label{fig:m2-cascaded}
+\end{figure}
+
+\paragraph{Ưu, nhược điểm.} Không cần huấn luyện; minh bạch (mỗi quyết định có lý do và lịch sử); sinh được cả nội dung OCR và thứ tự đọc. Nhưng nhiều
+mô hình (bốn đến năm) nên tốn bộ nhớ, trên GPU 4~GB phải chạy tuần tự; điểm tin cậy giữa các mô hình không cùng thang nên không có mAP có ý nghĩa;
+các ngưỡng là heuristic chưa hiệu chuẩn.
+
+\subsection{Hướng D: khai thác ngữ cảnh sách}
+\label{sec:bookctx}
+
+Hướng nghiên cứu chính của nhóm cho RQ3, được phát triển qua mười phiên bản. Phần này trình bày định nghĩa chung rồi các phiên bản theo thứ tự thời
+gian, nêu lý do chuyển từ phiên bản này sang phiên bản sau.
+
+\paragraph{Định nghĩa và nguyên tắc không rò rỉ nhãn.} Với trang đích $p_i$ của tài liệu $D$, ngữ cảnh sách là
+\[C_i=\mathcal{A}\big(\{\phi(p_j)\}_{j\in\mathcal{W}(i)\setminus\{i\}}\big),\]
+trong đó $\phi$ trích thông tin từ một trang (dự đoán của mô hình nền
+hoặc đặc trưng backbone), $\mathcal{W}(i)$ là cửa sổ trang lân cận, $\mathcal{A}$ là phép gộp. Hai nguyên tắc bắt buộc: (1) \textbf{leave-one-out}
+— loại chính trang $i$ khỏi ngữ cảnh; (2) \textbf{không dùng nhãn thật} — $\phi$ chỉ dùng ảnh hoặc dự đoán.
+
+\paragraph{Method 3 — Docling dò trước + DINO-M2Doc.} Heron (đóng băng) quét mọi trang để lấy bản đồ bố cục sơ bộ; mỗi vùng được mã hóa thành vector,
+encoder phân cấp nén từ mức vùng lên mức trang rồi mức sách, trộn vào DINO+M2Doc bằng chú ý chéo. Mô-đun đạt độ chính xác phân loại vùng 88,9\%
+trên validation, nhưng pipeline hai mô hình lớn quá chậm để huấn luyện đầu-cuối trên GPU 8~GB nên bị dừng.
+
+\paragraph{Method 4 — chú ý chéo vào truy vấn decoder.} Trộn ngữ cảnh vào 300 truy vấn của RT-DETRv2. Strict F1 giảm từ 0,294 (mô hình nền trong
+thiết lập này) xuống 0,054: can thiệp trực tiếp vào truy vấn phá vỡ khả năng định vị đã học. Bài học dẫn tới yêu cầu YC14 — mô-đun mới phải khởi tạo
+đóng góp bằng 0.
+
+\paragraph{Method 5 — encoder 64 trang, kết hợp sớm và muộn.} Encoder hai tầng (nội trang $\to$ token tóm tắt trang; liên trang $\to$ 8 token tóm tắt
+sách), kết hợp sớm (“page prior”) và muộn (chú ý chéo giữa đặc trưng hộp và 64 trang). Thêm Varifocal Loss có trọng số lớp (\textit{Formula} 4,5;
+\textit{Footnote} 4,0; \textit{Caption} 3,0; \ldots) để chống quên lớp hiếm. Kết quả tăng đáng kể so với Heron gốc nhưng tốc độ giảm từ 18,4 còn 8,3
+trang/giây (Bảng~\ref{tab:early-bookctx}).
+
+\paragraph{Method 6 — bản đồ nhiệt bố cục và Spatial Sidecar; phát hiện rò rỉ nhãn.} Chuyển ngữ cảnh từ dạng token sang dạng \emph{ảnh}: bố cục một
+trang được biểu diễn bằng bản đồ nhiệt 11 kênh $80\times80$ khớp độ phân giải $P_3$ của detector; một CNN nhỏ (\emph{Sidecar}) biến 22 kênh thành đặc
+trưng đa tỷ lệ cộng vào $P_3,P_4,P_5$. Method 6 đạt 74,0\% mAP — nhưng khi rà soát mã, nhóm phát hiện \textbf{bản đồ nhiệt của chính trang được vẽ
+từ nhãn thật} (Hình~\ref{fig:m6-leak}): mô hình chỉ việc “tô lại” đáp án. Kết quả bị loại và trở thành lý do của yêu cầu YC13.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{m6_heatmap_flow.png}
+\caption{Minh họa Method 6. Bản đồ nhiệt (giữa) trùng khít từng dòng với nhãn thật vì được vẽ từ nhãn của chính trang — rò rỉ nhãn. Con số 73,97\%
+mAP trong hình vì vậy \emph{không hợp lệ}.}
+\label{fig:m6-leak}
+\end{figure}
+
+\paragraph{Method 7 và Method 8 — Spatial Sidecar RT-DETRv2 không rò rỉ.}
+\label{sec:method8}
+Bản đồ nhiệt được vẽ \emph{hoàn toàn} từ dự đoán của Heron gốc (điểm $\ge0{,}3$). Với dự đoán $(c,s,\text{box})$ trên trang $p_j$:
+\begin{equation}
+H_j[c,u,v]=\max_{k:\,c_k=c,\,(u,v)\in\text{box}_k}s_k,\qquad
+\bar H_i=\frac{1}{|\mathcal{W}(i)|-1}\sum_{j\in\mathcal{W}(i),j\ne i}H_j,\qquad X_i=[\bar H_i\,\|\,H_i]\in\mathbb{R}^{22\times80\times80}.
+\end{equation}
+Sidecar gồm ba tầng tích chập khớp $P_3,P_4,P_5$ ($d=256$), cộng vào đặc trưng qua cổng vô hướng khởi tạo 0 theo~\eqref{eq:zerogate}, cài bằng
+\code{forward\_pre\_hook} nên không sửa mã thư viện. Hàm mất mát: ghép Hungarian, VFL có trọng số lớp + L1 + GIoU. Backbone đóng băng. Method 8 tối
+ưu đường dữ liệu (ảnh thu về 640 px trên SSD, bản đồ nhiệt lưu memmap float16) và huấn luyện trên toàn bộ 69.375 trang train.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  b/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=0.9cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[b, fill=gray!10] (img) {Ảnh trang $p_i$\\$640\times640$};
+\node[b, fill=blue!10, right=0.8cm of img] (bb) {Backbone\\(đóng băng)};
+\node[b, fill=blue!10, right=0.8cm of bb] (proj) {Chiếu\\$P_3,P_4,P_5$};
+\node[draw, circle, right=0.6cm of proj, inner sep=1pt] (plus) {$+$};
+\node[b, fill=blue!10, right=0.6cm of plus] (enc) {Hybrid\\Encoder};
+\node[b, fill=blue!10, right=0.6cm of enc] (dec) {Decoder\\$\to$ hộp, lớp};
+\node[b, fill=orange!12, below=1.3cm of img] (base) {Dự đoán mô hình nền\\các trang $j\in\mathcal{W}(i)$};
+\node[b, fill=orange!12, right=0.6cm of base] (hm) {Bản đồ nhiệt 22 kênh\\sách (LOO) + trang};
+\node[b, fill=orange!12, right=0.6cm of hm] (side) {Sidecar CNN\\$S_3,S_4,S_5$};
+\node[b, fill=red!10, right=0.6cm of side] (gate) {$\times\, g_\ell$\\($g^{(0)}=0$)};
+\draw[arr] (img) -- (bb); \draw[arr] (bb) -- (proj); \draw[arr] (proj) -- (plus);
+\draw[arr] (plus) -- (enc); \draw[arr] (enc) -- (dec);
+\draw[arr] (base) -- (hm); \draw[arr] (hm) -- (side); \draw[arr] (side) -- (gate);
+\draw[arr] (gate) -| (plus);
+\end{tikzpicture}
+\caption{Kiến trúc Spatial Sidecar (Method 7/8, RT-DETRv2). Method 9 dùng cùng nguyên lý với YOLO26.}
+\label{fig:sidecar}
+\end{figure}
+
+\paragraph{Method 9 — Sidecar trên YOLO26.} Kiểm tra Sidecar có phụ thuộc kiến trúc DETR hay không và tăng tốc độ. Khởi tạo từ trọng số COCO 80 lớp chỉ
+đạt 25,4\% mAP sau 5 epoch thử, trong khi trọng số YOLO26-L đã tiền huấn luyện trên DocLayNet (26,2 triệu tham số) tốt hơn nhiều, nên chọn trọng số
+DocLayNet. Mô hình nền YOLO26 tự sinh bản đồ nhiệt; Sidecar xuất 256/512/512 kênh khớp neck YOLO.
+
+\paragraph{Method 10 và 11 — ngữ cảnh từ đặc trưng backbone.}
+\label{sec:method10-11}
+Bản đồ nhiệt chỉ mang thông tin “có hộp lớp $c$ ở đây”. Method 10 thay bằng \emph{đặc trưng backbone} $P_3,P_4,P_5$ của Heron đóng băng; ngữ cảnh là
+trung bình LOO trên mọi trang cùng tài liệu. Để tính LOO trong thời gian hằng, chỉ lưu trung bình $\bar P_\ell$ và số trang $n$ của mỗi tài liệu:
+\begin{equation}
+C^{(i)}_\ell=\frac{n\,\bar P_\ell-P^{(i)}_\ell}{n-1},\qquad \tilde P_\ell=P_\ell+g_\ell\,\mathrm{Adapter}_\ell\big(C^{(i)}_\ell\big).
+\end{equation}
+Mỗi tài liệu cần $256\times(80^2+40^2+20^2)\approx2{,}15$ triệu số ($\approx$4,3~MB float16); toàn tập train khoảng 11~GB — nhỏ hơn cách lưu bản đồ nhiệt
+từng trang của Method 8 ($\approx$19,5~GB) dù mang nhiều thông tin hơn. Chỉ huấn luyện Adapter, encoder và decoder (21,3/45,6 triệu tham số). Method 11
+thay phép cộng có cổng vô hướng bằng khối \emph{Residual-Concat} (ghép $[P_\ell\|C_\ell]$ $\to$ Conv1×1 $\to$ GN $\to$ SiLU $\to$ Conv3×3 $\to$ GN $\to$
+SiLU $\to$ Conv1×1 khởi tạo 0, cộng phần dư vào $P_\ell$) cho phép ngữ cảnh điều biến theo vị trí; bỏ trọng số lớp của VFL vì trọng số lệch tới 4,5 lần
+làm mô hình thiên vị \textit{Title}/\textit{Caption} và hy sinh \textit{Section-header}/\textit{Page-header}/\textit{Text}; thêm dropout ngữ cảnh 0,1.
+
+\paragraph{Method 12 — anchor DINO+M2Doc (đang thực hiện).} Chạy mô hình mạnh nhất (DINO+M2Doc) trên 3–5 trang “neo” mỗi tài liệu, dùng kết quả làm
+ngữ cảnh cho YOLO26 trên khoảng 90\% số trang còn lại. Mới hoàn tất giai đoạn đánh giá mô hình nền.
+
+\paragraph{Chi phí chung của hướng D.} Suy luận \emph{hai lượt}: phải xử lý toàn bộ tài liệu một lần để lấy ngữ cảnh rồi mới dự đoán từng trang. Với
+Method 10/11, lượt đầu chỉ chạy backbone; với Method 8/9, lượt đầu chạy toàn bộ mô hình nền, nên thông lượng thực tế giảm khoảng một nửa so với số đo
+một lượt. Với tài liệu một trang, ngữ cảnh rỗng; trường hợp này chưa được đánh giá riêng.
+
+\subsection{So sánh các hướng và lựa chọn cho M2}
+\label{sec:choice}
+
+Bảng~\ref{tab:decision} tổng hợp các hướng theo năm tiêu chí \emph{sau thực nghiệm} (số liệu ở Chương~\ref{chap:eval}).
+
+\begin{table}[H]
+\centering
+\caption{Ma trận so sánh các hướng cho mô-đun phát hiện (++ tốt, + khá, -- kém)}
+\label{tab:decision}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm}C{1.4cm}C{1.2cm}C{1.6cm}C{1.3cm}Y}
+\toprule
+\textbf{Hướng} & \textbf{Chính xác} & \textbf{Tốc độ} & \textbf{Chi phí huấn luyện} & \textbf{Rủi ro} & \textbf{Căn cứ chính} \\ \midrule
+A1. Docling (Heron) & + & + & ++ (không) & thấp & F1 0,858; 6 trang/s; mất \textit{Title} \\
+A2. DINO+M2Doc & ++ & -- & ++ (không) & trung bình & F1 0,898; 2 trang/s; cần \code{pdf\_cells} \\
+A3. VLM đầu-cuối & + & -- -- & ++ (không) & cao & F1 0,86; 11–109 s/trang \\
+B. Hai giai đoạn (M1) & -- & + & + & thấp & F1 0,659; lỗi định vị không sửa được \\
+C. Đa mô hình (M2) & -- & -- & ++ (không) & cao & F1 $\approx$0,59 trên 20 ảnh; 16–22 s/trang \\
+D1. Token ngữ cảnh (M3–M5) & + & -- & -- & cao & M4 sụp đổ; M5 8 trang/s \\
+D2. Sidecar (M8, M9) & + & ++ & + & thấp & F1 0,856/0,871; 40–51 trang/s \\
+D3. Đặc trưng backbone (M10, M11) & ++ & + & -- (25 giờ) & trung bình & mAP 78,3–78,7\%; 24 trang/s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Lập luận lựa chọn.} Mô-đun M2 được thiết kế \emph{nhiều chế độ}, mỗi chế độ một mô hình, vì không có mô hình nào trội ở mọi tiêu chí:
+\begin{enumerate}
+  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26 hoặc RT-DETRv2: Method 9 hoặc Method 11). Đáp ứng
+  YC17 ($\ge$20 trang/giây), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
+  quy mô lớn. Việc chốt giữa hai ứng viên được hoãn tới khi số liệu của chúng được tái lập bằng cùng một script (một số số liệu của Method 9 chưa
+  nhất quán, mục~\ref{sec:consistency}); nếu không tái lập được, YOLO26-DocLayNet gốc hoặc Heron tinh chỉnh không ngữ cảnh là phương án dự phòng.
+  \item \textbf{Chế độ chính xác — DINO+M2Doc} khi có lớp văn bản PDF và chấp nhận khoảng 2 trang/giây: dẫn đầu mọi độ đo chính xác.
+  \item \textbf{Không chọn VLM cho bước bố cục}: chi phí cao hơn bốn bậc độ lớn với độ chính xác bố cục không hơn; VLM được để dành cho bước nhận dạng nội
+  dung vùng khó ở phần mở rộng.
+  \item \textbf{Hướng B và C bị loại khỏi M2 vì bằng chứng thực nghiệm}, không vì định kiến: Method 1 đạt Strict F1 0,659 (kém Docling 0,858); ở Method 2,
+  MinerU không được chấp nhận ở vùng nào trên 20 ảnh validation, mức tăng duy nhất (+3,3 điểm F1) đến từ việc bổ sung hộp YOLO, với chi phí 16–22 giây/trang.
+  Tuy nhiên các thành phần \emph{quy tắc hình học} của Method 2 (gán dòng vào vùng, co hộp theo dòng, thứ tự đọc DAG) được tái sử dụng cho M3.
+  \item \textbf{Ngữ cảnh sách (D) là tùy chọn, chưa phải mặc định}: thí nghiệm loại bỏ cho thấy đóng góp riêng của ngữ cảnh chỉ khoảng +0,24 điểm mAP; phần
+  lớn cải thiện đến từ tinh chỉnh trên DocLayNet (mục~\ref{sec:res-bookctx}). Chi phí suy luận hai lượt chưa được bù bằng lợi ích đo được; ĐATN sẽ quyết định
+  dựa trên thí nghiệm có kiểm định thống kê.
+\end{enumerate}
+
+\section{Mô-đun M3: hậu xử lý không gian}
+\label{sec:mod-post}
+
+\paragraph{Căn cứ.} Phân tích lỗi (mục~\ref{sec:res-error}) cho thấy sau bộ phát hiện còn bốn loại lỗi hậu xử lý có thể giải quyết: hộp trùng (Method 8 sinh
+7.697 hộp trùng trên 4.999 trang), hộp bị gộp (Docling gộp 5,93\% số hộp nhãn thật, phổ biến nhất là nhiều đoạn \textit{Text} liền nhau và
+\textit{Section-header}+\textit{Text}), hộp lệch biên dưới pixel, và thiếu thứ tự đọc. Đáng chú ý, Docling — nhờ bộ hậu xử lý quy tắc — có tỉ lệ trang hoàn
+hảo ở IoU 0,5 cao nhất (44,6\%) dù F1 không cao nhất: bằng chứng rằng hậu xử lý có giá trị riêng.
+
+\paragraph{Các bước và phương án.}
+\begin{longtable}{L{2.6cm}L{5.2cm}L{6.2cm}}
+\caption{Các bước của mô-đun hậu xử lý: phương án và lựa chọn}\label{tab:post-steps}\\
+\toprule
+\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
+\endhead
+1. Lọc theo điểm & Một ngưỡng chung; ngưỡng theo lớp & Ngưỡng theo lớp, chọn trên validation để tối đa F1 từng lớp — lớp hiếm có phân bố điểm thấp hơn
+(PaddleOCR-VL dùng cách này). \\
+2. Khử trùng & NMS theo IoU; Soft-NMS; WBF; khử theo IoA & NMS \emph{theo nhóm lớp dễ trùng} kết hợp IoA: hộp nằm $\ge$90\% trong hộp khác cùng nhóm lớp thì
+bỏ hộp điểm thấp hơn. IoU đơn thuần bỏ sót hộp lồng nhau. WBF dành cho kết hợp nhiều mô hình (chưa dùng ở chế độ mặc định). \\
+3. Giải quyết xung đột lớp & Giữ cả hai; giữ điểm cao; quy tắc ngữ nghĩa & Quy tắc tối thiểu có kiểm chứng: \textit{Caption} không nằm trong
+\textit{Picture}; hộp văn bản nằm trọn trong \textit{Table} bị loại (thuộc về bảng). Mỗi quy tắc được giữ lại chỉ khi cải thiện F1 trên validation. \\
+4. Tinh chỉnh hộp & Không; co theo bao điểm mực; co theo dòng OCR/\code{pdf\_cells} & Co theo bao điểm mực bên trong hộp (không cần OCR); nếu có
+\code{pdf\_cells} thì co theo hộp ký tự. Nguyên mẫu co theo dòng OCR đã có trong Method 2 v3. \\
+5. Thứ tự đọc & XY-cut; sắp tô-pô trên đồ thị ràng buộc; thứ hạng do mô hình & Đồ thị ràng buộc “cùng cột, trên trước dưới” + sắp tô-pô có phá chu trình
+tất định (đã có trong Method 2); XY-cut làm phương án dự phòng cho bố cục Manhattan. Đầu/chân trang không tham gia thứ tự đọc. \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Thiết kế kiểm chứng.} Mỗi bước được đánh giá bằng cách chạy bộ đánh giá trên đầu ra trước và sau bước đó, với cùng mô hình phát hiện. Một bước chỉ được
+đưa vào cấu hình mặc định nếu cải thiện F1 hoặc tỉ lệ trang hoàn hảo trên validation mà không làm giảm mAP quá ngưỡng đặt trước. Thứ tự đọc không có nhãn trong
+DocLayNet; ĐATN sẽ đánh giá trên một tập nhỏ tự gán nhãn thứ tự hoặc trên OmniDocBench.
+
+\paragraph{Trạng thái.} Các bước 4–5 có nguyên mẫu trong Method 2 v3 (\code{method2/src/cascaded/}, có bộ kiểm thử); bước 1 có trong lớp bao PaddleOCR-VL; các
+bước 2–3 và việc tách thành mô-đun chung dùng được với mọi mô hình phát hiện là công việc của ĐATN.
+
+\section{Mô-đun M4 và giao diện vào–ra}
+M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:label-norm}) có thêm trường thứ hạng đọc và
+nhãn rút gọn, và cắt ảnh từng vùng cho OCR hoặc bộ nhận dạng bảng (Table Transformer ở phần mở rộng). Toàn bộ pipeline được gọi qua một giao diện dòng lệnh duy
+nhất với tham số chọn chế độ phát hiện (mặc định / chính xác); mỗi lần chạy ghi lại cấu hình, phiên bản mô hình và thời gian của từng mô-đun để truy vết.
+
+\section{Phần kế thừa và phần nhóm tự làm}
+\label{sec:own-work}
+
+\begin{longtable}{L{3.6cm}L{5.0cm}L{5.4cm}}
+\caption{Phân định phần kế thừa và phần nhóm tự làm}\label{tab:own-work}\\
+\toprule
+\textbf{Thành phần} & \textbf{Kế thừa} & \textbf{Nhóm tự thiết kế / hiện thực} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Thành phần} & \textbf{Kế thừa} & \textbf{Nhóm tự thiết kế / hiện thực} \\ \midrule
+\endhead
+Dữ liệu & DocLayNet, PubLayNet, DocBank (nhãn gốc) & Script tải theo tập, quy ước tập, thống kê chất lượng ảnh, ánh xạ nhãn hai cấp \\
+Độ đo & \code{pycocotools} cho COCO mAP; \code{linear\_sum\_assignment} của SciPy & Strict/Loose F1, phân tích lỗi tách/gộp, thang độ khít biên theo pixel, đo hiệu
+năng \\
+Mô hình phát hiện có sẵn & Trọng số và mã suy luận của Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc, dots.*, Chandra & Lớp bao chung, ánh xạ nhãn, sửa lỗi cấu hình
+(Bảng~\ref{tab:fixes}), lớp thay thế PyTorch cho toán tử MMDetection \\
+Method 1 & YOLOv8n (Ultralytics), MobileNetV3, bộ mã hóa câu & Thiết kế hai giai đoạn, bộ phân loại hộp Transformer, huấn luyện \\
+Method 2 & PP-DocLayout, DocLayout-YOLO, PP-OCRv5, MinerU2.5, GLM-OCR & Logic kết hợp, cổng chấp nhận $Q$, gán dòng, tinh chỉnh hình học, thứ tự đọc, bộ kiểm thử \\
+Method 3–12 & Heron RT-DETRv2, YOLO26-DocLayNet, DINO+M2Doc (trọng số); hàm mất mát RT-DETR & Biểu diễn ngữ cảnh sách, Sidecar, Residual-Concat, tính LOO
+$\mathcal{O}(1)$, hàm mất mát tách truy vấn khử nhiễu, huấn luyện trên 69.375 trang \\
+Tiền xử lý, hậu xử lý & Thuật toán chuẩn (Otsu, projection profile, NMS, sắp tô-pô) & Thiết kế có điều kiện, quy tắc, kiểm chứng từng bước (một phần là đề xuất) \\
+\bottomrule
+\end{longtable}
+
+\section{Ma trận truy vết}
+\label{sec:trace}
+Ma trận dưới đây đọc từ trái sang phải để kiểm tra mỗi vấn đề đều có mục tiêu, giải pháp và cách đánh giá; đọc từ phải sang trái để kiểm tra mỗi thí nghiệm
+đều phục vụ một mục tiêu.
+
+\begin{longtable}{L{3.4cm}L{1.6cm}L{4.0cm}L{4.6cm}}
+\caption{Ma trận truy vết vấn đề – mục tiêu – giải pháp – đánh giá}\label{tab:trace}\\
+\toprule
+\textbf{Vấn đề và căn cứ} & \textbf{Mục tiêu / RQ} & \textbf{Giải pháp} & \textbf{Đánh giá / trạng thái} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Vấn đề và căn cứ} & \textbf{Mục tiêu / RQ} & \textbf{Giải pháp} & \textbf{Đánh giá / trạng thái} \\ \midrule
+\endhead
+V1 hệ nhãn không thống nhất (PP-DocLayoutV2: Loose 0,837 vs Strict 0,638) & MT1 & Hệ nhãn hai cấp, quy tắc ánh xạ & Strict vs Loose F1; đã làm \\
+V2 chưa biết chất lượng ảnh & MT2 & Thống kê; tiền xử lý có điều kiện & Bảng~\ref{tab:data-quality}; bộ kiểm tra độ bền: ĐATN \\
+V3 đánh đổi lớn giữa các họ & MT3, MT4, RQ1 & Bộ đánh giá thống nhất; M2 nhiều chế độ & Bảng độ chính xác–tốc độ; đã làm \\
+V4 lỗi cấu hình & MT3 & Siêu dữ liệu cấu hình, sửa lỗi baseline & Bảng~\ref{tab:fixes}; đã làm \\
+V5 đầu ra thô chưa dùng được & MT5, RQ2 & M3 hậu xử lý & Phân tích lỗi đã làm; đo trước/sau từng bước: ĐATN \\
+Lớp ngữ cảnh khó (\textit{Title}, đầu/chân trang) & RQ3 & Ngữ cảnh sách (M8–M12) & Ablation cổng = 0: +0,24 mAP; kiểm định thống kê: ĐATN \\
+\bottomrule
+\end{longtable}

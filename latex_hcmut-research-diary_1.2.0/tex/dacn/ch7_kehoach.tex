@@ -1,0 +1,193 @@
+\chapter{Quá trình thực hiện và kế hoạch giai đoạn ĐATN}
+\label{chap:plan}
+
+\section{Quá trình thực hiện giai đoạn ĐACN}
+
+Đề tài được quản lý trên GitHub với 46 commit từ 09/10/2026 đến 21/11/2026 và 3 Pull Request gộp từ nhánh cá nhân (danh sách đầy đủ ở
+Phụ lục~\ref{app:commits}). Bảng~\ref{tab:timeline} tóm tắt các mốc chính, đối chiếu với lịch sử commit.
+
+\begin{longtable}{L{2.4cm}L{7.6cm}L{4.0cm}}
+\caption{Các mốc thực hiện giai đoạn ĐACN (theo lịch sử Git)}\label{tab:timeline}\\
+\toprule
+\textbf{Thời gian} & \textbf{Công việc chính} & \textbf{Thành viên chính} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Thời gian} & \textbf{Công việc chính} & \textbf{Thành viên chính} \\ \midrule
+\endhead
+09–13/10 & Khởi tạo cấu trúc kho mã; script tải DocLayNet, PubLayNet, DocBank; phiên bản đầu của độ đo; chạy Docling đầu tiên. & \code{manhyeuanime2},
+Nguyễn Thiện Minh \\
+13–14/10 & Notebook báo cáo Docling và PaddleOCR-VL; tổ chức lại \code{metrics.py}; nạp MMDetection cho M2Doc; pipeline dots.ocr. & Nguyễn Thiện Minh,
+\code{manhyeuanime2} \\
+18–22/10 & Đo hiệu năng (\code{profiling.py}); tải dữ liệu theo từng tập; cấu hình Kaggle; trọng số dots.mocr và Chandra. & \code{manhyeuanime2}, \code{xuanday} \\
+23–24/10 & Bộ cung cấp văn bản và suy luận M2Doc; dots.ocr/dots.mocr; Method 1. & Nguyễn Thiện Minh \\
+25/10 & Method 2 — Dual-Skip v4, tài liệu thiết kế và kế hoạch hiện thực. & \code{xuanday} \\
+27–28/10 & Rà soát và sửa baseline: EOS và giới hạn token của dots.*, EOS của Chandra, mô hình bố cục của PaddleOCR-VL, dữ liệu \code{pdf\_cells} của
+M2Doc. & Nguyễn Thiện Minh \\
+31/10 & Đánh giá OCR; cập nhật suy luận trên Kaggle; tái cấu trúc mã. & \code{manhyeuanime2} \\
+01–07/11 & Method 3–9, DINO+M2Doc, notebook EDA; Cascaded v2/v2.1 và kiểm chứng trên 20 ảnh validation. & Nguyễn Thiện Minh, \code{xuanday} \\
+08–18/11 & Cascaded v3 (tinh chỉnh hình học, thứ tự đọc, phân loại ngữ nghĩa CPU) kèm bộ kiểm thử (PR \#3); huấn luyện Method 10 trên toàn bộ dữ liệu. &
+\code{xuanday}, Nguyễn Thiện Minh \\
+19–21/11 & Method 11 và 12; baseline \code{heron\_ft}; phát hiện lỗi mặt nạ khử nhiễu. & Nguyễn Thiện Minh \\
+22/11–02/12 & Notebook so sánh tổng hợp; rà soát số liệu; thống kê chất lượng ảnh; viết báo cáo. & Cả nhóm \\
+\bottomrule
+\end{longtable}
+
+\begin{table}[H]
+\centering
+\caption{Phân công giai đoạn ĐACN (tổng hợp từ lịch sử commit)}
+\label{tab:roles}
+\small
+\begin{tabularx}{\textwidth}{L{3.3cm}C{1.3cm}Y}
+\toprule
+\textbf{Thành viên} & \textbf{Số commit} & \textbf{Phạm vi phụ trách} \\ \midrule
+Nguyễn Thiện Minh & 21 & Baseline Docling, PaddleOCR-VL, M2Doc, dots.*; Method 1, 3–12; DINO+M2Doc; EDA; huấn luyện quy mô lớn; quản lý nhánh chính. \\
+\code{manhyeuanime2} & 17 & Khung dự án và dữ liệu (script tải, quy ước tập); độ đo và đánh giá; đo hiệu năng; hạ tầng Kaggle; đánh giá OCR. \\
+\code{xuanday} & 10 & Chandra; tùy chọn tải dữ liệu; Method 2 (Dual-Skip v4, Cascaded v1–v3) cùng bộ kiểm thử; quản lý Pull Request. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Số commit không phản ánh khối lượng công việc (một commit có thể chứa notebook đã chạy hàng trăm nghìn dòng); bảng chỉ dùng để truy vết.
+
+\paragraph{Đối chiếu với mục tiêu.} MT1 đạt phần lớn (thiếu bộ chuyển VOC và kiểm thử khứ hồi); MT2 đạt với DocLayNet; MT3 đạt; MT4 đạt ở mức chọn theo kịch bản,
+nhưng ứng viên mặc định cần tái lập số liệu; MT5 đạt ở mức thiết kế, với M1, M3, M4 chưa thành mô-đun chung. Khoảng cách giữa trạng thái hiện tại và mục tiêu
+của đề tài là cơ sở để lập kế hoạch dưới đây.
+
+\section{Kế hoạch giai đoạn ĐATN}
+\label{sec:next-plan}
+
+\subsection{Mục tiêu}
+\begin{enumerate}[label=(G\arabic*)]
+  \item \textbf{Pipeline hoàn chỉnh chạy được}: bốn mô-đun M1–M4 với giao diện chung, chạy đầu-cuối trên PDF hoặc ảnh bất kỳ, trên GPU 8~GB.
+  \item \textbf{Mỗi mô-đun có bằng chứng giá trị}: tiền xử lý và hậu xử lý được giữ lại chỉ khi cải thiện đo được theo thiết kế ở mục~\ref{sec:eval-plan}.
+  \item \textbf{Số liệu tái lập được}: mọi bảng trong báo cáo cuối được sinh tự động từ tệp kết quả.
+  \item \textbf{Kết luận chắc chắn về RQ3}: đóng góp của ngữ cảnh sách với khoảng tin cậy, sau khi sửa lỗi thư viện.
+  \item \textbf{Mở rộng có kiểm soát}: đánh giá trên ảnh quét, dữ liệu tiếng Việt; tùy chọn mô-đun nhận dạng bảng.
+\end{enumerate}
+
+Các ngưỡng định lượng dưới đây được đặt dựa trên baseline đã đo ở Chương~\ref{chap:eval}, không đặt tùy ý.
+
+\subsection{Gói công việc}
+
+\begin{longtable}{C{0.9cm}L{5.1cm}C{1.2cm}L{2.3cm}L{3.9cm}}
+\caption{Gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}\label{tab:wp}\\
+\toprule
+\textbf{Mã} & \textbf{Nội dung} & \textbf{Tuần} & \textbf{Nhân sự} & \textbf{Kết quả mong đợi (kiểm tra được)} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Nội dung} & \textbf{Tuần} & \textbf{Nhân sự} & \textbf{Kết quả mong đợi (kiểm tra được)} \\ \midrule
+\endhead
+WP1 & \textbf{Chuẩn hóa và tái lập số liệu}: chốt phiên bản thư viện; xuất dự đoán JSON cho Method 8–11; đánh giá tất cả bằng script thống nhất; sinh bảng
+\LaTeX\ tự động; bỏ mọi bảng gõ tay trong notebook. & 1–2 & \code{manhyeuanime2} (chính), Minh & Bảng tổng hợp v2 sinh tự động; danh sách số liệu đã thay đổi so với
+báo cáo này. \\
+WP2 & \textbf{Chốt mô-đun phát hiện}: kiểm tra phiên bản thư viện trên máy huấn luyện; huấn luyện lại \code{heron\_ft} trên 69.375 trang (có/không vá lỗi mặt nạ);
+tái lập Method 9; chọn chế độ mặc định trên validation. & 2–5 & Minh & Chế độ mặc định có Strict F1 $\ge$ 0,871 (mức M2Doc) và $\ge$20 trang/giây, đo bằng script
+thống nhất; nếu không đạt, ghi rõ phương án dự phòng. \\
+WP3 & \textbf{Mô-đun tiền xử lý M1} và \textbf{bộ kiểm tra độ bền}: bộ phân loại hướng trang (mô hình có sẵn), hiệu chỉnh nghiêng, khử nhiễu có điều kiện; bộ làm
+nhiễu có kiểm soát kèm biến đổi nhãn. & 3–7 & \code{manhyeuanime2} & Bảng suy giảm mAP theo loại và mức nhiễu, có/không có M1; ngưỡng chọn trên dữ liệu quét. \\
+WP4 & \textbf{Mô-đun hậu xử lý M3} dùng chung cho mọi mô hình: ngưỡng theo lớp, khử trùng IoU/IoA, quy tắc xung đột, tinh chỉnh hộp; tách mã từ Method 2. & 4–9 &
+\code{xuanday} (chính), Minh & Đo trước/sau từng bước; giảm $\ge$50\% hộp trùng của Method 8 mà mAP không giảm quá 0,3 điểm. \\
+WP5 & \textbf{Thứ tự đọc}: gán nhãn thứ tự cho $\approx$100 trang đa miền; so sánh XY-cut, sắp tô-pô, thứ hạng PP-DocLayoutV2. & 7–10 & \code{xuanday} & Bộ nhãn thứ
+tự; Kendall $\tau$ của từng phương án; chọn phương án mặc định. \\
+WP6 & \textbf{Ngữ cảnh sách (nghiên cứu)}: 3 seed $\times$ 3 cấu hình sau khi vá lỗi; bootstrap theo tài liệu; Method 12 nếu còn nguồn lực. & 5–10 & Minh & Khoảng tin
+cậy 95\% của đóng góp ngữ cảnh; quyết định giữ/bỏ khỏi pipeline. \\
+WP7 & \textbf{Tổng quát hóa}: bộ chuyển VOC + kiểm thử khứ hồi; đánh giá PubLayNet (hệ rút gọn), UIT-DODV, IIIT-AR-13K; gán nhãn 100–200 trang tài liệu tiếng Việt
+(văn bản hành chính, hóa đơn) theo hệ 11 lớp. & 8–12 & \code{manhyeuanime2}, \code{xuanday} & Bảng mAP@0,5/F1 theo bộ dữ liệu và miền; tập tiếng Việt có nhãn và
+hướng dẫn gán nhãn. \\
+WP8 & \textbf{Tích hợp và đóng gói}: M0–M4 thành một giao diện dòng lệnh; xuất JSON + ảnh cắt; chế độ mặc định/chính xác; tùy chọn Table Transformer cho vùng bảng;
+demo nhỏ. & 10–14 & \code{xuanday} (chính), Minh & Pipeline chạy đầu-cuối trên 1.000 trang; thông lượng thực tế (tính mọi mô-đun) được báo cáo; demo chạy trên
+GPU 8~GB. \\
+WP9 & \textbf{Báo cáo, slide, bảo vệ}: cập nhật báo cáo ĐACN thành báo cáo ĐATN, thay phần kế hoạch bằng kết quả. & 13–16 & Cả nhóm & Báo cáo, slide, mã nguồn gắn
+nhãn phát hành nhất quán với nhau. \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Phụ thuộc.} WP4 cần mô hình mặc định của WP2 để đo; WP5 dùng đầu ra của WP4; WP8 cần WP2–WP5. WP1 đi trước mọi gói vì các quyết định ở WP2 phải dựa trên số
+liệu đã tái lập. WP6 là nhánh nghiên cứu độc lập; nếu thiếu nguồn lực, WP6 được thu hẹp trước WP3–WP5 vì các gói này là phần lõi của pipeline đã đăng ký.
+
+\subsection{Lịch thực hiện}
+Giai đoạn ĐATN dự kiến 16 tuần làm việc, bắt đầu 07/12/2026, không tính hai tuần nghỉ Tết Nguyên đán. Hình~\ref{fig:gantt} là lịch dạng Gantt.
+
+\begin{figure}[H]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
+  \foreach \w in {1,...,16} {
+    \node at (\w-0.5,0.6) {\w};
+    \draw[gray!25] (\w,0.2) -- (\w,-9.2);
+  }
+  \draw[gray!25] (0,0.2) -- (0,-9.2);
+  \node[anchor=east] at (-0.2,0.6) {\textbf{Tuần}};
+  \fill[red!15] (8,0.2) rectangle (8.08,-9.2);
+  \node[font=\scriptsize, red!70!black] at (8,-9.6) {(nghỉ Tết sau tuần 8)};
+  \newcommand{\task}[5]{%
+    \node[anchor=east] at (-0.2,-#1+0.5) {#2};
+    \fill[#5, rounded corners=1pt] (#3-1,-#1+0.15) rectangle (#4,-#1+0.85);}
+  \task{1}{WP1 Tái lập số liệu}{1}{2}{blue!45}
+  \task{2}{WP2 Mô-đun phát hiện}{2}{5}{orange!55}
+  \task{3}{WP3 Tiền xử lý}{3}{7}{teal!40}
+  \task{4}{WP4 Hậu xử lý}{4}{9}{green!45}
+  \task{5}{WP5 Thứ tự đọc}{7}{10}{green!30}
+  \task{6}{WP6 Ngữ cảnh sách}{5}{10}{red!35}
+  \task{7}{WP7 Tổng quát hóa}{8}{12}{violet!35}
+  \task{8}{WP8 Tích hợp}{10}{14}{cyan!40}
+  \task{9}{WP9 Báo cáo}{13}{16}{gray!50}
+  \foreach \m/\l in {2/M1,5/M2,10/M3,14/M4,16/M5} {
+    \draw[thick] (\m,-9.2) -- (\m,-9.45);
+    \node[below, font=\scriptsize] at (\m,-9.9) {\l};
+  }
+\end{tikzpicture}
+\end{adjustbox}
+\caption{Lịch Gantt giai đoạn ĐATN (16 tuần làm việc). M1–M5 là các mốc kiểm tra với giảng viên hướng dẫn.}
+\label{fig:gantt}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Các mốc kiểm tra và sản phẩm bàn giao}
+\label{tab:milestones}
+\small
+\begin{tabularx}{\textwidth}{C{1cm}C{1.6cm}Y}
+\toprule
+\textbf{Mốc} & \textbf{Cuối tuần} & \textbf{Sản phẩm bàn giao / điều kiện kiểm tra} \\ \midrule
+M1 & 2 & Bảng số liệu v2 sinh tự động; danh sách số liệu thay đổi so với báo cáo ĐACN. \\
+M2 & 5 & Mô-đun phát hiện mặc định được chốt trên validation, có số liệu test; kết quả lượng hóa lỗi mặt nạ khử nhiễu. \\
+M3 & 10 & M1 và M3 có bảng trước/sau; phương án thứ tự đọc được chọn; kết luận RQ3 có khoảng tin cậy. \\
+M4 & 14 & Pipeline đầu-cuối chạy trên 1.000 trang; bảng tổng quát hóa; demo. \\
+M5 & 16 & Báo cáo ĐATN, slide, mã nguồn gắn nhãn phát hành. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Nhân sự và nguồn lực}
+\begin{itemize}
+  \item \textbf{Nguyễn Thiện Minh} — mô-đun phát hiện và huấn luyện (WP2, WP6); khoảng 15 giờ/tuần; máy RTX 4070.
+  \item \textbf{\code{manhyeuanime2}} — dữ liệu, đánh giá, tiền xử lý (WP1, WP3, WP7); khoảng 12 giờ/tuần; máy RTX 4060.
+  \item \textbf{\code{xuanday}} — hậu xử lý, thứ tự đọc, tích hợp (WP4, WP5, WP8); khoảng 12 giờ/tuần; máy RTX 3050 Ti và Kaggle.
+  \item \textbf{Tính toán}: ước tính WP2 và WP6 cần khoảng 200–250 giờ GPU (một epoch RT-DETRv2 trên toàn bộ train khoảng 1,2 giờ); hai máy 8~GB chạy song song đáp ứng
+  được trong 10 tuần nếu ưu tiên đúng; Kaggle cho suy luận VLM nếu cần.
+  \item \textbf{Dữ liệu}: kiểm tra giấy phép sử dụng của từng bộ dữ liệu trước khi đưa vào đánh giá; tài liệu tiếng Việt tự thu thập chỉ dùng tài liệu công khai, không
+  chứa thông tin cá nhân.
+  \item \textbf{Quy trình}: họp nhóm hằng tuần; mỗi gói công việc có nhánh Git và Pull Request được một thành viên khác xem xét; kiểm thử tự động cho \code{metrics.py}
+  chạy trước mỗi lần gộp.
+\end{itemize}
+
+\subsection{Rủi ro và phương án dự phòng}
+\begin{table}[H]
+\centering
+\caption{Rủi ro chính của giai đoạn ĐATN}
+\label{tab:risks}
+\small
+\begin{tabularx}{\textwidth}{L{4.4cm}C{1.6cm}Y}
+\toprule
+\textbf{Rủi ro} & \textbf{Mức độ} & \textbf{Phòng ngừa / dự phòng} \\ \midrule
+Không tái lập được số liệu Method 9/11 & Trung bình & Dùng YOLO26-DocLayNet gốc hoặc \code{heron\_ft} toàn bộ dữ liệu làm mô hình mặc định; số liệu của chúng đã đo bằng
+script thống nhất. \\
+Thiếu giờ GPU cho WP6 & Cao & Ablation trên tập con 20 nghìn trang; dùng checkpoint epoch 2 (đã bão hòa); thu hẹp WP6 trước các gói lõi. \\
+Tiền xử lý không cải thiện trên ảnh quét & Trung bình & Vẫn là kết quả có giá trị (kết luận phủ định có kiểm chứng); giữ M1 ở chế độ tắt mặc định. \\
+Gán nhãn tiếng Việt tốn thời gian & Trung bình & Giảm còn 100 trang; dùng dự đoán của mô hình làm nhãn khởi tạo rồi sửa tay; hai người kiểm tra chéo 20 trang để đo đồng
+thuận. \\
+Xung đột thư viện (Paddle/PyTorch, Transformers 4.x/5.x) & Cao & Tách môi trường như giai đoạn ĐACN; chạy mô hình Paddle trong tiến trình con. \\
+Thành viên bận thi cử & Trung bình & Mỗi gói có người phụ trách chính và người hỗ trợ; tài liệu hóa trong README từng mô-đun. \\
+\bottomrule
+\end{tabularx}
+\end{table}
