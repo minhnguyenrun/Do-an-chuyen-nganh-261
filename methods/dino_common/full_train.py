@@ -56,7 +56,7 @@ from methods.dino_common.trainer import (  # noqa: E402
 )
 
 DEFAULT_NEW_KEYWORDS = ("rel_bias", "relation", "typo_", "ocr_query", "cell_snap", "struct_rel", "p2_", "hires_",
-                        "aux_", "gate")
+                        "aux_", "gate", "fdr_", "axial_")
 
 METHODS: Dict[str, Dict[str, Any]] = {
     "dino_m2doc": dict(builder="methods.dino_common.dino_loader:build_base_dino_m2doc"),
@@ -78,6 +78,27 @@ METHODS: Dict[str, Dict[str, Any]] = {
     "method19": dict(
         builder="methods.method19.models.struct_rel_dino:build_struct_rel_dino",
         extra=dict(with_geo_bias=True, rel_loss_weight=0.5),
+    ),
+    # --- Methods 20-25 (Next-Generation Research Suite, 2024-2026 papers) ---
+    "method20": dict(
+        builder="methods.method20.models.dfine_dino:build_dfine_dino",
+        extra=dict(use_p2_decoder=True, reg_max=16, fdr_weight=1.0, golsd_weight=0.25),
+        new_keywords=("neck.convs.0.", "fdr_heads."),
+    ),
+    "method21": dict(
+        builder="methods.method21.models.deim_align_dino:build_deim_align_dino",
+        extra=dict(mal_gamma=1.5, merge_split_weight=0.25),
+    ),
+    "method22": dict(
+        builder="methods.method22.models.synergy_dino:build_synergy_dino",
+        ds_kwargs=dict(compute_typo_grid=True),
+        extra=dict(rel_loss_weight=0.5, suppress_weight=0.25),
+        new_keywords=("neck.convs.0.",),
+        try_cell_snap=True,
+    ),
+    "method25": dict(
+        builder="methods.method25.models.axial_rodla_dino:build_axial_rodla_dino",
+        new_keywords=("axial_enhancer.",),
     ),
 }
 

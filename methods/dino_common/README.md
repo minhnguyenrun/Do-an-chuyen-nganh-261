@@ -87,4 +87,18 @@ python methods/dino_common/full_train.py --method method16 --eval-only --resume 
 python scripts/evaluate_predictions.py --method method16 --split test --loose --plot
 ```
 
-Bảng so sánh đầy đủ (16 metric, AP/F1 theo class): `outputs/reports/dino_m15_19_results.md`.
+Bảng so sánh đầy đủ (16 metric, AP/F1 theo class): `outputs/reports/dino_m15_19_results.md` và notebook [methods_15_19_comparison.ipynb](../../notebooks/methods_15_19_comparison.ipynb).
+
+---
+
+## Chuỗi Phương Pháp Mở Rộng Mới (Method 20 → Method 25 — Nghiên cứu 2024–2026)
+
+| Method | Tên kiến trúc | Bài báo tham khảo | Cải tiến cốt lõi | Lỗi / Điểm nghẽn mục tiêu | Overhead Inference |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Method 20** | `DFINE-DINO` | **D-FINE** (*ICLR 2025*) | `FDRDistributionHead` (phân phối rời rạc 4 cạnh) + `GO-LSD` + `P2` Decoder | Đẩy mạnh `AP95` thuần mạng **không cần `cell-snap`** | Rất nhẹ |
+| **Method 21** | `DEIM-Align-DINO` | **DEIM** (*CVPR 2025*) + M16 | `Matchability-Aware Loss (MAL)` + `Document Dense-O2O` + `Merge/Split Suppress` | Giảm `Merge` như M16 nhưng **Strict 1-to-1, không cần NMS** | **0 ms** |
+| **Method 22** | `Synergy-DINO` | Ablation M16–M19 | Hợp nhất `P2-Dec (M18)` + `TypoSidecar (M17)` + `StructRel (M19)` + `Merge/Split (M16)` | Tối ưu toàn diện (bỏ O2M & 900×900 Geo Bias) | Nhẹ |
+| **Method 23** | `DEIM-DFINE-DocLayout` | **D-FINE** + **DEIM** + **RT-DocLayout** (*ECCV 2026*) | Detector thuần thị giác real-time (không mBERT) + `MAL` + `ReadingOrderAuxHead` | Tốc độ **50–120 FPS**, chạy độc lập trên **ảnh scan/chụp** | Siêu nhanh |
+| **Method 24** | `CellGraph-DINO` | **VGT** + **DLAFormer** (*ICDAR 2024*) + **DocGCN** | Mạng **Edge-Conditioned GAT** học tinh chỉnh nhãn & liên kết gộp trên đồ thị `pdf_cells` | Thay `cell-snap` heuristic bằng hậu tinh chỉnh **học được** | Rất nhẹ |
+| **Method 25** | `Axial-RoDLA-DINO` | **DocLayout-YOLO** + **RoDLA** (*CVPR 2024*) | `AxialStripAttentionBlock` (Zero-Gated vào 4 tầng Neck) + `DocumentPerturbation` | Tách cột/hàng sắc hơn & bền vững trước nhiễu scan | Rất nhẹ |
+
