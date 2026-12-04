@@ -1,0 +1,7 @@
+{
+  "epochs": 6,
+  "train_pages": 5000,
+  "stratified": true,
+  "lr": 0.001,
+  "last_mean_loss": 0.24437846426125248
+}

@@ -68,7 +68,7 @@ class PureVisionDocLayoutModel(nn.Module):
 
     def __init__(
         self,
-        pretrained_id: str = "ustc-community/dfine_large_coco",
+        pretrained_id: str = "ustc-community/dfine-large-coco",
         num_labels: int = 11,
         use_reading_order_aux: bool = True,
         reading_order_weight: float = 0.25,
@@ -113,8 +113,8 @@ class PureVisionDocLayoutModel(nn.Module):
 
         # Add DEIM Matchability-Aware auxiliary supervision on final logits + boxes
         extra_loss = outputs.loss.new_tensor(0.0)
-        logits = outputs.logits  # [B, Q, C]
-        pred_boxes = outputs.pred_boxes  # [B, Q, 4] cxcywh in [0, 1]
+        logits = outputs.logits.float()  # [B, Q, C] (fp32 under AMP)
+        pred_boxes = outputs.pred_boxes.float()  # [B, Q, 4] cxcywh in [0, 1]
         bs = logits.shape[0]
         mal_sum = logits.new_tensor(0.0)
         ro_sum = logits.new_tensor(0.0)
@@ -167,7 +167,7 @@ class PureVisionDocLayoutModel(nn.Module):
 
 
 def build_deim_dfine_doclayout(
-    pretrained_id: str = "ustc-community/dfine_large_coco",
+    pretrained_id: str = "ustc-community/dfine-large-coco",
     device: Optional[torch.device] = None,
     use_reading_order_aux: bool = True,
     local_files_only: bool = False,

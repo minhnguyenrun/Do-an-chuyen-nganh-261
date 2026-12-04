@@ -1,0 +1,133 @@
+{
+  "config": {
+    "pretrained": "ustc-community/dfine-large-coco",
+    "train_subset": 56000,
+    "epochs": 1,
+    "batch_size": 4,
+    "grad_accum": 2,
+    "lr": 0.0001,
+    "lr_backbone": 1e-05,
+    "warmup_ratio": 0.05,
+    "img_size": 640,
+    "val_subset": 300,
+    "evals_per_epoch": 4,
+    "seed": 261,
+    "max_steps": 0,
+    "skip_test": false
+  },
+  "curve": [
+    {
+      "tag": "ep1_s1750",
+      "epoch": 1,
+      "step": 1750,
+      "samples_seen": 14000,
+      "metrics": {
+        "mAP": 0.5831238774438026,
+        "AP50": 0.7278324235103151,
+        "AP75": 0.6543988450216248,
+        "AP95": 0.18774812011865363,
+        "AP_small": 0.3658981863303369,
+        "strict_micro_f1": 0.6293110129427265,
+        "strict_macro_f1": 0.5355734097183009,
+        "loose_micro_f1": 0.6477563357358754,
+        "merge_gt_rate": 0.01208865010073875,
+        "split_gt_rate": 0.007163644504141482,
+        "missed_rate": 0.011417058428475487,
+        "perfect_page_rate": 0.04666666666666667
+      }
+    },
+    {
+      "tag": "ep1_s3500",
+      "epoch": 1,
+      "step": 3500,
+      "samples_seen": 28000,
+      "metrics": {
+        "mAP": 0.6566826823323879,
+        "AP50": 0.8032769139410576,
+        "AP75": 0.7213853921257246,
+        "AP95": 0.2506825582917117,
+        "AP_small": 0.3872551343456324,
+        "strict_micro_f1": 0.6770050884419676,
+        "strict_macro_f1": 0.5414015145420683,
+        "loose_micro_f1": 0.6902511913415716,
+        "merge_gt_rate": 0.005596597268860533,
+        "split_gt_rate": 0.005596597268860533,
+        "missed_rate": 0.008730691739422432,
+        "perfect_page_rate": 0.056666666666666664
+      }
+    },
+    {
+      "tag": "ep1_s5250",
+      "epoch": 1,
+      "step": 5250,
+      "samples_seen": 42000,
+      "metrics": {
+        "mAP": 0.6750938493036072,
+        "AP50": 0.8198951811127535,
+        "AP75": 0.7362286505956983,
+        "AP95": 0.2714400331257253,
+        "AP_small": 0.4304046071025398,
+        "strict_micro_f1": 0.6864621676891616,
+        "strict_macro_f1": 0.5815727939910711,
+        "loose_micro_f1": 0.7024948875255626,
+        "merge_gt_rate": 0.00850682784866801,
+        "split_gt_rate": 0.008730691739422432,
+        "missed_rate": 0.006492052831878218,
+        "perfect_page_rate": 0.08333333333333333
+      }
+    },
+    {
+      "tag": "ep1_s7000",
+      "epoch": 1,
+      "step": 7000,
+      "samples_seen": 56000,
+      "metrics": {
+        "mAP": 0.6796439482180133,
+        "AP50": 0.8303730918334563,
+        "AP75": 0.7428730209193976,
+        "AP95": 0.2606955939063076,
+        "AP_small": 0.4291886052130714,
+        "strict_micro_f1": 0.696891835888935,
+        "strict_macro_f1": 0.5912720050745317,
+        "loose_micro_f1": 0.7118110236220472,
+        "merge_gt_rate": 0.007835236176404746,
+        "split_gt_rate": 0.006044325050369375,
+        "missed_rate": 0.007387508394895903,
+        "perfect_page_rate": 0.07
+      }
+    }
+  ],
+  "train_pages": {
+    "n": 56000,
+    "per_doc_category": {
+      "financial_reports": 18266,
+      "government_tenders": 3029,
+      "laws_and_regulations": 8685,
+      "manuals": 11599,
+      "patents": 4549,
+      "scientific_articles": 9872
+    }
+  },
+  "best": {
+    "tag": "ep1_s7000",
+    "mAP": 0.6796439482180133
+  },
+  "train_done": true,
+  "train_minutes": 103.7,
+  "final_test": {
+    "mAP": 0.6575536071528788,
+    "AP50": 0.8171279491856468,
+    "AP75": 0.716231398171822,
+    "AP95": 0.23437088841380213,
+    "AP_small": 0.36614597006734084,
+    "strict_micro_f1": 0.695618126723639,
+    "strict_macro_f1": 0.6316361944821526,
+    "loose_micro_f1": 0.711472767923008,
+    "merge_gt_rate": 0.018232102328237965,
+    "split_gt_rate": 0.00517052201229502,
+    "missed_rate": 0.008702710014880282,
+    "perfect_page_rate": 0.0680136027205441,
+    "num_images": 4999
+  },
+  "total_minutes": 108.2
+}

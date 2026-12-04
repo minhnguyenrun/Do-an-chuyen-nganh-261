@@ -24,7 +24,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Run inference for Method 23 (DEIM-DFINE-DocLayout)")
     p.add_argument("--split", default="valid", choices=["train", "valid", "test"])
     p.add_argument("--checkpoint", default=str(Path(__file__).resolve().parent / "weights" / "best.pth"))
-    p.add_argument("--pretrained", default="ustc-community/dfine_large_coco")
+    p.add_argument("--pretrained", default="ustc-community/dfine-large-coco")
     p.add_argument("--threshold", type=float, default=0.30)
     p.add_argument("--img-size", type=int, default=640)
     p.add_argument("--limit", type=int, default=None)

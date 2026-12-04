@@ -1,6 +1,6 @@
 # method16 — full-data fine-tuning results
 
-Config: 1 pass over 1400 stratified train pages {'financial_reports': 456, 'government_tenders': 76, 'laws_and_regulations': 217, 'manuals': 290, 'patents': 114, 'scientific_articles': 247}, batch 1x8 (grad-accum), img 1025, backbone frozen, lr transformer/new = 1e-05/0.0002, selected checkpoint: ep1_q1, post-hoc NMS [0.5, False]. Train time 23.9 min, total 38.2 min.
+Config: 1 pass over 1400 stratified train pages {'financial_reports': 456, 'government_tenders': 76, 'laws_and_regulations': 217, 'manuals': 290, 'patents': 114, 'scientific_articles': 247}, batch 1x8 (grad-accum), img 1025, backbone frozen, lr transformer/new = 1e-05/0.0002, selected checkpoint: ep1_q1, post-hoc NMS IoU 0.5 (class-wise). Train time 23.9 min, total 38.2 min.
 
 ## Valid subset (300 pages, checkpoint selection)
 | Checkpoint | samples seen | mAP | AP50 | AP75 | Strict F1 | Merge rate |
@@ -13,7 +13,7 @@ Config: 1 pass over 1400 stratified train pages {'financial_reports': 456, 'gove
 | best+nms0.7-classwise | 0 | 87.15 | 94.16 | 92.71 | 89.27 | 2.24% |
 | best+nms0.7-agnostic | 0 | 84.68 | 91.55 | 90.02 | 89.70 | 2.28% |
 
-## Full TEST: raw output vs post-hoc NMS [0.5, False] (IoU, class-agnostic) chosen on the valid subset
+## Full TEST: raw output vs post-hoc NMS IoU 0.5 (class-wise) chosen on the valid subset
 | Metric | method16 raw | method16 + NMS | Δ |
 |---|---:|---:|---:|
 | mAP@[.5:.95] | 81.99 | 84.35 | +2.36 |

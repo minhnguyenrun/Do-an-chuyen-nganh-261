@@ -16,14 +16,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-METHODS = [
-    ("dino_m2doc", "DINO+M2Doc (baseline)"),
-    ("method15", "M15 Relation-DINO"),
-    ("method16", "M16 Align-DINO"),
-    ("method17", "M17 TypoOCR-DINO"),
-    ("method18", "M18 HiRes5S-DINO (P2 decoder-only)"),
-    ("method19", "M19 StructRel-DINO"),
-]
+GROUPS = {
+    "m15_19": ("DINO+M2Doc and Methods 15-19", [
+        ("dino_m2doc", "DINO+M2Doc (baseline)"),
+        ("method15", "M15 Relation-DINO"),
+        ("method16", "M16 Align-DINO"),
+        ("method17", "M17 TypoOCR-DINO"),
+        ("method18", "M18 HiRes5S-DINO (P2 decoder-only)"),
+        ("method19", "M19 StructRel-DINO"),
+    ]),
+    "m20_25": ("DINO+M2Doc and Methods 20-25", [
+        ("dino_m2doc", "DINO+M2Doc (baseline)"),
+        ("method20", "M20 DFINE-DINO"),
+        ("method21", "M21 DEIM-Align-DINO"),
+        ("method22", "M22 Synergy-DINO"),
+        ("method23", "M23 DEIM-DFINE-DocLayout (pure vision)"),
+        ("method25", "M25 Axial-RoDLA-DINO"),
+    ]),
+}
 KEYS = [
     ("mAP", "mAP@[.5:.95]", False), ("AP50", "AP50", False), ("AP75", "AP75", False), ("AP95", "AP95", False),
     ("AP_small", "AP small", False), ("AP_medium", "AP medium", False), ("AP_large", "AP large", False),
@@ -40,6 +50,11 @@ def load(p: Path):
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", default="m15_19", choices=list(GROUPS))
+    group = ap.parse_args().group
+    title, METHODS = GROUPS[group]
     rows = []
     for m, name in METHODS:
         rep = ROOT / "methods" / m / "report"
@@ -48,11 +63,13 @@ def main() -> None:
     rows = [r for r in rows if r[2]]
     base = rows[0][2]
 
-    md = ["# DocLayNet TEST (4,999 pages) — DINO+M2Doc and Methods 15-19", ""]
+    md = [f"# DocLayNet TEST (4,999 pages) — {title}", ""]
     md.append("Metrics: project's `src/common/metrics.py` (COCO mAP with score ≥ 0.001; F1 / error analysis at "
               "score ≥ 0.30, IoU 0.5). All methods: warm start from DINO+M2Doc, 1 pass over the same 1,400 "
               "stratified train pages, backbone frozen; checkpoint and inference options chosen on a 300-page "
-              "valid subset only. Best value per row in **bold**.")
+              "valid subset only. Best value per row in **bold**."
+              + (" Exception: M23 is pure vision (no mBERT / PDF text), fine-tuned from D-FINE-L COCO weights at "
+                 "640x640 on a larger stratified train subset (see its options below)." if group == "m20_25" else ""))
     md.append("")
     md.append("| Metric | " + " | ".join(n for _, n, *_ in rows) + " |")
     md.append("|---|" + "---:|" * len(rows))
@@ -82,6 +99,8 @@ def main() -> None:
             iou, agn = st["nms_choice"]
             opts.append(f"post-hoc NMS IoU {iou} ({'class-agnostic' if agn else 'class-wise'})")
         best = st.get("best", {}).get("tag")
+        if st.get("train_pages", {}).get("n") and st["train_pages"]["n"] != 1400:
+            opts.append(f"{st['train_pages']['n']:,} train pages")
         md.append(f"- **{name}**: checkpoint `{best or 'pretrained'}`; " + (", ".join(opts) if opts else "raw output")
                   + (f"; train {st.get('train_minutes')} min" if st.get("train_minutes") else ""))
         if raw:
@@ -109,7 +128,10 @@ def main() -> None:
               "with score ≥ 0.30, so its COCO mAP is lower than the table above (computed on all boxes ≥ 0.001). "
               "F1 / merge / split numbers are identical in both.")
 
-    out = ROOT / "outputs" / "reports" / "dino_m15_19_results.md"
+    extra = ROOT / "outputs" / "reports" / f"dino_{group}_extra.md"
+    if extra.exists():
+        md += ["", extra.read_text(encoding="utf-8")]
+    out = ROOT / "outputs" / "reports" / f"dino_{group}_results.md"
     out.write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
     print(f"\n-> {out}")

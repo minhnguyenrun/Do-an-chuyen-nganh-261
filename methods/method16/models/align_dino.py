@@ -171,8 +171,11 @@ def compute_merge_split_suppression_loss(
     cls_scores: Tensor,
     bbox_preds_cxcywh: Tensor,
     batch_data_samples,
+    weight: float = 0.5,
 ) -> Tensor:
-    """Explicitly penalize high confidence on predicted boxes that match synthetic merged/split traps."""
+    """Explicitly penalize high confidence on predicted boxes that match synthetic merged/split traps.
+
+    `weight` scales the loss (0.5 = the value Method 16 was trained with)."""
     device = cls_scores.device
     cls_scores = cls_scores.float()
     bbox_preds_cxcywh = bbox_preds_cxcywh.float()
@@ -203,7 +206,7 @@ def compute_merge_split_suppression_loss(
                 bad_logits, torch.zeros_like(bad_logits), reduction="mean"
             )
 
-    return (loss / max(bs, 1)) * 0.5
+    return (loss / max(bs, 1)) * weight
 
 
 def attach_align_head_to_dino(model: nn.Module, k_one2many: int = 4) -> nn.Module:
