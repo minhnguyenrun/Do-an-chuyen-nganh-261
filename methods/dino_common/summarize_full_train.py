@@ -81,7 +81,7 @@ def main() -> None:
               f"lr transformer/new = {cfg.get('lr_transformer')}/{cfg.get('lr_new')}, "
               f"selected checkpoint: {state.get('best', {}).get('tag')}"
               + (", cell-snap at inference" if snap else "")
-              + (f", post-hoc NMS {state.get('nms_choice')}" if state.get("nms_choice") else "")
+              + (f", post-hoc NMS IoU {state['nms_choice'][0]} ({'class-agnostic' if state['nms_choice'][1] else 'class-wise'})" if state.get("nms_choice") else "")
               + f". Train time {state.get('train_minutes')} min, total {state.get('total_minutes')} min.")
     md.append("")
     md.append(f"## Valid subset ({cfg.get('val_subset')} pages, checkpoint selection)")
@@ -98,8 +98,8 @@ def main() -> None:
         md.append("")
     test_raw = load(rep / "test_full_eval_raw.json")
     if test and test_raw:
-        md.append(f"## Full TEST: raw output vs post-hoc NMS {state.get('nms_choice')} "
-                  f"(IoU, class-agnostic) chosen on the valid subset")
+        md.append(f"## Full TEST: raw output vs post-hoc NMS IoU {state['nms_choice'][0]} "
+                  f"({'class-agnostic' if state['nms_choice'][1] else 'class-wise'}) chosen on the valid subset")
         md.append(table(test_raw, test, f"{args.method} raw", f"{args.method} + NMS"))
         md.append("")
     if test:

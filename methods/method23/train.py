@@ -73,7 +73,7 @@ def collate_fn(batch):
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Train Method 23 (DEIM-DFINE-DocLayout)")
-    p.add_argument("--pretrained", default="ustc-community/dfine_large_coco")
+    p.add_argument("--pretrained", default="ustc-community/dfine-large-coco")
     p.add_argument("--epochs", type=int, default=12)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--grad-accum", type=int, default=4)

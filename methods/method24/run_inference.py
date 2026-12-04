@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -35,7 +36,7 @@ def main() -> None:
     p.add_argument("--limit", type=int, default=None)
     args = p.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(os.environ.get("M24_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
     split_info = resolve_split(args.split)
     ds = SinglePageDocLayNetDataset(split=args.split, source="local", max_samples=args.limit, use_ocr=True, augment=False)
 
@@ -51,7 +52,7 @@ def main() -> None:
     with torch.no_grad():
         for i in tqdm(range(len(ds)), desc=f"Method 24 CellGraph infer ({args.split})"):
             sample = ds[i]
-            ds_item = sample["data_samples"]
+            ds_item = sample["data_sample"]
             img_id = ds_item.metainfo["img_id"]
             oh, ow = ds_item.metainfo["ori_shape"]
             pfile = base_dir / f"{img_id}.json"

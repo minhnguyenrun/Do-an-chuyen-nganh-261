@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import json
 import sys
@@ -49,10 +50,29 @@ def main() -> None:
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--max-train", type=int, default=2000)
     p.add_argument("--output-dir", type=str, default=str(Path(__file__).resolve().parent))
+    p.add_argument("--no-stratify", action="store_true",
+                   help="take the first --max-train pages (all financial_reports) instead of a doc_category-stratified sample")
+    p.add_argument("--seed", type=int, default=261)
     args = p.parse_args()
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    ds = SinglePageDocLayNetDataset(split="train", source=args.source, max_samples=args.max_train, use_ocr=True, augment=False)
+    device = torch.device(os.environ.get("M24_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu"))
+    if args.no_stratify or args.source != "local":
+        ds = SinglePageDocLayNetDataset(split="train", source=args.source, max_samples=args.max_train, use_ocr=True, augment=False)
+        train_idx = list(range(len(ds)))
+    else:
+        from collections import defaultdict
+        ds = SinglePageDocLayNetDataset(split="train", source="local", use_ocr=True, augment=False)
+        by_cat = defaultdict(list)
+        for i, smp in enumerate(ds.samples):
+            by_cat[smp.get("doc_category", "")].append(i)
+        quotas = {c: args.max_train * len(ix) / len(ds) for c, ix in by_cat.items()}
+        alloc = {c: int(q) for c, q in quotas.items()}
+        for c in sorted(quotas, key=lambda c: quotas[c] - alloc[c], reverse=True)[: args.max_train - sum(alloc.values())]:
+            alloc[c] += 1
+        rs = np.random.RandomState(args.seed)
+        train_idx = sorted(i for c in sorted(by_cat) for i in rs.choice(by_cat[c], size=alloc[c], replace=False).tolist())
+        ds.restrict_pdf_cells([ds.samples[i]["image_id"] for i in train_idx])
+        print(f"[method24] stratified train pages: {dict(sorted(alloc.items()))}", flush=True)
     preds_dir = Path(args.base_preds_dir)
 
     model = CellGraphRefiner().to(device)
@@ -63,9 +83,10 @@ def main() -> None:
     for ep in range(1, args.epochs + 1):
         model.train()
         tot_loss, steps = 0.0, 0
-        for idx in tqdm(range(len(ds)), desc=f"CellGraph Epoch {ep}/{args.epochs}"):
+        order = np.random.RandomState(args.seed + ep).permutation(train_idx).tolist()
+        for idx in tqdm(order, desc=f"CellGraph Epoch {ep}/{args.epochs}", mininterval=30):
             sample = ds[idx]
-            ds_item = sample["data_samples"]
+            ds_item = sample["data_sample"]
             if not hasattr(ds_item, "text_instances"):
                 continue
             cell_boxes = ds_item.text_instances["text_bboxes"].numpy()
@@ -129,6 +150,12 @@ def main() -> None:
             steps += 1
         print(f"[Epoch {ep}] mean_loss={tot_loss / max(steps, 1):.4f}")
         torch.save({"model_state_dict": model.state_dict(), "epoch": ep}, out_w / "best.pth")
+    rep = Path(args.output_dir) / "report"
+    rep.mkdir(parents=True, exist_ok=True)
+    (rep / "train_state.json").write_text(json.dumps({"epochs": args.epochs, "train_pages": len(train_idx),
+                                                     "stratified": not args.no_stratify, "lr": args.lr,
+                                                     "last_mean_loss": tot_loss / max(steps, 1)}, indent=2),
+                                          encoding="utf-8")
 
 
 if __name__ == "__main__":
