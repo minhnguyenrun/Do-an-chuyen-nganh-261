@@ -27,4 +27,5 @@ python methods/method25/train.py --source local --epochs 6 --batch-size 2 --grad
 python methods/method25/run_inference.py --split test
 python methods/method25/run_inference.py --split test --eval-perturbed --severity 1.0
 python scripts/evaluate_predictions.py --method method25 --split test --loose --plot
+python scripts/evaluate_predictions.py --method method25_perturbed --split test --loose --plot
 ```

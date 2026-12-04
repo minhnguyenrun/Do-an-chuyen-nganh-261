@@ -66,25 +66,35 @@ def build_synergy_dino(
     # 3) Attach Intra-Page Structural Relation Head (Method 19, 0 ms inference overhead)
     model = attach_struct_rel_head_to_dino(model, rel_loss_weight=rel_loss_weight)
 
-    # 4) Wrap bbox_head.loss with O2O-safe Merge/Split Trap Suppression (Method 16, NO O2M!)
+    # 4) Wrap bbox_head.forward & loss with O2O-safe Merge/Split Trap Suppression (NO double-forward, NO O2M!)
+    prev_forward = model.bbox_head.forward
     prev_loss = model.bbox_head.loss
 
+    def synergy_head_forward(self, hidden_states, references):
+        all_cls_scores, all_bbox_coords = prev_forward(hidden_states, references)
+        if self.training:
+            model._syn_last_cls = all_cls_scores[-1]
+            model._syn_last_bbox = all_bbox_coords[-1]
+        return all_cls_scores, all_bbox_coords
+
     def synergy_head_loss(self, hidden_states, references, enc_outputs_class, enc_outputs_coord,
-                          batch_data_samples, dn_meta=None, **kwargs):
+                          batch_data_samples, dn_meta=None):
         losses = prev_loss(
             hidden_states, references, enc_outputs_class, enc_outputs_coord,
-            batch_data_samples, dn_meta=dn_meta, **kwargs,
+            batch_data_samples, dn_meta,
         )
-        all_cls_scores, all_bbox_coords = self(hidden_states, references)
-        num_dn = int(dn_meta["num_denoising_queries"]) if dn_meta is not None else 0
-        last_cls = all_cls_scores[-1][:, num_dn:, :]
-        last_bbox = all_bbox_coords[-1][:, num_dn:, :]
-        losses["loss_merge_split_suppress"] = (
-            compute_merge_split_suppression_loss(last_cls, last_bbox, batch_data_samples)
-            * (suppress_weight / 0.25)
-        )
+        if getattr(model, "_syn_last_cls", None) is not None:
+            num_dn = int(dn_meta.get("num_denoising_queries", 0)) if dn_meta is not None else 0
+            last_cls = model._syn_last_cls[:, num_dn:, :]
+            last_bbox = model._syn_last_bbox[:, num_dn:, :]
+            losses["loss_merge_split_suppress"] = compute_merge_split_suppression_loss(
+                last_cls, last_bbox, batch_data_samples, weight=suppress_weight
+            )
+            model._syn_last_cls = None
+            model._syn_last_bbox = None
         return losses
 
+    model.bbox_head.forward = types.MethodType(synergy_head_forward, model.bbox_head)
     model.bbox_head.loss = types.MethodType(synergy_head_loss, model.bbox_head)
 
     if device is not None:

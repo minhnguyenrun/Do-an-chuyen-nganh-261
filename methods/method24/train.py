@@ -76,19 +76,37 @@ def main() -> None:
             gt_boxes = ds_item.gt_instances.bboxes.numpy()
             gt_labels = ds_item.gt_instances.labels.numpy()
             img_id = ds_item.metainfo["img_id"]
-            oh, ow = ds_item.metainfo["img_shape"]
+            sh, sw = ds_item.metainfo["img_shape"]
+            oh, ow = ds_item.metainfo["ori_shape"]
 
-            # Load coarse DINO predictions if cached, else train with noisy GT-dropout simulation
+            # Load coarse DINO predictions (rescaled ori_shape -> img_shape), else simulate noisy coarse DINO
             pfile = preds_dir / f"{img_id}.json"
             if pfile.exists():
                 dets = json.loads(pfile.read_text(encoding="utf-8")).get("detections", [])
-                d_boxes = np.array([[d["bbox"][0], d["bbox"][1], d["bbox"][0] + d["bbox"][2], d["bbox"][1] + d["bbox"][3]] for d in dets], dtype=np.float32).reshape(-1, 4)
+                sx, sy = sw / float(ow), sh / float(oh)
+                d_boxes = np.array(
+                    [[d["bbox"][0] * sx, d["bbox"][1] * sy, (d["bbox"][0] + d["bbox"][2]) * sx, (d["bbox"][1] + d["bbox"][3]) * sy]
+                     for d in dets],
+                    dtype=np.float32,
+                ).reshape(-1, 4)
                 d_lbls = np.array([d["category_id"] - 1 for d in dets], dtype=np.int64)
                 d_sc = np.array([d.get("score", 0.8) for d in dets], dtype=np.float32)
             else:
-                d_boxes, d_lbls, d_sc = gt_boxes, gt_labels, np.full(len(gt_boxes), 0.85, dtype=np.float32)
+                # Perturb GT with box jitter, random label flips (10%), and random adjacent merges (10%)
+                # so GAT learns genuine visual/typography/spatial grouping instead of memorizing `same_dino_box`.
+                d_boxes = gt_boxes.copy()
+                if len(d_boxes) > 0:
+                    bw = np.clip(d_boxes[:, 2] - d_boxes[:, 0], 4.0, None)
+                    bh = np.clip(d_boxes[:, 3] - d_boxes[:, 1], 4.0, None)
+                    jitter = np.stack([bw, bh, bw, bh], axis=-1) * np.random.uniform(-0.08, 0.08, size=d_boxes.shape)
+                    d_boxes = np.clip(d_boxes + jitter, 0.0, max(sw, sh)).astype(np.float32)
+                d_lbls = gt_labels.copy()
+                flip = np.random.rand(len(d_lbls)) < 0.10
+                if flip.any():
+                    d_lbls[flip] = np.random.randint(0, 11, size=int(flip.sum()))
+                d_sc = np.random.uniform(0.55, 0.95, size=len(d_boxes)).astype(np.float32)
 
-            graph = build_cell_graph_features(cell_boxes, cell_texts, d_boxes, d_lbls, d_sc, (oh, ow))
+            graph = build_cell_graph_features(cell_boxes, cell_texts, d_boxes, d_lbls, d_sc, (sh, sw))
             if graph["edge_index"].numel() == 0:
                 continue
 

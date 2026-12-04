@@ -230,9 +230,10 @@ def attach_fdr_to_dino(
             ref_box, dist_l = model.fdr_heads[l_idx](hidden_states[l_idx], all_bbox_coords[l_idx])
             refined_layers.append(ref_box)
             dist_layers.append(dist_l)
-        model._last_base_boxes = all_bbox_coords[-1]
-        model._last_fdr_refined = refined_layers[-1]
-        model._last_fdr_dists = torch.stack(dist_layers, dim=0)
+        if self.training:
+            model._last_base_boxes = all_bbox_coords[-1]
+            model._last_fdr_refined = refined_layers[-1]
+            model._last_fdr_dists = torch.stack(dist_layers, dim=0)
         return all_cls_scores, torch.stack(refined_layers, dim=0)
 
     def fdr_head_loss(self, hidden_states: Tensor, references: list, enc_outputs_class, enc_outputs_coord,
@@ -255,6 +256,9 @@ def attach_fdr_to_dino(
                 golsd_weight=model._golsd_weight,
             )
             losses.update(fdr_losses)
+            model._last_base_boxes = None
+            model._last_fdr_refined = None
+            model._last_fdr_dists = None
         return losses
 
     model.bbox_head.forward = types.MethodType(fdr_head_forward, model.bbox_head)

@@ -147,6 +147,34 @@ class DocumentDenseO2ODataset(Dataset):
         ds_out = ds_a.clone()
         ds_out.gt_instances.bboxes = merged_boxes[valid]
         ds_out.gt_instances.labels = merged_labels[valid]
+
+        # Stitch text_instances (mBERT Early/Late Fusion OCR cells) consistently with the split image
+        if hasattr(ds_a, "text_instances") and hasattr(ds_b, "text_instances"):
+            from mmengine.structures import InstanceData
+
+            tb_a = ds_a.text_instances["text_bboxes"]
+            tx_a = ds_a.text_instances["texts"]
+            tb_b = ds_b.text_instances["text_bboxes"]
+            tx_b = ds_b.text_instances["texts"]
+
+            out_tb, out_tx = [], []
+            for box, txt in zip(tb_a, tx_a):
+                if float(0.5 * (box[1] + box[3])) < split_y:
+                    b = box.clone()
+                    b[3] = b[3].clamp(max=float(split_y))
+                    out_tb.append(b)
+                    out_tx.append(txt)
+            for box, txt in zip(tb_b, tx_b):
+                if float(0.5 * (box[1] + box[3])) >= split_y:
+                    b = box.clone()
+                    b[1] = b[1].clamp(min=float(split_y))
+                    out_tb.append(b)
+                    out_tx.append(txt)
+            ti = InstanceData()
+            ti["text_bboxes"] = torch.stack(out_tb, dim=0) if out_tb else torch.zeros((0, 4), dtype=torch.float32)
+            ti["texts"] = out_tx
+            ds_out.text_instances = ti
+
         return {"inputs": stitched_img, "data_samples": ds_out}
 
 
@@ -163,8 +191,9 @@ def attach_deim_align_losses_to_dino(
 
     def wrapped_forward(self, hidden_states, references):
         all_cls_scores, all_bbox_coords = orig_head_forward(hidden_states, references)
-        model._deim_last_cls = all_cls_scores[-1]
-        model._deim_last_bbox = all_bbox_coords[-1]
+        if self.training:
+            model._deim_last_cls = all_cls_scores[-1]
+            model._deim_last_bbox = all_bbox_coords[-1]
         return all_cls_scores, all_bbox_coords
 
     def wrapped_loss(self, hidden_states, references, enc_outputs_class, enc_outputs_coord,
@@ -182,6 +211,8 @@ def attach_deim_align_losses_to_dino(
             losses["loss_merge_split_suppress"] = compute_merge_split_suppression_loss(
                 cls_match, bbox_match, batch_data_samples, weight=model._deim_ms_weight
             )
+            model._deim_last_cls = None
+            model._deim_last_bbox = None
         return losses
 
     model.bbox_head.forward = types.MethodType(wrapped_forward, model.bbox_head)

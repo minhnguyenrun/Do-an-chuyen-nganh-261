@@ -149,12 +149,15 @@ class PureVisionDocLayoutModel(nn.Module):
             w = torch.where(tgt > 0, torch.ones_like(probs), 0.75 * probs.detach().pow(2.0))
             mal_sum = mal_sum + (F.binary_cross_entropy_with_logits(logits[b], tgt, reduction="none") * w).sum() / max(gt_boxes.shape[0], 1)
 
-            # Reading-order auxiliary loss (top-down, left-to-right column order)
+            # Reading-order auxiliary loss (column-aware: left column before right column, top-down within column)
             if self.reading_order_head is not None and dec_hidden is not None and gt_boxes.shape[0] >= 2:
                 ro_logits = self.reading_order_head(dec_hidden[b, best_q], pred_boxes[b, best_q].detach())
-                # Simple single-page reading order target: y_i < y_j (same column or top-to-bottom)
-                yc = gt_boxes[:, 1]
-                ro_target = (yc[:, None] < yc[None, :]).float()
+                x1, x2, yc = gx1, gx2, gt_boxes[:, 1]
+                # i is strictly left of j (different columns) vs horizontally overlapping (same column -> top-down)
+                left_of = x2[:, None] < (x1[None, :] + 0.02)
+                right_of = x1[:, None] > (x2[None, :] - 0.02)
+                same_col = ~(left_of | right_of)
+                ro_target = (left_of | (same_col & (yc[:, None] < yc[None, :]))).float()
                 ro_sum = ro_sum + F.binary_cross_entropy_with_logits(ro_logits, ro_target)
 
         if valid_b > 0:
