@@ -7,59 +7,6 @@ cơ sở lựa chọn từng hướng, cách tổ chức các bước xử lý v
 
 \section{Cơ sở lựa chọn hướng phát triển}
 \label{sec:idea}
-
-\subsection{Ba phương án kiến trúc}
-Để chuyển ảnh trang thành tập vùng bố cục có thứ tự, có ba cách tổ chức hệ thống:
-
-\begin{description}
-  \item[(P1) Một VLM đầu-cuối.] Dùng một mô hình như dots.ocr hoặc MinerU2.5 sinh trực tiếp danh sách vùng, nhãn, nội dung và thứ tự đọc.
-  \item[(P2) Dùng nguyên khối một bộ công cụ có sẵn.] Ví dụ Docling: mô hình bố cục, hậu xử lý, OCR, bảng đã được tích hợp.
-  \item[(P3) Pipeline mô-đun tự lắp ghép.] Tách thành các mô-đun tiền xử lý, phát hiện, hậu xử lý với giao diện chuẩn; mô hình phát hiện thay
-  được; mỗi mô-đun được đánh giá riêng bằng một bộ đánh giá thống nhất.
-\end{description}
-
-\begin{table}[H]
-\centering
-\caption{So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref{chap:eval})}
-\label{tab:arch-options}
-\small
-\begin{tabularx}{\textwidth}{L{3.0cm}YYY}
-\toprule
-\textbf{Tiêu chí} & \textbf{P1: VLM đầu-cuối} & \textbf{P2: Docling nguyên khối} & \textbf{P3: Pipeline mô-đun} \\ \midrule
-Strict F1 bố cục & 0,857–0,863 (dots.*, 150–200 trang) & 0,858 & 0,856–0,898 tùy mô hình phát hiện \\
-Thời gian / trang & 11–109 giây & 0,16 giây & 0,02–0,51 giây tùy mô hình \\
-Điểm tin cậy theo hộp & Không (mAP vô nghĩa) & Có & Có \\
-Kiểm soát hệ nhãn & Theo lời nhắc, khó ép & Cố định 17 lớp; \textit{Title} bị gộp & Ánh xạ và đánh giá được \\
-Thay mô hình khi có mô hình tốt hơn & Thay toàn bộ & Khó (gắn với Docling) & Thay một mô-đun \\
-Sinh nội dung OCR, thứ tự đọc & Có sẵn & Có sẵn & Cần thêm mô-đun \\
-Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử lý & Khối lượng tích hợp \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{Lựa chọn: P3, kế thừa thành phần của P1 và P2.} Lý do:
-\begin{enumerate}
-  \item \textbf{Chi phí}: với kho 10.000 trang, P1 cần 31–41 giờ (dots.*) đến 12 ngày (Chandra) trên một GPU 8~GB, trong khi chênh lệch F1 bố cục
-  so với detector chỉ vài phần nghìn (Bảng~\ref{tab:deploy}). Mục tiêu số hóa hàng loạt của đề tài không chấp nhận được chi phí này cho bước bố cục.
-  \item \textbf{Kiểm soát}: P2 có hành vi khó thấy từ bên ngoài — ví dụ \code{LayoutPostprocessor} của Docling gộp \textit{Title} vào
-  \textit{Section-header}, làm F1 lớp \textit{Title} bằng 0. P3 tách hậu xử lý thành bước riêng có thể đánh giá.
-  \item \textbf{Thay thế được}: lĩnh vực đang thay đổi nhanh (Chương~\ref{chap:related}); kiến trúc phải cho phép thay mô hình phát hiện mà không
-  viết lại phần còn lại. Đây cũng là nguyên lý của LayoutParser~\cite{shen2021layoutparser}.
-  \item \textbf{Kế thừa}: P3 không loại trừ P1, P2 — mô hình Heron của Docling là một ứng viên phát hiện; VLM có thể được gọi \emph{có chọn lọc}
-  cho vùng bảng/công thức ở bước sau DLA (phần mở rộng).
-\end{enumerate}
-
-\subsection{Nguyên tắc thiết kế}
-\begin{enumerate}
-  \item \textbf{Đánh giá trước, xây dựng sau}: bộ đánh giá thống nhất được xây đầu tiên; mọi lựa chọn mô-đun dựa trên số liệu của nó.
-  \item \textbf{Quyết định dựa trên dữ liệu}: tiền xử lý chỉ thêm khi đo được vấn đề (mục~\ref{sec:data-quality}); hậu xử lý nhắm vào loại lỗi đo
-  được (tách/gộp, trùng).
-  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:th-formats}).
-  \item \textbf{An toàn khi thêm thành phần}: mô-đun mới không được làm kết quả kém hơn khi không có tín hiệu (khởi tạo đóng góp bằng 0, cổng
-  chấp nhận thay đổi có ngưỡng).
-\end{enumerate}
-
-\section{Kiến trúc tổng thể}
 \label{sec:architecture}
 
 \subsection{Chi phí của mô hình xử lý toàn trang}
@@ -221,41 +168,7 @@ dùng đầu ra sau \code{cell-snap} để đánh giá lợi ích của thông t
 có \code{cell-snap} phản ánh cả dự đoán của mô hình lẫn bước hiệu chỉnh biên. Tương tự, kết quả của các biến thể ngữ cảnh cần được đọc cùng
 cấu hình đánh giá để xác định đóng góp của từng thành phần.
 
-\paragraph{Các bước và phương án.}
-\begin{longtable}{L{2.6cm}L{5.2cm}L{6.2cm}}
-\caption{Các bước của mô-đun hậu xử lý: phương án và lựa chọn}\label{tab:post-steps}\\
-\toprule
-\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
-\endhead
-1. Lọc theo điểm & Một ngưỡng chung; ngưỡng theo lớp & Ngưỡng theo lớp, chọn trên validation để tối đa F1 từng lớp — lớp hiếm có phân bố điểm thấp hơn
-(PaddleOCR-VL dùng cách này). \\
-2. Khử trùng & NMS theo IoU; Soft-NMS; WBF; khử theo IoA & NMS \emph{theo nhóm lớp dễ trùng} kết hợp IoA: hộp nằm $\ge$90\% trong hộp khác cùng nhóm lớp thì
-bỏ hộp điểm thấp hơn. IoU đơn thuần bỏ sót hộp lồng nhau. WBF dành cho kết hợp nhiều mô hình (chưa dùng ở chế độ mặc định). \\
-3. Giải quyết xung đột lớp & Giữ cả hai; giữ điểm cao; quy tắc ngữ nghĩa & Quy tắc tối thiểu có kiểm chứng: \textit{Caption} không nằm trong
-\textit{Picture}; hộp văn bản nằm trọn trong \textit{Table} bị loại (thuộc về bảng). Mỗi quy tắc được giữ lại chỉ khi cải thiện F1 trên validation. \\
-4. Tinh chỉnh hộp & Không; co theo bao điểm mực; co theo dòng OCR/\code{pdf\_cells} & Co theo bao điểm mực bên trong hộp (không cần OCR); nếu có
-\code{pdf\_cells} thì co theo hộp ký tự. Nguyên mẫu co theo dòng OCR đã có trong Method 2 v3. \\
-5. Thứ tự đọc & XY-cut; sắp tô-pô trên đồ thị ràng buộc; thứ hạng do mô hình & Đồ thị ràng buộc “cùng cột, trên trước dưới” + sắp tô-pô có phá chu trình
-tất định (đã có trong Method 2); XY-cut làm phương án dự phòng cho bố cục Manhattan. Đầu/chân trang không tham gia thứ tự đọc. \\
-\bottomrule
-\end{longtable}
-
-\paragraph{Thiết kế kiểm chứng.} Mỗi bước được đánh giá bằng cách chạy bộ đánh giá trên đầu ra trước và sau bước đó, với cùng mô hình phát hiện. Một bước chỉ được
-đưa vào cấu hình mặc định nếu cải thiện F1 hoặc tỉ lệ trang hoàn hảo trên validation mà không làm giảm mAP quá ngưỡng đặt trước. Thứ tự đọc không có nhãn trong
-DocLayNet; ĐATN sẽ đánh giá trên một tập nhỏ tự gán nhãn thứ tự hoặc trên OmniDocBench.
-
-\paragraph{Trạng thái.} Các bước 4–5 có nguyên mẫu trong Method 2 v3 (\code{method2/src/cascaded/}, có bộ kiểm thử); bước 1 có trong lớp bao PaddleOCR-VL; các
-bước 2–3 và việc tách thành mô-đun chung dùng được với mọi mô hình phát hiện là công việc của ĐATN.
-
-\section{Mô-đun M4 và giao diện vào–ra}
-M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:th-formats}) có thêm trường thứ hạng đọc và
-nhãn rút gọn, và cắt ảnh từng vùng cho OCR hoặc bộ nhận dạng bảng (Table Transformer ở phần mở rộng). Toàn bộ pipeline được gọi qua một giao diện dòng lệnh duy
-nhất với tham số chọn chế độ phát hiện (mặc định / chính xác); mỗi lần chạy ghi lại cấu hình, phiên bản mô hình và thời gian của từng mô-đun để truy vết.
-
-\section{Phần kế thừa và phần nhóm tự làm}
+\paragraph{Phần kế thừa và phần nhóm phát triển.}
 \label{sec:own-work}
 Các biến thể trên nền DINO+M2Doc sử dụng trọng số của mô hình đã huấn luyện. Tùy phương pháp, nhóm vận dụng các kỹ thuật như FDR, DEIM
 hoặc chú ý theo trục. Phần do nhóm phát triển gồm mã tích hợp các thay đổi, cách biểu diễn ngữ cảnh tài liệu trong các biến thể liên trang,
