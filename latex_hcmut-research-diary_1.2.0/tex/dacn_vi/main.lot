@@ -13,7 +13,7 @@
 \contentsline {table}{\numberline {4.3}{\ignorespaces Hình học hộp nhãn theo lớp trên DocLayNet test (ảnh $1025\times 1025$)}}{25}{table.caption.33}%
 \contentsline {table}{\numberline {4.4}{\ignorespaces Thống kê chất lượng ảnh của DocLayNet test (4.999 trang)}}{26}{table.caption.34}%
 \contentsline {table}{\numberline {4.5}{\ignorespaces Ánh xạ nhãn giữa hệ đích, các bộ dữ liệu và mô hình (— : không có lớp tương ứng)}}{28}{table.4.5}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Yêu cầu, căn cứ và trạng thái}}{29}{table.4.6}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}}{29}{table.4.6}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {5.1}{\ignorespaces So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref {chap:eval})}}{33}{table.caption.39}%
 \contentsline {table}{\numberline {5.2}{\ignorespaces Đặc tả và trạng thái các mô-đun}}{34}{table.5.2}%

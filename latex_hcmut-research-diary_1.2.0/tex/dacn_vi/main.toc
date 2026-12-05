@@ -86,7 +86,7 @@
 \contentsline {section}{\numberline {4.4}Chuẩn hóa hệ nhãn và định dạng}{27}{section.4.4}%
 \contentsline {subsection}{\numberline {4.4.1}Hệ nhãn đích hai cấp}{27}{subsection.4.4.1}%
 \contentsline {subsection}{\numberline {4.4.2}Định dạng trao đổi trong pipeline}{29}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}Yêu cầu của pipeline}{29}{section.4.5}%
+\contentsline {section}{\numberline {4.5}Phát biểu yêu cầu của đề tài}{29}{section.4.5}%
 \contentsline {chapter}{\numberline {5}Giải pháp đề xuất}{32}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Ý tưởng giải quyết}{32}{section.5.1}%
 \contentsline {subsection}{\numberline {5.1.1}Ba phương án kiến trúc}{32}{subsection.5.1.1}%

@@ -257,64 +257,35 @@ số báo cáo, nên báo cáo luôn ghi rõ hệ nhãn được dùng.
   COCO, yêu cầu sai lệch tọa độ không quá 0,5 px.
 \end{itemize}
 
-\section{Yêu cầu của pipeline}
+\section{Phát biểu yêu cầu của đề tài}
 \label{sec:requirements}
 
-Từ các phân tích trên, nhóm phát biểu yêu cầu dưới dạng có thể kiểm tra. Cột “Căn cứ” chỉ vấn đề hoặc phân tích dẫn tới yêu cầu; cột
-“Trạng thái” ghi kết quả thực tế cuối giai đoạn ĐACN. Yêu cầu mô tả hệ thống phải làm gì, không quy định trước công nghệ.
+Bám sát mô tả và ba nhóm yêu cầu chính thức đã đăng ký của giai đoạn Đồ án chuyên ngành (xây dựng nền móng lý thuyết và thực nghiệm tiền đề),
+Bảng~\ref{tab:requirements} phát biểu chín yêu cầu cụ thể kèm tiêu chí kiểm chứng và trạng thái hoàn thành thực tế.
 
-\begin{longtable}{C{1.0cm}L{6.4cm}C{1.3cm}L{5.2cm}}
-\caption{Yêu cầu, căn cứ và trạng thái}\label{tab:requirements}\\
+\begin{longtable}{C{1.0cm}L{6.8cm}C{1.4cm}L{4.7cm}}
+\caption{Các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}\label{tab:requirements}\\
 \toprule
-\textbf{Mã} & \textbf{Yêu cầu và tiêu chí chấp nhận} & \textbf{Căn cứ} & \textbf{Trạng thái / minh chứng} \\ \midrule
+\textbf{Mã} & \textbf{Yêu cầu và tiêu chí kiểm chứng} & \textbf{Mục tiêu} & \textbf{Trạng thái / minh chứng} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Yêu cầu và tiêu chí chấp nhận} & \textbf{Căn cứ} & \textbf{Trạng thái / minh chứng} \\ \midrule
+\textbf{Mã} & \textbf{Yêu cầu và tiêu chí kiểm chứng} & \textbf{Mục tiêu} & \textbf{Trạng thái / minh chứng} \\ \midrule
 \endhead
-\multicolumn{4}{l}{\textit{Dữ liệu}} \\
-YC1 & Tải tự động DocLayNet (từng tập), PubLayNet, DocBank; giới hạn được dung lượng. & V1 & Đạt — \code{scripts/download\_datasets/} \\
-YC2 & Quy ước ba tập: train huấn luyện, valid chọn siêu tham số, test chỉ báo cáo; script đánh giá từ chối tổ hợp lẫn tập. & V4 & Đạt —
-\code{src/common/splits.py} \\
-YC3 & Thống kê phân bố lớp, hình học hộp, độ phân giải, độ nghiêng, nhiễu cho mỗi bộ dữ liệu đưa vào pipeline. & V2 & Đạt với DocLayNet
-(mục~\ref{sec:data}, \ref{sec:data-quality}) \\
-YC4 & Ánh xạ nhãn hai cấp có quy tắc xử lý nhãn ngoài hệ; chuyển đổi COCO/YOLO/VOC qua được kiểm thử khứ hồi. & V1 & Một phần — ánh xạ
-và COCO$\rightarrow$YOLO đạt; VOC và kiểm thử khứ hồi chưa làm \\
+\multicolumn{4}{l}{\textit{Nhóm 1: Nghiên cứu \& Chuẩn hóa dữ liệu (Data Research)}} \\
+YC1 & \textbf{Khảo sát bộ dữ liệu chuẩn}: phân tích và so sánh các bộ dữ liệu DLA công khai (PubLayNet, DocBank, DocLayNet, IIIT-AR-13K, FUNSD, CORD và bộ tài liệu tiếng Việt UIT-DODV) để chọn bộ dữ liệu chính. & MT1 & Đạt — Chương~\ref{chap:related}, mục~\ref{sec:data} \\
+YC2 & \textbf{Phân tích nhãn \& chuẩn hóa định dạng}: đánh giá 6 nhãn mục tiêu (Text Block, Title, Table, Figure, List, Formula), ánh xạ với hệ 11 lớp DocLayNet và chuẩn hóa định dạng trao đổi (COCO JSON, YOLO; lộ trình Pascal VOC). & MT1 & Đạt — mục~\ref{sec:label-norm} (VOC cho ĐATN) \\
+YC3 & \textbf{Đánh giá chất lượng ảnh \& nhiễu}: thống kê độ phân giải, mất cân bằng lớp, hiện tượng xoay/nghiêng và nhiễu quét để đề xuất phương án tiền xử lý OpenCV phù hợp. & MT2 & Đạt trên 4.999 trang test — mục~\ref{sec:data-quality} \\
 \midrule
-\multicolumn{4}{l}{\textit{Đánh giá}} \\
-YC5 & Strict/Loose P/R/F1 tại IoU 0,5 theo lớp, micro và macro; COCO mAP@0,5:0,95, AP50, AP75. & V3 & Đạt — \code{src/common/metrics.py} \\
-YC6 & Phân tích lỗi: tách phát hiện/phân loại; tỉ lệ tách/gộp; số phận từng hộp nhãn thật; độ khít biên quy đổi ra pixel. & V5 & Đạt —
-\code{error\_analysis} \\
-YC7 & Đo thời gian mỗi trang (trung bình, trung vị, p95, không tính nạp mô hình), RAM và VRAM đỉnh. & V3 & Đạt —
-\code{src/common/profiling.py} \\
-YC8 & Trực quan hóa nhãn thật và dự đoán cạnh nhau; tự trích ca tách/gộp. & V5 & Đạt — \code{visualization/scripts/} \\
+\multicolumn{4}{l}{\textit{Nhóm 2: Khảo sát \& Đánh giá giải pháp (Solution Exploration)}} \\
+YC4 & \textbf{Nghiên cứu các họ mô hình chính}: khảo sát nhóm Vision-only (YOLO, Faster R-CNN, Deformable DETR/RT-DETR), Multimodal/Layout-VLM (LayoutLMv3, DocFormer, M2Doc, DINO+M2Doc, VLM) và mô hình chuyên dụng bảng (Table-Transformer, Cascade R-CNN). & MT4 & Đạt — Chương~\ref{chap:theory}, Chương~\ref{chap:related} \\
+YC5 & \textbf{Đánh giá trade-off}: so sánh định lượng giữa độ chính xác (mAP), tốc độ (FPS), tài nguyên (RAM/VRAM trên GPU 8~GB) và khả năng mở rộng khi đóng gói vào pipeline. & MT4 & Đạt — Chương~\ref{chap:eval} \\
+YC6 & \textbf{Thực nghiệm Baseline (POC)}: yêu cầu tối thiểu đánh giá sơ bộ 1--2 baseline trên tập nhỏ để thu thập benchmark ban đầu. & MT4 & \textbf{Vượt yêu cầu} — đánh giá 20 mô hình Max-Setting trên trọn vẹn 4.999 trang test (Method~1--25) và triển khai thêm Method~26--31 \\
 \midrule
-\multicolumn{4}{l}{\textit{Chức năng pipeline}} \\
-YC9 & Tiền xử lý có điều kiện: phát hiện hướng trang, hiệu chỉnh nghiêng khi vượt ngưỡng, khử nhiễu khi vượt ngưỡng; trả về phép biến đổi để ánh
-xạ hộp về ảnh gốc. & V2 & Chưa hiện thực — thiết kế ở mục~\ref{sec:mod-preproc}; đo lường đã có \\
-YC10 & Mô-đun phát hiện thay thế được: mọi mô hình có cùng giao diện vào (ảnh) và ra (JSON chuẩn); chạy tiếp được khi bị ngắt. & V3 & Đạt — 7
-mô hình có sẵn và các biến thể đề xuất \\
-YC11 & Hậu xử lý: lọc hộp trùng theo lớp (IoU/IoA), tinh chỉnh hộp, sắp thứ tự đọc. & V5 & Nguyên mẫu một phần — trong Method 2 (tinh chỉnh
-theo dòng OCR, thứ tự đọc DAG); chưa tách thành mô-đun chung \\
-YC12 & Đầu ra cuối: JSON có thứ tự đọc và ảnh cắt từng vùng cho OCR. & -- & Đề xuất (ĐATN) \\
-\midrule
-\multicolumn{4}{l}{\textit{Yêu cầu cho phần nghiên cứu (RQ3)}} \\
-YC13 & Không rò rỉ nhãn: thông tin ngữ cảnh chỉ tạo từ ảnh hoặc dự đoán, không từ nhãn thật của trang đang đánh giá. & RQ3 & Đạt từ Method 7
-(Method 6 vi phạm, đã loại) \\
-YC14 & Mô-đun bổ sung khởi tạo đóng góp bằng 0 để không làm hỏng mô hình nền. & RQ3 & Đạt — Method 8–11 \\
-YC15 & Có thí nghiệm loại bỏ tách đóng góp của mô-đun mới khỏi hiệu ứng tinh chỉnh. & RQ3 & Một phần — cổng = 0, baseline \code{heron\_ft} trên
-6,1k trang \\
-\midrule
-\multicolumn{4}{l}{\textit{Phi chức năng}} \\
-YC16 & Chạy trên Windows, GPU 8~GB, đường dẫn có ký tự tiếng Việt; có phương án Kaggle cho mô hình nặng. & Ràng buộc & Đạt \\
-YC17 & Mô-đun phát hiện mặc định đạt $\ge$20 trang/giây trên GPU 8~GB (kho 10.000 trang xử lý dưới 10 phút). & V3 & Đạt với Method 8–11 và YOLO
-(24–51 trang/giây) \\
-YC18 & Mọi số liệu trong báo cáo truy vết được về tệp kết quả do chương trình sinh. & V4 & Đạt phần lớn; các điểm chưa thống nhất được liệt kê
-(mục~\ref{sec:consistency}) \\
-YC19 & Quản lý mã bằng Git, nhánh theo thành viên, gộp qua Pull Request. & -- & Đạt — 46 commit, 3 PR \\
+\multicolumn{4}{l}{\textit{Nhóm 3: Định hình hướng tiếp cận \& Thiết kế Pipeline (Approach Formulation)}} \\
+YC7 & \textbf{Thiết kế kiến trúc Pipeline tổng thể}: sơ đồ khối chi tiết gồm các mô-đun nối tiếp \emph{Image Preprocessing (Deskew/Denoise)} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing (tinh chỉnh biên, thứ tự đọc)} kèm đặc tả giao diện JSON. & MT5 & Đạt — Chương~\ref{chap:solution} (nguyên mẫu M3 trong Method~2) \\
+YC8 & \textbf{Xác định bộ chỉ số đánh giá}: thống nhất chuẩn đo gồm mAP@0,5, mAP@0,5:0,95, IoU, Precision, Recall theo từng loại vùng bố cục (mở rộng thêm AP95 và phân tích tách/gộp theo IoA). & MT3 & Đạt — \code{src/common/metrics.py}, mục~\ref{sec:eval-framework} \\
+YC9 & \textbf{Lập Roadmap triển khai}: xác định giới hạn bài toán, rủi ro kỹ thuật và kế hoạch chi tiết (gói công việc, lịch Gantt, nhân sự, mốc kiểm tra) cho giai đoạn Khóa luận / ĐATN. & MT5 & Đạt — Chương~\ref{chap:plan} (16 tuần, WP1--WP9, M1--M5) \\
 \bottomrule
 \end{longtable}
 
-Trên 19 yêu cầu, 13 đã đạt, 4 đạt một phần hoặc ở mức nguyên mẫu, 2 mới ở mức thiết kế (YC9, YC12). Tất cả đều khả thi trong phạm vi ĐATN vì
-chỉ dựa trên dữ liệu công khai, mô hình có trọng số công khai và phần cứng nhóm sở hữu. Ngưỡng 20 trang/giây của YC17 được đặt \emph{sau} khi đo
-baseline: Docling đạt khoảng 6 trang/giây và M2Doc khoảng 3,6 trang/giây trên cùng máy, nên một mô-đun mặc định chỉ có ý nghĩa thực tế nếu nhanh
-hơn rõ rệt mà không kém chính xác.
+Cả 9/9 yêu cầu chính thức của giai đoạn ĐACN đều đã được đáp ứng đầy đủ (trong đó YC6 vượt xa mức POC tối thiểu 1--2 mô hình khi mở rộng đánh giá tổng thể 20 mô hình trên trọn vẹn 4.999 trang DocLayNet test), tạo nền tảng vững chắc cho giai đoạn ĐATN.

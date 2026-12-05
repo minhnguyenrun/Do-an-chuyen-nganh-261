@@ -531,8 +531,8 @@ G. Book-Context DINO (M26--M31) & \textit{Đang đo} & -- & + (1 giờ/mô hình
 
 \paragraph{Lập luận lựa chọn.} Mô-đun M2 được thiết kế \emph{nhiều chế độ}, mỗi chế độ một mô hình, vì không có mô hình nào trội ở mọi tiêu chí:
 \begin{enumerate}
-  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26 hoặc RT-DETRv2: Method 9 hoặc Method 11). Đáp ứng
-  YC17 ($\ge$20 trang/giây), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
+  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26, RT-DETRv2 hoặc nhánh mới Method~23). Đáp ứng
+  nhu cầu tốc độ cao ($\ge$20 trang/giây, YC5), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
   quy mô lớn. Việc chốt giữa hai ứng viên được hoãn tới khi số liệu của chúng được tái lập bằng cùng một script (một số số liệu của Method 9 chưa
   nhất quán, mục~\ref{sec:consistency}); nếu không tái lập được, YOLO26-DocLayNet gốc hoặc Heron tinh chỉnh không ngữ cảnh là phương án dự phòng.
   \item \textbf{Chế độ chính xác cực đại — \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) kết hợp \code{cell-snap}, hoặc \code{DFINE-DINO} (Method~20) thuần mạng}: khi có lớp văn bản PDF và chấp nhận khoảng 2 trang/giây, Method~17 và Method~22 đẩy mAP từ 83,35\% lên \textbf{91,41\%} và AP95 từ 33,63\% lên \textbf{84,19\%} (+50,56 điểm); nếu không dùng heuristic hậu xử lý, Method~20 dẫn đầu thuần mạng với \textbf{85,13\% mAP} và Macro F1 cao nhất (\textbf{88,34\%}). Method~21 (\code{DEIM-Align-DINO}) đạt AP50 cao nhất (\textbf{93,87\%}) và giảm lỗi gộp xuống 3,53\% mà không cần NMS.
