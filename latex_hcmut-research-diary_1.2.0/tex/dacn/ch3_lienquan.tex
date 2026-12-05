@@ -1,219 +1,252 @@
-\chapter{Các nghiên cứu và giải pháp liên quan}
+\chapter{Related Work}
 \label{chap:related}
 
-Chương này xác định hiện trạng giải quyết bài toán theo bốn vấn đề tương ứng với các khối của pipeline: (1) dữ liệu chuẩn và
-hệ nhãn; (2) mô hình phát hiện bố cục chỉ dùng ảnh; (3) mô hình đa phương thức và mô hình chuyên cho bảng; (4) mô hình thị
-giác–ngôn ngữ đầu-cuối và các pipeline/bộ công cụ hoàn chỉnh. Với mỗi vấn đề, nhóm nêu cách tiếp cận, kết quả, phạm vi áp dụng và hạn
-chế có liên quan đến đề tài. Cuối chương là bảng đối chiếu theo cùng tiêu chí và các khoảng trống mà đề tài nhắm tới.
+This chapter surveys the state of the art across four areas corresponding to the pipeline's building blocks: (1) benchmark datasets
+and label taxonomies; (2) vision-only layout detectors; (3) multimodal and table-specialized models; and (4) end-to-end
+vision--language models and complete pipelines/toolkits. For each area, we summarize the approach, reported results, applicability,
+and limitations relevant to our project. The chapter concludes with a unified comparison table and the specific gaps our work
+targets.
 
-\section{Vấn đề 1: Bộ dữ liệu chuẩn cho phân tích bố cục}
+\section{Area 1: Benchmark Datasets for Layout Analysis}
 \label{sec:rel-datasets}
 
-\subsection{Các bộ dữ liệu bố cục trang}
+\subsection{Page Layout Datasets}
 
-\textbf{PubLayNet}~\cite{zhong2019publaynet} gồm khoảng 360 nghìn trang bài báo y sinh từ PubMed Central. Nhãn được sinh tự động bằng
-cách khớp cấu trúc XML của bài báo với tệp PDF, gồm 5 lớp: Text, Title, List, Table, Figure. Ưu điểm là quy mô lớn và chi phí gán
-nhãn thấp; hạn chế là chỉ một loại tài liệu với bố cục khá đồng nhất. Các mô hình hiện đại đạt trên 95\% mAP trên PubLayNet nên bộ này
-gần như bão hòa và không còn phân biệt được các phương pháp.
+\textbf{PubLayNet}~\cite{zhong2019publaynet} contains approximately 360k biomedical article pages from PubMed Central, automatically
+annotated by aligning XML document structure with PDFs into 5 classes: Text, Title, List, Table, and Figure. Its strengths are large
+scale and low annotation cost; its limitation is single-domain homogeneity. Modern models exceed 95\% mAP on PubLayNet, rendering
+it nearly saturated and unable to discriminate effectively among methods.
 
-\textbf{DocBank}~\cite{li2020docbank} gồm 500 nghìn trang bài báo arXiv với nhãn ở \emph{mức token} (12 lớp), sinh bằng giám sát yếu từ
-mã nguồn \LaTeX. Vì nhãn gán cho từng từ chứ không cho từng vùng, DocBank phù hợp cho mô hình gán nhãn chuỗi (LayoutLM) hơn là bộ phát
-hiện hộp; muốn dùng cho phát hiện phải gom token cùng nhãn thành vùng, một bước có thể sinh sai ranh giới.
+\textbf{DocBank}~\cite{li2020docbank} comprises 500k arXiv paper pages with \emph{token-level} labels (12 classes) generated via
+weak supervision from \LaTeX{} source code. Because labels are assigned to individual words rather than regions, DocBank suits
+sequence-labeling models (e.g., LayoutLM) more than bounding-box detectors; converting tokens into region boxes risks boundary
+artifacts.
 
-\textbf{DocLayNet}~\cite{pfitzmann2022doclaynet} gồm 80.863 trang được \emph{gán nhãn thủ công}, thuộc sáu miền: báo cáo tài chính, bài báo
-khoa học, văn bản pháp luật, hồ sơ mời thầu, sách hướng dẫn, bằng sáng chế; 11 lớp. Dữ liệu được chia theo tài liệu gốc để
-train/validation/test không trùng tài liệu; một phần trang được gán nhãn hai–ba lần để đo mức đồng thuận giữa người gán nhãn. Bài báo
-gốc cho thấy mô hình huấn luyện trên PubLayNet giảm mạnh khi đánh giá trên DocLayNet, và các baseline phát hiện đối tượng (họ R-CNN,
-YOLOv5) vẫn thấp hơn mức đồng thuận giữa người gán nhãn — tức bộ dữ liệu còn chỗ để cải thiện.
+\textbf{DocLayNet}~\cite{pfitzmann2022doclaynet} provides 80,863 \emph{manually annotated} pages spanning six domains---financial
+reports, scientific articles, legal texts, tenders, manuals, and patents---across 11 classes. Splits are partitioned by source
+document so that train, validation, and test sets share no documents; a subset of pages is double- or triple-annotated to quantify
+inter-annotator agreement. The original paper demonstrates that models trained on PubLayNet degrade sharply on DocLayNet and that
+standard object-detection baselines (R-CNN family, YOLOv5) still trail human agreement, leaving meaningful headroom for improvement.
 
-\textbf{IIIT-AR-13K}~\cite{mondal2020iiitar13k} gồm khoảng 13 nghìn trang báo cáo thường niên của 29 công ty, gán nhãn thủ công năm lớp
-\emph{đối tượng đồ họa}: bảng, hình, ảnh tự nhiên, logo, chữ ký. Bộ này bổ sung tốt cho DocLayNet ở mảng tài liệu doanh nghiệp, nhưng
-không có nhãn cho vùng văn bản, tiêu đề hay danh sách, nên chỉ dùng được để đánh giá riêng các lớp đồ họa.
+\textbf{IIIT-AR-13K}~\cite{mondal2020iiitar13k} contains roughly 13k pages from annual reports of 29 companies, manually annotated
+with five \emph{graphical-object} classes: table, figure, natural image, logo, and signature. It complements DocLayNet on corporate
+documents, but lacks text, heading, and list annotations, restricting its use to graphical-class evaluation.
 
-\textbf{PubTables-1M}~\cite{smock2022pubtables} gồm gần một triệu bảng từ bài báo PubMed Central với nhãn cho ba tác vụ: phát hiện bảng,
-nhận dạng cấu trúc bảng (hàng, cột, ô gộp) và phân tích chức năng (ô tiêu đề). Bộ này là nền của mô hình Table Transformer
-(mục~\ref{sec:rel-table}).
+\textbf{PubTables-1M}~\cite{smock2022pubtables} contains nearly one million tables from PubMed Central supporting three tasks: table
+detection, table structure recognition (rows, columns, spanning cells), and functional analysis (header cells). It underpins Table
+Transformer (Section~\ref{sec:rel-table}).
 
-Các bộ dữ liệu mới hơn nhấn mạnh tính đa dạng: \textbf{M6Doc}~\cite{cheng2023m6doc} khoảng 9 nghìn trang thuộc nhiều định dạng (ảnh quét,
-ảnh chụp, PDF), hai ngôn ngữ, 74 lớp chi tiết; \textbf{D4LA}~\cite{da2023vgt} khoảng 11 nghìn ảnh tài liệu thực tế nhiều nhiễu, 27 lớp. Ở
-mức phân tích tài liệu đầy đủ (bố cục + nội dung + thứ tự đọc), \textbf{OmniDocBench}~\cite{ouyang2025omnidocbench} gồm 981 trang thuộc 9
-loại, là bộ mà các VLM gần đây dùng để công bố kết quả.
+Newer benchmarks emphasize diversity: \textbf{M6Doc}~\cite{cheng2023m6doc} covers roughly 9k bilingual pages across multiple capture
+formats (scans, photos, PDFs) with 74 fine-grained classes, while \textbf{D4LA}~\cite{da2023vgt} provides roughly 11k noisy
+real-world document images with 27 classes. For full document parsing (layout, content, and reading order),
+\textbf{OmniDocBench}~\cite{ouyang2025omnidocbench} contains 981 pages across 9 document types and has become the standard benchmark
+for recent VLMs.
 
-\subsection{Bộ dữ liệu hiểu biểu mẫu và hóa đơn}
+\subsection{Form and Receipt Understanding Datasets}
 
-\textbf{FUNSD}~\cite{jaume2019funsd} gồm 199 biểu mẫu quét có nhiễu, gán nhãn thực thể (câu hỏi, trả lời, tiêu đề, khác) và liên kết giữa
-chúng. \textbf{CORD}~\cite{park2019cord} gồm khoảng 1.000 hóa đơn (bản công khai) với nhãn OCR và nhãn ngữ nghĩa nhiều cấp cho bài toán
-phân tích sau OCR. Hai bộ này phục vụ \emph{hiểu biểu mẫu} (trích xuất cặp khóa–giá trị) chứ không phải phân tích bố cục trang: đơn vị nhãn
-là từ/đoạn chữ, hệ nhãn không có bảng, hình, đề mục. Chúng hữu ích ở bước \emph{sau} DLA của một hệ thống IDP, và FUNSD có giá trị như một
-nguồn ảnh quét nhiễu để kiểm tra độ bền của mô-đun tiền xử lý. Vì vậy đề tài xếp chúng vào phần mở rộng, không dùng làm dữ liệu đánh giá
-chính.
+\textbf{FUNSD}~\cite{jaume2019funsd} consists of 199 noisy scanned forms annotated with semantic entities (question, answer, header,
+other) and inter-entity links. \textbf{CORD}~\cite{park2019cord} provides roughly 1,000 receipts (public split) with OCR
+transcriptions and hierarchical semantic labels for post-OCR parsing. Both target \emph{form understanding} (key--value extraction)
+rather than page layout analysis: annotations operate at the word/span level and omit tables, figures, and section headers. They are
+relevant \emph{downstream} of DLA in an IDP pipeline, while FUNSD also serves as a noisy scan testbed for preprocessing robustness.
+Accordingly, we treat them as extensions rather than primary benchmarks.
 
-\subsection{Dữ liệu tài liệu tiếng Việt}
-\textbf{UIT-DODV}~\cite{dieu2021uitdodv} là bộ dữ liệu phát hiện đối tượng trong ảnh tài liệu tiếng Việt, xây dựng từ bài báo khoa học của
-các hội nghị trong nước; ảnh gồm cả trang chuyển từ PDF và trang chụp bằng điện thoại hoặc máy quét; bốn lớp: bảng, hình, công thức, chú
-thích. Bộ này cho phép kiểm tra mô-đun phát hiện trên chữ tiếng Việt có dấu và ảnh chụp, nhưng không có nhãn văn bản, tiêu đề, danh sách,
-và miền tài liệu hẹp (bài báo khoa học). Nhóm chưa tìm thấy bộ dữ liệu công khai có nhãn bố cục đầy đủ cho văn bản hành chính hoặc hóa
-đơn tiếng Việt; đây là lý do kế hoạch ĐATN có gói công việc tự gán nhãn một tập nhỏ (mục~\ref{sec:next-plan}). Nhận định “chưa tìm thấy”
-chỉ phản ánh phạm vi tìm kiếm của nhóm, không khẳng định bộ dữ liệu như vậy không tồn tại.
+\subsection{Vietnamese Document Datasets}
+\textbf{UIT-DODV}~\cite{dieu2021uitdodv} is a Vietnamese document object-detection dataset built from domestic conference papers,
+combining PDF-rendered pages with smartphone-photographed and scanned pages across four classes: table, figure, formula, and
+caption. It enables testing detectors on diacritic-rich Vietnamese text and camera captures, but omits text, heading, and list
+labels and is restricted to scientific articles. Within the scope of our search, we did not locate a public dataset with full layout
+annotations for Vietnamese administrative documents or invoices; hence, our Graduation Thesis plan includes annotating a small
+in-house set (Section~\ref{sec:next-plan}). This observation reflects our search scope and does not claim that no such dataset
+exists.
 
 \begin{longtable}{L{2.3cm}C{1.6cm}C{1.1cm}L{2.4cm}L{2.6cm}L{3.6cm}}
-\caption{So sánh các bộ dữ liệu liên quan theo nhu cầu của pipeline}\label{tab:datasets}\\
+\caption{Comparison of related datasets against pipeline requirements}\label{tab:datasets}\\
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
+\textbf{Dataset} & \textbf{Scale} & \textbf{Classes} & \textbf{Annotation} & \textbf{Domain / Image Source} & \textbf{Role in Project} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
+\textbf{Dataset} & \textbf{Scale} & \textbf{Classes} & \textbf{Annotation} & \textbf{Domain / Image Source} & \textbf{Role in Project} \\ \midrule
 \endhead
-PubLayNet & $\approx$360k trang & 5 & Tự động (XML–PDF) & Bài báo y sinh; số & Đã tải; đánh giá chéo ở ĐATN \\
-DocBank & 500k trang & 12 & Giám sát yếu, mức token & Bài báo arXiv; số & Đã tải; tham khảo \\
-DocLayNet & 80.863 trang & 11 & Thủ công & 6 miền; chủ yếu số, một phần quét & \textbf{Dữ liệu chính} \\
-IIIT-AR-13K & $\approx$13k trang & 5 & Thủ công & Báo cáo thường niên & Đánh giá lớp bảng/hình (ĐATN) \\
-PubTables-1M & $\approx$1M bảng & -- & Tự động + chuẩn hóa & Bài báo y sinh & Mô-đun bảng (mở rộng) \\
-FUNSD & 199 biểu mẫu & 4 thực thể & Thủ công & Biểu mẫu quét nhiễu & Kiểm tra độ bền tiền xử lý \\
-CORD & $\approx$1k hóa đơn & nhiều cấp & Thủ công & Hóa đơn chụp & Ngoài phạm vi (sau DLA) \\
-M6Doc / D4LA & 9k / 11k & 74 / 27 & Thủ công & Đa định dạng; ảnh thực tế & Tham khảo hệ nhãn chi tiết \\
-UIT-DODV & vài nghìn ảnh & 4 & Thủ công & Bài báo tiếng Việt; PDF + chụp & Đánh giá tiếng Việt (ĐATN) \\
-OmniDocBench & 981 trang & nhiều cấp & Thủ công & 9 loại tài liệu & Đối chiếu số liệu công bố của VLM \\
+PubLayNet & $\approx$360k pages & 5 & Auto (XML--PDF) & Biomedical papers; digital & Downloaded; cross-eval in Thesis \\
+DocBank & 500k pages & 12 & Weak, token-level & arXiv papers; digital & Downloaded; reference \\
+DocLayNet & 80,863 pages & 11 & Manual & 6 domains; mostly digital, some scans & \textbf{Primary dataset} \\
+IIIT-AR-13K & $\approx$13k pages & 5 & Manual & Annual reports & Table/figure eval (Thesis) \\
+PubTables-1M & $\approx$1M tables & -- & Auto + canonicalized & Biomedical papers & Table module (extension) \\
+FUNSD & 199 forms & 4 entities & Manual & Noisy scanned forms & Preprocessing robustness test \\
+CORD & $\approx$1k receipts & Hierarchical & Manual & Photographed receipts & Out of scope (post-DLA) \\
+M6Doc / D4LA & 9k / 11k & 74 / 27 & Manual & Multi-format; real-world & Fine-grained taxonomy reference \\
+UIT-DODV & A few k images & 4 & Manual & Vietnamese papers; PDF + camera & Vietnamese eval (Thesis) \\
+OmniDocBench & 981 pages & Hierarchical & Manual & 9 document types & VLM published-score reference \\
 \bottomrule
 \end{longtable}
 
-\paragraph{Nhận xét.} Không có bộ dữ liệu nào vừa lớn, vừa đa miền, vừa gán nhãn thủ công ở mức vùng ngoài DocLayNet; vì vậy DocLayNet
-được chọn làm dữ liệu chính. Các bộ còn lại khác nhau cả về hệ nhãn lẫn đơn vị nhãn (vùng, token, thực thể), nên muốn dùng chung trong
-một pipeline cần một hệ nhãn đích và bảng ánh xạ (mục~\ref{sec:label-norm}).
+\paragraph{Takeaway.} Only DocLayNet combines large scale, multi-domain diversity, and manual region-level annotations, making it
+our primary dataset. Because other datasets differ in both taxonomies and annotation units (regions, tokens, entities), integrating
+them into a single pipeline requires a target schema and mapping tables (Section~\ref{sec:label-norm}).
 
-\section{Vấn đề 2: Phát hiện bố cục chỉ dùng ảnh}
+\section{Area 2: Vision-Only Layout Detection}
 \label{sec:rel-detectors}
 
-\subsection{Phương pháp dựa trên quy tắc}
-Các hệ thống DLA thời kỳ đầu chiếu histogram ngang/dọc để tách cột và dòng (XY-cut~\cite{nagy1984xycut}), phân tích thành phần liên thông,
-hoặc tìm khoảng trắng tối đa. Chúng nhanh, không cần dữ liệu huấn luyện, nhưng phụ thuộc vào bố cục Manhattan và không gán được nhãn ngữ
-nghĩa phức tạp như phân biệt \textit{Caption} với \textit{Text}. Từ khi có bộ dữ liệu lớn, DLA được phát biểu lại thành bài toán phát hiện
-đối tượng trên ảnh trang.
+\subsection{Rule-Based Methods}
+Early DLA systems projected horizontal and vertical histograms to segment columns and lines (XY-cut~\cite{nagy1984xycut}), analyzed
+connected components, or searched for maximal whitespace. They are fast and require no training data, but assume Manhattan layouts
+and cannot assign nuanced semantic labels such as distinguishing \textit{Caption} from \textit{Text}. With the availability of large
+datasets, DLA shifted to object detection on page images.
 
-\subsection{Họ R-CNN}
-Faster R-CNN~\cite{ren2017faster}, Mask R-CNN~\cite{he2017mask} và Cascade R-CNN~\cite{cai2018cascade} với backbone ResNet và FPN là các
-baseline trong bài báo DocLayNet và PubLayNet. Chúng cho hộp khá khít nhờ bước tinh chỉnh theo vùng, nhưng cần NMS và nhiều siêu tham số
-anchor; anchor mặc định thiết kế cho ảnh tự nhiên không hợp với hộp rất dẹt của tài liệu (tỉ lệ rộng/cao trung vị của \textit{List-item}
-là 18, Bảng~\ref{tab:class-geometry}).
+\subsection{R-CNN Family}
+Faster R-CNN~\cite{ren2017faster}, Mask R-CNN~\cite{he2017mask}, and Cascade R-CNN~\cite{cai2018cascade} with ResNet--FPN backbones
+serve as standard baselines in the DocLayNet and PubLayNet papers. Their region-refinement stages yield tight boxes, but they rely
+on NMS and anchor tuning; default anchors designed for natural images poorly match highly elongated document boxes (the median
+width-to-height ratio of \textit{List-item} is 18, Table~\ref{tab:class-geometry}).
 
-\subsection{Họ DETR}
-Deformable DETR~\cite{zhu2021deformable} và DINO~\cite{zhang2023dino} không cần anchor hay NMS. RT-DETR~\cite{zhao2024rtdetr} và
-RT-DETRv2~\cite{lv2024rtdetrv2} đưa họ DETR về tốc độ thời gian thực. \textbf{Docling Heron}~\cite{livathinos2025heron} là RT-DETRv2 do IBM
-huấn luyện cho tài liệu với 17 lớp (11 lớp DocLayNet cộng thêm \textit{code}, \textit{form}, \textit{key\_value\_region},
-\textit{checkbox}, \textit{document\_index}\ldots), là mô hình bố cục mặc định của bộ công cụ Docling. Mô tả đề tài có nhắc tới
-“LayoutDino”; nhóm không tìm được công bố nào dưới tên này, nên hiểu đây là các bộ phát hiện bố cục dựa trên DINO, như DINO kết hợp mô-đun
-M2Doc (mục~\ref{sec:rel-multimodal}).
+\subsection{DETR Family}
+Deformable DETR~\cite{zhu2021deformable} and DINO~\cite{zhang2023dino} eliminate anchors and NMS.
+RT-DETR~\cite{zhao2024rtdetr} and RT-DETRv2~\cite{lv2024rtdetrv2} bring DETR-style architectures to real-time inference.
+\textbf{Docling Heron}~\cite{livathinos2025heron} is an IBM-trained RT-DETRv2 model for documents covering 17 classes (the 11
+DocLayNet classes plus \textit{code}, \textit{form}, \textit{key\_value\_region}, \textit{checkbox}, \textit{document\_index},
+etc.) and serves as the default layout detector in Docling. The project specification mentions ``LayoutDino''; since no published
+work uses that exact name, we interpret it as DINO-based layout detectors such as DINO augmented with M2Doc
+(Section~\ref{sec:rel-multimodal}).
 
-\subsection{Họ YOLO}
-YOLO~\cite{redmon2016yolo} và các thế hệ sau (YOLOv8, YOLOv10~\cite{wang2024yolov10}, YOLO26~\cite{ultralytics2025yolo26}) là bộ phát hiện
-một giai đoạn rất nhanh. \textbf{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} tinh chỉnh YOLOv10 cho tài liệu với dữ liệu tổng hợp
-DocSynth-300K và mô-đun nhận thức đa tỷ lệ, báo cáo cải thiện so với các detector chung trên DocLayNet và D4LA.
+\subsection{YOLO Family}
+YOLO~\cite{redmon2016yolo} and its successors (YOLOv8, YOLOv10~\cite{wang2024yolov10}, YOLO26~\cite{ultralytics2025yolo26}) are
+very fast one-stage detectors. \textbf{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} adapts YOLOv10 to documents using synthetic
+DocSynth-300K pretraining and a global-to-local multiscale module, reporting gains over generic detectors on DocLayNet and D4LA.
 
-\paragraph{Nhận xét.} Họ chỉ dùng ảnh là lựa chọn mặc định khi cần tốc độ và không có lớp văn bản. Chúng xử lý từng trang độc lập và phải
-tự suy ra ngữ nghĩa (\textit{Title} hay \textit{Section-header}) từ hình thức — đây là điểm yếu mà phần thử nghiệm ngữ cảnh sách của đề tài
-nhắm tới (mục~\ref{sec:bookctx}).
+\paragraph{Takeaway.} Vision-only detectors are the default choice when high throughput is required and no text layer is available.
+However, they process each page independently and must infer semantics (e.g., \textit{Title} vs.\ \textit{Section-header}) purely
+from visual cues---a limitation targeted by our book-context experiments (Section~\ref{sec:bookctx}).
 
-\section{Vấn đề 3: Mô hình đa phương thức và mô hình chuyên cho bảng}
+\section{Area 3: Multimodal and Table-Specialized Models}
 \label{sec:rel-multimodal}
 
-\subsection{Mô hình ảnh–văn bản–vị trí}
-LayoutLMv3~\cite{huang2022layoutlmv3} và DocFormer~\cite{appalaraju2021docformer} tiền huấn luyện Transformer trên ba kênh ảnh, chữ, vị trí;
-DiT~\cite{li2022dit} chỉ dùng ảnh nhưng tiền huấn luyện tự giám sát trên 42 triệu ảnh tài liệu; VGT~\cite{da2023vgt} thêm nhánh mã hóa lưới
-token văn bản 2D. Các mô hình này mạnh ở hiểu tài liệu (phân loại, trích xuất thực thể) và có thể làm backbone cho bộ phát hiện bố cục.
+\subsection{Image--Text--Layout Models}
+LayoutLMv3~\cite{huang2022layoutlmv3} and DocFormer~\cite{appalaraju2021docformer} pretrain Transformers jointly on visual, textual,
+and spatial modalities; DiT~\cite{li2022dit} is vision-only but self-supervised on 42 million document images;
+VGT~\cite{da2023vgt} adds a 2D text-token grid branch. These architectures excel at document understanding (classification, entity
+extraction) and can serve as layout-detector backbones.
 
-\textbf{M2Doc}~\cite{zhang2024m2doc} là mô-đun kết hợp gắn vào bộ phát hiện có sẵn: văn bản được mã hóa bằng BERT~\cite{devlin2019bert}
-đa ngôn ngữ thành bản đồ \emph{chargrid} 2D; \emph{Early Fusion} trộn bản đồ này với đặc trưng ảnh ở các tầng FPN qua cổng; \emph{Late
-Fusion} trộn ở mức hộp. Gắn vào Cascade Mask R-CNN và DINO, M2Doc báo cáo lần lượt 87,2\% và 89,3\% mAP trên DocLayNet — mức cao nhất nhóm
-biết tại thời điểm thực hiện. Hạn chế: cần lớp văn bản chính xác (\code{pdf\_cells} hoặc OCR) và mô hình ngôn ngữ, nên chậm hơn; mã nguồn
-dựa trên MMDetection với toán tử C++/CUDA khó cài đặt trên Windows.
+\textbf{M2Doc}~\cite{zhang2024m2doc} is a plug-in multimodal module for existing detectors: text is encoded with multilingual
+BERT~\cite{devlin2019bert} into a 2D \emph{chargrid} feature map; \emph{Early Fusion} injects this map into FPN visual features via
+gating, while \emph{Late Fusion} fuses modalities at the box level. Paired with Cascade Mask R-CNN and DINO, M2Doc reports 87.2\%
+and 89.3\% mAP on DocLayNet, respectively---the highest published figures known to us at the time of writing. Its limitations are
+higher latency, dependence on an accurate text layer (\code{pdf\_cells} or OCR) plus a language model, and an MMDetection codebase
+with custom C++/CUDA operators that are difficult to build on Windows.
 
-\subsection{Mô hình chuyên cho bảng}
+\subsection{Table-Specialized Models}
 \label{sec:rel-table}
-Bảng là lớp có cấu trúc nội tại phức tạp nhất. \textbf{CascadeTabNet}~\cite{prasad2020cascadetabnet} dùng Cascade Mask R-CNN để vừa phát
-hiện bảng vừa phân loại bảng có/không có đường kẻ, kết hợp hậu xử lý quy tắc để tìm ô. \textbf{Table Transformer} (TATR), huấn luyện trên
-PubTables-1M~\cite{smock2022pubtables}, dùng DETR cho hai tác vụ: phát hiện bảng trên trang và nhận dạng cấu trúc (hàng, cột, ô tiêu đề, ô
-gộp) trên ảnh bảng đã cắt. TableFormer là thành phần nhận dạng bảng trong Docling~\cite{auer2024docling}. Điểm chung: các mô hình này nhận
-\emph{ảnh vùng bảng đã cắt} làm đầu vào cho bước cấu trúc, tức là phụ thuộc vào chất lượng hộp \textit{Table} của bước DLA.
+Tables exhibit the most complex internal structure among layout classes. \textbf{CascadeTabNet}~\cite{prasad2020cascadetabnet}
+uses Cascade Mask R-CNN to detect tables and distinguish bordered from borderless tables, followed by rule-based cell extraction.
+\textbf{Table Transformer} (TATR), trained on PubTables-1M~\cite{smock2022pubtables}, applies DETR to both page-level table
+detection and cropped-table structure recognition (rows, columns, headers, spanning cells). TableFormer plays an analogous role in
+Docling~\cite{auer2024docling}. Crucially, structure-recognition models consume \emph{cropped table images}, making their accuracy
+directly dependent on the quality of \textit{Table} boxes produced by DLA.
 
-\paragraph{Nhận xét.} Thông tin văn bản giúp phân biệt các lớp khó (một dòng bắt đầu bằng “Figure 3:” gần như chắc chắn là \textit{Caption};
-một dòng chỉ chứa số ở cuối trang là \textit{Page-footer}), nhưng đổi lại pipeline phải có văn bản trước bước bố cục. Với PDF số, lớp văn
-bản có sẵn và rẻ; với ảnh quét, phải chạy OCR toàn trang trước — làm mất một phần lý do đặt DLA trước OCR. Mô hình bảng chuyên dụng là
-bước \emph{sau} DLA, phù hợp với vai trò mô-đun mở rộng.
+\paragraph{Takeaway.} Textual cues help disambiguate hard classes (a line beginning with ``Figure 3:'' is almost certainly a
+\textit{Caption}; a standalone number at the bottom margin is a \textit{Page-footer}), at the cost of requiring text prior to layout
+analysis. For born-digital PDFs, embedded text is cheap; for scanned images, running full-page OCR beforehand undermines part of
+the motivation for placing DLA before OCR. Dedicated table models sit \emph{downstream} of DLA and fit naturally as an optional
+extension module.
 
-\section{Vấn đề 4: Mô hình thị giác–ngôn ngữ đầu-cuối và pipeline hoàn chỉnh}
+\section{Area 4: End-to-End VLMs and Complete Pipelines}
 \label{sec:rel-vlm}
 
-\subsection{VLM phân tích tài liệu}
-Sự phát triển của VLM (như Qwen2-VL~\cite{wang2024qwen2vl}) dẫn tới hướng “OCR-free”: một mô hình đọc ảnh trang và sinh văn bản có cấu
-trúc. Nougat~\cite{blecher2023nougat} sinh Markdown cho bài báo khoa học; GOT-OCR2.0~\cite{wei2024got} thống nhất nhiều loại nhận dạng.
-Thế hệ 2025 sinh đồng thời bố cục và nội dung:
+\subsection{Document-Parsing VLMs}
+Advances in VLMs (e.g., Qwen2-VL~\cite{wang2024qwen2vl}) have enabled ``OCR-free'' parsing, where a single model reads a page image
+and generates structured text. Nougat~\cite{blecher2023nougat} outputs Markdown for scientific papers, while
+GOT-OCR2.0~\cite{wei2024got} unifies multiple recognition tasks. The 2025 generation jointly predicts layout and content:
 \begin{itemize}
-  \item \textbf{dots.ocr}~\cite{dotsocr2025}: VLM khoảng 1,7B tham số, theo một lời nhắc sinh danh sách JSON gồm hộp, loại vùng và nội
-  dung theo thứ tự đọc; \textbf{dots.mocr} là biến thể khoảng 3B.
-  \item \textbf{MinerU2.5}~\cite{niu2025mineru25}: phân tích bố cục trên ảnh thu nhỏ, rồi nhận dạng trên vùng cắt ở độ phân giải gốc.
-  \item \textbf{PaddleOCR-VL}~\cite{cui2025paddleocrvl}: tách tầng bố cục (PP-DocLayoutV2~\cite{sun2025ppdoclayout}, một detector kèm mạng
-  dự đoán thứ tự đọc) và VLM 0,9B nhận dạng từng vùng.
-  \item \textbf{Chandra}~\cite{chandra2025}: giải mã toàn trang thành HTML có thuộc tính hộp; \textbf{GLM-OCR}~\cite{glmocr2025} và
-  \textbf{DeepSeek-OCR}~\cite{wei2025deepseekocr}: VLM OCR nhỏ gọn.
+  \item \textbf{dots.ocr}~\cite{dotsocr2025}: an approximately 1.7B-parameter VLM prompted to emit a JSON list of bounding boxes,
+  region categories, and reading-ordered text; \textbf{dots.mocr} is a $\approx$3B variant.
+  \item \textbf{MinerU2.5}~\cite{niu2025mineru25}: performs layout analysis on a downscaled page image, then recognizes cropped
+  regions at native resolution.
+  \item \textbf{PaddleOCR-VL}~\cite{cui2025paddleocrvl}: decouples layout detection (PP-DocLayoutV2~\cite{sun2025ppdoclayout}, a
+  detector with a reading-order head) from a 0.9B VLM that recognizes individual crops.
+  \item \textbf{Chandra}~\cite{chandra2025}: decodes full pages into HTML with bounding-box attributes;
+  \textbf{GLM-OCR}~\cite{glmocr2025} and \textbf{DeepSeek-OCR}~\cite{wei2025deepseekocr}: compact OCR-oriented VLMs.
 \end{itemize}
-Điểm mạnh: sinh nội dung và thứ tự đọc trong một lượt, khái quát tốt sang tài liệu mới. Điểm yếu đối với vai trò mô-đun phát hiện: (i) rất
-chậm vì sinh tự hồi quy hàng nghìn token mỗi trang; (ii) không có điểm tin cậy cho từng hộp; (iii) hệ nhãn riêng; (iv) nhạy với tham số
-sinh (mã kết thúc, giới hạn token, độ phân giải). Phần lớn công bố dùng OmniDocBench, nên số liệu khó đối chiếu trực tiếp với detector
-trên DocLayNet.
+Their strengths are single-pass content and reading-order generation and strong generalization to unseen layouts. As a pipeline
+detection module, however, they suffer from four weaknesses: (i) very slow autoregressive decoding of thousands of tokens per page;
+(ii) lack of per-box confidence scores; (iii) custom taxonomies; and (iv) sensitivity to decoding settings (EOS token, token limit,
+input resolution). Moreover, most report results on OmniDocBench, preventing direct comparison with DocLayNet detectors.
 
-\subsection{Pipeline và bộ công cụ}
-\textbf{LayoutParser}~\cite{shen2021layoutparser} là thư viện mã nguồn mở thống nhất giao diện cho phát hiện bố cục, OCR và lưu trữ kết quả,
-kèm kho mô hình huấn luyện sẵn (chủ yếu Mask/Faster R-CNN qua Detectron2) và nền tảng chia sẻ pipeline số hóa. Đây là tiền lệ gần nhất về
-mặt kiến trúc với mục tiêu của đề tài: tách mô hình khỏi định dạng dữ liệu và cho phép thay mô hình. Hạn chế: kho mô hình đã cũ so với
-2025, không có bộ đánh giá phân tích lỗi, không có mô-đun tiền xử lý chất lượng ảnh.
+\subsection{Pipelines and Toolkits}
+\textbf{LayoutParser}~\cite{shen2021layoutparser} is an open-source library providing a unified interface for layout detection, OCR,
+and data storage, paired with a pretrained model zoo (predominantly Detectron2 Mask/Faster R-CNN) and community pipeline sharing.
+Architecturally, it is the closest precedent to our goal of decoupling models from data schemas to allow modular swapping. Its
+drawbacks are an aging model zoo relative to 2025, no built-in error-diagnostic suite, and no image-quality preprocessing module.
 
-\textbf{Docling}~\cite{auer2024docling} (IBM) chuyển PDF sang định dạng có cấu trúc: mô hình bố cục Heron, TableFormer cho bảng, OCR, và bộ
-hậu xử lý \code{LayoutPostprocessor} dựa trên quy tắc hình học (gộp hộp chồng lấn, gán ô văn bản PDF vào vùng). Đáng chú ý, bộ hậu xử lý ánh
-xạ lại \textit{Title} thành \textit{Section-header}, nên khi đánh giá theo DocLayNet lớp \textit{Title} luôn có F1 bằng 0 (nhóm xác nhận
-trong mã nguồn Docling). \textbf{MinerU}~\cite{wang2024mineru} và PP-Structure là các pipeline tương tự.
+\textbf{Docling}~\cite{auer2024docling} (IBM) converts PDFs into structured representations using Heron for layout, TableFormer for
+tables, OCR, and a rule-based \code{LayoutPostprocessor} (merging overlapping boxes and assigning PDF text cells to regions).
+Notably, its post-processor remaps \textit{Title} to \textit{Section-header}, causing \textit{Title} F1 to drop to zero under
+DocLayNet evaluation (verified directly in Docling's source code). \textbf{MinerU}~\cite{wang2024mineru} and PP-Structure follow
+similar modular designs.
 
-\subsection{Ngữ cảnh nhiều trang}
-Hầu hết các công trình trên xử lý từng trang độc lập; DocLayNet chia dữ liệu theo tài liệu nhưng giao thức đánh giá vẫn là đơn trang. Nhóm
-chưa tìm thấy công trình DLA khai thác thông tin lặp lại giữa các trang của cùng tài liệu cho bộ phát hiện, và câu hỏi “ngữ cảnh nhiều trang
-giúp được bao nhiêu” chưa có câu trả lời định lượng trong phạm vi tìm kiếm của nhóm.
+\subsection{Next-Generation DETR and Layout Analysis Advances (2024--2026)}
+Alongside practical pipelines, 2024--2026 research has addressed three core bottlenecks of DETR/DINO architectures in DLA:
+\begin{itemize}
+  \item \textbf{Sub-pixel boundary localization and matching convergence}: \textbf{D-FINE}~\cite{peng2025dfine} (ICLR 2025)
+  replaces scalar box regression with fine-grained discrete edge distributions (FDR) paired with self-distillation (GO-LSD) at zero
+  extra inference cost; \textbf{DEIM}~\cite{huang2025deim} (CVPR 2025) introduces \emph{Matchability-Aware Loss} (MAL) and dense
+  one-to-one matching (Dense-O2O) to improve NMS-free matching quality.
+  \item \textbf{Structural relations and real-world robustness}: \textbf{DLAFormer}~\cite{wang2024dlaformer} (ICDAR 2024) unifies
+  region detection with logical relation prediction; \textbf{RoDLA}~\cite{chen2024rodla} (CVPR 2024) standardizes robustness
+  benchmarking across 12 scan/capture perturbations; \textbf{RT-DocLayout}~\cite{rtdoclayout2026} targets real-time vision-only
+  detection with joint reading-order prediction.
+  \item \textbf{Multi-page hierarchical structure}: \textbf{Comp-HRDoc}~\cite{wang2024comphrdoc} (CVPR 2024) parses long-document
+  hierarchies into heading trees, inspiring compact prototype-based representations of book-level context instead of averaging
+  full-page feature maps.
+\end{itemize}
+These advances directly motivate our improvement sequence (Methods~15--25) and our Book-Context series on DINO+M2Doc
+(Methods~26--31) in Chapter~\ref{chap:solution}.
 
-\section{Tổng hợp và khoảng trống}
+\subsection{Multi-Page Context}
+Most existing works process each page independently; although DocLayNet splits data by document, its evaluation protocol remains
+single-page. Within our search scope, we found no DLA detector that explicitly exploits cross-page regularities within the same
+document, leaving the quantitative impact of multi-page context an open question.
+
+\section{Synthesis and Research Gaps}
 \label{sec:rel-summary}
 
-Bảng~\ref{tab:related-compare} đối chiếu các nhóm giải pháp theo tiêu chí xuất phát từ nhu cầu của pipeline: có bằng chứng định lượng trên dữ
-liệu đa miền gán nhãn thủ công, chạy được trên GPU 8~GB với thông lượng đủ cho số hóa hàng loạt, không phụ thuộc lớp văn bản, có hậu xử lý và
-thứ tự đọc. Cột cuối là căn cứ; các ô “cần đo” là những điều nhóm phải tự kiểm chứng ở Chương~\ref{chap:eval} chứ không suy ra từ công bố.
+Table~\ref{tab:related-compare} compares solution families against pipeline requirements: quantitative evidence on a multi-domain,
+manually annotated benchmark; feasibility on an 8~GB GPU with batch-digitization throughput; independence from an embedded text
+layer; and support for post-processing and reading order. Entries marked ``to be measured'' indicate properties we verify directly
+in Chapter~\ref{chap:eval} rather than extrapolating from published claims.
 
 \begin{longtable}{L{2.5cm}L{2.4cm}L{2.2cm}L{1.6cm}L{2.0cm}L{2.5cm}}
-\caption{Đối chiếu các nhóm giải pháp theo nhu cầu của pipeline}\label{tab:related-compare}\\
+\caption{Comparison of solution families against pipeline requirements}\label{tab:related-compare}\\
 \toprule
-\textbf{Nhóm giải pháp} & \textbf{Độ chính xác trên DocLayNet} & \textbf{Chi phí / phần cứng} & \textbf{Cần văn bản?} &
-\textbf{Hậu xử lý, thứ tự đọc} & \textbf{Căn cứ} \\ \midrule
+\textbf{Solution Family} & \textbf{DocLayNet Accuracy} & \textbf{Cost / Hardware} & \textbf{Needs Text?} &
+\textbf{Post-proc., Reading Order} & \textbf{Evidence} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Nhóm giải pháp} & \textbf{Độ chính xác trên DocLayNet} & \textbf{Chi phí / phần cứng} & \textbf{Cần văn bản?} &
-\textbf{Hậu xử lý, thứ tự đọc} & \textbf{Căn cứ} \\ \midrule
+\textbf{Solution Family} & \textbf{DocLayNet Accuracy} & \textbf{Cost / Hardware} & \textbf{Needs Text?} &
+\textbf{Post-proc., Reading Order} & \textbf{Evidence} \\ \midrule
 \endhead
-Quy tắc (XY-cut) & Không gán được 11 lớp & Rất thấp & Không & Có thứ tự đọc & \cite{nagy1984xycut} \\
-R-CNN & Baseline trong bài báo DocLayNet & Trung bình; cần NMS & Không & Không & \cite{pfitzmann2022doclaynet} \\
-DETR / RT-DETR (Heron) & Cần đo (hệ 17 lớp) & Thấp–trung bình & Không & Qua Docling & \cite{livathinos2025heron}; đo ở Ch.~\ref{chap:eval} \\
-YOLO (DocLayout-YOLO, YOLO26) & Có công bố; cần đo lại & Rất thấp & Không & Không & \cite{zhao2024doclayoutyolo} \\
-Đa phương thức (M2Doc) & Cao nhất công bố (89,3\%) & Cao hơn; cần OCR hoặc \code{pdf\_cells} & Có & Không & \cite{zhang2024m2doc} \\
-Bảng (TATR, CascadeTabNet) & Chỉ lớp bảng & Trung bình & Không & Cấu trúc bảng & \cite{smock2022pubtables,prasad2020cascadetabnet} \\
-VLM đầu-cuối & Công bố trên OmniDocBench & Rất cao (GPU lớn) & Không & Có & \cite{dotsocr2025,niu2025mineru25} \\
-Bộ công cụ (LayoutParser, Docling) & Phụ thuộc mô hình & Tùy mô hình & Tùy & Docling có & \cite{shen2021layoutparser,auer2024docling} \\
+Rule-based (XY-cut) & Cannot assign 11 classes & Very low & No & Reading order only & \cite{nagy1984xycut} \\
+R-CNN & Baselines in DocLayNet paper & Moderate; needs NMS & No & No & \cite{pfitzmann2022doclaynet} \\
+DETR / RT-DETR (Heron) & To be measured (17 classes) & Low--moderate & No & Via Docling & \cite{livathinos2025heron}; Ch.~\ref{chap:eval} \\
+YOLO (DocLayout-YOLO, YOLO26) & Published; re-verify & Very low & No & No & \cite{zhao2024doclayoutyolo} \\
+Multimodal (M2Doc) & Highest published (89.3\%) & Higher; needs OCR or \code{pdf\_cells} & Yes & No & \cite{zhang2024m2doc} \\
+Table-only (TATR, CascadeTabNet) & Table class only & Moderate & No & Table structure & \cite{smock2022pubtables,prasad2020cascadetabnet} \\
+End-to-end VLMs & Reported on OmniDocBench & Very high (large GPU) & No & Yes & \cite{dotsocr2025,niu2025mineru25} \\
+Toolkits (LayoutParser, Docling) & Model-dependent & Model-dependent & Depends & Docling yes & \cite{shen2021layoutparser,auer2024docling} \\
 \bottomrule
 \end{longtable}
 
-Từ khảo sát, nhóm rút ra bốn khoảng trống có liên quan trực tiếp đến đề tài:
-\begin{enumerate}[label=(K\arabic*)]
-  \item \textbf{Thiếu so sánh trên cùng giao thức} giữa ba họ mô hình (detector, đa phương thức, VLM), có tính đến chi phí trên phần cứng phổ
-  thông. Không thể chọn mô-đun phát hiện cho pipeline chỉ từ số liệu công bố vì chúng dùng bộ dữ liệu, hệ nhãn và độ đo khác nhau.
-  \item \textbf{Thiếu chuẩn hóa nhãn và định dạng} giữa các bộ dữ liệu và mô hình, làm khó việc thay mô hình hoặc đánh giá chéo.
-  \item \textbf{Thiếu công cụ phân tích lỗi đặc thù cho tài liệu}, tách được lỗi phát hiện với lỗi phân loại và lỗi tách/gộp với lỗi lệch
-  biên — thông tin cần để thiết kế mô-đun hậu xử lý.
-  \item \textbf{Chưa khai thác ngữ cảnh cấp tài liệu} trong bộ phát hiện bố cục, dù dữ liệu có sẵn cấu trúc tài liệu.
+From this survey, we identify four gaps directly relevant to the project:
+\begin{enumerate}[label=(G\arabic*)]
+  \item \textbf{Lack of unified-protocol comparisons} across the three model families (detectors, multimodal models, VLMs) factoring
+  in commodity-hardware cost. Published numbers cannot guide module selection directly because they use incompatible datasets,
+  taxonomies, and metrics.
+  \item \textbf{Lack of label and format standardization} across datasets and models, impeding modular swapping and cross-dataset
+  evaluation.
+  \item \textbf{Lack of document-specific error diagnostics} that separate localization from classification errors and split/merge
+  errors from boundary drift---information required to design effective post-processing.
+  \item \textbf{Unexploited document-level context} in layout detectors, despite source-document structure being readily available.
 \end{enumerate}
-Các khoảng trống K1–K3 là của phần pipeline ứng dụng; K4 là câu hỏi nghiên cứu RQ3. Đồng thời, khảo sát cho thấy \emph{không cần} xây lại
-những gì đã có: các mô hình phát hiện huấn luyện sẵn (Heron, YOLO26-DocLayNet, M2Doc), bộ đánh giá COCO (\code{pycocotools}) và mô hình bảng
-(TATR) được kế thừa; đóng góp của nhóm tập trung vào chuẩn hóa, đánh giá, lựa chọn có căn cứ, hậu xử lý và tích hợp (mục~\ref{sec:own-work}).
+Gaps G1--G3 motivate the engineering pipeline, whereas G4 corresponds to research question RQ3. At the same time, the survey
+confirms that existing components need not be rebuilt from scratch: pretrained detectors (Heron, YOLO26-DocLayNet, M2Doc), COCO
+evaluation (\code{pycocotools}), and table models (TATR) are reused, while our contributions focus on standardization, evaluation,
+evidence-based selection, post-processing, and integration (Section~\ref{sec:own-work}).

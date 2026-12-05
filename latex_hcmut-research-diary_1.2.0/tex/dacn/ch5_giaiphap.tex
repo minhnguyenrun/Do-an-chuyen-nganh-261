@@ -1,65 +1,56 @@
-\chapter{Giải pháp đề xuất}
+\chapter{Proposed Solution}
 \label{chap:solution}
 
-Chương này trình bày giải pháp theo ba mức: ý tưởng giải quyết (vì sao chọn kiến trúc pipeline mô-đun), phương pháp và thiết kế cho từng
-mô-đun (các phương án, đánh đổi và lựa chọn), và thiết kế hiện thực. Với mỗi mô-đun, nhóm ghi rõ trạng thái: \emph{đã hiện thực} (có mã chạy
-và số liệu), \emph{nguyên mẫu} (chạy được trong một nhánh thử nghiệm, chưa tách thành mô-đun chung) hoặc \emph{đề xuất} (mới ở mức thiết kế).
+This chapter presents the proposed solution at three levels: architectural rationale (why a modular pipeline is chosen), module-level methodology and design (alternatives, trade-offs, and decisions), and implementation design. For each module, we explicitly indicate its maturity status: \emph{implemented} (working code with experimental measurements), \emph{prototype} (working inside an experimental branch, not yet factored into a shared module), or \emph{proposed} (design-level specification).
 
-\section{Ý tưởng giải quyết}
+\section{Solution Concept}
 \label{sec:idea}
 
-\subsection{Ba phương án kiến trúc}
-Để chuyển ảnh trang thành tập vùng bố cục có thứ tự, có ba cách tổ chức hệ thống:
+\subsection{Three Architectural Options}
+To convert a page image into an ordered set of layout regions, three system architectures are considered:
 
 \begin{description}
-  \item[(P1) Một VLM đầu-cuối.] Dùng một mô hình như dots.ocr hoặc MinerU2.5 sinh trực tiếp danh sách vùng, nhãn, nội dung và thứ tự đọc.
-  \item[(P2) Dùng nguyên khối một bộ công cụ có sẵn.] Ví dụ Docling: mô hình bố cục, hậu xử lý, OCR, bảng đã được tích hợp.
-  \item[(P3) Pipeline mô-đun tự lắp ghép.] Tách thành các mô-đun tiền xử lý, phát hiện, hậu xử lý với giao diện chuẩn; mô hình phát hiện thay
-  được; mỗi mô-đun được đánh giá riêng bằng một bộ đánh giá thống nhất.
+  \item[(P1) End-to-end VLM.] Use a single vision-language model such as dots.ocr or MinerU2.5 to directly generate regions, labels, OCR text, and reading order.
+  \item[(P2) Monolithic off-the-shelf toolkit.] Adopt an all-in-one framework such as Docling, where layout detection, postprocessing, OCR, and table parsing are tightly coupled.
+  \item[(P3) Modular composable pipeline.] Decouple preprocessing, detection, and postprocessing behind standardized interfaces; keep the detector pluggable; evaluate each module independently under a unified benchmark.
 \end{description}
 
 \begin{table}[H]
 \centering
-\caption{So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref{chap:eval})}
+\caption{Comparison of the three architectural options (measured on DocLayNet test, 8~GB GPU, Chapter~\ref{chap:eval})}
 \label{tab:arch-options}
 \small
 \begin{tabularx}{\textwidth}{L{3.0cm}YYY}
 \toprule
-\textbf{Tiêu chí} & \textbf{P1: VLM đầu-cuối} & \textbf{P2: Docling nguyên khối} & \textbf{P3: Pipeline mô-đun} \\ \midrule
-Strict F1 bố cục & 0,857–0,863 (dots.*, 150–200 trang) & 0,858 & 0,856–0,898 tùy mô hình phát hiện \\
-Thời gian / trang & 11–109 giây & 0,16 giây & 0,02–0,51 giây tùy mô hình \\
-Điểm tin cậy theo hộp & Không (mAP vô nghĩa) & Có & Có \\
-Kiểm soát hệ nhãn & Theo lời nhắc, khó ép & Cố định 17 lớp; \textit{Title} bị gộp & Ánh xạ và đánh giá được \\
-Thay mô hình khi có mô hình tốt hơn & Thay toàn bộ & Khó (gắn với Docling) & Thay một mô-đun \\
-Sinh nội dung OCR, thứ tự đọc & Có sẵn & Có sẵn & Cần thêm mô-đun \\
-Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử lý & Khối lượng tích hợp \\
+\textbf{Criterion} & \textbf{P1: End-to-End VLM} & \textbf{P2: Monolithic Docling} & \textbf{P3: Modular Pipeline} \\ \midrule
+Layout Strict F1 & 0.857–0.863 (dots.*, 150–200 pages) & 0.858 & 0.856–0.898 depending on detector \\
+Latency / page & 11–109 s & 0.16 s & 0.02–0.51 s depending on detector \\
+Per-box confidence & No (mAP undefined) & Yes & Yes \\
+Taxonomy control & Prompt-based, hard to enforce & Fixed 17 classes; \textit{Title} merged & Mappable and verifiable \\
+Model replacement & Replace entire system & Difficult (coupled to Docling) & Swap a single module \\
+OCR text \& reading order & Built-in & Built-in & Requires downstream modules \\
+Primary risk & Compute cost, decoding config & Hidden postprocessing behavior & Integration overhead \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Lựa chọn: P3, kế thừa thành phần của P1 và P2.} Lý do:
+\paragraph{Selected option: P3, selectively reusing components from P1 and P2.} Rationale:
 \begin{enumerate}
-  \item \textbf{Chi phí}: với kho 10.000 trang, P1 cần 31–41 giờ (dots.*) đến 12 ngày (Chandra) trên một GPU 8~GB, trong khi chênh lệch F1 bố cục
-  so với detector chỉ vài phần nghìn (Bảng~\ref{tab:deploy}). Mục tiêu số hóa hàng loạt của đề tài không chấp nhận được chi phí này cho bước bố cục.
-  \item \textbf{Kiểm soát}: P2 có hành vi khó thấy từ bên ngoài — ví dụ \code{LayoutPostprocessor} của Docling gộp \textit{Title} vào
-  \textit{Section-header}, làm F1 lớp \textit{Title} bằng 0. P3 tách hậu xử lý thành bước riêng có thể đánh giá.
-  \item \textbf{Thay thế được}: lĩnh vực đang thay đổi nhanh (Chương~\ref{chap:related}); kiến trúc phải cho phép thay mô hình phát hiện mà không
-  viết lại phần còn lại. Đây cũng là nguyên lý của LayoutParser~\cite{shen2021layoutparser}.
-  \item \textbf{Kế thừa}: P3 không loại trừ P1, P2 — mô hình Heron của Docling là một ứng viên phát hiện; VLM có thể được gọi \emph{có chọn lọc}
-  cho vùng bảng/công thức ở bước sau DLA (phần mở rộng).
+  \item \textbf{Cost}: on a 10,000-page archive, P1 requires 31–41 hours (dots.*) up to 12 days (Chandra) on a single 8~GB GPU, while achieving layout F1 within a few thousandths of dedicated detectors (Table~\ref{tab:deploy}). Such latency is prohibitive for bulk digitization.
+  \item \textbf{Controllability}: P2 exhibits opaque internal behavior—for instance, Docling's \code{LayoutPostprocessor} merges \textit{Title} into \textit{Section-header}, driving \textit{Title} F1 to 0. P3 isolates postprocessing as an auditable, independently evaluated stage.
+  \item \textbf{Extensibility}: layout analysis evolves rapidly (Chapter~\ref{chap:related}); the architecture must allow swapping detectors without rewriting the rest of the pipeline, echoing the design principle of LayoutParser~\cite{shen2021layoutparser}.
+  \item \textbf{Reuse}: P3 does not exclude P1 or P2—Docling's Heron detector serves as a pluggable M2 candidate, and VLMs can be invoked \emph{selectively} on complex tables or formulas downstream of DLA (future extension).
 \end{enumerate}
 
-\subsection{Nguyên tắc thiết kế}
+\subsection{Design Principles}
 \begin{enumerate}
-  \item \textbf{Đánh giá trước, xây dựng sau}: bộ đánh giá thống nhất được xây đầu tiên; mọi lựa chọn mô-đun dựa trên số liệu của nó.
-  \item \textbf{Quyết định dựa trên dữ liệu}: tiền xử lý chỉ thêm khi đo được vấn đề (mục~\ref{sec:data-quality}); hậu xử lý nhắm vào loại lỗi đo
-  được (tách/gộp, trùng).
-  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:label-norm}).
-  \item \textbf{An toàn khi thêm thành phần}: mô-đun mới không được làm kết quả kém hơn khi không có tín hiệu (khởi tạo đóng góp bằng 0, cổng
-  chấp nhận thay đổi có ngưỡng).
+  \item \textbf{Evaluate first, build second}: establish the unified evaluation suite before developing models; ground every module choice in empirical metrics.
+  \item \textbf{Data-driven interventions}: add preprocessing only when image defects are empirically measured (Section~\ref{sec:data-quality}); target postprocessing at observed error modes (splits, merges, duplicates).
+  \item \textbf{Standardized inter-module interface}: JSON conforming to the 11-class taxonomy in original image coordinates (Section~\ref{sec:label-norm}).
+  \item \textbf{Safe extensibility}: any added module must not degrade baseline performance in the absence of signal (zero-initialized residual gates and thresholded acceptance gates).
 \end{enumerate}
 
-\section{Kiến trúc tổng thể}
+\section{Overall Architecture}
 \label{sec:architecture}
 
 \begin{figure}[H]
@@ -68,118 +59,97 @@ Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử l�
 \begin{tikzpicture}[
   m/.style={draw, rounded corners=3pt, align=center, font=\small, minimum height=1.6cm, text width=2.2cm, inner sep=3pt},
   arr/.style={-{Stealth[length=2.5mm]}, thick}]
-\node[m, fill=gray!12]   (in)   at (0,0)    {\textbf{Đầu vào}\\PDF / ảnh trang\\(+ \code{pdf\_cells})};
-\node[m, fill=blue!8]    (pre)  at (3.1,0)  {\textbf{M1 Tiền xử lý}\\hướng trang, nghiêng, nhiễu};
-\node[m, fill=orange!12] (det)  at (6.2,0)  {\textbf{M2 Phát hiện}\\hộp + nhãn + điểm (mô hình thay được)};
-\node[m, fill=green!10]  (post) at (9.3,0)  {\textbf{M3 Hậu xử lý}\\lọc trùng, tinh chỉnh, thứ tự đọc};
-\node[m, fill=gray!12]   (out)  at (12.4,0) {\textbf{M4 Xuất}\\JSON + ảnh cắt cho OCR / bảng};
+\node[m, fill=gray!12]   (in)   at (0,0)    {\textbf{Input}\\PDF / page image\\(+ \code{pdf\_cells})};
+\node[m, fill=blue!8]    (pre)  at (3.1,0)  {\textbf{M1 Preprocess}\\orientation, skew, noise};
+\node[m, fill=orange!12] (det)  at (6.2,0)  {\textbf{M2 Detect}\\boxes + labels + scores (pluggable)};
+\node[m, fill=green!10]  (post) at (9.3,0)  {\textbf{M3 Postprocess}\\dedup, refine, reading order};
+\node[m, fill=gray!12]   (out)  at (12.4,0) {\textbf{M4 Export}\\JSON + crops for OCR / tables};
 \draw[arr] (in) -- (pre);
 \draw[arr] (pre) -- (det);
 \draw[arr] (det) -- (post);
 \draw[arr] (post) -- (out);
-\node[m, fill=gray!8, text width=2.8cm]   (data) at (1.5,-3.0)  {\textbf{Dữ liệu chuẩn hóa}\\COCO 11 lớp / 7 nhãn rút gọn};
-\node[m, fill=red!8, text width=2.8cm]    (ctx)  at (6.2,-3.0)  {\textbf{Ngữ cảnh tài liệu}\\(tùy chọn, RQ3) các trang khác};
-\node[m, fill=yellow!15, text width=3.4cm] (eval) at (10.85,-3.0) {\textbf{Bộ đánh giá thống nhất}\\mAP, P/R/F1, phân tích lỗi, thời gian, VRAM};
+\node[m, fill=gray!8, text width=2.8cm]   (data) at (1.5,-3.0)  {\textbf{Normalized Data}\\COCO 11-class / 7-class coarse};
+\node[m, fill=red!8, text width=2.8cm]    (ctx)  at (6.2,-3.0)  {\textbf{Document Context}\\(optional, RQ3) sibling pages};
+\node[m, fill=yellow!15, text width=3.4cm] (eval) at (10.85,-3.0) {\textbf{Unified Evaluator}\\mAP, P/R/F1, error analysis, latency, VRAM};
 \draw[arr] (ctx) -- (det);
 \draw[arr, dashed] (det.south east) -- (eval.north west);
 \draw[arr, dashed] (post.south) -- (post.south |- eval.north);
 \draw[arr, dashed] (data.south) -- ++(0,-0.45) -| (eval.south);
 \end{tikzpicture}
 \end{adjustbox}
-\caption{Kiến trúc pipeline phân tích bố cục. Mũi tên liền: luồng xử lý; mũi tên đứt: luồng đánh giá. Mô-đun M2 nhận thêm ngữ cảnh tài liệu ở
-các biến thể nghiên cứu.}
+\caption{Layout analysis pipeline architecture. Solid arrows denote the inference dataflow; dashed arrows denote the evaluation flow. Module M2 optionally ingests document-level context in the research variants.}
 \label{fig:pipeline}
 \end{figure}
 
-Hình~\ref{fig:pipeline} là sơ đồ khối. M1 chuyển cho M2 ảnh đã chuẩn hóa cùng phép biến đổi hình học $T_i$; M2 chuyển cho M3 danh sách hộp
-thô theo định dạng JSON chung. Bộ đánh giá không nằm trên đường xử lý khi triển khai, nhưng là thành phần bắt buộc khi phát triển: nó
-đo đầu ra của M2 (chất lượng mô hình) và của M3 (chất lượng sau hậu xử lý) trên cùng nhãn thật, nhờ đó đo được đóng góp riêng của hậu xử lý.
-Bảng~\ref{tab:modules} đặc tả từng mô-đun.
+Figure~\ref{fig:pipeline} illustrates the block diagram. M1 passes the normalized image and geometric transform $T_i$ to M2; M2 emits raw bounding boxes in the shared JSON schema to M3. The evaluator sits outside the deployment path but is mandatory during development: it scores both M2 outputs (raw detector quality) and M3 outputs (postprocessed quality) against identical ground truth, isolating the net contribution of postprocessing. Table~\ref{tab:modules} specifies each module.
 
 \begin{longtable}{L{2.0cm}L{3.2cm}L{3.2cm}L{3.2cm}L{2.4cm}}
-\caption{Đặc tả và trạng thái các mô-đun}\label{tab:modules}\\
+\caption{Module specifications and implementation status}\label{tab:modules}\\
 \toprule
-\textbf{Mô-đun} & \textbf{Vào} & \textbf{Ra} & \textbf{Trách nhiệm} & \textbf{Trạng thái} \\ \midrule
+\textbf{Module} & \textbf{Input} & \textbf{Output} & \textbf{Responsibility} & \textbf{Status} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mô-đun} & \textbf{Vào} & \textbf{Ra} & \textbf{Trách nhiệm} & \textbf{Trạng thái} \\ \midrule
+\textbf{Module} & \textbf{Input} & \textbf{Output} & \textbf{Responsibility} & \textbf{Status} \\ \midrule
 \endhead
-M0 Nạp & PDF hoặc ảnh & Ảnh từng trang, \code{pdf\_cells} nếu có & Kết xuất trang, gom trang theo tài liệu & Đã hiện thực (đọc ảnh DocLayNet,
-\code{pdf\_cells}); PDF tùy ý: đề xuất \\
-M1 Tiền xử lý & Ảnh trang & Ảnh chuẩn hóa, phép biến đổi $T_i$, chỉ số chất lượng & Phát hiện hướng, nghiêng, nhiễu; chỉ hiệu chỉnh khi vượt ngưỡng
-& Đo lường: đã hiện thực; hiệu chỉnh: đề xuất \\
-M2 Phát hiện & Ảnh (+ ngữ cảnh, + văn bản) & JSON thô 11 lớp có điểm & Bao bọc mô hình, ánh xạ nhãn & Đã hiện thực cho 7 mô hình có sẵn và các
-biến thể \\
-M3 Hậu xử lý & JSON thô, (dòng OCR) & JSON sạch, có thứ tự đọc & Lọc theo ngưỡng lớp, khử trùng IoU/IoA, tinh chỉnh hộp, sắp thứ tự & Nguyên mẫu
-trong Method 2; mô-đun chung: đề xuất \\
-M4 Xuất & JSON sạch, ảnh & JSON cuối, ảnh cắt vùng & Áp $T_i^{-1}$, cắt vùng cho OCR/bảng & Đề xuất \\
-Đánh giá & Dự đoán, nhãn thật & Báo cáo số liệu, hình & Độ đo, phân tích lỗi, đo hiệu năng & Đã hiện thực \\
+M0 Ingest & PDF or images & Per-page images, optional \code{pdf\_cells} & Page rendering, grouping pages by document & Implemented (DocLayNet images, \code{pdf\_cells}); arbitrary PDFs: proposed \\
+M1 Preprocess & Page image & Normalized image, transform $T_i$, quality metrics & Detect orientation, skew, noise; correct only above thresholds & Measurement: implemented; correction: proposed \\
+M2 Detect & Image (+ context, + text) & Raw 11-class JSON with scores & Model wrapper, label mapping & Implemented for 7 pretrained baselines and proposed variants \\
+M3 Postprocess & Raw JSON, (OCR lines) & Clean JSON with reading order & Per-class thresholding, IoU/IoA deduplication, box refinement, ordering & Prototype in Method~2; shared module: proposed \\
+M4 Export & Clean JSON, image & Final JSON, cropped regions & Apply $T_i^{-1}$, crop regions for OCR/table parsing & Proposed \\
+Evaluator & Predictions, ground truth & Metrics reports, plots & Accuracy metrics, error analysis, profiling & Implemented \\
 \bottomrule
 \end{longtable}
 
-\section{Mô-đun M1: tiền xử lý}
+\section{Module M1: Preprocessing}
 \label{sec:mod-preproc}
 
-\paragraph{Các phương án.} (a) Không tiền xử lý; (b) luôn hiệu chỉnh nghiêng và khử nhiễu; (c) tiền xử lý có điều kiện dựa trên chỉ số chất
-lượng đo trên từng trang.
+\paragraph{Alternatives.} (a) No preprocessing; (b) unconditional deskewing and denoising; (c) conditional preprocessing gated by per-page image quality measurements.
 
-\paragraph{Lập luận lựa chọn.} Số liệu ở mục~\ref{sec:data-quality} cho thấy trên DocLayNet 96,9\% trang chủ yếu là văn bản có độ nghiêng dưới
-$0{,}2^\circ$ — phương án (b) gần như không có lợi trên loại dữ liệu này mà lại có rủi ro: khử nhiễu xóa nét mảnh, xoay ảnh sinh nội suy làm mờ
-chữ nhỏ, và nếu ước lượng sai trên trang toàn hình ảnh (Hình~\ref{fig:dq-outliers}) thì xoay sai. Phương án (a) không đáp ứng phần mở rộng sang
-ảnh quét/chụp. Vì vậy nhóm chọn \textbf{(c)}, với thứ tự: hướng trang trước, nghiêng nhỏ sau, nhiễu cuối cùng (Thuật toán~\ref{alg:preproc}).
+\paragraph{Rationale.} Section~\ref{sec:data-quality} shows that 96.9\% of text-dominant DocLayNet pages have skew below $0.2^\circ$—option (b) offers negligible benefit on born-digital data while risking stroke erosion from denoising, blurring of small fonts via interpolation, and erroneous rotations on full-page photos (Figure~\ref{fig:dq-outliers}). Option (a) fails to generalize to scanned or photographed documents. We therefore select \textbf{(c)}, ordered as orientation correction first, fine deskewing second, and denoising last (Algorithm~\ref{alg:preproc}).
 
 \begin{figure}[H]
 \begin{algobox}
-\kw{Thuật toán 1.} Tiền xử lý có điều kiện cho một trang\\[2pt]
-\kw{Vào:} ảnh $I$; ngưỡng $\theta_{\min}$, $\rho_{\max}$, $\sigma_{\max}$ (chọn trên dữ liệu quét có nhãn).\quad
-\kw{Ra:} ảnh $I'$, phép biến đổi $T$, nhật ký quyết định.
+\kw{Algorithm 1.} Conditional preprocessing for a single page\\[2pt]
+\kw{Input:} image $I$; thresholds $\theta_{\min}$, $\rho_{\max}$, $\sigma_{\max}$ (calibrated on labeled scans).\quad
+\kw{Output:} image $I'$, transform $T$, decision log.
 \begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
-  \item $T\leftarrow$ phép đồng nhất; $B\leftarrow$ nhị phân Otsu của $I$; $\rho\leftarrow$ tỉ lệ điểm mực của $B$
-  \item $o\leftarrow$ bộ phân loại hướng trang$(I)\in\{0,90,180,270\}$ \cmt{mô hình có sẵn}
-  \item \kw{if} $o\neq0$ và độ tin cậy cao \kw{then} xoay $I$ một góc $-o$; cập nhật $T$, $B$
-  \item \kw{if} $\rho<\rho_{\max}$ \kw{then} \cmt{bỏ qua trang toàn hình ảnh}
-  \item \quad $\theta\leftarrow$ ước lượng nghiêng theo~\eqref{eq:skew} trên $B$ thu nhỏ
-  \item \quad \kw{if} $|\theta|\ge\theta_{\min}$ \kw{then} xoay $I$ một góc $-\theta$ (nội suy song tuyến, nền trắng); cập nhật $T$
-  \item $\hat\sigma\leftarrow$ chỉ số nhiễu theo~\eqref{eq:noise}
-  \item \kw{if} $\hat\sigma\ge\sigma_{\max}$ \kw{then} lọc trung vị $3\times3$ \cmt{chỉ trên ảnh đưa vào bộ phát hiện}
-  \item \kw{return} $I'$, $T$, nhật ký $(o,\theta,\hat\sigma,\rho)$
+  \item $T\leftarrow$ identity; $B\leftarrow$ Otsu binarization of $I$; $\rho\leftarrow$ ink pixel ratio of $B$
+  \item $o\leftarrow$ page orientation classifier$(I)\in\{0,90,180,270\}$ \cmt{pretrained model}
+  \item \kw{if} $o\neq0$ and high confidence \kw{then} rotate $I$ by $-o$; update $T$, $B$
+  \item \kw{if} $\rho<\rho_{\max}$ \kw{then} \cmt{skip full-image pages}
+  \item \quad $\theta\leftarrow$ skew estimate via~\eqref{eq:skew} on downscaled $B$
+  \item \quad \kw{if} $|\theta|\ge\theta_{\min}$ \kw{then} rotate $I$ by $-\theta$ (bilinear interpolation, white fill); update $T$
+  \item $\hat\sigma\leftarrow$ noise index via~\eqref{eq:noise}
+  \item \kw{if} $\hat\sigma\ge\sigma_{\max}$ \kw{then} apply $3\times3$ median filter \cmt{detector input only}
+  \item \kw{return} $I'$, $T$, log $(o,\theta,\hat\sigma,\rho)$
 \end{enumerate}
 \end{algobox}
-\caption{Giả mã mô-đun tiền xử lý có điều kiện.}
+\caption{Pseudocode for the conditional preprocessing module.}
 \label{alg:preproc}
 \end{figure}
 
-Hai chi tiết thiết kế: (i) mô-đun luôn trả về $T$ để M4 đưa hộp về tọa độ ảnh gốc — người dùng pipeline nhận tọa độ trên trang họ đưa vào, không
-phải trên ảnh đã xoay; (ii) ảnh đã khử nhiễu chỉ dùng cho bộ phát hiện, còn ảnh cắt gửi OCR lấy từ ảnh gốc (đã hiệu chỉnh hình học nhưng không lọc)
-vì OCR hiện đại thường chịu nhiễu tốt hơn chịu mất nét. Thay đổi kích thước và chuẩn hóa giá trị điểm ảnh \emph{không} thuộc M1 mà thuộc lớp bao
-của từng mô hình ở M2, vì mỗi mô hình có preprocessor riêng (bài học Heron: 57,4\% $\to$ 68,6\% mAP khi dùng đúng preprocessor).
+Two design details are noteworthy: (i) M1 always returns $T$ so M4 can map boxes back to original image coordinates—downstream consumers receive coordinates in the input frame rather than the rotated frame; (ii) denoised images are fed only to the detector, whereas OCR crops are taken from the geometrically corrected but unfiltered image, as modern OCR engines tolerate light noise better than eroded strokes. Image resizing and pixel normalization are intentionally excluded from M1 and kept inside each M2 model wrapper, since each detector requires its own preprocessor (as demonstrated by Heron's jump from 57.4\% to 68.6\% mAP when using its native preprocessor).
 
-\paragraph{Trạng thái.} Phần đo (ước lượng nghiêng, nhiễu, tỉ lệ mực) đã hiện thực trong script \code{data\_quality\_stats.py} (thư mục \code{eda/}). Bộ phân loại hướng
-trang, bước hiệu chỉnh và việc chọn ngưỡng là công việc của ĐATN, đánh giá bằng bộ kiểm tra độ bền (mục~\ref{sec:eval-plan}).
+\paragraph{Status.} Measurement routines (skew, noise, ink ratio) are implemented in \code{eda/data\_quality\_stats.py}. The orientation classifier, geometric correction step, and threshold calibration are scheduled for the Graduation Thesis phase and will be validated via the synthetic robustness benchmark (Section~\ref{sec:eval-plan}).
 
-\section{Mô-đun M2: phát hiện bố cục}
+\section{Module M2: Layout Detection}
 \label{sec:mod-detect}
 
-Đây là mô-đun quyết định độ chính xác và chi phí của pipeline. Nhóm khảo sát nó theo bốn hướng giải pháp, xuất phát từ các nhóm lỗi quan sát được
-khi chạy thử và từ ba giả thuyết.
+M2 governs both the accuracy and runtime cost of the pipeline. We investigated it across multiple solution directions motivated by empirical error modes observed in pilot runs and three explicit hypotheses.
 
-\subsection{Nhóm lỗi quan sát được và giả thuyết}
+\subsection{Observed Error Modes and Hypotheses}
 \label{sec:hypotheses}
-Các lần chạy thử đầu tiên (tháng 10/2026) cho thấy ba nhóm lỗi chính của các phương pháp hiện có trên DocLayNet:
+Initial pilot runs (October 2026) revealed three dominant error modes among existing methods on DocLayNet:
 \begin{enumerate}[label=(L\arabic*)]
-  \item \textbf{Phân loại nhầm giữa các lớp giống nhau về hình thức}: \textit{Title}$\leftrightarrow$\textit{Section-header},
-  \textit{Text}$\leftrightarrow$\textit{List-item}, \textit{Caption}$\leftrightarrow$\textit{Text}.
-  \item \textbf{Lỗi ranh giới}: hộp bị tách hoặc gộp; hộp lệch vài pixel khiến IoU không vượt ngưỡng cao.
-  \item \textbf{Chi phí}: phương pháp chính xác nhất (M2Doc, DINO+M2Doc) cần văn bản và BERT, 0,3–0,5 giây/trang; VLM 10–110 giây/trang.
+  \item \textbf{Confusion among visually similar classes}: \textit{Title}$\leftrightarrow$\textit{Section-header}, \textit{Text}$\leftrightarrow$\textit{List-item}, and \textit{Caption}$\leftrightarrow$\textit{Text}.
+  \item \textbf{Boundary localization errors}: split or merged boxes, and few-pixel offsets that prevent boxes from passing high-IoU thresholds.
+  \item \textbf{Inference cost}: the strongest detectors (M2Doc, DINO+M2Doc) require PDF text and mBERT at 0.3–0.5 s/page; VLMs require 10–110 s/page.
 \end{enumerate}
-Từ đó nhóm đặt ba giả thuyết làm cơ sở cho các hướng giải pháp:
+Accordingly, we formulate three hypotheses to guide our solution directions:
 \begin{description}
-  \item[H1 (tách phát hiện và phân loại).] Định vị hộp không phân lớp là bài toán dễ hơn; tách riêng, bộ phân loại có thể dùng thêm đặc trưng văn bản và
-  quan hệ giữa các hộp để giảm (L1).
-  \item[H2 (kết hợp nhiều mô hình có kiểm chứng).] Các mô hình mắc lỗi khác nhau; kết hợp chúng với bằng chứng độc lập (dòng OCR) và chỉ gọi VLM ở
-  vùng khó có thể giảm (L1), (L2) mà vẫn kiểm soát (L3).
-  \item[H3 (ngữ cảnh sách).] Bố cục lặp lại giữa các trang cùng tài liệu là tín hiệu cho các lớp vị trí (\textit{Page-header}, \textit{Page-footer})
-  và phân cấp (\textit{Title}, \textit{Section-header}); bổ sung tín hiệu này vào bộ phát hiện nhanh có thể giảm (L1) mà không vi phạm (L3).
+  \item[H1 (Decoupled localization and classification).] Class-agnostic box localization is simpler; separating classification allows incorporating text embeddings and inter-box relational context to mitigate (L1).
+  \item[H2 (Verified multi-model ensembling).] Diverse models exhibit complementary errors; combining them using independent OCR-line evidence and invoking a VLM only on ambiguous regions can reduce (L1) and (L2) while containing (L3).
+  \item[H3 (Book-level context).] Recurring layout patterns across pages of the same document provide strong priors for positional classes (\textit{Page-header}, \textit{Page-footer}) and structural hierarchy (\textit{Title}, \textit{Section-header}); injecting this signal into a fast detector can reduce (L1) without violating (L3).
 \end{description}
 
 \begin{figure}[H]
@@ -188,189 +158,142 @@ Từ đó nhóm đặt ba giả thuyết làm cơ sở cho các hướng giải 
 \begin{tikzpicture}[
   box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=4pt, text width=3.6cm, minimum height=1.1cm},
   arr/.style={-{Stealth[length=2.5mm]}, thick}]
-\node[box, fill=gray!12, text width=12.5cm] (eval) {\textbf{Nền: bộ đánh giá thống nhất} — splits, ánh xạ nhãn, Strict/Loose F1, COCO mAP,
-phân tích lỗi, đo hiệu năng};
-\node[box, fill=blue!8, below left=0.9cm and -1.6cm of eval] (A) {\textbf{A. Mô hình có sẵn}\\Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc,
-dots.ocr, dots.mocr, Chandra};
-\node[box, fill=orange!10, right=0.5cm of A] (B) {\textbf{B. Hai giai đoạn (H1)}\\Method 1: YOLOv8n không phân lớp + Transformer phân loại hộp};
-\node[box, fill=green!10, right=0.5cm of B] (C) {\textbf{C. Đa mô hình (H2)}\\Method 2: Dual-Skip v4, Cascaded v1–v3};
-\node[box, fill=red!8, below=1.0cm of B, text width=12.5cm] (D) {\textbf{D. Ngữ cảnh sách (H3)} \\
-M3 $\to$ M4 (chú ý chéo vào truy vấn) $\to$ M5 (encoder 64 trang) $\to$ M6 (rò rỉ, loại) $\to$ M7/M8 (Sidecar RT-DETRv2) $\to$ M9 (Sidecar YOLO26)
-$\to$ M10/M11 (đặc trưng backbone) $\to$ M12 (anchor DINO+M2Doc, đang làm)};
+\node[box, fill=gray!12, text width=12.5cm] (eval) {\textbf{Foundation: Unified Evaluator} — splits, label mapping, Strict/Loose F1, COCO mAP, error analysis, profiling};
+\node[box, fill=blue!8, below left=0.9cm and -1.6cm of eval] (A) {\textbf{A. Pretrained Baselines}\\Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc, dots.ocr, dots.mocr, Chandra};
+\node[box, fill=orange!10, right=0.5cm of A] (B) {\textbf{B. Two-Stage (H1)}\\Method 1: Class-agnostic YOLOv8n + Transformer box classifier};
+\node[box, fill=green!10, right=0.5cm of B] (C) {\textbf{C. Multi-Model (H2)}\\Method 2: Dual-Skip v4, Cascaded v1–v3};
+\node[box, fill=red!8, below=1.0cm of B, text width=12.5cm] (D) {\textbf{D. Book Context (H3)} \\
+M3 $\to$ M4 (query cross-attn) $\to$ M5 (64-page encoder) $\to$ M6 (leaked, discarded) $\to$ M7/M8 (RT-DETRv2 Sidecar) $\to$ M9 (YOLO26 Sidecar)
+$\to$ M10/M11 (backbone features) $\to$ M12 (DINO+M2Doc anchor, ongoing)};
 \draw[arr] (eval) -- (A); \draw[arr] (eval) -- (B); \draw[arr] (eval) -- (C);
 \draw[arr] (A.south) |- ($(D.north west)+(1.5,0.4)$) -- ($(D.north west)+(1.5,0)$);
 \draw[arr] (B) -- (D);
 \draw[arr] (C.south) |- ($(D.north east)+(-1.5,0.4)$) -- ($(D.north east)+(-1.5,0)$);
 \end{tikzpicture}
 \end{adjustbox}
-\caption{Bốn hướng giải pháp cho mô-đun phát hiện. Kết quả hướng A (baseline, lỗi đặc trưng) định hướng cho B, C, D.}
+\caption{Four initial solution directions for the detection module. Baseline findings and error profiles from Direction~A directly inform Directions B, C, and D.}
 \label{fig:roadmap}
 \end{figure}
 
-\subsection{Hướng A: tái hiện và đánh giá các mô hình có sẵn}
+\subsection{Direction A: Reproducing and Benchmarking Pretrained Models}
 \label{sec:baselines}
 
-Nhóm chọn bảy mô hình đại diện cho ba họ ở Chương~\ref{chap:related} (Bảng~\ref{tab:baselines-config}). Đây vừa là baseline cho các hướng khác,
-vừa là ứng viên trực tiếp cho M2.
+We selected seven representative models spanning the three families reviewed in Chapter~\ref{chap:related} (Table~\ref{tab:baselines-config}). They serve both as baselines for our proposed directions and as direct M2 candidates.
 
 \begin{table}[H]
 \centering
-\caption{Cấu hình các mô hình có sẵn được đánh giá}
+\caption{Configuration of evaluated pretrained baseline models}
 \label{tab:baselines-config}
 \small
 \begin{tabularx}{\textwidth}{L{2.4cm}L{3.2cm}L{3.0cm}Y}
 \toprule
-\textbf{Mô hình} & \textbf{Trọng số} & \textbf{Đầu vào} & \textbf{Ghi chú cấu hình} \\ \midrule
-Docling & \code{docling-layout-heron} (RT-DETRv2) & Ảnh & Pipeline Docling đầy đủ, hậu xử lý quy tắc; 17 lớp \\
-PaddleOCR-VL & PP-DocLayoutV2 (tầng bố cục) & Ảnh & Pipeline \code{PaddleOCR-VL.yaml}: ngưỡng theo lớp, NMS, lọc chồng lấn \\
-M2Doc & Cascade Mask R-CNN R50 + mBERT & Ảnh + \code{pdf\_cells} & MMDetection, lớp thay thế PyTorch cho toán tử C++ \\
-DINO+M2Doc & DINO-4scale R50 + mBERT & Ảnh + \code{pdf\_cells} & Trọng số 12 epoch (89,3\% mAP theo công bố) \\
-dots.ocr & VLM $\approx$1,7B & Ảnh & bf16, batch 1, \code{max\_new\_tokens}=2048 \\
-dots.mocr & VLM $\approx$3B & Ảnh & Như dots.ocr; SDPA thay flash-attn \\
-Chandra & \code{chandra-ocr-2} & Ảnh & 4-bit, \code{max\_new\_tokens}=4096; transformers$\ge$5.2 \\
+\textbf{Model} & \textbf{Weights} & \textbf{Input} & \textbf{Configuration Notes} \\ \midrule
+Docling & \code{docling-layout-heron} (RT-DETRv2) & Image & Full Docling pipeline with rule-based postprocessing; 17 classes \\
+PaddleOCR-VL & PP-DocLayoutV2 (layout stage) & Image & \code{PaddleOCR-VL.yaml} pipeline: per-class thresholds, NMS, overlap filter \\
+M2Doc & Cascade Mask R-CNN R50 + mBERT & Image + \code{pdf\_cells} & MMDetection with pure-PyTorch shim for C++ operators \\
+DINO+M2Doc & DINO-4scale R50 + mBERT & Image + \code{pdf\_cells} & 12-epoch checkpoint (89.3\% mAP as published) \\
+dots.ocr & VLM $\approx$1.7B & Image & bf16, batch 1, \code{max\_new\_tokens}=2048 \\
+dots.mocr & VLM $\approx$3B & Image & Same as dots.ocr; SDPA replacing flash-attn \\
+Chandra & \code{chandra-ocr-2} & Image & 4-bit, \code{max\_new\_tokens}=4096; transformers$\ge$5.2 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Các lỗi cấu hình đã phát hiện và sửa.}
+\paragraph{Configuration bugs uncovered and fixed.}
 \label{sec:baseline-fixes}
-Tái hiện không đơn giản là chạy mã mẫu. Nhóm phát hiện nhiều lỗi khiến kết quả ban đầu thấp hơn thực tế rất nhiều; nếu không sửa, việc chọn mô hình
-cho M2 sẽ sai (Bảng~\ref{tab:fixes}).
+Faithful reproduction proved far from trivial. We uncovered multiple configuration defects that severely depressed initial baseline scores; leaving them unfixed would have skewed model selection for M2 (Table~\ref{tab:fixes}).
 
 \begin{longtable}{L{2.3cm}L{5.6cm}L{6.1cm}}
-\caption{Các lỗi phát hiện trong quá trình tái hiện baseline}\label{tab:fixes}\\
+\caption{Configuration issues uncovered during baseline reproduction}\label{tab:fixes}\\
 \toprule
-\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
+\textbf{Model} & \textbf{Symptom and Root Cause} & \textbf{Fix and Impact} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
+\textbf{Model} & \textbf{Symptom and Root Cause} & \textbf{Fix and Impact} \\ \midrule
 \endhead
-dots.ocr & Strict F1 chỉ 0,413. Giới hạn 768 token cắt cụt danh sách vùng; danh sách mã kết thúc (EOS) thiếu id 151672. & Dùng tham số mặc định của
-processor (\code{max\_pixels} 11.289.600), đủ bốn EOS, 2048 token, batch 1. F1 tăng lên \textbf{0,857} (150 trang). \\
-dots.mocr & Ảnh bị thu nhỏ (\code{max\_pixels}=802.816), thiếu EOS; \code{flash\_attn} không cài được trên Windows. & Như trên; vá mã thị giác dùng
-SDPA. F1 0,863 (200 trang), $\approx$11 giây/trang. \\
-Chandra & 150–250 giây/trang, hộp bị lặp. \code{generation\_config.json} chỉ có EOS \code{<|endoftext|>} trong khi lượt hội thoại kết thúc bằng
-\code{<|im\_end|>}, nên mô hình sinh lặp lại bố cục tới khi hết token. & Truyền cả hai EOS vào \code{generate}; còn $\approx$100 giây/trang, số hộp
-khớp với nhãn thật. \\
-PaddleOCR-VL & Mã ban đầu dùng \code{PP-DocLayout\_plus-L}, \emph{không phải} mô hình bố cục của PaddleOCR-VL. & Chuyển sang pipeline chính thức với
-PP-DocLayoutV2, ngưỡng từng lớp, NMS; dự đoán ghi \code{layout\_model} để tự chạy lại dự đoán cũ. \\
-M2Doc & 1.336/4.999 trang có dự đoán rỗng vì thiếu dữ liệu \code{pdf\_cells} nên đặc trưng văn bản rỗng. & Tự tải dữ liệu \code{pdf\_cells} của tập
-test và validation; $\approx$0,3–0,5 giây/trang. \\
-M2Doc/DINO & MMDetection cần toán tử C++/CUDA. & Viết \code{mmcv\_shim.py} thay bằng \code{torchvision.ops} và \code{grid\_sample} thuần PyTorch. \\
-Docling & Lớp \textit{Title} luôn F1 = 0. & Không phải lỗi của nhóm: hậu xử lý của Docling ánh xạ \textit{Title}$\to$\textit{Section-header}; giữ
-nguyên để phản ánh hành vi thật của công cụ. \\
-Mọi mô hình & \code{cv2.imread} không đọc được đường dẫn tiếng Việt trên Windows; Docling thỉnh thoảng dừng đột ngột sau $\approx$1000 ảnh. &
-Dùng \code{cv2.imdecode(np.fromfile(...))}; script suy luận hỗ trợ \code{--skip-existing} để chạy tiếp. \\
+dots.ocr & Strict F1 only 0.413. A 768-token cap truncated region lists; EOS token list lacked ID 151672. & Restored default processor settings (\code{max\_pixels} 11,289,600), all four EOS tokens, 2048 tokens, batch 1. F1 rose to \textbf{0.857} (150 pages). \\
+dots.mocr & Images downscaled (\code{max\_pixels}=802,816), missing EOS; \code{flash\_attn} unavailable on Windows. & Applied same decoding fixes; patched vision encoder to use SDPA. F1 0.863 (200 pages), $\approx$11 s/page. \\
+Chandra & 150–250 s/page with duplicated boxes. \code{generation\_config.json} only listed \code{<|endoftext|>} while turns end with \code{<|im\_end|>}, causing repetitive generation until token limit. & Passed both EOS tokens to \code{generate}; latency dropped to $\approx$100 s/page and box counts matched ground truth. \\
+PaddleOCR-VL & Initial code invoked \code{PP-DocLayout\_plus-L}, \emph{not} PaddleOCR-VL's actual layout model. & Switched to official PP-DocLayoutV2 pipeline with per-class thresholds and NMS; logged \code{layout\_model} in metadata to trigger re-runs of stale outputs. \\
+M2Doc & 1,336/4,999 pages had empty predictions due to missing \code{pdf\_cells} leaving text features empty. & Downloaded \code{pdf\_cells} for test and validation splits; $\approx$0.3–0.5 s/page. \\
+M2Doc/DINO & MMDetection required compiled C++/CUDA extensions. & Implemented \code{mmcv\_shim.py} using pure-PyTorch \code{torchvision.ops} and \code{grid\_sample}. \\
+Docling & \textit{Title} class consistently scored F1 = 0. & Intrinsic toolkit behavior: Docling's postprocessor maps \textit{Title}$\to$\textit{Section-header}; retained as-is to reflect actual tool behavior. \\
+All models & \code{cv2.imread} failed on Vietnamese Unicode paths on Windows; Docling occasionally crashed after $\approx$1,000 images. & Switched to \code{cv2.imdecode(np.fromfile(...))}; added \code{--skip-existing} to inference scripts for resumability. \\
 \bottomrule
 \end{longtable}
 
-Bài học cho thiết kế M2: với VLM, \emph{cấu hình sinh} (EOS, giới hạn token, độ phân giải) quan trọng ngang bản thân mô hình; với detector,
-\emph{preprocessor} và \emph{ánh xạ nhãn} là hai nguồn sai lệch chính. Vì vậy lớp bao mô hình của M2 phải ghi lại cấu hình này trong siêu dữ liệu
-của từng dự đoán.
+Lesson for M2 design: for VLMs, \emph{decoding configuration} (EOS tokens, token cap, input resolution) matters as much as the weights themselves; for detectors, the \emph{preprocessor} and \emph{label mapping} are the primary sources of discrepancy. Every M2 wrapper must therefore record these settings in prediction metadata.
 
-\subsection{Hướng B: phát hiện không phân lớp và phân loại hộp đa phương thức (Method 1)}
+\subsection{Direction B: Class-Agnostic Detection and Multimodal Box Classification (Method 1)}
 \label{sec:method1}
 
-\paragraph{Ý tưởng.} Kiểm chứng H1 bằng cách chia bài toán thành hai giai đoạn độc lập.
+\paragraph{Idea.} Test H1 by splitting layout analysis into two independent stages.
 
-\paragraph{Giai đoạn định vị.} YOLOv8n được huấn luyện ở chế độ không phân lớp (một lớp “vùng”) trên 10.604 ảnh DocLayNet trong 25 epoch.
+\paragraph{Localization stage.} YOLOv8n was trained in class-agnostic mode (a single ``region'' class) on 10,604 DocLayNet images for 25 epochs.
 
-\paragraph{Giai đoạn phân loại.} Mỗi hộp $B_i$ được mô tả bằng ba nguồn đặc trưng: ảnh cắt qua MobileNetV3-Small (128 chiều); văn bản trong hộp
-qua bộ mã hóa câu nhỏ (128 chiều); vector hình học
+\paragraph{Classification stage.} Each candidate box $B_i$ is encoded from three modalities: cropped image via MobileNetV3-Small (128-d); contained text via a compact sentence encoder (128-d); and geometric descriptor
 \[g_i=\big(x_0,\,y_0,\,x_1,\,y_1,\,w,\,h,\,w/h,\,wh/(WH)\big)\]
-qua MLP (64 chiều). Ba vector được ghép và chiếu về 256
-chiều; chuỗi $N$ hộp của trang đi qua Transformer Encoder (3 tầng, 8 đầu chú ý) để mỗi hộp “nhìn thấy” các hộp khác — ví dụ hộp ngay dưới
-\textit{Picture} có khả năng cao là \textit{Caption}.
+via an MLP (64-d). The concatenated vector is projected to 256 dimensions, and the sequence of $N$ boxes on a page passes through a Transformer Encoder (3 layers, 8 attention heads) so each box attends to its peers—e.g., recognizing that a box directly beneath a \textit{Picture} is likely a \textit{Caption}.
 
-\paragraph{Ưu, nhược điểm.} Mô-đun hóa, dễ thay từng thành phần, khai thác quan hệ giữa các hộp. Nhưng lỗi định vị của giai đoạn 1 không thể sửa ở
-giai đoạn 2; hai giai đoạn huấn luyện riêng nên không tối ưu chung; bộ phân loại cần đủ dữ liệu cho lớp hiếm.
+\paragraph{Trade-offs.} Modular, easy to swap components, and explicitly models inter-box context. However, localization errors from Stage~1 cannot be corrected in Stage~2; decoupled training precludes joint optimization; and the classifier requires sufficient examples for rare classes.
 
-\subsection{Hướng C: pipeline đa mô hình có kiểm chứng (Method 2)}
+\subsection{Direction C: Verified Multi-Model Pipeline (Method 2)}
 \label{sec:method2}
 
-Hướng này kiểm chứng H2 mà \emph{không huấn luyện} mô hình mới, chỉ kết hợp các mô hình công khai ở mức đầu ra bằng quy tắc có kiểm chứng. Đây cũng
-là nguyên mẫu đầu tiên của mô-đun hậu xử lý M3.
+This direction tests H2 \emph{without training} new weights, combining public models at the output level via verifiable rules. It also served as the first prototype for postprocessing module M3.
 
-\paragraph{Dual-Skip v4.} Kết hợp PP-DocLayoutV3 (phát hiện vùng, đa giác, thứ tự đọc) với PaddleOCR (dòng chữ) và GLM-OCR chạy cục bộ, theo bốn
-giai đoạn: (1) \emph{không gian} — phát hiện bố cục và dòng chữ; (2) \emph{OCR nhẹ} — nhận dạng nhanh từng dòng; (3) \emph{đồ thị} — dựng đồ thị
-vùng–dòng, xác định vùng nghi vấn (dòng chữ không thuộc vùng nào, vùng chồng lấn); (4) \emph{ngữ nghĩa} — chỉ gửi vùng nghi vấn cho GLM, rồi đánh giá
-các giả thuyết MERGE/SPLIT/RELABEL/REFINE\_BBOX bằng điểm chất lượng $Q$. Thay đổi chỉ được chấp nhận khi $Q_{\text{mới}}\ge Q_{\text{KEEP}}+0{,}10$
-và $Q_{\text{mới}}\ge0{,}60$; thay đổi vi phạm ràng buộc (mất dòng chữ, cắt ngang cột) bị hoàn tác. Ngân sách tối đa 30 lượt GLM mỗi trang.
+\paragraph{Dual-Skip v4.} Combines PP-DocLayoutV3 (regions, polygons, reading order) with PaddleOCR (text lines) and local GLM-OCR across four stages: (1) \emph{spatial}—layout and text-line detection; (2) \emph{lightweight OCR}—fast per-line recognition; (3) \emph{graph construction}—region–line bipartite graph identifying suspect zones (unassigned lines, overlapping regions); (4) \emph{semantic verification}—querying GLM only on suspect zones and scoring MERGE/SPLIT/RELABEL/REFINE\_BBOX hypotheses via a quality score $Q$. An edit is accepted only if $Q_{\text{new}}\ge Q_{\text{KEEP}}+0.10$ and $Q_{\text{new}}\ge0.60$; edits violating structural invariants (dropping text lines or crossing columns) are rolled back. Maximum budget: 30 GLM calls per page.
 
-\paragraph{Cascaded Layout v1 $\to$ v3.} Để giảm chi phí VLM, nhóm thiết kế lại thành pipeline phân tầng (Hình~\ref{fig:m2-cascaded}):
+\paragraph{Cascaded Layout v1 $\to$ v3.} To reduce VLM overhead, we redesigned the pipeline into a cascade (Figure~\ref{fig:m2-cascaded}):
 \begin{enumerate}
-  \item \textbf{Baseline PP}: PP-DocLayout-S hoặc PP-DocLayoutV3 cung cấp hộp có điểm $\ge0{,}45$.
-  \item \textbf{Bổ sung YOLO}: DocLayout-YOLO chạy toàn trang ở ngưỡng 0,10, chỉ được \emph{bổ sung} hộp nhỏ (diện tích $\le2\%$ trang, cao $\le8\%$)
-  đã qua kiểm tra quan hệ (cùng đối tượng, vùng con, xung đột).
-  \item \textbf{Bằng chứng OCR}: PP-OCRv5 cho đa giác dòng và văn bản; một dòng thuộc vùng nếu $\ge80\%$ diện tích nằm trong vùng.
-  \item \textbf{VLM có chọn lọc}: MinerU2.5 chỉ chạy trên tối đa 8 vùng cắt/trang tại xung đột thật hoặc nhóm dòng chưa có chủ; kết quả chỉ được nhận
-  khi $Q=0{,}45\,\text{Coverage}-0{,}30\,\text{SplitPenalty}+0{,}25\,\text{Semantic}$ vượt $Q_{\text{KEEP}}$ ít nhất 0,10.
+  \item \textbf{PP baseline}: PP-DocLayout-S or PP-DocLayoutV3 supplies base boxes with score $\ge0.45$.
+  \item \textbf{YOLO augmentation}: DocLayout-YOLO runs full-page at threshold 0.10, permitted only to \emph{add} small boxes (area $\le2\%$ of page, height $\le8\%$) after relational checks (same object, sub-region, conflict).
+  \item \textbf{OCR evidence}: PP-OCRv5 provides line polygons and text; a line is assigned to a region if $\ge80\%$ of its area lies inside.
+  \item \textbf{Selective VLM}: MinerU2.5 runs on at most 8 cropped regions/page for genuine conflicts or orphan line clusters; updates are accepted only when $Q=0.45\,\text{Coverage}-0.30\,\text{SplitPenalty}+0.25\,\text{Semantic}$ exceeds $Q_{\text{KEEP}}$ by at least 0.10.
 \end{enumerate}
-Bản v1 có lỗi thiết kế: khi PP và YOLO đề xuất hai nhãn khác nhau cho cùng vùng, \emph{cả hai} bị loại, kể cả khi PP có điểm 0,95 và YOLO chỉ 0,11.
-Bản v2 sửa bằng nguyên tắc “bảo toàn baseline”: hộp PP luôn được giữ, YOLO yếu không được phủ quyết. Bản v2.1 gán từng dòng OCR vào vùng và chọn
-phân hoạch hợp lệ. Bản v3 thêm \emph{tinh chỉnh hình học} (co hộp theo bao các dòng OCR, cắt phần không chữ), \emph{thứ tự đọc} dựng thành đồ thị có
-hướng từ thứ hạng của PP-DocLayoutV3 và sắp xếp tô-pô có phá chu trình tất định, và bộ phân loại ngữ nghĩa trên CPU (Model2Vec + LightGBM~\cite{ke2017lightgbm}).
+Version v1 had a design flaw: whenever PP and YOLO proposed different labels for the same box, \emph{both} were discarded, even when PP had confidence 0.95 versus YOLO's 0.11. Version v2 introduced a ``baseline-preservation'' rule so weak YOLO proposals cannot veto PP boxes. Version v2.1 assigned OCR lines to regions and selected valid partitions. Version v3 added \emph{geometric refinement} (shrinking boxes to the union of contained OCR lines, trimming blank margins), \emph{DAG reading order} built from PP-DocLayoutV3 ranks via topological sort with deterministic cycle breaking, and a CPU semantic classifier (Model2Vec + LightGBM~\cite{ke2017lightgbm}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{m2_cascaded.png}
-\caption{Kiến trúc Cascaded Layout v2.1 (Method 2): kết hợp ở mức đầu ra giữa PP-DocLayout, DocLayout-YOLO, PP-OCRv5 và MinerU2.5, có kiểm chứng
-bằng dòng OCR và cơ chế giữ nguyên baseline khi không đủ bằng chứng.}
+\caption{Cascaded Layout v2.1 architecture (Method~2): output-level fusion of PP-DocLayout, DocLayout-YOLO, PP-OCRv5, and MinerU2.5 with OCR-line verification and baseline-preservation fallback.}
 \label{fig:m2-cascaded}
 \end{figure}
 
-\paragraph{Ưu, nhược điểm.} Không cần huấn luyện; minh bạch (mỗi quyết định có lý do và lịch sử); sinh được cả nội dung OCR và thứ tự đọc. Nhưng nhiều
-mô hình (bốn đến năm) nên tốn bộ nhớ, trên GPU 4~GB phải chạy tuần tự; điểm tin cậy giữa các mô hình không cùng thang nên không có mAP có ý nghĩa;
-các ngưỡng là heuristic chưa hiệu chuẩn.
+\paragraph{Trade-offs.} Zero training cost, transparent decision logs, and joint OCR/reading-order output. However, orchestrating four to five models strains memory (requiring sequential execution on 4~GB GPUs), uncalibrated confidence scales preclude meaningful mAP, and heuristic thresholds remain uncalibrated.
 
-\subsection{Hướng D: khai thác ngữ cảnh sách}
+\subsection{Direction D: Exploiting Book-Level Context}
 \label{sec:bookctx}
 
-Hướng nghiên cứu chính của nhóm cho RQ3, được phát triển qua mười phiên bản. Phần này trình bày định nghĩa chung rồi các phiên bản theo thứ tự thời
-gian, nêu lý do chuyển từ phiên bản này sang phiên bản sau.
+This is our primary research line for RQ3, iterated across ten versions. Below we state the common formulation and trace each iteration chronologically, explaining the rationale for every transition.
 
-\paragraph{Định nghĩa và nguyên tắc không rò rỉ nhãn.} Với trang đích $p_i$ của tài liệu $D$, ngữ cảnh sách là
+\paragraph{Formulation and zero-leakage principles.} For a target page $p_i$ in document $D$, the book context is defined as
 \[C_i=\mathcal{A}\big(\{\phi(p_j)\}_{j\in\mathcal{W}(i)\setminus\{i\}}\big),\]
-trong đó $\phi$ trích thông tin từ một trang (dự đoán của mô hình nền
-hoặc đặc trưng backbone), $\mathcal{W}(i)$ là cửa sổ trang lân cận, $\mathcal{A}$ là phép gộp. Hai nguyên tắc bắt buộc: (1) \textbf{leave-one-out}
-— loại chính trang $i$ khỏi ngữ cảnh; (2) \textbf{không dùng nhãn thật} — $\phi$ chỉ dùng ảnh hoặc dự đoán.
+where $\phi$ extracts page-level information (baseline detector predictions or backbone features), $\mathcal{W}(i)$ is a window of sibling pages, and $\mathcal{A}$ is an aggregation operator. Two strict invariants apply: (1) \textbf{leave-one-out (LOO)}—page $i$ is strictly excluded from its own context; (2) \textbf{zero ground-truth usage}—$\phi$ depends solely on images or model predictions.
 
-\paragraph{Method 3 — Docling dò trước + DINO-M2Doc.} Heron (đóng băng) quét mọi trang để lấy bản đồ bố cục sơ bộ; mỗi vùng được mã hóa thành vector,
-encoder phân cấp nén từ mức vùng lên mức trang rồi mức sách, trộn vào DINO+M2Doc bằng chú ý chéo. Mô-đun đạt độ chính xác phân loại vùng 88,9\%
-trên validation, nhưng pipeline hai mô hình lớn quá chậm để huấn luyện đầu-cuối trên GPU 8~GB nên bị dừng.
+\paragraph{Method 3 — Docling pre-scan + DINO-M2Doc.} Frozen Heron scanned all pages to obtain draft layouts; each region was embedded and hierarchically aggregated from region to page to book level, then fused into DINO+M2Doc via cross-attention. While region classification reached 88.9\% accuracy on validation, coupling two heavy models proved too slow for end-to-end training on an 8~GB GPU and was discontinued.
 
-\paragraph{Method 4 — chú ý chéo vào truy vấn decoder.} Trộn ngữ cảnh vào 300 truy vấn của RT-DETRv2. Strict F1 giảm từ 0,294 (mô hình nền trong
-thiết lập này) xuống 0,054: can thiệp trực tiếp vào truy vấn phá vỡ khả năng định vị đã học. Bài học dẫn tới yêu cầu YC14 — mô-đun mới phải khởi tạo
-đóng góp bằng 0.
+\paragraph{Method 4 — Decoder query cross-attention.} Fused book context directly into RT-DETRv2's 300 decoder queries. Strict F1 collapsed from 0.294 (base model in this setup) to 0.054: directly perturbing pretrained queries destroyed learned localization priors. This finding directly motivated requirement YC14 (zero-initialized contribution).
 
-\paragraph{Method 5 — encoder 64 trang, kết hợp sớm và muộn.} Encoder hai tầng (nội trang $\to$ token tóm tắt trang; liên trang $\to$ 8 token tóm tắt
-sách), kết hợp sớm (“page prior”) và muộn (chú ý chéo giữa đặc trưng hộp và 64 trang). Thêm Varifocal Loss có trọng số lớp (\textit{Formula} 4,5;
-\textit{Footnote} 4,0; \textit{Caption} 3,0; \ldots) để chống quên lớp hiếm. Kết quả tăng đáng kể so với Heron gốc nhưng tốc độ giảm từ 18,4 còn 8,3
-trang/giây (Bảng~\ref{tab:early-bookctx}).
+\paragraph{Method 5 — 64-page encoder with early and late fusion.} A two-level encoder (intra-page $\to$ page summary token; inter-page $\to$ 8 book tokens) combining early ``page prior'' injection and late cross-attention between box features and 64 pages, paired with class-weighted Varifocal Loss (\textit{Formula} 4.5, \textit{Footnote} 4.0, \textit{Caption} 3.0, \ldots) to prevent rare-class forgetting. Accuracy improved substantially over stock Heron, but throughput dropped from 18.4 to 8.3 pages/s (Table~\ref{tab:early-bookctx}).
 
-\paragraph{Method 6 — bản đồ nhiệt bố cục và Spatial Sidecar; phát hiện rò rỉ nhãn.} Chuyển ngữ cảnh từ dạng token sang dạng \emph{ảnh}: bố cục một
-trang được biểu diễn bằng bản đồ nhiệt 11 kênh $80\times80$ khớp độ phân giải $P_3$ của detector; một CNN nhỏ (\emph{Sidecar}) biến 22 kênh thành đặc
-trưng đa tỷ lệ cộng vào $P_3,P_4,P_5$. Method 6 đạt 74,0\% mAP — nhưng khi rà soát mã, nhóm phát hiện \textbf{bản đồ nhiệt của chính trang được vẽ
-từ nhãn thật} (Hình~\ref{fig:m6-leak}): mô hình chỉ việc “tô lại” đáp án. Kết quả bị loại và trở thành lý do của yêu cầu YC13.
+\paragraph{Method 6 — Layout heatmaps and Spatial Sidecar; label leakage discovery.} Switched context from tokens to \emph{spatial maps}: each page's layout was rasterized into an 11-channel $80\times80$ heatmap aligned with detector stride $P_3$; a compact CNN (\emph{Sidecar}) transformed 22 channels into multiscale residuals added to $P_3,P_4,P_5$. Method~6 reached 74.0\% mAP—but code auditing revealed that \textbf{the target page's own heatmap had been rasterized from ground truth} (Figure~\ref{fig:m6-leak}), allowing the model to merely copy the answer. The result was invalidated and motivated requirement YC13.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{m6_heatmap_flow.png}
-\caption{Minh họa Method 6. Bản đồ nhiệt (giữa) trùng khít từng dòng với nhãn thật vì được vẽ từ nhãn của chính trang — rò rỉ nhãn. Con số 73,97\%
-mAP trong hình vì vậy \emph{không hợp lệ}.}
+\caption{Illustration of Method~6. The middle heatmap aligns line-for-line with ground truth because it was rasterized from target-page labels—constituting label leakage. The 73.97\% mAP shown is therefore \emph{invalid}.}
 \label{fig:m6-leak}
 \end{figure}
 
-\paragraph{Method 7 và Method 8 — Spatial Sidecar RT-DETRv2 không rò rỉ.}
+\paragraph{Method 7 and Method 8 — Leak-free Spatial Sidecar on RT-DETRv2.}
 \label{sec:method8}
-Bản đồ nhiệt được vẽ \emph{hoàn toàn} từ dự đoán của Heron gốc (điểm $\ge0{,}3$). Với dự đoán $(c,s,\text{box})$ trên trang $p_j$:
+Heatmaps are rasterized \emph{exclusively} from stock Heron predictions (score $\ge0.3$). Given predictions $(c,s,\text{box})$ on page $p_j$:
 \begin{equation}
 H_j[c,u,v]=\max_{k:\,c_k=c,\,(u,v)\in\text{box}_k}s_k,\qquad
 \bar H_i=\frac{1}{|\mathcal{W}(i)|-1}\sum_{j\in\mathcal{W}(i),j\ne i}H_j,\qquad X_i=[\bar H_i\,\|\,H_i]\in\mathbb{R}^{22\times80\times80}.
 \end{equation}
-Sidecar gồm ba tầng tích chập khớp $P_3,P_4,P_5$ ($d=256$), cộng vào đặc trưng qua cổng vô hướng khởi tạo 0 theo~\eqref{eq:zerogate}, cài bằng
-\code{forward\_pre\_hook} nên không sửa mã thư viện. Hàm mất mát: ghép Hungarian, VFL có trọng số lớp + L1 + GIoU. Backbone đóng băng. Method 8 tối
-ưu đường dữ liệu (ảnh thu về 640 px trên SSD, bản đồ nhiệt lưu memmap float16) và huấn luyện trên toàn bộ 69.375 trang train.
+The Sidecar consists of three convolutional stages aligned with $P_3,P_4,P_5$ ($d=256$), added via zero-initialized scalar gates~\eqref{eq:zerogate} injected through \code{forward\_pre\_hook} without modifying library code. Loss combines Hungarian matching with class-weighted VFL + L1 + GIoU under a frozen backbone. Method~8 further optimized the data pipeline (640 px images cached on SSD, float16 memmap heatmaps) and trained on all 69,375 training pages.
 
 \begin{figure}[H]
 \centering
@@ -378,14 +301,14 @@ Sidecar gồm ba tầng tích chập khớp $P_3,P_4,P_5$ ($d=256$), cộng vào
 \begin{tikzpicture}[
   b/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=0.9cm, inner sep=3pt},
   arr/.style={-{Stealth[length=2mm]}, thick}]
-\node[b, fill=gray!10] (img) {Ảnh trang $p_i$\\$640\times640$};
-\node[b, fill=blue!10, right=0.8cm of img] (bb) {Backbone\\(đóng băng)};
-\node[b, fill=blue!10, right=0.8cm of bb] (proj) {Chiếu\\$P_3,P_4,P_5$};
+\node[b, fill=gray!10] (img) {Page image $p_i$\\$640\times640$};
+\node[b, fill=blue!10, right=0.8cm of img] (bb) {Backbone\\(frozen)};
+\node[b, fill=blue!10, right=0.8cm of bb] (proj) {Projection\\$P_3,P_4,P_5$};
 \node[draw, circle, right=0.6cm of proj, inner sep=1pt] (plus) {$+$};
 \node[b, fill=blue!10, right=0.6cm of plus] (enc) {Hybrid\\Encoder};
-\node[b, fill=blue!10, right=0.6cm of enc] (dec) {Decoder\\$\to$ hộp, lớp};
-\node[b, fill=orange!12, below=1.3cm of img] (base) {Dự đoán mô hình nền\\các trang $j\in\mathcal{W}(i)$};
-\node[b, fill=orange!12, right=0.6cm of base] (hm) {Bản đồ nhiệt 22 kênh\\sách (LOO) + trang};
+\node[b, fill=blue!10, right=0.6cm of enc] (dec) {Decoder\\$\to$ boxes, classes};
+\node[b, fill=orange!12, below=1.3cm of img] (base) {Base model predictions\\pages $j\in\mathcal{W}(i)$};
+\node[b, fill=orange!12, right=0.6cm of base] (hm) {22-ch Heatmap\\book (LOO) + page};
 \node[b, fill=orange!12, right=0.6cm of hm] (side) {Sidecar CNN\\$S_3,S_4,S_5$};
 \node[b, fill=red!10, right=0.6cm of side] (gate) {$\times\, g_\ell$\\($g^{(0)}=0$)};
 \draw[arr] (img) -- (bb); \draw[arr] (bb) -- (proj); \draw[arr] (proj) -- (plus);
@@ -394,160 +317,223 @@ Sidecar gồm ba tầng tích chập khớp $P_3,P_4,P_5$ ($d=256$), cộng vào
 \draw[arr] (gate) -| (plus);
 \end{tikzpicture}
 \end{adjustbox}
-\caption{Kiến trúc Spatial Sidecar (Method 7/8, RT-DETRv2). Method 9 dùng cùng nguyên lý với YOLO26.}
+\caption{Spatial Sidecar architecture (Methods~7/8, RT-DETRv2). Method~9 applies the same design to YOLO26.}
 \label{fig:sidecar}
 \end{figure}
 
-\paragraph{Method 9 — Sidecar trên YOLO26.} Kiểm tra Sidecar có phụ thuộc kiến trúc DETR hay không và tăng tốc độ. Khởi tạo từ trọng số COCO 80 lớp chỉ
-đạt 25,4\% mAP sau 5 epoch thử, trong khi trọng số YOLO26-L đã tiền huấn luyện trên DocLayNet (26,2 triệu tham số) tốt hơn nhiều, nên chọn trọng số
-DocLayNet. Mô hình nền YOLO26 tự sinh bản đồ nhiệt; Sidecar xuất 256/512/512 kênh khớp neck YOLO.
+\paragraph{Method 9 — Sidecar on YOLO26.} Tests whether the Sidecar generalizes beyond DETR while increasing throughput. Initializing from 80-class COCO weights reached only 25.4\% mAP in a 5-epoch trial, whereas DocLayNet-pretrained YOLO26-L (26.2M parameters) performed far better and was selected. Base YOLO26 generates the heatmaps; the Sidecar outputs 256/512/512 channels matching the YOLO neck.
 
-\paragraph{Method 10 và 11 — ngữ cảnh từ đặc trưng backbone.}
+\paragraph{Method 10 and Method 11 — Backbone-feature context.}
 \label{sec:method10-11}
-Bản đồ nhiệt chỉ mang thông tin “có hộp lớp $c$ ở đây”. Method 10 thay bằng \emph{đặc trưng backbone} $P_3,P_4,P_5$ của Heron đóng băng; ngữ cảnh là
-trung bình LOO trên mọi trang cùng tài liệu. Để tính LOO trong thời gian hằng, chỉ lưu trung bình $\bar P_\ell$ và số trang $n$ của mỗi tài liệu:
+Heatmaps encode only ``a class-$c$ box appeared here.'' Method~10 replaces them with frozen Heron \emph{backbone features} $P_3,P_4,P_5$, aggregated via LOO mean across all pages of the same document. To compute LOO in $\mathcal{O}(1)$ time, only the document mean $\bar P_\ell$ and page count $n$ are stored:
 \begin{equation}
 C^{(i)}_\ell=\frac{n\,\bar P_\ell-P^{(i)}_\ell}{n-1},\qquad \tilde P_\ell=P_\ell+g_\ell\,\mathrm{Adapter}_\ell\big(C^{(i)}_\ell\big).
 \end{equation}
-Mỗi tài liệu cần $256\times(80^2+40^2+20^2)\approx2{,}15$ triệu số ($\approx$4,3~MB float16); toàn tập train khoảng 11~GB — nhỏ hơn cách lưu bản đồ nhiệt
-từng trang của Method 8 ($\approx$19,5~GB) dù mang nhiều thông tin hơn. Chỉ huấn luyện Adapter, encoder và decoder (21,3/45,6 triệu tham số). Method 11
-thay phép cộng có cổng vô hướng bằng khối \emph{Residual-Concat} (ghép $[P_\ell\|C_\ell]$ $\to$ Conv1×1 $\to$ GN $\to$ SiLU $\to$ Conv3×3 $\to$ GN $\to$
-SiLU $\to$ Conv1×1 khởi tạo 0, cộng phần dư vào $P_\ell$) cho phép ngữ cảnh điều biến theo vị trí; bỏ trọng số lớp của VFL vì trọng số lệch tới 4,5 lần
-làm mô hình thiên vị \textit{Title}/\textit{Caption} và hy sinh \textit{Section-header}/\textit{Page-header}/\textit{Text}; thêm dropout ngữ cảnh 0,1.
+Each document requires $256\times(80^2+40^2+20^2)\approx2.15$M floats ($\approx$4.3~MB in float16), totaling $\approx$11~GB for the entire training split—smaller than Method~8's per-page heatmap cache ($\approx$19.5~GB) while carrying richer visual semantics. Only the Adapter, encoder, and decoder are trained (21.3M / 45.6M parameters). Method~11 replaces scalar-gated addition with a \emph{Residual-Concat} block ($[P_\ell\|C_\ell] \to \text{Conv1}\times\text{1} \to \text{GN} \to \text{SiLU} \to \text{Conv3}\times\text{3} \to \text{GN} \to \text{SiLU} \to \text{zero-init Conv1}\times\text{1}$ added back to $P_\ell$) for spatially adaptive modulation; removes class weights from VFL (since 4.5$\times$ weights biased the model toward \textit{Title}/\textit{Caption} at the expense of \textit{Section-header}/\textit{Page-header}/\textit{Text}); and adds 0.1 context dropout.
 
-\paragraph{Method 12 — anchor DINO+M2Doc (đang thực hiện).} Chạy mô hình mạnh nhất (DINO+M2Doc) trên 3–5 trang “neo” mỗi tài liệu, dùng kết quả làm
-ngữ cảnh cho YOLO26 trên khoảng 90\% số trang còn lại. Mới hoàn tất giai đoạn đánh giá mô hình nền.
+\paragraph{Method 12 — DINO+M2Doc anchor context (ongoing).} Runs the strongest detector (DINO+M2Doc) on 3–5 ``anchor'' pages per document and feeds their outputs as context to YOLO26 for the remaining $\approx$90\% of pages. Currently at the baseline-evaluation stage.
 
-\paragraph{Chi phí chung của hướng D.} Suy luận \emph{hai lượt}: phải xử lý toàn bộ tài liệu một lần để lấy ngữ cảnh rồi mới dự đoán từng trang. Với
-Method 10/11, lượt đầu chỉ chạy backbone; với Method 8/9, lượt đầu chạy toàn bộ mô hình nền, nên thông lượng thực tế giảm khoảng một nửa so với số đo
-một lượt. Với tài liệu một trang, ngữ cảnh rỗng; trường hợp này chưa được đánh giá riêng.
+\paragraph{Common overhead of Direction D.} Inference is \emph{two-pass}: the entire document must be scanned once to build context before predicting individual pages. For Methods 10/11, Pass~1 runs only the backbone; for Methods 8/9, Pass~1 runs the full base detector, roughly halving effective throughput relative to single-pass timing. Single-page documents have empty context and remain to be evaluated separately.
 
-\subsection{So sánh các hướng và lựa chọn cho M2}
+\subsection{Direction E: Single-Page Improvements on DINO+M2Doc (Methods 15--19)}
+\label{sec:dir-e}
+
+To directly address the sub-pixel boundary bottleneck and split/merge errors identified in RQ2 on our strongest detector (\code{DINO+M2Doc}), we designed five single-page enhancements following the \textbf{Zero-Init Neutral} principle: every added module initializes its gate or final projection to $0$ so that at training step 0, outputs match the pretrained checkpoint \code{dino\_m2doc\_r50.pth} bit-for-bit, preserving converged representations during fine-tuning on an 8~GB GPU (batch 1 $\times$ 8 gradient accumulation, bf16 AMP, 1,400 stratified training pages).
+
+\begin{itemize}
+  \item \textbf{Method 15 (\code{Relation-DINO})}: adds a \emph{Progressive 2D Geometric Relation Bias} to Decoder self-attention. For every query pair $(i, j)$ with reference boxes $b_i, b_j$, we compute an 8-dimensional geometric vector $\phi(b_i, b_j) \in \mathbb{R}^8$ comprising normalized center offsets $\log(|\Delta x|/w_i + \epsilon)$, $\log(|\Delta y|/h_i + \epsilon)$, size ratios $\log(w_j/w_i)$, $\log(h_j/h_i)$, IoU, IoA, and horizontal/vertical projection overlaps, injected into attention logits:
+  \begin{equation}
+    A_{ij}^{(l)} = \frac{q_i^\top k_j}{\sqrt{d}} + \gamma_l \,\mathrm{MLP}\!\big(\phi(b_i, b_j)\big), \qquad \gamma_l^{(0)} = 0.
+  \end{equation}
+  This enables neighboring elements such as \textit{Caption}--\textit{Table/Picture} and adjacent paragraphs to exchange explicit geometric context.
+
+  \item \textbf{Method 16 (\code{Align-DINO})}: replaces classification loss with \emph{IoU-Aware Varifocal Loss}, coupling localization quality $q = \mathrm{IoU}(\hat{b}, b^*)$ directly into the classification target:
+  \begin{equation}
+    \mathcal{L}_{\text{VFL}}(p, q) = -q\big(q\log p + (1-q)\log(1-p)\big) \;\; (q>0), \qquad -\alpha p^\gamma \log(1-p) \;\; (q=0),
+  \end{equation}
+  combined with a \emph{Hybrid One-to-Many} auxiliary matching branch ($k=4$) and \emph{Merge/Split Trap Suppression}. Because one-to-many training introduces duplicate boxes, Method~16 applies class-wise NMS (IoU $0.5$) at inference with \textbf{0~ms overhead} from the loss itself.
+
+  \item \textbf{Method 17 (\code{TypoOCR-DINO})}: constructs an 8-channel typography grid $G \in \mathbb{R}^{8 \times 128 \times 128}$ from \code{pdf\_cells} (character density, relative font height against page median, aspect ratio, centering) fused into all 4 Neck levels via a zero-gated CNN sidecar:
+  \begin{equation}
+    \tilde{F}_l = F_l + \alpha_l\,\mathrm{Conv}_l\!\big(\mathrm{Resize}_l(S(G))\big), \qquad \alpha_l^{(0)} = 0.
+  \end{equation}
+  Concurrently, up to 64 OCR line clusters are injected into the tail of the 900 \code{pre\_decoder} queries, paired with post-inference \textbf{Cell-Snapping} that tightens each predicted box $\hat{b}$ to the bounding hull of its enclosed PDF text cells:
+  \begin{equation}
+    \mathcal{C}(\hat{b}) = \{c \in \mathcal{C}_{\text{PDF}} : \mathrm{IoA}(c, \hat{b}) \ge 0.55\}, \qquad
+    \hat{b}_{\text{snap}} = \big(\min_{c\in\mathcal{C}} x_{1,c},\, \min_{c\in\mathcal{C}} y_{1,c},\, \max_{c\in\mathcal{C}} x_{2,c},\, \max_{c\in\mathcal{C}} y_{2,c}\big).
+  \end{equation}
+
+  \item \textbf{Method 18 (\code{HiRes5S-DINO}, \code{P2-Dec} variant)}: extracts an additional high-resolution stride-4 feature map $P_2$ to curb boundary offsets on thin regions (\textit{Page-header}, \textit{Page-footer}, \textit{Footnote}). Because a full 5-scale Encoder ($\approx 88,000$ tokens) exceeds 8~GB VRAM, we keep the 4-scale Encoder intact and feed $P_2$ directly into Decoder Cross-Attention via 4$\to$5-level \emph{Weight Surgery}.
+
+  \item \textbf{Method 19 (\code{StructRel-DINO})}: multi-task training with an auxiliary 4-class structural relation head (\textit{None, Caption-Of, Section-Parent, Reading-Next}) over final-layer query pairs $\hat{r}_{ij} = \mathrm{MLP}([h_i, h_j, h_i \odot h_j, \phi(b_i, b_j)])$. The relation head is discarded at inference, incurring \textbf{0~ms overhead}.
+\end{itemize}
+
+\subsection{Direction F: Next-Generation 2024--2026 Architectures (Methods 20--25)}
+\label{sec:dir-f}
+
+Building on Direction~E's error analysis and top-venue 2024--2026 advances~\cite{peng2025dfine,huang2025deim,wang2024dlaformer,chen2024rodla,rtdoclayout2026}, we implemented six further architectures (Figure~\ref{fig:arch-m15-25}):
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arch_m15_25_evolution.png}
+\caption{Modular Zero-Init extension architectures for Methods 15--19 and Methods 20--25 built atop \code{DINO+M2Doc}, alongside the high-speed vision-only branch Method~23.}
+\label{fig:arch-m15-25}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Method 20 (\code{DFINE-DINO})}: adopts \emph{Fine-grained Distribution Refinement} (FDR)~\cite{peng2025dfine} in place of scalar box regression: each edge $e \in \{x_1, y_1, x_2, y_2\}$ predicts a discrete distribution over $N+1 = 17$ non-uniform offset bins $W(n) = \pm u\,(n / (N/2))^2$ (densely spaced near $0$), yielding expected offset:
+  \begin{equation}
+    \Delta e = s \sum_{n=0}^{N} \mathrm{softmax}(z_e)_n \, W(n), \qquad z_e^{(0)} = \mathbf{0} \implies \Delta e^{(0)} = 0.
+  \end{equation}
+  Combined with \emph{GO-LSD} self-distillation transferring sharp final-layer distributions $L$ back to earlier layers $l < L$:
+  $\mathcal{L}_{\text{GO-LSD}} = \sum_{l=1}^{L-1} w_{\text{IoU}}\,\mathrm{KL}\!\big(\sigma(z^{(L)}/T)\,\|\,\sigma(z^{(l)}/T)\big)$. Consequently, Method~20 pushes pure-network boundary accuracy without relying on \code{cell-snap} heuristics.
+
+  \item \textbf{Method 21 (\code{DEIM-Align-DINO})}: combines \emph{Matchability-Aware Loss} (MAL)~\cite{huang2025deim} weighted by $\mathrm{IoU}^\gamma$ ($\gamma = 1.5$) with \emph{Document Dense-O2O} and Merge/Split Trap Suppression, curbing merge errors like Method~16 while preserving strict one-to-one matching (\textbf{NMS-free}).
+
+  \item \textbf{Method 22 (\code{Synergy-DINO})}: selectively combines the strongest complementary components from Methods~16--19 ablations: $P_2$-Dec (M18) + TypoSidecar (M17) + StructRel (M19) + Merge/Split Suppression (M16) + Cell-Snap (omitting duplicate-inducing O2M and memory-heavy $900 \times 900$ relation bias matrices).
+
+  \item \textbf{Method 23 (\code{DEIM-DFINE-DocLayout})}: a standalone \emph{vision-only} branch (removing mBERT entirely, inspired by RT-DocLayout~\cite{rtdoclayout2026}) integrating FDR + MAL + an auxiliary reading-order head, targeting 50--120~FPS on scanned/photographed images lacking \code{pdf\_cells}.
+
+  \item \textbf{Method 24 (\code{CellGraph-DINO})}: constructs a spatial $k$-NN graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$ over \code{pdf\_cells} and applies an \emph{Edge-Conditioned GAT} to refine node labels and predict edge-merge probabilities $p_{uv}$, replacing heuristic \code{cell-snap} with learned clustering:
+  \begin{equation}
+    h_u' = \sigma\!\left(\sum_{v \in \mathcal{N}(u)} \alpha_{uv}(h_u, h_v, e_{uv})\, W h_v\right).
+  \end{equation}
+
+  \item \textbf{Method 25 (\code{Axial-RoDLA-DINO})}: attaches \emph{Axial Strip Attention} blocks (horizontal $1 \times k$ and vertical $k \times 1$ strip convolutions with zero-initialized gates across 4 Neck levels) to sharpen column/row boundaries, paired with RoDLA-style synthetic scan degradations~\cite{chen2024rodla}.
+\end{itemize}
+
+\subsection{Direction G: Zero-Leakage LOO Book-Context on DINO+M2Doc (Methods 26--31, Ongoing)}
+\label{sec:dir-g}
+
+In Direction~D (Methods~8--12), book context was tested on fast detectors (Heron, YOLO26) but was confounded by a denoising-mask bug (Section~\ref{sec:dn-bug}) and weaker base accuracy. To answer RQ3 decisively on our strongest backbone, we built a shared \code{BookContextStore} (\code{methods/dino\_common/book\_context.py}) guaranteeing two mathematical invariants:
+\begin{enumerate}
+  \item \textbf{Zero-Leakage LOO}: for page $i$ in document $\mathcal{B}(i)$, all context features are aggregated strictly over $\mathcal{B}(i)\setminus\{i\}$ from ground-truth-free base predictions or unlabeled \code{pdf\_cells} coordinates, and transformed equivariantly under horizontal flipping.
+  \item \textbf{Step-0 Zero-Init Neutrality}: every context injection module satisfies $f_\theta(x, c)\big|_{\theta_{\text{gate}}=0} \equiv f_{\theta_0}(x)$ with exact $0.0$ numerical difference (verified by unit tests).
+\end{enumerate}
+
+Six Book-Context architectures (Figure~\ref{fig:arch-m26-31}) explore six distinct book-level representations:
+\begin{itemize}
+  \item \textbf{Method 26 (\code{BookMap-DINO})}: injects a 22-channel LOO layout prior map $\mathbb{R}^{22\times 80\times 80}$ (11 mean + 11 consistency channels) into 4 Neck levels via a zero-gated Sidecar CNN.
+  \item \textbf{Method 27 (\code{BookProto-DINO})}: compresses book style into 11 class prototypes $P_{\text{book}} \in \mathbb{R}^{11\times 16}$ ($\approx 11$~KB/book, avoiding spatial blurring across heterogeneous pages) attended by final-layer Decoder queries via Zero-Gated Cross-Attention.
+  \item \textbf{Method 28 (\code{BookFeat-DINO})}: fuses multiscale LOO visual features ($P_4, P_5$ from memmap) into the Neck via \emph{Residual-Concat} with \emph{Context Dropout} ($p=0.1$) to prevent over-reliance on context.
+  \item \textbf{Method 29 (\code{AnchorQuery-DINO})}: selects up to $K=48$ anchor boxes from 3--5 LOO anchor pages of the same document, softly blended into the tail of the 900 \code{pre\_decoder} queries via $g = \tanh(\theta_{\text{box}})$ (preserving CDN groups) combined with Late Anchor Cross-Attention.
+  \item \textbf{Method 30 (\code{BookTypo-DINO})}: extends Method~17 into a 12-channel \emph{book-normalized} typography grid $\mathbb{R}^{12\times 128\times 128}$ (font height normalized by book median and 90th percentile, Gaussian proximity to \code{header\_y}/\code{footer\_y}/\code{left\_margin}, and recto/verso parity flag $\text{page\_no} \bmod 2$), requiring \textbf{no prior predictions or labels}, paired with \code{cell-snap}.
+  \item \textbf{Method 31 (\code{BookConsist-DINO}, Flagship)}: combines \code{DFINE-DINO} (M20) sub-pixel refinement + neighboring-page Cross-Attention over $t\pm 1, t\pm 2$ with parity flags + inter-page consistency loss $\mathcal{L}_{\text{consist}}$ (soft BCE on recurring template classes when neighbor prior $\ge 0.70$, \textbf{0~ms inference overhead}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{arch_m26_31_bookctx.png}
+\caption{Zero-Leakage LOO Book-Context architecture suite (Methods~26--31) sharing \code{BookContextStore} with step-0 neutral injection into the Neck, Pre-Decoder, and final Decoder layers of \code{DINO+M2Doc}.}
+\label{fig:arch-m26-31}
+\end{figure}
+
+\subsection{Comparison of Directions and Selection for M2}
 \label{sec:choice}
 
-Bảng~\ref{tab:decision} tổng hợp các hướng theo năm tiêu chí \emph{sau thực nghiệm} (số liệu ở Chương~\ref{chap:eval}).
+Table~\ref{tab:decision} summarizes all directions across five criteria \emph{post-experimentation} (detailed metrics in Chapter~\ref{chap:eval}).
 
 \begin{table}[H]
 \centering
-\caption{Ma trận so sánh các hướng cho mô-đun phát hiện (++ tốt, + khá, -- kém)}
+\caption{Comparison matrix of detection directions (++ strong, + good, -- weak)}
 \label{tab:decision}
 \small
 \begin{tabularx}{\textwidth}{L{3.5cm}C{1.4cm}C{1.2cm}C{1.6cm}C{1.3cm}Y}
 \toprule
-\textbf{Hướng} & \textbf{Chính xác} & \textbf{Tốc độ} & \textbf{Chi phí huấn luyện} & \textbf{Rủi ro} & \textbf{Căn cứ chính} \\ \midrule
-A1. Docling (Heron) & + & + & ++ (không) & thấp & F1 0,858; 6 trang/s; mất \textit{Title} \\
-A2. DINO+M2Doc & ++ & -- & ++ (không) & trung bình & F1 0,898; 2 trang/s; cần \code{pdf\_cells} \\
-A3. VLM đầu-cuối & + & -- -- & ++ (không) & cao & F1 0,86; 11–109 s/trang \\
-B. Hai giai đoạn (M1) & -- & + & + & thấp & F1 0,659; lỗi định vị không sửa được \\
-C. Đa mô hình (M2) & -- & -- & ++ (không) & cao & F1 $\approx$0,59 trên 20 ảnh; 16–22 s/trang \\
-D1. Token ngữ cảnh (M3–M5) & + & -- & -- & cao & M4 sụp đổ; M5 8 trang/s \\
-D2. Sidecar (M8, M9) & + & ++ & + & thấp & F1 0,856/0,871; 40–51 trang/s \\
-D3. Đặc trưng backbone (M10, M11) & ++ & + & -- (25 giờ) & trung bình & mAP 78,3–78,7\%; 24 trang/s \\
+\textbf{Direction} & \textbf{Accuracy} & \textbf{Speed} & \textbf{Train Cost} & \textbf{Risk} & \textbf{Key Evidence} \\ \midrule
+A1. Docling (Heron) & + & + & ++ (none) & low & F1 0.858; 6 pages/s; loses \textit{Title} \\
+A2. DINO+M2Doc & ++ & -- & ++ (none) & medium & F1 0.898; 2 pages/s; requires \code{pdf\_cells} \\
+A3. End-to-end VLM & + & -- -- & ++ (none) & high & F1 0.86; 11–109 s/page \\
+B. Two-stage (M1) & -- & + & + & low & F1 0.659; unrecoverable localization errors \\
+C. Multi-model (M2) & -- & -- & ++ (none) & high & F1 $\approx$0.59 on 20 pages; 16–22 s/page \\
+D1. Context tokens (M3–M5) & + & -- & -- & high & M4 collapsed; M5 8 pages/s \\
+D2. Sidecar (M8, M9) & + & ++ & + & low & F1 0.856/0.871; 40–51 pages/s \\
+D3. Backbone features (M10, M11) & ++ & + & -- (25 h) & medium & mAP 78.3--78.7\%; 24 pages/s \\
+E. Single-Page DINO (M15--M19) & +++ & -- & + (1 h/model) & low & M17 reaches \textbf{91.41\% mAP / 84.19\% AP95}; M18 85.01\% \\
+F. Next-Gen 2024--2026 (M20--M25) & +++ & -- / ++ & + (1 h/model) & low & M20 reaches \textbf{85.13\%} pure-net; M22 \textbf{91.41\%}; M23 fast \\
+G. Book-Context DINO (M26--M31) & \textit{Measuring} & -- & + (1 h/model) & low & Zero-Leakage LOO, step-0 neutral; running on 4,999 pages \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\paragraph{Lập luận lựa chọn.} Mô-đun M2 được thiết kế \emph{nhiều chế độ}, mỗi chế độ một mô hình, vì không có mô hình nào trội ở mọi tiêu chí:
+\paragraph{Selection rationale.} Module M2 is designed as \emph{multi-mode}, assigning one detector per operating regime because no single model dominates all criteria:
 \begin{enumerate}
-  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26 hoặc RT-DETRv2: Method 9 hoặc Method 11). Đáp ứng
-  YC17 ($\ge$20 trang/giây), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
-  quy mô lớn. Việc chốt giữa hai ứng viên được hoãn tới khi số liệu của chúng được tái lập bằng cùng một script (một số số liệu của Method 9 chưa
-  nhất quán, mục~\ref{sec:consistency}); nếu không tái lập được, YOLO26-DocLayNet gốc hoặc Heron tinh chỉnh không ngữ cảnh là phương án dự phòng.
-  \item \textbf{Chế độ chính xác — DINO+M2Doc} khi có lớp văn bản PDF và chấp nhận khoảng 2 trang/giây: dẫn đầu mọi độ đo chính xác.
-  \item \textbf{Không chọn VLM cho bước bố cục}: chi phí cao hơn bốn bậc độ lớn với độ chính xác bố cục không hơn; VLM được để dành cho bước nhận dạng nội
-  dung vùng khó ở phần mở rộng.
-  \item \textbf{Hướng B và C bị loại khỏi M2 vì bằng chứng thực nghiệm}, không vì định kiến: Method 1 đạt Strict F1 0,659 (kém Docling 0,858); ở Method 2,
-  MinerU không được chấp nhận ở vùng nào trên 20 ảnh validation, mức tăng duy nhất (+3,3 điểm F1) đến từ việc bổ sung hộp YOLO, với chi phí 16–22 giây/trang.
-  Tuy nhiên các thành phần \emph{quy tắc hình học} của Method 2 (gán dòng vào vùng, co hộp theo dòng, thứ tự đọc DAG) được tái sử dụng cho M3.
-  \item \textbf{Ngữ cảnh sách (D) là tùy chọn, chưa phải mặc định}: thí nghiệm loại bỏ cho thấy đóng góp riêng của ngữ cảnh chỉ khoảng +0,24 điểm mAP; phần
-  lớn cải thiện đến từ tinh chỉnh trên DocLayNet (mục~\ref{sec:res-bookctx}). Chi phí suy luận hai lượt chưa được bù bằng lợi ích đo được; ĐATN sẽ quyết định
-  dựa trên thí nghiệm có kiểm định thống kê.
+  \item \textbf{Default mode — fast vision-only detector fine-tuned on DocLayNet} (YOLO26 or RT-DETRv2 family: Method~9 or Method~11). Meets YC17 ($\ge$20 pages/s), requires no text layer (compatible with scans), and matches M2Doc in F1 (0.871), making it ideal for large-scale digitization. Final selection between the two awaits unified re-evaluation under a single script (some Method~9 metrics exhibit discrepancies, Section~\ref{sec:consistency}); stock DocLayNet-pretrained YOLO26 or context-free fine-tuned Heron serves as fallback.
+  \item \textbf{Maximum-accuracy mode — \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) with \code{cell-snap}, or pure-network \code{DFINE-DINO} (Method~20)}: when PDF text cells are available and $\approx$2 pages/s is acceptable, Methods~17 and~22 lift mAP from 83.35\% to \textbf{91.41\%} and AP95 from 33.63\% to \textbf{84.19\%} (+50.56 pts); if heuristic postprocessing is disallowed, Method~20 leads all pure-network models at \textbf{85.13\% mAP} and the highest Macro F1 overall (\textbf{88.34\%}). Method~21 (\code{DEIM-Align-DINO}) achieves the highest AP50 (\textbf{93.87\%}) and cuts merge errors to 3.53\% without NMS.
+  \item \textbf{VLMs excluded from layout detection}: four orders of magnitude slower without superior layout accuracy; reserved for selective content extraction on hard regions in future extensions.
+  \item \textbf{Directions B and C excluded from M2 on empirical grounds}: Method~1 scored Strict F1 0.659 (well below Docling's 0.858); in Method~2, MinerU edits were never accepted on 20 validation images, and the sole gain (+3.3 F1 pts) came from YOLO augmentation at 16–22 s/page. Nevertheless, Method~2's \emph{geometric rules} (OCR-line assignment, line-based box shrinking, DAG reading order) are reused in M3.
+  \item \textbf{Book context (Direction D) kept optional, not default}: ablations show that context alone contributes only $\approx$+0.24 mAP pts, with most gains stemming from DocLayNet fine-tuning (Section~\ref{sec:res-bookctx}). Two-pass overhead is not yet offset by measured gains; the Graduation Thesis will finalize this decision via statistical significance testing.
 \end{enumerate}
 
-\section{Mô-đun M3: hậu xử lý không gian}
+\section{Module M3: Spatial Postprocessing}
 \label{sec:mod-post}
 
-\paragraph{Căn cứ.} Phân tích lỗi (mục~\ref{sec:res-error}) cho thấy sau bộ phát hiện còn bốn loại lỗi hậu xử lý có thể giải quyết: hộp trùng (Method 8 sinh
-7.697 hộp trùng trên 4.999 trang), hộp bị gộp (Docling gộp 5,93\% số hộp nhãn thật, phổ biến nhất là nhiều đoạn \textit{Text} liền nhau và
-\textit{Section-header}+\textit{Text}), hộp lệch biên dưới pixel, và thiếu thứ tự đọc. Đáng chú ý, Docling — nhờ bộ hậu xử lý quy tắc — có tỉ lệ trang hoàn
-hảo ở IoU 0,5 cao nhất (44,6\%) dù F1 không cao nhất: bằng chứng rằng hậu xử lý có giá trị riêng.
+\paragraph{Motivation.} Error analysis (Section~\ref{sec:res-error}) reveals four post-detection failure modes addressable by spatial postprocessing: duplicate boxes (Method~8 emits 7,697 duplicates across 4,999 pages), merged boxes (Docling merges 5.93\% of GT boxes, predominantly adjacent \textit{Text} blocks and \textit{Section-header}+\textit{Text}), sub-pixel boundary offsets, and missing reading order. Notably, Docling—thanks to its rule-based postprocessor—achieves the highest perfect-page rate at IoU 0.5 (44.6\%) despite not having the highest F1, confirming the standalone value of postprocessing.
 
-\paragraph{Các bước và phương án.}
+\paragraph{Stages and design choices.}
 \begin{longtable}{L{2.6cm}L{5.2cm}L{6.2cm}}
-\caption{Các bước của mô-đun hậu xử lý: phương án và lựa chọn}\label{tab:post-steps}\\
+\caption{Postprocessing module stages: alternatives and selected designs}\label{tab:post-steps}\\
 \toprule
-\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
+\textbf{Stage} & \textbf{Alternatives} & \textbf{Choice and Rationale} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Bước} & \textbf{Phương án} & \textbf{Lựa chọn và lý do} \\ \midrule
+\textbf{Stage} & \textbf{Alternatives} & \textbf{Choice and Rationale} \\ \midrule
 \endhead
-1. Lọc theo điểm & Một ngưỡng chung; ngưỡng theo lớp & Ngưỡng theo lớp, chọn trên validation để tối đa F1 từng lớp — lớp hiếm có phân bố điểm thấp hơn
-(PaddleOCR-VL dùng cách này). \\
-2. Khử trùng & NMS theo IoU; Soft-NMS; WBF; khử theo IoA & NMS \emph{theo nhóm lớp dễ trùng} kết hợp IoA: hộp nằm $\ge$90\% trong hộp khác cùng nhóm lớp thì
-bỏ hộp điểm thấp hơn. IoU đơn thuần bỏ sót hộp lồng nhau. WBF dành cho kết hợp nhiều mô hình (chưa dùng ở chế độ mặc định). \\
-3. Giải quyết xung đột lớp & Giữ cả hai; giữ điểm cao; quy tắc ngữ nghĩa & Quy tắc tối thiểu có kiểm chứng: \textit{Caption} không nằm trong
-\textit{Picture}; hộp văn bản nằm trọn trong \textit{Table} bị loại (thuộc về bảng). Mỗi quy tắc được giữ lại chỉ khi cải thiện F1 trên validation. \\
-4. Tinh chỉnh hộp & Không; co theo bao điểm mực; co theo dòng OCR/\code{pdf\_cells} & Co theo bao điểm mực bên trong hộp (không cần OCR); nếu có
-\code{pdf\_cells} thì co theo hộp ký tự. Nguyên mẫu co theo dòng OCR đã có trong Method 2 v3. \\
-5. Thứ tự đọc & XY-cut; sắp tô-pô trên đồ thị ràng buộc; thứ hạng do mô hình & Đồ thị ràng buộc “cùng cột, trên trước dưới” + sắp tô-pô có phá chu trình
-tất định (đã có trong Method 2); XY-cut làm phương án dự phòng cho bố cục Manhattan. Đầu/chân trang không tham gia thứ tự đọc. \\
+1. Score filtering & Global threshold; per-class thresholds & Per-class thresholds tuned on validation to maximize per-class F1—rare classes have lower score distributions (as in PaddleOCR-VL). \\
+2. Deduplication & IoU NMS; Soft-NMS; WBF; IoA suppression & \emph{Confusable-group NMS} combined with IoA: suppress lower-scoring boxes contained $\ge$90\% inside another box of the same group. Pure IoU misses nested boxes; WBF is reserved for multi-model ensembling. \\
+3. Class-conflict resolution & Keep both; keep higher score; semantic rules & Minimal verified rules: \textit{Caption} cannot lie inside \textit{Picture}; text boxes fully inside \textit{Table} are suppressed (belong to table). Each rule is retained only if it improves validation F1. \\
+4. Box refinement & None; ink-hull shrinking; OCR/\code{pdf\_cells} snapping & Shrink to enclosed ink bounding box (OCR-free); snap to character boxes when \code{pdf\_cells} is present. OCR-line shrinking prototype exists in Method~2 v3. \\
+5. Reading order & XY-cut; constraint-graph topological sort; learned ranker & ``Same-column, top-before-bottom'' constraint DAG + deterministic cycle-breaking topological sort (from Method~2); XY-cut as Manhattan-layout fallback. Headers/footers excluded from main stream. \\
 \bottomrule
 \end{longtable}
 
-\paragraph{Thiết kế kiểm chứng.} Mỗi bước được đánh giá bằng cách chạy bộ đánh giá trên đầu ra trước và sau bước đó, với cùng mô hình phát hiện. Một bước chỉ được
-đưa vào cấu hình mặc định nếu cải thiện F1 hoặc tỉ lệ trang hoàn hảo trên validation mà không làm giảm mAP quá ngưỡng đặt trước. Thứ tự đọc không có nhãn trong
-DocLayNet; ĐATN sẽ đánh giá trên một tập nhỏ tự gán nhãn thứ tự hoặc trên OmniDocBench.
+\paragraph{Verification protocol.} Each stage is evaluated by running the unified evaluator before and after enabling it on the same detector. A stage enters the default configuration only if it improves validation F1 or perfect-page rate without degrading mAP beyond a preset tolerance. Because DocLayNet lacks reading-order annotations, reading order will be evaluated in the Graduation Thesis on a manually annotated subset or OmniDocBench.
 
-\paragraph{Trạng thái.} Các bước 4–5 có nguyên mẫu trong Method 2 v3 (\code{method2/src/cascaded/}, có bộ kiểm thử); bước 1 có trong lớp bao PaddleOCR-VL; các
-bước 2–3 và việc tách thành mô-đun chung dùng được với mọi mô hình phát hiện là công việc của ĐATN.
+\paragraph{Status.} Stages 4–5 are prototyped in Method~2 v3 (\code{method2/src/cascaded/}, with unit tests); Stage~1 is implemented in the PaddleOCR-VL wrapper; Stages 2–3 and refactoring into a detector-agnostic shared module are scheduled for the Graduation Thesis.
 
-\section{Mô-đun M4 và giao diện vào–ra}
-M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:label-norm}) có thêm trường thứ hạng đọc và
-nhãn rút gọn, và cắt ảnh từng vùng cho OCR hoặc bộ nhận dạng bảng (Table Transformer ở phần mở rộng). Toàn bộ pipeline được gọi qua một giao diện dòng lệnh duy
-nhất với tham số chọn chế độ phát hiện (mặc định / chính xác); mỗi lần chạy ghi lại cấu hình, phiên bản mô hình và thời gian của từng mô-đun để truy vết.
+\section{Module M4 and I/O Interface}
+M4 applies the inverse geometric transform $T_i^{-1}$ to map boxes back into original image coordinates, writes the final JSON conforming to the shared schema (Section~\ref{sec:label-norm}) enriched with reading-order ranks and coarse labels, and crops region images for downstream OCR or table recognition (e.g., Table Transformer in future extensions). The entire pipeline is invoked through a single CLI accepting a detection mode flag (default / high-accuracy); every run logs configuration, model version, and per-module timing for full traceability.
 
-\section{Phần kế thừa và phần nhóm tự làm}
+\section{Reused Components vs.\ Original Contributions}
 \label{sec:own-work}
 
 \begin{longtable}{L{3.6cm}L{5.0cm}L{5.4cm}}
-\caption{Phân định phần kế thừa và phần nhóm tự làm}\label{tab:own-work}\\
+\caption{Separation of reused components and original team contributions}\label{tab:own-work}\\
 \toprule
-\textbf{Thành phần} & \textbf{Kế thừa} & \textbf{Nhóm tự thiết kế / hiện thực} \\ \midrule
+\textbf{Component} & \textbf{Reused / External} & \textbf{Designed / Implemented by Team} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Thành phần} & \textbf{Kế thừa} & \textbf{Nhóm tự thiết kế / hiện thực} \\ \midrule
+\textbf{Component} & \textbf{Reused / External} & \textbf{Designed / Implemented by Team} \\ \midrule
 \endhead
-Dữ liệu & DocLayNet, PubLayNet, DocBank (nhãn gốc) & Script tải theo tập, quy ước tập, thống kê chất lượng ảnh, ánh xạ nhãn hai cấp \\
-Độ đo & \code{pycocotools} cho COCO mAP; \code{linear\_sum\_assignment} của SciPy & Strict/Loose F1, phân tích lỗi tách/gộp, thang độ khít biên theo pixel, đo hiệu
-năng \\
-Mô hình phát hiện có sẵn & Trọng số và mã suy luận của Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc, dots.*, Chandra & Lớp bao chung, ánh xạ nhãn, sửa lỗi cấu hình
-(Bảng~\ref{tab:fixes}), lớp thay thế PyTorch cho toán tử MMDetection \\
-Method 1 & YOLOv8n (Ultralytics), MobileNetV3, bộ mã hóa câu & Thiết kế hai giai đoạn, bộ phân loại hộp Transformer, huấn luyện \\
-Method 2 & PP-DocLayout, DocLayout-YOLO, PP-OCRv5, MinerU2.5, GLM-OCR & Logic kết hợp, cổng chấp nhận $Q$, gán dòng, tinh chỉnh hình học, thứ tự đọc, bộ kiểm thử \\
-Method 3–12 & Heron RT-DETRv2, YOLO26-DocLayNet, DINO+M2Doc (trọng số); hàm mất mát RT-DETR & Biểu diễn ngữ cảnh sách, Sidecar, Residual-Concat, tính LOO
-$\mathcal{O}(1)$, hàm mất mát tách truy vấn khử nhiễu, huấn luyện trên 69.375 trang \\
-Tiền xử lý, hậu xử lý & Thuật toán chuẩn (Otsu, projection profile, NMS, sắp tô-pô) & Thiết kế có điều kiện, quy tắc, kiểm chứng từng bước (một phần là đề xuất) \\
+Data & DocLayNet, PubLayNet, DocBank (raw labels) & Per-split downloaders, split protocol, image quality profiling, two-tier label mapping \\
+Metrics & \code{pycocotools} for COCO mAP; SciPy \code{linear\_sum\_assignment} & Strict/Loose F1, split/merge error analysis, pixel-scale boundary tightness, resource profiling \\
+Pretrained detectors & Weights and inference code of Docling, PaddleOCR-VL, M2Doc, DINO+M2Doc, dots.*, Chandra & Unified wrappers, label mappings, configuration bug fixes (Table~\ref{tab:fixes}), pure-PyTorch MMDetection shim \\
+Method 1 & YOLOv8n (Ultralytics), MobileNetV3, sentence encoder & Two-stage design, Transformer box classifier, training pipeline \\
+Method 2 & PP-DocLayout, DocLayout-YOLO, PP-OCRv5, MinerU2.5, GLM-OCR & Fusion logic, $Q$-acceptance gate, line assignment, geometric refinement, reading order, test suite \\
+Methods 3–12 & Heron RT-DETRv2, YOLO26-DocLayNet, DINO+M2Doc weights; RT-DETR loss & Book-context representations, Sidecar, Residual-Concat, $\mathcal{O}(1)$ LOO aggregation, denoising-query loss split, training on 69,375 pages \\
+Methods 15--25 & \code{DINO+M2Doc} weights; FDR (D-FINE), MAL (DEIM), RoDLA concepts & 11 Zero-Init architectures (Relation, Align, TypoOCR+Cell-Snap, HiRes5S P2-Dec, StructRel, DFINE, DEIM-Align, Synergy, DEIM-DFINE-DocLayout, CellGraph GAT, Axial-RoDLA); 20-model Max-Setting benchmark \\
+Methods 26--31 & \code{DINO+M2Doc} weights; Method 8/10 LOO caches & Zero-Leakage LOO \code{BookContextStore}, 6 DINO Book-Context architectures (BookMap, BookProto, BookFeat, AnchorQuery, BookTypo, BookConsist), automated unit tests \\
+Pre/postprocessing & Standard primitives (Otsu, projection profile, NMS, topological sort) & Conditional gating design, verified rules, per-stage validation protocol (partially proposed) \\
 \bottomrule
 \end{longtable}
 
-\section{Ma trận truy vết}
+\section{Traceability Matrix}
 \label{sec:trace}
-Ma trận dưới đây đọc từ trái sang phải để kiểm tra mỗi vấn đề đều có mục tiêu, giải pháp và cách đánh giá; đọc từ phải sang trái để kiểm tra mỗi thí nghiệm
-đều phục vụ một mục tiêu.
+Reading Table~\ref{tab:trace} left-to-right verifies that every problem maps to an objective, a solution, and an evaluation; reading right-to-left verifies that every experiment serves a defined objective.
 
 \begin{longtable}{L{3.4cm}L{1.6cm}L{4.0cm}L{4.6cm}}
-\caption{Ma trận truy vết vấn đề – mục tiêu – giải pháp – đánh giá}\label{tab:trace}\\
+\caption{Problem – Objective – Solution – Evaluation traceability matrix}\label{tab:trace}\\
 \toprule
-\textbf{Vấn đề và căn cứ} & \textbf{Mục tiêu / RQ} & \textbf{Giải pháp} & \textbf{Đánh giá / trạng thái} \\ \midrule
+\textbf{Problem and Evidence} & \textbf{Objective / RQ} & \textbf{Solution} & \textbf{Evaluation / Status} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Vấn đề và căn cứ} & \textbf{Mục tiêu / RQ} & \textbf{Giải pháp} & \textbf{Đánh giá / trạng thái} \\ \midrule
+\textbf{Problem and Evidence} & \textbf{Objective / RQ} & \textbf{Solution} & \textbf{Evaluation / Status} \\ \midrule
 \endhead
-V1 hệ nhãn không thống nhất (PP-DocLayoutV2: Loose 0,837 vs Strict 0,638) & MT1 & Hệ nhãn hai cấp, quy tắc ánh xạ & Strict vs Loose F1; đã làm \\
-V2 chưa biết chất lượng ảnh & MT2 & Thống kê; tiền xử lý có điều kiện & Bảng~\ref{tab:data-quality}; bộ kiểm tra độ bền: ĐATN \\
-V3 đánh đổi lớn giữa các họ & MT3, MT4, RQ1 & Bộ đánh giá thống nhất; M2 nhiều chế độ & Bảng độ chính xác–tốc độ; đã làm \\
-V4 lỗi cấu hình & MT3 & Siêu dữ liệu cấu hình, sửa lỗi baseline & Bảng~\ref{tab:fixes}; đã làm \\
-V5 đầu ra thô chưa dùng được & MT5, RQ2 & M3 hậu xử lý & Phân tích lỗi đã làm; đo trước/sau từng bước: ĐATN \\
-Lớp ngữ cảnh khó (\textit{Title}, đầu/chân trang) & RQ3 & Ngữ cảnh sách (M8–M12) & Ablation cổng = 0: +0,24 mAP; kiểm định thống kê: ĐATN \\
+V1 inconsistent taxonomies (PP-DocLayoutV2: Loose 0.837 vs.\ Strict 0.638) & MT1 & Two-tier taxonomy, mapping rules & Strict vs.\ Loose F1; completed \\
+V2 unknown image quality & MT2 & Quality profiling; conditional preprocessing & Table~\ref{tab:data-quality}; robustness benchmark: Graduation Thesis \\
+V3 sharp cross-family trade-offs & MT3, MT4, RQ1 & Unified evaluator; multi-mode M2 & Accuracy–latency table; completed \\
+V4 configuration bugs & MT3 & Config metadata, baseline fixes & Table~\ref{tab:fixes}; completed \\
+V5 unusable raw outputs & MT5, RQ2 & M3 spatial postprocessing & Error analysis completed; per-stage before/after ablation: Graduation Thesis \\
+Context-dependent classes (\textit{Title}, headers/footers) & RQ3 & Book context (M8–M12) & Gate = 0 ablation: +0.24 mAP; significance testing: Graduation Thesis \\
 \bottomrule
 \end{longtable}

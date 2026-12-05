@@ -1,36 +1,36 @@
-\chapter{Cấu trúc kho mã nguồn và hướng dẫn chạy}
+\chapter{Repository Structure and Execution Guide}
 \label{app:repo}
 
 \begin{lstlisting}
 DO-AN-261/
-|-- datasets/               # du lieu (chay local, khong push)
-|-- eda/                    # notebook EDA + data_quality_stats.py
+|-- datasets/               # local datasets (not pushed to Git)
+|-- eda/                    # EDA notebooks + data_quality_stats.py
 |-- scripts/
-|   |-- download_datasets/  # tai DocLayNet / PubLayNet / DocBank
-|   `-- evaluate_predictions.py   # danh gia thong nhat
+|   |-- download_datasets/  # download DocLayNet / PubLayNet / DocBank
+|   `-- evaluate_predictions.py   # unified evaluator
 |-- src/common/
 |   |-- metrics.py          # Strict/Loose F1, COCO mAP, error_analysis
-|   |-- profiling.py        # thoi gian / RAM / VRAM
-|   `-- splits.py           # quy uoc train / valid / test
+|   |-- profiling.py        # latency / RAM / VRAM profiling
+|   `-- splits.py           # train / valid / test split conventions
 |-- methods/
 |   |-- docling/ paddleocr_vl/ m2doc/ dino_m2doc/
-|   |-- dots_ocr/ dots_mocr/ chandra/          # baseline
-|   |-- method1/ method8/ ... method12/        # de xuat
-|   `-- heron_ft/                              # baseline tinh chinh khong ngu canh
+|   |-- dots_ocr/ dots_mocr/ chandra/          # baselines
+|   |-- method1/ method8/ ... method12/        # proposed methods
+|   `-- heron_ft/                              # context-free fine-tuned baseline
 |-- method2/                # Dual-Skip v4, Cascaded v1-v3 (+ tests/)
-|-- kaggle/                 # cau hinh Kaggle Kernels
+|-- kaggle/                 # Kaggle Kernels configuration
 |-- notebooks/overall_benchmark_comparison.ipynb
-|-- visualization/scripts/  # ve GT vs du doan, ca tach/gop
-`-- outputs/                # predictions/, reports/, runtime/ (khong push)
+|-- visualization/scripts/  # plot GT vs predictions, split/merge cases
+`-- outputs/                # predictions/, reports/, runtime/ (not pushed)
 \end{lstlisting}
 
-\paragraph{Tải dữ liệu.}
+\paragraph{Downloading datasets.}
 \begin{lstlisting}
 python scripts/download_datasets/download_doclaynet.py --splits test validation
 python scripts/download_datasets/download_doclaynet.py --max-size-gb 1
 \end{lstlisting}
 
-\paragraph{Thống kê chất lượng ảnh (mục~\ref{sec:data-quality}).}
+\paragraph{Image quality statistics (Section~\ref{sec:data-quality}).}
 \begin{lstlisting}
 python eda/data_quality_stats.py \
   --ann datasets/doclaynet_test/processed/annotations/test.json \
@@ -38,194 +38,190 @@ python eda/data_quality_stats.py \
   --out outputs/reports/data_quality_test.json --workers 16
 \end{lstlisting}
 
-\paragraph{Chạy suy luận và đánh giá một phương pháp.}
+\paragraph{Running inference and evaluating a method.}
 \begin{lstlisting}
 python methods/docling/src/run_inference.py --dataset doclaynet_test --skip-existing
 python scripts/evaluate_predictions.py --method docling --dataset doclaynet_test \
        --split test --iou-threshold 0.5 --loose --plot outputs/reports/docling.png
 \end{lstlisting}
 
-\paragraph{Chạy notebook không giao diện.} Thời gian chờ mặc định của nbconvert là 30 giây/cell, phải đặt \code{-1}:
+\paragraph{Headless notebook execution.} The default nbconvert timeout is 30 seconds per cell and must be set to \code{-1}:
 \begin{lstlisting}
 python -m jupyter nbconvert --to notebook --execute --inplace \
   --ExecutePreprocessor.timeout=-1 methods/docling/notebooks/docling_report.ipynb
 \end{lstlisting}
 
-\paragraph{Baseline tinh chỉnh không ngữ cảnh.}
+\paragraph{Context-free fine-tuned baseline.}
 \begin{lstlisting}
 python -u methods/heron_ft/train_heron_ft.py --epochs 3
-# --keep-hf-dn-bug : tai hien loi mat na khu nhieu cua Transformers 4.49
+# --keep-hf-dn-bug : reproduce the Transformers 4.49 denoising-mask bug
 \end{lstlisting}
 
-\chapter{Siêu tham số huấn luyện}
+\chapter{Training Hyperparameters}
 \label{app:hparams}
 
 \begin{table}[H]
 \centering
-\caption{Siêu tham số chính của các mô hình huấn luyện đầy đủ}
+\caption{Key hyperparameters of fully trained models}
 \label{tab:hparams}
 \small\setstretch{1.05}
 \begin{tabularx}{\textwidth}{L{3.4cm}YYYY}
 \toprule
-\textbf{Tham số} & \textbf{Method 8} & \textbf{Method 9} & \textbf{Method 10} & \textbf{Method 11} \\ \midrule
-Mô hình nền & Heron RT-DETRv2 & YOLOv26-L DocLayNet & Heron RT-DETRv2 & Heron RT-DETRv2 \\
-Kích thước ảnh & 640 & 640 & 640 & 640 \\
-Ngữ cảnh & Heatmap 22 kênh $80^2$ & Heatmap 22 kênh $80^2$ & Đặc trưng $P_{3..5}$ LOO & Đặc trưng $P_{3..5}$ LOO \\
-Cửa sổ sách & 64 trang & 64 trang & cả tài liệu & cả tài liệu \\
-Kết hợp & Cổng vô hướng & Cổng vô hướng & Adapter + cổng & Residual-Concat \\
-Backbone & Đóng băng & Fine-tune (LR thấp) & Đóng băng & Đóng băng \\
-Hàm mất mát & CW-VFL + L1 + GIoU & Loss YOLO & CW-VFL + L1 + GIoU & VFL chuẩn + L1 + GIoU \\
-Batch hiệu dụng & 16 & 16 (8$\times$2) & 16 & 16 (8$\times$2) \\
-Tốc độ học (Sidecar/mô hình/cổng) & $10^{-4}$ / $10^{-5}$ / $5\cdot10^{-3}$ & $10^{-4}$ / $5\cdot10^{-5}$ / $5\cdot10^{-3}$ & $5\cdot10^{-5}$ (cổng riêng) & $5\cdot10^{-5}$ \\
-Lịch học & Warmup 1 epoch + cosine (khởi động lại khi huấn luyện tiếp từ epoch 6) & Warmup 1 epoch & Warmup 5\% + cosine & Warmup 5\% + cosine \\
-Số epoch (ghi nhận) & 14 & 14--15 & 6 (dừng sớm) & 14 \\
-Epoch tốt nhất & 6 & -- & 2 & 11 \\
-Thời gian/epoch & $\approx$67 phút & $\approx$55 phút & 75–95 phút & 79–110 phút \\
-VRAM đỉnh & 3,7~GB & $\approx$0,5~GB$^*$ & 4,0~GB & 4,4~GB \\
-Độ chính xác số & bf16 & AMP & bf16 & bf16 \\
+\textbf{Hyperparameter} & \textbf{Method 8} & \textbf{Method 9} & \textbf{Method 10} & \textbf{Method 11} \\ \midrule
+Base model & Heron RT-DETRv2 & YOLOv26-L DocLayNet & Heron RT-DETRv2 & Heron RT-DETRv2 \\
+Image size & 640 & 640 & 640 & 640 \\
+Context & 22-ch $80^2$ heatmap & 22-ch $80^2$ heatmap & LOO $P_{3..5}$ features & LOO $P_{3..5}$ features \\
+Book window & 64 pages & 64 pages & Full document & Full document \\
+Fusion & Scalar gate & Scalar gate & Adapter + gate & Residual-Concat \\
+Backbone & Frozen & Fine-tuned (low LR) & Frozen & Frozen \\
+Loss function & CW-VFL + L1 + GIoU & YOLO loss & CW-VFL + L1 + GIoU & Standard VFL + L1 + GIoU \\
+Effective batch size & 16 & 16 (8$\times$2) & 16 & 16 (8$\times$2) \\
+Learning rate (Sidecar/model/gate) & $10^{-4}$ / $10^{-5}$ / $5\cdot10^{-3}$ & $10^{-4}$ / $5\cdot10^{-5}$ / $5\cdot10^{-3}$ & $5\cdot10^{-5}$ (separate gate LR) & $5\cdot10^{-5}$ \\
+LR schedule & 1-epoch warmup + cosine (restarted on resume at epoch 6) & 1-epoch warmup & 5\% warmup + cosine & 5\% warmup + cosine \\
+Logged epochs & 14 & 14--15 & 6 (early stop) & 14 \\
+Best epoch & 6 & -- & 2 & 11 \\
+Time / epoch & $\approx$67 min & $\approx$55 min & 75--95 min & 79--110 min \\
+Peak VRAM & 3.7~GB & $\approx$0.5~GB$^*$ & 4.0~GB & 4.4~GB \\
+Precision & bf16 & AMP & bf16 & bf16 \\
 \bottomrule
-\multicolumn{5}{l}{\footnotesize $^*$ Theo nhật ký huấn luyện của notebook Method 9; cần xác minh lại.}
+\multicolumn{5}{l}{\footnotesize $^*$ From the Method 9 training notebook log; requires re-verification.}
 \end{tabularx}
 \end{table}
 
-\chapter{Bảng phân tích lỗi chi tiết của Docling}
+\chapter{Detailed Error Analysis of Docling}
 \label{app:docling-detail}
 
 \begin{table}[H]
 \centering
-\caption{Bảng A — số phận của GT theo lớp (Docling, IoU$\ge$0,95, 4.999 trang). Mỗi hàng cộng lại bằng số GT.}
+\caption{Table A --- Per-class ground-truth fates (Docling, IoU$\ge$0.95, 4,999 pages). Each row sums to the GT count.}
 \label{tab:docling-fate}
 \scriptsize
 \setlength{\tabcolsep}{2.6pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrrr}
 \toprule
-\textbf{Lớp} & \textbf{GT} & \textbf{Đúng} & \textbf{Sai nhãn} & \textbf{Lệch} & \textbf{Lệch+sai} & \textbf{Bị tách} & \textbf{Bị gộp} & \textbf{Phức tạp} &
-\textbf{Bỏ sót} & \textbf{Det-R} & \textbf{Cls-Acc} \\ \midrule
-Text & 29.940 & 15.990 & 350 & 9.477 & 1.236 & 398 & 1.791 & 300 & 398 & 0,546 & 0,979 \\
-List-item & 10.522 & 3.776 & 131 & 5.212 & 472 & 41 & 530 & 244 & 116 & 0,371 & 0,966 \\
-Section-header & 8.550 & 993 & 40 & 6.454 & 264 & 28 & 582 & 89 & 100 & 0,121 & 0,961 \\
-Page-footer & 3.994 & 249 & 1 & 3.419 & 18 & 195 & 82 & 0 & 30 & 0,063 & 0,996 \\
-Picture & 3.534 & 2.110 & 18 & 660 & 69 & 172 & 377 & 18 & 110 & 0,602 & 0,992 \\
-Page-header & 3.366 & 595 & 6 & 2.295 & 266 & 54 & 83 & 1 & 66 & 0,179 & 0,990 \\
-Table & 2.394 & 1.699 & 77 & 169 & 27 & 105 & 257 & 33 & 27 & 0,742 & 0,957 \\
-Formula & 1.966 & 408 & 2 & 1.453 & 6 & 27 & 57 & 0 & 13 & 0,209 & 0,995 \\
-Caption & 1.543 & 456 & 21 & 790 & 110 & 7 & 140 & 14 & 5 & 0,309 & 0,956 \\
-Footnote & 387 & 85 & 19 & 232 & 38 & 6 & 7 & 0 & 0 & 0,269 & 0,817 \\
-Title & 335 & 0 & 81 & 0 & 135 & 8 & 37 & 61 & 13 & 0,242 & 0,000 \\ \midrule
-Tổng & 66.531 & 26.361 & 746 & 30.161 & 2.641 & 1.041 & 3.943 & 760 & 878 & 0,407 & 0,972 \\
+\textbf{Class} & \textbf{GT} & \textbf{Correct} & \textbf{Miscls.} & \textbf{Misalign} & \textbf{Mis+Cls} & \textbf{Split} & \textbf{Merge} & \textbf{Complex} &
+\textbf{Missed} & \textbf{Det-R} & \textbf{Cls-Acc} \\ \midrule
+Text & 29,940 & 15,990 & 350 & 9,477 & 1,236 & 398 & 1,791 & 300 & 398 & 0.546 & 0.979 \\
+List-item & 10,522 & 3,776 & 131 & 5,212 & 472 & 41 & 530 & 244 & 116 & 0.371 & 0.966 \\
+Section-header & 8,550 & 993 & 40 & 6,454 & 264 & 28 & 582 & 89 & 100 & 0.121 & 0.961 \\
+Page-footer & 3,994 & 249 & 1 & 3,419 & 18 & 195 & 82 & 0 & 30 & 0.063 & 0.996 \\
+Picture & 3,534 & 2,110 & 18 & 660 & 69 & 172 & 377 & 18 & 110 & 0.602 & 0.992 \\
+Page-header & 3,366 & 595 & 6 & 2,295 & 266 & 54 & 83 & 1 & 66 & 0.179 & 0.990 \\
+Table & 2,394 & 1,699 & 77 & 169 & 27 & 105 & 257 & 33 & 27 & 0.742 & 0.957 \\
+Formula & 1,966 & 408 & 2 & 1,453 & 6 & 27 & 57 & 0 & 13 & 0.209 & 0.995 \\
+Caption & 1,543 & 456 & 21 & 790 & 110 & 7 & 140 & 14 & 5 & 0.309 & 0.956 \\
+Footnote & 387 & 85 & 19 & 232 & 38 & 6 & 7 & 0 & 0 & 0.269 & 0.817 \\
+Title & 335 & 0 & 81 & 0 & 135 & 8 & 37 & 61 & 13 & 0.242 & 0.000 \\ \midrule
+Total & 66,531 & 26,361 & 746 & 30,161 & 2,641 & 1,041 & 3,943 & 760 & 878 & 0.407 & 0.972 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Ở IoU 0,95, cột “Lệch” (IoU trong $[0{,}5; 0{,}95)$) chiếm 45\% số GT — gần bằng số GT “Đúng”. Với \textit{Section-header},
-\textit{Page-footer}, \textit{Page-header}, \textit{Formula}, phần lớn GT rơi vào “Lệch”: đây là các hộp dẹt mà dung sai ở IoU 0,95 dưới 1~px
-(Bảng~\ref{tab:docling-loc}).
+At IoU 0.95, the ``Misaligned'' column (IoU in $[0.5, 0.95)$) accounts for 45\% of all ground-truth boxes---nearly matching the ``Correct'' count. For \textit{Section-header}, \textit{Page-footer}, \textit{Page-header}, and \textit{Formula}, the majority of ground-truth boxes fall into ``Misaligned'': these are thin horizontal boxes whose edge tolerance at IoU 0.95 is below 1~px (Table~\ref{tab:docling-loc}).
 
 \begin{table}[H]
 \centering
-\caption{Thang tham chiếu độ khít biên của Docling ở IoU$\ge$0,95}
+\caption{Boundary tightness reference scale for Docling at IoU$\ge$0.95}
 \label{tab:docling-loc}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Lớp} & \textbf{Số cặp} & \textbf{Dung sai} & \textbf{Lệch biên} & \textbf{$\le$1~px} & \textbf{$\le$2~px} & \textbf{Đạt} & \textbf{Trần $\pm$1} &
-\textbf{Trần $\pm$2} & \textbf{Tương đương} \\ \midrule
-Text & 26.893 & 1,07 & 0,82 & 58,7\% & 82,4\% & 60,8\% & 76,8\% & 54,7\% & 1,7~px \\
-List-item & 9.565 & 0,51 & 0,73 & 65,4\% & 85,9\% & 40,8\% & 55,3\% & 25,7\% & 1,4~px \\
-Section-header & 7.714 & 0,34 & 0,86 & 57,1\% & 84,4\% & 13,4\% & 29,7\% & 8,8\% & 1,6~px \\
-Page-footer & 3.436 & 0,26 & 0,77 & 65,5\% & 83,6\% & 7,3\% & 11,3\% & 2,1\% & 1,3~px \\
-Picture & 2.798 & 2,51 & 1,37 & 31,0\% & 70,6\% & 76,1\% & 96,2\% & 87,3\% & 2,9~px \\
-Page-header & 3.138 & 0,28 & 0,66 & 66,2\% & 86,6\% & 19,2\% & 27,1\% & 7,4\% & 1,3~px \\
-Table & 1.957 & 3,34 & 1,31 & 30,4\% & 75,9\% & 90,8\% & 99,0\% & 94,1\% & 2,4~px \\
-Formula & 1.835 & 0,92 & 1,38 & 37,1\% & 62,5\% & 22,3\% & 82,7\% & 47,6\% & 3,6~px \\
-Caption & 1.367 & 0,37 & 0,73 & 67,8\% & 89,8\% & 34,9\% & 43,8\% & 23,7\% & 1,4~px \\
-Footnote & 370 & 0,42 & 0,81 & 65,7\% & 94,3\% & 28,1\% & 45,5\% & 18,6\% & 1,6~px \\
-Title & 201 & 0,45 & 1,09 & 47,3\% & 67,2\% & 40,3\% & 52,8\% & 25,1\% & 1,3~px \\ \midrule
-Tổng & 59.274 & 0,69 & 0,85 & 57,7\% & 82,3\% & 45,7\% & 61,8\% & 40,5\% & 1,7~px \\
+\textbf{Class} & \textbf{Pairs} & \textbf{Tolerance} & \textbf{Edge Err.} & \textbf{$\le$1~px} & \textbf{$\le$2~px} & \textbf{Pass} & \textbf{$\pm$1 Ceil.} &
+\textbf{$\pm$2 Ceil.} & \textbf{Equiv.} \\ \midrule
+Text & 26,893 & 1.07 & 0.82 & 58.7\% & 82.4\% & 60.8\% & 76.8\% & 54.7\% & 1.7~px \\
+List-item & 9,565 & 0.51 & 0.73 & 65.4\% & 85.9\% & 40.8\% & 55.3\% & 25.7\% & 1.4~px \\
+Section-header & 7,714 & 0.34 & 0.86 & 57.1\% & 84.4\% & 13.4\% & 29.7\% & 8.8\% & 1.6~px \\
+Page-footer & 3,436 & 0.26 & 0.77 & 65.5\% & 83.6\% & 7.3\% & 11.3\% & 2.1\% & 1.3~px \\
+Picture & 2,798 & 2.51 & 1.37 & 31.0\% & 70.6\% & 76.1\% & 96.2\% & 87.3\% & 2.9~px \\
+Page-header & 3,138 & 0.28 & 0.66 & 66.2\% & 86.6\% & 19.2\% & 27.1\% & 7.4\% & 1.3~px \\
+Table & 1,957 & 3.34 & 1.31 & 30.4\% & 75.9\% & 90.8\% & 99.0\% & 94.1\% & 2.4~px \\
+Formula & 1,835 & 0.92 & 1.38 & 37.1\% & 62.5\% & 22.3\% & 82.7\% & 47.6\% & 3.6~px \\
+Caption & 1,367 & 0.37 & 0.73 & 67.8\% & 89.8\% & 34.9\% & 43.8\% & 23.7\% & 1.4~px \\
+Footnote & 370 & 0.42 & 0.81 & 65.7\% & 94.3\% & 28.1\% & 45.5\% & 18.6\% & 1.6~px \\
+Title & 201 & 0.45 & 1.09 & 47.3\% & 67.2\% & 40.3\% & 52.8\% & 25.1\% & 1.3~px \\ \midrule
+Total & 59,274 & 0.69 & 0.85 & 57.7\% & 82.3\% & 45.7\% & 61.8\% & 40.5\% & 1.7~px \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Đọc ví dụ: với \textit{Page-footer}, nếu lấy chính GT rồi dịch ngẫu nhiên mỗi cạnh $\pm1$~px thì chỉ 11,3\% còn đạt IoU 0,95. Nghĩa là ngay cả
-một người gán nhãn thứ hai cũng khó đạt IoU 0,95 với \textit{Page-footer}; con số mAP@0,95 của lớp này phản ánh độ nhất quán của quy ước gán
-nhãn nhiều hơn là chất lượng mô hình.
+Example interpretation: for \textit{Page-footer}, randomly jittering each edge of the ground truth itself by $\pm 1$~px leaves only 11.3\% passing IoU 0.95. Even a second human annotator would struggle to reach IoU 0.95 on \textit{Page-footer}; thus, mAP@0.95 on this class reflects annotation-convention consistency more than model quality.
 
 \begin{table}[H]
 \centering
-\caption{Tóm tắt Docling theo ba ngưỡng IoU}
+\caption{Docling summary across three IoU thresholds}
 \label{tab:docling-iou}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{IoU} & \textbf{Det-P} & \textbf{Det-R} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Bị tách} & \textbf{Bị gộp} & \textbf{Bỏ sót} &
-\textbf{Hoàn hảo} \\ \midrule
-$\ge$0,50 & 0,896 & 0,910 & 0,903 & 0,943 & 0,851 & 390 & 3.714 & 883 & 44,61\% \\
-$\ge$0,75 & 0,824 & 0,837 & 0,831 & 0,948 & 0,788 & 718 & 3.763 & 878 & 34,07\% \\
-$\ge$0,95 & 0,401 & 0,407 & 0,404 & 0,972 & 0,393 & 1.041 & 3.943 & 878 & 2,02\% \\
+\textbf{IoU} & \textbf{Det-P} & \textbf{Det-R} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Split} & \textbf{Merge} & \textbf{Missed} &
+\textbf{Perfect} \\ \midrule
+$\ge$0.50 & 0.896 & 0.910 & 0.903 & 0.943 & 0.851 & 390 & 3,714 & 883 & 44.61\% \\
+$\ge$0.75 & 0.824 & 0.837 & 0.831 & 0.948 & 0.788 & 718 & 3,763 & 878 & 34.07\% \\
+$\ge$0.95 & 0.401 & 0.407 & 0.404 & 0.972 & 0.393 & 1,041 & 3,943 & 878 & 2.02\% \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\chapter{Trực quan hóa bổ sung}
+\chapter{Additional Visualizations}
 \label{app:vis}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{docling_sample1.png}
-\caption{Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}
+\caption{Qualitative comparison of ground truth (left) and Docling predictions (right) on page 1 of the test split.}
 \label{fig:docling-sample}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{m10_page5053.png}
-\caption{Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}
+\caption{Method 10 predictions on a page from document SG248459 (a multi-page technical manual with recurring layout).}
 \label{fig:m10-page}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{m10_charts.png}
-\caption{Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}
+\caption{Method 10 training curves (loss and validation mAP; stopped after epoch 6).}
 \label{fig:m10-charts}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_dots_mocr.png}
-\caption{Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}
+\caption{Per-class metrics of dots.mocr on the first 200 test pages.}
 \label{fig:chart-mocr}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_dots_ocr.png}
-\caption{Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}
+\caption{Per-class metrics of dots.ocr on the first 150 test pages.}
 \label{fig:chart-dots}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_chandra.png}
-\caption{Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}
+\caption{Per-class metrics of Chandra (4-bit) on the first 50 test pages (Strict F1 0.608).}
 \label{fig:chart-chandra}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{m2_minimal.png}
-\caption{Sơ đồ rút gọn kiến trúc Method 2.}
+\caption{Simplified architecture diagram of Method 2.}
 \label{fig:m2-minimal}
 \end{figure}
 
-\chapter{Lịch sử commit}
+\chapter{Commit History}
 \label{app:commits}
 
 \input{tex/dacn/commits_table}

@@ -1,0 +1,65 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Objectives, tasks, and verification criteria for the Specialized Project phase}}{3}{table.1.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces DocLayNet label taxonomy and defining characteristics}}{8}{table.caption.13}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Comparison of related datasets against pipeline requirements}}{16}{table.3.1}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Comparison of solution families against pipeline requirements}}{21}{table.3.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces DocLayNet split sizes (measured directly from annotation files)}}{24}{table.caption.33}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Distribution of the 11 classes (EDA over 15,603 pages)—severe class imbalance}}{25}{table.caption.34}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Per-class bounding-box geometry on DocLayNet test ($1025\times 1025$ images)}}{26}{table.caption.35}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Image quality statistics on DocLayNet test (4,999 pages)}}{27}{table.caption.36}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Label mapping across the target taxonomy, datasets, and models (— : no corresponding class)}}{29}{table.4.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Pipeline requirements, rationale, and current status}}{30}{table.4.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Comparison of the three architectural options (measured on DocLayNet test, 8~GB GPU, Chapter~\ref {chap:eval})}}{35}{table.caption.41}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Module specifications and implementation status}}{36}{table.5.2}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Configuration of evaluated pretrained baseline models}}{40}{table.caption.49}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Configuration issues uncovered during baseline reproduction}}{40}{table.5.4}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Comparison matrix of detection directions (++ strong, + good, -- weak)}}{50}{table.caption.73}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Postprocessing module stages: alternatives and selected designs}}{51}{table.5.6}%
+\contentsline {table}{\numberline {5.7}{\ignorespaces Separation of reused components and original team contributions}}{53}{table.5.7}%
+\contentsline {table}{\numberline {5.8}{\ignorespaces Problem – Objective – Solution – Evaluation traceability matrix}}{54}{table.5.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Project evaluation protocol}}{57}{table.caption.79}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Hardware and software environment}}{59}{table.caption.87}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Off-the-shelf baseline results on DocLayNet test (IoU 0.5). P/R/F1 are Strict micro.}}{60}{table.caption.88}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Per-class Strict F1 on 4,999 test pages (IoU 0.5)}}{61}{table.caption.90}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Two-stage error analysis on 4,999 test pages}}{63}{table.caption.94}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Most frequent misclassification pairs for Docling (correctly localized pairs, IoU$\ge $0.95)}}{64}{table.caption.95}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Multi-threshold error analysis of dots.ocr (150 pages) and per-class Strict F1 of dots.mocr (200 pages)}}{65}{table.caption.97}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Method 1 results on 4,999 test pages}}{65}{table.caption.98}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces Cascaded Layout v2 (Method 2) on 20 validation images (226 GT boxes), per-stage F1}}{66}{table.caption.99}%
+\contentsline {table}{\numberline {6.10}{\ignorespaces Runtime cost of Cascaded v2 (excluding model loading)}}{66}{table.caption.100}%
+\contentsline {table}{\numberline {6.11}{\ignorespaces Results of early iterations (on test, compared against the base model under the same setup)}}{66}{table.caption.101}%
+\contentsline {table}{\numberline {6.12}{\ignorespaces Method 8 training trajectory (internal validation mAP and gate values $g_3,g_4,g_5$)}}{67}{table.caption.102}%
+\contentsline {table}{\numberline {6.13}{\ignorespaces Per-class Strict F1 of Methods 8 and 9 compared with Docling and M2Doc (4,999 pages)}}{69}{table.caption.104}%
+\contentsline {table}{\numberline {6.14}{\ignorespaces Two-stage error analysis of Methods 8 and 9 compared with baselines (4,999 pages)}}{69}{table.caption.105}%
+\contentsline {table}{\numberline {6.15}{\ignorespaces Validation mAP (6,489 pages, COCOeval) by epoch for Methods 10 and 11. Epoch 0 is pretrained Heron prior to fine-tuning.}}{70}{table.caption.106}%
+\contentsline {table}{\numberline {6.16}{\ignorespaces Test results (4,999 pages, COCOeval) for the RT-DETRv2 branch and ablation studies}}{71}{table.caption.108}%
+\contentsline {table}{\numberline {6.17}{\ignorespaces Per-class AP@0.5:0.95 (\%, COCOeval) of the RT-DETRv2 family. The first column is pretrained Heron on \emph {validation} (for reference); all other columns are on test.}}{72}{table.caption.109}%
+\contentsline {table}{\numberline {6.18}{\ignorespaces Overall comparison on 4,999 test pages}}{74}{table.caption.115}%
+\contentsline {table}{\numberline {6.19}{\ignorespaces Estimated processing time for 10,000 pages on a single 8~GB GPU (layout detection stage only)}}{75}{table.caption.117}%
+\contentsline {table}{\numberline {6.20}{\ignorespaces Unified Max-Setting evaluation of 20 models on all 4,999 DocLayNet TEST pages (sorted by descending mAP; unit: \%)}}{76}{table.caption.118}%
+\contentsline {table}{\numberline {6.21}{\ignorespaces Summary framework for LOO Book-Context models on DINO+M2Doc (Methods~26--31, DocLayNet TEST 4,999 pages)}}{78}{table.caption.122}%
+\contentsline {table}{\numberline {6.22}{\ignorespaces Metric inconsistencies and their resolution}}{80}{table.6.22}%
+\contentsline {table}{\numberline {6.23}{\ignorespaces Evaluation design for remaining modules}}{82}{table.6.23}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Specialized Project implementation milestones (from Git history)}}{83}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Task allocation during the Specialized Project phase (summarized from commit history)}}{84}{table.caption.129}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Graduation Thesis work packages: scope, schedule, staffing, and verifiable deliverables}}{86}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Review checkpoints and deliverables}}{88}{table.caption.133}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Key risks for the Graduation Thesis phase}}{89}{table.caption.134}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Key hyperparameters of fully trained models}}{99}{table.caption.141}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Table A --- Per-class ground-truth fates (Docling, IoU$\ge $0.95, 4,999 pages). Each row sums to the GT count.}}{100}{table.caption.142}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Boundary tightness reference scale for Docling at IoU$\ge $0.95}}{101}{table.caption.143}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Docling summary across three IoU thresholds}}{101}{table.caption.144}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {E.1}{\ignorespaces Toàn bộ lịch sử commit của nhánh chính (cũ nhất ở cuối)}}{106}{table.E.1}%

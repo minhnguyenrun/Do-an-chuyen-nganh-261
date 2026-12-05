@@ -1,0 +1,2590 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global}
+  \entry{pfitzmann2022doclaynet}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=PB}{%
+         family={Pfitzmann},
+         familyi={P\bibinitperiod},
+         given={Birgit},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=AC}{%
+         family={Auer},
+         familyi={A\bibinitperiod},
+         given={Christoph},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={Dolfi},
+         familyi={D\bibinitperiod},
+         given={Michele},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=NAS}{%
+         family={Nassar},
+         familyi={N\bibinitperiod},
+         given={Ahmed\bibnamedelima S.},
+         giveni={A\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+      {{hash=SP}{%
+         family={Staar},
+         familyi={S\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PB+1}
+    \strng{fullhash}{PBACDMNASSP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 28th ACM SIGKDD Conf. Knowledge Discovery and Data
+  Mining (KDD)}
+    \verb{doi}
+    \verb 10.1145/3534678.3539043
+    \endverb
+    \field{pages}{3743\bibrangedash 3751}
+    \field{title}{{DocLayNet}: A Large Human-Annotated Dataset for
+  Document-Layout Segmentation}
+    \field{year}{2022}
+  \endentry
+
+  \entry{zhong2019publaynet}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=ZX}{%
+         family={Zhong},
+         familyi={Z\bibinitperiod},
+         given={Xu},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=TJ}{%
+         family={Tang},
+         familyi={T\bibinitperiod},
+         given={Jianbin},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=YAJ}{%
+         family={Yepes},
+         familyi={Y\bibinitperiod},
+         given={Antonio\bibnamedelima Jimeno},
+         giveni={A\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZX+1}
+    \strng{fullhash}{ZXTJYAJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Document Analysis and Recognition
+  (ICDAR)}
+    \field{pages}{1015\bibrangedash 1022}
+    \field{title}{{PubLayNet}: Largest Dataset Ever for Document Layout
+  Analysis}
+    \field{year}{2019}
+  \endentry
+
+  \entry{li2020docbank}{inproceedings}{}
+    \name{author}{7}{}{%
+      {{hash=LM}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Minghao},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=XY}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Yiheng},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Cui},
+         familyi={C\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=HS}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Shaohan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WF}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Furu},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Zhoujun},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=ZM}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Ming},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LM+1}
+    \strng{fullhash}{LMXYCLHSWFLZZM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 28th Int. Conf. Computational Linguistics (COLING)}
+    \verb{doi}
+    \verb 10.18653/v1/2020.coling-main.82
+    \endverb
+    \field{pages}{949\bibrangedash 960}
+    \field{title}{{DocBank}: A Benchmark Dataset for Document Layout Analysis}
+    \field{year}{2020}
+  \endentry
+
+  \entry{mondal2020iiitar13k}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=MA}{%
+         family={Mondal},
+         familyi={M\bibinitperiod},
+         given={Ajoy},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Lipps},
+         familyi={L\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=JCV}{%
+         family={Jawahar},
+         familyi={J\bibinitperiod},
+         given={C.\bibnamedelima V.},
+         giveni={C\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{MA+1}
+    \strng{fullhash}{MALPJCV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Document Analysis Systems (DAS 2020)}
+    \verb{doi}
+    \verb 10.1007/978-3-030-57058-3_16
+    \endverb
+    \field{series}{Lecture Notes in Computer Science}
+    \field{title}{{IIIT-AR-13K}: A New Dataset for Graphical Object Detection
+  in Documents}
+    \field{volume}{12116}
+    \field{year}{2020}
+  \endentry
+
+  \entry{lin2014coco}{inproceedings}{}
+    \name{author}{8}{}{%
+      {{hash=LTY}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Tsung-Yi},
+         giveni={T\bibinithyphendelim Y\bibinitperiod},
+      }}%
+      {{hash=MM}{%
+         family={Maire},
+         familyi={M\bibinitperiod},
+         given={Michael},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Belongie},
+         familyi={B\bibinitperiod},
+         given={Serge},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hays},
+         familyi={H\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PP}{%
+         family={Perona},
+         familyi={P\bibinitperiod},
+         given={Pietro},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=RD}{%
+         family={Ramanan},
+         familyi={R\bibinitperiod},
+         given={Deva},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Doll{\'a}r},
+         familyi={D\bibinitperiod},
+         given={Piotr},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZCL}{%
+         family={Zitnick},
+         familyi={Z\bibinitperiod},
+         given={C.\bibnamedelima Lawrence},
+         giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LTY+1}
+    \strng{fullhash}{LTYMMBSHJPPRDDPZCL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. European Conf. Computer Vision (ECCV)}
+    \field{pages}{740\bibrangedash 755}
+    \field{title}{Microsoft {COCO}: Common Objects in Context}
+    \field{year}{2014}
+  \endentry
+
+  \entry{everingham2010voc}{article}{}
+    \name{author}{5}{}{%
+      {{hash=EM}{%
+         family={Everingham},
+         familyi={E\bibinitperiod},
+         given={Mark},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=GLV}{%
+         family={Gool},
+         familyi={G\bibinitperiod},
+         given={Luc\bibnamedelima Van},
+         giveni={L\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=WCKI}{%
+         family={Williams},
+         familyi={W\bibinitperiod},
+         given={Christopher K.\bibnamedelima I.},
+         giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod\bibinitdelim
+  I\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Winn},
+         familyi={W\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=ZA}{%
+         family={Zisserman},
+         familyi={Z\bibinitperiod},
+         given={Andrew},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{EM+1}
+    \strng{fullhash}{EMGLVWCKIWJZA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{303\bibrangedash 338}
+    \field{title}{The {Pascal} Visual Object Classes ({VOC}) Challenge}
+    \field{volume}{88}
+    \field{journaltitle}{International Journal of Computer Vision}
+    \field{year}{2010}
+  \endentry
+
+  \entry{otsu1979}{article}{}
+    \name{author}{1}{}{%
+      {{hash=ON}{%
+         family={Otsu},
+         familyi={O\bibinitperiod},
+         given={Nobuyuki},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ON1}
+    \strng{fullhash}{ON1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{1}
+    \field{pages}{62\bibrangedash 66}
+    \field{title}{A Threshold Selection Method from Gray-Level Histograms}
+    \field{volume}{9}
+    \field{journaltitle}{IEEE Trans. Systems, Man, and Cybernetics}
+    \field{year}{1979}
+  \endentry
+
+  \entry{postl1986}{inproceedings}{}
+    \name{author}{1}{}{%
+      {{hash=PW}{%
+         family={Postl},
+         familyi={P\bibinitperiod},
+         given={W.},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PW1}
+    \strng{fullhash}{PW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 8th Int. Conf. Pattern Recognition (ICPR)}
+    \field{title}{Detection of Linear Oblique Structures and Skew Scan in
+  Digitized Documents}
+    \field{year}{1986}
+  \endentry
+
+  \entry{hull1998skew}{incollection}{}
+    \name{author}{1}{}{%
+      {{hash=HJJ}{%
+         family={Hull},
+         familyi={H\bibinitperiod},
+         given={Jonathan\bibnamedelima J.},
+         giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {World Scientific}%
+    }
+    \strng{namehash}{HJJ1}
+    \strng{fullhash}{HJJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Document Analysis Systems {II}}
+    \field{title}{Document Image Skew Detection: Survey and Annotated
+  Bibliography}
+    \field{year}{1998}
+  \endentry
+
+  \entry{immerkaer1996}{article}{}
+    \name{author}{1}{}{%
+      {{hash=IJ}{%
+         family={Immerk{\ae}r},
+         familyi={I\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{IJ1}
+    \strng{fullhash}{IJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{300\bibrangedash 302}
+    \field{title}{Fast Noise Variance Estimation}
+    \field{volume}{64}
+    \field{journaltitle}{Computer Vision and Image Understanding}
+    \field{year}{1996}
+  \endentry
+
+  \entry{he2016resnet}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=HK}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Kaiming},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=ZX}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Xiangyu},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=RS}{%
+         family={Ren},
+         familyi={R\bibinitperiod},
+         given={Shaoqing},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Jian},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HK+1}
+    \strng{fullhash}{HKZXRSSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}
+    \field{pages}{770\bibrangedash 778}
+    \field{title}{Deep Residual Learning for Image Recognition}
+    \field{year}{2016}
+  \endentry
+
+  \entry{lin2017fpn}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=LTY}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Tsung-Yi},
+         giveni={T\bibinithyphendelim Y\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Doll{\'a}r},
+         familyi={D\bibinitperiod},
+         given={Piotr},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Kaiming},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=HB}{%
+         family={Hariharan},
+         familyi={H\bibinitperiod},
+         given={Bharath},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Belongie},
+         familyi={B\bibinitperiod},
+         given={Serge},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LTY+1}
+    \strng{fullhash}{LTYDPGRHKHBBS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}
+    \field{pages}{2117\bibrangedash 2125}
+    \field{title}{Feature Pyramid Networks for Object Detection}
+    \field{year}{2017}
+  \endentry
+
+  \entry{ren2017faster}{article}{}
+    \name{author}{4}{}{%
+      {{hash=RS}{%
+         family={Ren},
+         familyi={R\bibinitperiod},
+         given={Shaoqing},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Kaiming},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Jian},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RS+1}
+    \strng{fullhash}{RSHKGRSJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{6}
+    \field{pages}{1137\bibrangedash 1149}
+    \field{title}{Faster {R-CNN}: Towards Real-Time Object Detection with
+  Region Proposal Networks}
+    \field{volume}{39}
+    \field{journaltitle}{IEEE Trans. Pattern Analysis and Machine Intelligence}
+    \field{year}{2017}
+  \endentry
+
+  \entry{he2017mask}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=HK}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Kaiming},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=GG}{%
+         family={Gkioxari},
+         familyi={G\bibinitperiod},
+         given={Georgia},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=DP}{%
+         family={Doll{\'a}r},
+         familyi={D\bibinitperiod},
+         given={Piotr},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HK+1}
+    \strng{fullhash}{HKGGDPGR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Int. Conf. Computer Vision (ICCV)}
+    \field{pages}{2961\bibrangedash 2969}
+    \field{title}{Mask {R-CNN}}
+    \field{year}{2017}
+  \endentry
+
+  \entry{cai2018cascade}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=CZ}{%
+         family={Cai},
+         familyi={C\bibinitperiod},
+         given={Zhaowei},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=VN}{%
+         family={Vasconcelos},
+         familyi={V\bibinitperiod},
+         given={Nuno},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CZVN1}
+    \strng{fullhash}{CZVN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{pages}{6154\bibrangedash 6162}
+    \field{title}{Cascade {R-CNN}: Delving into High Quality Object Detection}
+    \field{year}{2018}
+  \endentry
+
+  \entry{redmon2016yolo}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=RJ}{%
+         family={Redmon},
+         familyi={R\bibinitperiod},
+         given={Joseph},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=DS}{%
+         family={Divvala},
+         familyi={D\bibinitperiod},
+         given={Santosh},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=GR}{%
+         family={Girshick},
+         familyi={G\bibinitperiod},
+         given={Ross},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=FA}{%
+         family={Farhadi},
+         familyi={F\bibinitperiod},
+         given={Ali},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RJ+1}
+    \strng{fullhash}{RJDSGRFA1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Conf. Computer Vision and Pattern Recognition
+  (CVPR)}
+    \field{pages}{779\bibrangedash 788}
+    \field{title}{You Only Look Once: Unified, Real-Time Object Detection}
+    \field{year}{2016}
+  \endentry
+
+  \entry{wang2024yolov10}{inproceedings}{}
+    \name{author}{7}{}{%
+      {{hash=WA}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Ao},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=CH}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Hui},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Lihao},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CK}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Kai},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Lin},
+         familyi={L\bibinitperiod},
+         given={Zijia},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Han},
+         familyi={H\bibinitperiod},
+         given={Jungong},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=DG}{%
+         family={Ding},
+         familyi={D\bibinitperiod},
+         given={Guiguang},
+         giveni={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WA+1}
+    \strng{fullhash}{WACHLLCKLZHJDG1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  (NeurIPS)}
+    \field{title}{{YOLOv10}: Real-Time End-to-End Object Detection}
+    \field{year}{2024}
+  \endentry
+
+  \entry{ultralytics2025yolo26}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=U}{%
+         family={{Ultralytics}},
+         familyi={U\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{U1}
+    \strng{fullhash}{U1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{\url{https://docs.ultralytics.com}}
+    \field{note}{Accessed: Dec. 1, 2026}
+    \field{title}{Ultralytics {YOLO26} Documentation}
+    \field{year}{2025}
+  \endentry
+
+  \entry{carion2020detr}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=CN}{%
+         family={Carion},
+         familyi={C\bibinitperiod},
+         given={Nicolas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=MF}{%
+         family={Massa},
+         familyi={M\bibinitperiod},
+         given={Francisco},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=SG}{%
+         family={Synnaeve},
+         familyi={S\bibinitperiod},
+         given={Gabriel},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=UN}{%
+         family={Usunier},
+         familyi={U\bibinitperiod},
+         given={Nicolas},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=KA}{%
+         family={Kirillov},
+         familyi={K\bibinitperiod},
+         given={Alexander},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=ZS}{%
+         family={Zagoruyko},
+         familyi={Z\bibinitperiod},
+         given={Sergey},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CN+1}
+    \strng{fullhash}{CNMFSGUNKAZS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. European Conf. Computer Vision (ECCV)}
+    \field{pages}{213\bibrangedash 229}
+    \field{title}{End-to-End Object Detection with Transformers}
+    \field{year}{2020}
+  \endentry
+
+  \entry{kuhn1955hungarian}{article}{}
+    \name{author}{1}{}{%
+      {{hash=KHW}{%
+         family={Kuhn},
+         familyi={K\bibinitperiod},
+         given={Harold\bibnamedelima W.},
+         giveni={H\bibinitperiod\bibinitdelim W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KHW1}
+    \strng{fullhash}{KHW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{1--2}
+    \field{pages}{83\bibrangedash 97}
+    \field{title}{The {Hungarian} Method for the Assignment Problem}
+    \field{volume}{2}
+    \field{journaltitle}{Naval Research Logistics Quarterly}
+    \field{year}{1955}
+  \endentry
+
+  \entry{zhu2021deformable}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=ZX}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Xizhou},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=SW}{%
+         family={Su},
+         familyi={S\bibinitperiod},
+         given={Weijie},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=LL}{%
+         family={Lu},
+         familyi={L\bibinitperiod},
+         given={Lewei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LB}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Bin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=WX}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Xiaogang},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=DJ}{%
+         family={Dai},
+         familyi={D\bibinitperiod},
+         given={Jifeng},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZX+2}
+    \strng{fullhash}{ZXSWLLLBWXDJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Learning Representations (ICLR)}
+    \field{title}{Deformable {DETR}: Deformable Transformers for End-to-End
+  Object Detection}
+    \field{year}{2021}
+  \endentry
+
+  \entry{zhang2023dino}{inproceedings}{}
+    \name{author}{8}{}{%
+      {{hash=ZH}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Hao},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LF}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Feng},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=LS}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Shilong},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=ZL}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=SH}{%
+         family={Su},
+         familyi={S\bibinitperiod},
+         given={Hang},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=ZJ}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Jun},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=NLM}{%
+         family={Ni},
+         familyi={N\bibinitperiod},
+         given={Lionel\bibnamedelima M.},
+         giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+      }}%
+      {{hash=SHY}{%
+         family={Shum},
+         familyi={S\bibinitperiod},
+         given={Heung-Yeung},
+         giveni={H\bibinithyphendelim Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZH+1}
+    \strng{fullhash}{ZHLFLSZLSHZJNLMSHY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Learning Representations (ICLR)}
+    \field{title}{{DINO}: {DETR} with Improved DeNoising Anchor Boxes for
+  End-to-End Object Detection}
+    \field{year}{2023}
+  \endentry
+
+  \entry{zhao2024rtdetr}{inproceedings}{}
+    \name{author}{8}{}{%
+      {{hash=ZY}{%
+         family={Zhao},
+         familyi={Z\bibinitperiod},
+         given={Yian},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LW}{%
+         family={Lv},
+         familyi={L\bibinitperiod},
+         given={Wenyu},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=XS}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Shangliang},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Jinman},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=WG}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Guanzhong},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=DQ}{%
+         family={Dang},
+         familyi={D\bibinitperiod},
+         given={Qingqing},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Yi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CJ}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Jie},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZY+1}
+    \strng{fullhash}{ZYLWXSWJWGDQLYCJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{pages}{16965\bibrangedash 16974}
+    \field{title}{{DETRs} Beat {YOLOs} on Real-Time Object Detection}
+    \field{year}{2024}
+  \endentry
+
+  \entry{lv2024rtdetrv2}{misc}{}
+    \name{author}{6}{}{%
+      {{hash=LW}{%
+         family={Lv},
+         familyi={L\bibinitperiod},
+         given={Wenyu},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhao},
+         familyi={Z\bibinitperiod},
+         given={Yian},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=CQ}{%
+         family={Chang},
+         familyi={C\bibinitperiod},
+         given={Qinyao},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Kui},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=WG}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Guanzhong},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Yi},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LW+1}
+    \strng{fullhash}{LWZYCQHKWGLY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2407.17140}
+    \field{title}{{RT-DETRv2}: Improved Baseline with Bag-of-Freebies for
+  Real-Time Detection Transformer}
+    \field{year}{2024}
+  \endentry
+
+  \entry{rezatofighi2019giou}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=RH}{%
+         family={Rezatofighi},
+         familyi={R\bibinitperiod},
+         given={Hamid},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=TN}{%
+         family={Tsoi},
+         familyi={T\bibinitperiod},
+         given={Nathan},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=GJ}{%
+         family={Gwak},
+         familyi={G\bibinitperiod},
+         given={JunYoung},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SA}{%
+         family={Sadeghian},
+         familyi={S\bibinitperiod},
+         given={Amir},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=RI}{%
+         family={Reid},
+         familyi={R\bibinitperiod},
+         given={Ian},
+         giveni={I\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Savarese},
+         familyi={S\bibinitperiod},
+         given={Silvio},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{RH+1}
+    \strng{fullhash}{RHTNGJSARISS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{pages}{658\bibrangedash 666}
+    \field{title}{Generalized Intersection over Union: A Metric and a Loss for
+  Bounding Box Regression}
+    \field{year}{2019}
+  \endentry
+
+  \entry{zhang2021varifocal}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=ZH}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Haoyang},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=WY}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Ying},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=DF}{%
+         family={Dayoub},
+         familyi={D\bibinitperiod},
+         given={Feras},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=SN}{%
+         family={S{\"u}nderhauf},
+         familyi={S\bibinitperiod},
+         given={Niko},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZH+2}
+    \strng{fullhash}{ZHWYDFSN1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{pages}{8514\bibrangedash 8523}
+    \field{title}{{VarifocalNet}: An {IoU}-aware Dense Object Detector}
+    \field{year}{2021}
+  \endentry
+
+  \entry{bodla2017softnms}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=BN}{%
+         family={Bodla},
+         familyi={B\bibinitperiod},
+         given={Navaneeth},
+         giveni={N\bibinitperiod},
+      }}%
+      {{hash=SB}{%
+         family={Singh},
+         familyi={S\bibinitperiod},
+         given={Bharat},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=CR}{%
+         family={Chellappa},
+         familyi={C\bibinitperiod},
+         given={Rama},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=DLS}{%
+         family={Davis},
+         familyi={D\bibinitperiod},
+         given={Larry\bibnamedelima S.},
+         giveni={L\bibinitperiod\bibinitdelim S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BN+1}
+    \strng{fullhash}{BNSBCRDLS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE Int. Conf. Computer Vision (ICCV)}
+    \field{pages}{5561\bibrangedash 5569}
+    \field{title}{{Soft-NMS} -- Improving Object Detection with One Line of
+  Code}
+    \field{year}{2017}
+  \endentry
+
+  \entry{solovyev2021wbf}{article}{}
+    \name{author}{3}{}{%
+      {{hash=SR}{%
+         family={Solovyev},
+         familyi={S\bibinitperiod},
+         given={Roman},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=WW}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Weimin},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=GT}{%
+         family={Gabruseva},
+         familyi={G\bibinitperiod},
+         given={Tatiana},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SR+1}
+    \strng{fullhash}{SRWWGT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{pages}{104117}
+    \field{title}{Weighted Boxes Fusion: Ensembling Boxes from Different Object
+  Detection Models}
+    \field{volume}{107}
+    \field{journaltitle}{Image and Vision Computing}
+    \field{year}{2021}
+  \endentry
+
+  \entry{zhang2023controlnet}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=ZL}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Lvmin},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=RA}{%
+         family={Rao},
+         familyi={R\bibinitperiod},
+         given={Anyi},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=AM}{%
+         family={Agrawala},
+         familyi={A\bibinitperiod},
+         given={Maneesh},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZL+1}
+    \strng{fullhash}{ZLRAAM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}
+    \field{pages}{3836\bibrangedash 3847}
+    \field{title}{Adding Conditional Control to Text-to-Image Diffusion Models}
+    \field{year}{2023}
+  \endentry
+
+  \entry{alayrac2022flamingo}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=AJB}{%
+         family={Alayrac},
+         familyi={A\bibinitperiod},
+         given={Jean-Baptiste},
+         giveni={J\bibinithyphendelim B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AJB+1}
+    \strng{fullhash}{AJB+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  (NeurIPS)}
+    \field{title}{Flamingo: a Visual Language Model for Few-Shot Learning}
+    \field{year}{2022}
+  \endentry
+
+  \entry{xu2020layoutlm}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=XY}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Yiheng},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LM}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Minghao},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Cui},
+         familyi={C\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=HS}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Shaohan},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=WF}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Furu},
+         giveni={F\bibinitperiod},
+      }}%
+      {{hash=ZM}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Ming},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{XY+1}
+    \strng{fullhash}{XYLMCLHSWFZM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 26th ACM SIGKDD Int. Conf. Knowledge Discovery and
+  Data Mining}
+    \field{pages}{1192\bibrangedash 1200}
+    \field{title}{{LayoutLM}: Pre-training of Text and Layout for Document
+  Image Understanding}
+    \field{year}{2020}
+  \endentry
+
+  \entry{devlin2019bert}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=DJ}{%
+         family={Devlin},
+         familyi={D\bibinitperiod},
+         given={Jacob},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=CMW}{%
+         family={Chang},
+         familyi={C\bibinitperiod},
+         given={Ming-Wei},
+         giveni={M\bibinithyphendelim W\bibinitperiod},
+      }}%
+      {{hash=LK}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Kenton},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=TK}{%
+         family={Toutanova},
+         familyi={T\bibinitperiod},
+         given={Kristina},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DJ+1}
+    \strng{fullhash}{DJCMWLKTK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. NAACL-HLT}
+    \field{pages}{4171\bibrangedash 4186}
+    \field{title}{{BERT}: Pre-training of Deep Bidirectional Transformers for
+  Language Understanding}
+    \field{year}{2019}
+  \endentry
+
+  \entry{huang2022layoutlmv3}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=HY}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Yupan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Lv},
+         familyi={L\bibinitperiod},
+         given={Tengchao},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Cui},
+         familyi={C\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Lu},
+         familyi={L\bibinitperiod},
+         given={Yutong},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=WF}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Furu},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HY+1}
+    \strng{fullhash}{HYLTCLLYWF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 30th ACM Int. Conf. Multimedia (ACM MM)}
+    \field{pages}{4083\bibrangedash 4091}
+    \field{title}{{LayoutLMv3}: Pre-training for Document {AI} with Unified
+  Text and Image Masking}
+    \field{year}{2022}
+  \endentry
+
+  \entry{appalaraju2021docformer}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=AS}{%
+         family={Appalaraju},
+         familyi={A\bibinitperiod},
+         given={Srikar},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=JB}{%
+         family={Jasani},
+         familyi={J\bibinitperiod},
+         given={Bhavan},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=KBU}{%
+         family={Kota},
+         familyi={K\bibinitperiod},
+         given={Bhargava\bibnamedelima Urala},
+         giveni={B\bibinitperiod\bibinitdelim U\bibinitperiod},
+      }}%
+      {{hash=XY}{%
+         family={Xie},
+         familyi={X\bibinitperiod},
+         given={Yusheng},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=MR}{%
+         family={Manmatha},
+         familyi={M\bibinitperiod},
+         given={R.},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AS+1}
+    \strng{fullhash}{ASJBKBUXYMR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}
+    \field{pages}{993\bibrangedash 1003}
+    \field{title}{{DocFormer}: End-to-End Transformer for Document
+  Understanding}
+    \field{year}{2021}
+  \endentry
+
+  \entry{nagy1984xycut}{inproceedings}{}
+    \name{author}{2}{}{%
+      {{hash=NG}{%
+         family={Nagy},
+         familyi={N\bibinitperiod},
+         given={George},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Seth},
+         familyi={S\bibinitperiod},
+         given={Sharad},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NGSS1}
+    \strng{fullhash}{NGSS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 7th Int. Conf. Pattern Recognition (ICPR)}
+    \field{title}{Hierarchical Representation of Optically Scanned Documents}
+    \field{year}{1984}
+  \endentry
+
+  \entry{sun2025ppdoclayout}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=ST}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Ting},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ST+1}
+    \strng{fullhash}{ST+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint}
+    \field{title}{{PP-DocLayout}: A Unified Document Layout Detection Model to
+  Accelerate Large-Scale Data Construction}
+    \field{year}{2025}
+  \endentry
+
+  \entry{smock2022pubtables}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=SB}{%
+         family={Smock},
+         familyi={S\bibinitperiod},
+         given={Brandon},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=PR}{%
+         family={Pesala},
+         familyi={P\bibinitperiod},
+         given={Rohith},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=AR}{%
+         family={Abraham},
+         familyi={A\bibinitperiod},
+         given={Robin},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SB+1}
+    \strng{fullhash}{SBPRAR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{pages}{4634\bibrangedash 4642}
+    \field{title}{{PubTables-1M}: Towards Comprehensive Table Extraction from
+  Unstructured Documents}
+    \field{year}{2022}
+  \endentry
+
+  \entry{cheng2023m6doc}{inproceedings}{}
+    \name{author}{9}{}{%
+      {{hash=CH}{%
+         family={Cheng},
+         familyi={C\bibinitperiod},
+         given={Hiuyi},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=ZP}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Peirong},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=WS}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Sihang},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=ZJ}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Jiaxin},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=ZQ}{%
+         family={Zhu},
+         familyi={Z\bibinitperiod},
+         given={Qiyuan},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=XZ}{%
+         family={Xie},
+         familyi={X\bibinitperiod},
+         given={Zecheng},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=LJ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Jing},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=DK}{%
+         family={Ding},
+         familyi={D\bibinitperiod},
+         given={Kai},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=JL}{%
+         family={Jin},
+         familyi={J\bibinitperiod},
+         given={Lianwen},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CH+1}
+    \strng{fullhash}{CHZPWSZJZQXZLJDKJL1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{title}{{M6Doc}: A Large-Scale Multi-Format, Multi-Type,
+  Multi-Layout, Multi-Language, Multi-Annotation Category Dataset for Modern
+  Document Layout Analysis}
+    \field{year}{2023}
+  \endentry
+
+  \entry{da2023vgt}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=DC}{%
+         family={Da},
+         familyi={D\bibinitperiod},
+         given={Cheng},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Luo},
+         familyi={L\bibinitperiod},
+         given={Chuwei},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=ZQ}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Qi},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=YC}{%
+         family={Yao},
+         familyi={Y\bibinitperiod},
+         given={Cong},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{DC+1}
+    \strng{fullhash}{DCLCZQYC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)}
+    \field{title}{Vision Grid Transformer for Document Layout Analysis}
+    \field{year}{2023}
+  \endentry
+
+  \entry{ouyang2025omnidocbench}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=OL}{%
+         family={Ouyang},
+         familyi={O\bibinitperiod},
+         given={Linke},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{OL+1}
+    \strng{fullhash}{OL+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{title}{{OmniDocBench}: Benchmarking Diverse {PDF} Document Parsing
+  with Comprehensive Annotations}
+    \field{year}{2025}
+  \endentry
+
+  \entry{jaume2019funsd}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=JG}{%
+         family={Jaume},
+         familyi={J\bibinitperiod},
+         given={Guillaume},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=EHK}{%
+         family={Ekenel},
+         familyi={E\bibinitperiod},
+         given={Haz{\i}m\bibnamedelima Kemal},
+         giveni={H\bibinitperiod\bibinitdelim K\bibinitperiod},
+      }}%
+      {{hash=TJP}{%
+         family={Thiran},
+         familyi={T\bibinitperiod},
+         given={Jean-Philippe},
+         giveni={J\bibinithyphendelim P\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{JG+1}
+    \strng{fullhash}{JGEHKTJP1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. ICDAR Workshop on Open Services and Tools for
+  Document Analysis (ICDAR-OST)}
+    \field{pages}{1\bibrangedash 6}
+    \field{title}{{FUNSD}: A Dataset for Form Understanding in Noisy Scanned
+  Documents}
+    \field{year}{2019}
+  \endentry
+
+  \entry{park2019cord}{inproceedings}{}
+    \name{author}{7}{}{%
+      {{hash=PS}{%
+         family={Park},
+         familyi={P\bibinitperiod},
+         given={Seunghyun},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=SS}{%
+         family={Shin},
+         familyi={S\bibinitperiod},
+         given={Seung},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=LB}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Bado},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=LJ}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Junyeop},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SJ}{%
+         family={Surh},
+         familyi={S\bibinitperiod},
+         given={Jaeheung},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=SM}{%
+         family={Seo},
+         familyi={S\bibinitperiod},
+         given={Minjoon},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=LH}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Hwalsuk},
+         giveni={H\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PS+1}
+    \strng{fullhash}{PSSSLBLJSJSMLH1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Workshop on Document Intelligence at NeurIPS}
+    \field{title}{{CORD}: A Consolidated Receipt Dataset for Post-{OCR}
+  Parsing}
+    \field{year}{2019}
+  \endentry
+
+  \entry{dieu2021uitdodv}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=DLT}{%
+         family={Dieu},
+         familyi={D\bibinitperiod},
+         given={Linh\bibnamedelima Truong},
+         giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=NTT}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Thuan\bibnamedelima Trong},
+         giveni={T\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+      {{hash=VND}{%
+         family={Vo},
+         familyi={V\bibinitperiod},
+         given={Nguyen\bibnamedelima D.},
+         giveni={N\bibinitperiod\bibinitdelim D\bibinitperiod},
+      }}%
+      {{hash=NTV}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Tam\bibnamedelima V.},
+         giveni={T\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+      {{hash=NK}{%
+         family={Nguyen},
+         familyi={N\bibinitperiod},
+         given={Khang},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{DLT+1}
+    \strng{fullhash}{DLTNTTVNDNTVNK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Computer Analysis of Images and Patterns (CAIP 2021)}
+    \verb{doi}
+    \verb 10.1007/978-3-030-89128-2_37
+    \endverb
+    \field{pages}{382\bibrangedash 392}
+    \field{series}{Lecture Notes in Computer Science}
+    \field{title}{Parsing Digitized {Vietnamese} Paper Documents}
+    \field{volume}{13052}
+    \field{year}{2021}
+  \endentry
+
+  \entry{livathinos2025heron}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=LN}{%
+         family={Livathinos},
+         familyi={L\bibinitperiod},
+         given={Nikolaos},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LN+1}
+    \strng{fullhash}{LN+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint; model:
+  \url{https://huggingface.co/docling-project/docling-layout-heron}}
+    \field{title}{Advanced Layout Analysis Models for {Docling}}
+    \field{year}{2025}
+  \endentry
+
+  \entry{zhao2024doclayoutyolo}{misc}{}
+    \name{author}{4}{}{%
+      {{hash=ZZ}{%
+         family={Zhao},
+         familyi={Z\bibinitperiod},
+         given={Zhiyuan},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=KH}{%
+         family={Kang},
+         familyi={K\bibinitperiod},
+         given={Hengrui},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=WB}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Bin},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=HC}{%
+         family={He},
+         familyi={H\bibinitperiod},
+         given={Conghui},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZZ+1}
+    \strng{fullhash}{ZZKHWBHC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2410.12628}
+    \field{title}{{DocLayout-YOLO}: Enhancing Document Layout Analysis through
+  Diverse Synthetic Data and Global-to-Local Adaptive Perception}
+    \field{year}{2024}
+  \endentry
+
+  \entry{li2022dit}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=LJ}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Junlong},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=XY}{%
+         family={Xu},
+         familyi={X\bibinitperiod},
+         given={Yiheng},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LT}{%
+         family={Lv},
+         familyi={L\bibinitperiod},
+         given={Tengchao},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=CL}{%
+         family={Cui},
+         familyi={C\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=ZC}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Cha},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=WF}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Furu},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{LJ+1}
+    \strng{fullhash}{LJXYLTCLZCWF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. 30th ACM Int. Conf. Multimedia (ACM MM)}
+    \field{title}{{DiT}: Self-supervised Pre-training for Document Image
+  Transformer}
+    \field{year}{2022}
+  \endentry
+
+  \entry{zhang2024m2doc}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=ZN}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Ning},
+         giveni={N\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ZN+1}
+    \strng{fullhash}{ZN+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. AAAI Conf. Artificial Intelligence}
+    \field{title}{{M2Doc}: A Multi-Modal Fusion Approach for Document Layout
+  Analysis}
+    \field{year}{2024}
+  \endentry
+
+  \entry{prasad2020cascadetabnet}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=PD}{%
+         family={Prasad},
+         familyi={P\bibinitperiod},
+         given={Devashish},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=GA}{%
+         family={Gadpal},
+         familyi={G\bibinitperiod},
+         given={Ayan},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=KK}{%
+         family={Kapadni},
+         familyi={K\bibinitperiod},
+         given={Kshitij},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=VM}{%
+         family={Visave},
+         familyi={V\bibinitperiod},
+         given={Manish},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=SK}{%
+         family={Sultanpure},
+         familyi={S\bibinitperiod},
+         given={Kavita},
+         giveni={K\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PD+1}
+    \strng{fullhash}{PDGAKKVMSK1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition Workshops (CVPRW)}
+    \field{pages}{572\bibrangedash 573}
+    \field{title}{{CascadeTabNet}: An Approach for End to End Table Detection
+  and Structure Recognition from Image-based Documents}
+    \field{year}{2020}
+  \endentry
+
+  \entry{auer2024docling}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=AC}{%
+         family={Auer},
+         familyi={A\bibinitperiod},
+         given={Christoph},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=LM}{%
+         family={Lysak},
+         familyi={L\bibinitperiod},
+         given={Maksym},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=NA}{%
+         family={Nassar},
+         familyi={N\bibinitperiod},
+         given={Ahmed},
+         giveni={A\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{AC+1}
+    \strng{fullhash}{ACLMNA+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2408.09869}
+    \field{title}{Docling Technical Report}
+    \field{year}{2024}
+  \endentry
+
+  \entry{wang2024qwen2vl}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=WP}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Peng},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=BS}{%
+         family={Bai},
+         familyi={B\bibinitperiod},
+         given={Shuai},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=TS}{%
+         family={Tan},
+         familyi={T\bibinitperiod},
+         given={Sinan},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WP+1}
+    \strng{fullhash}{WPBSTS+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2409.12191}
+    \field{title}{{Qwen2-VL}: Enhancing Vision-Language Model's Perception of
+  the World at Any Resolution}
+    \field{year}{2024}
+  \endentry
+
+  \entry{blecher2023nougat}{misc}{}
+    \name{author}{4}{}{%
+      {{hash=BL}{%
+         family={Blecher},
+         familyi={B\bibinitperiod},
+         given={Lukas},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=CG}{%
+         family={Cucurull},
+         familyi={C\bibinitperiod},
+         given={Guillem},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=ST}{%
+         family={Scialom},
+         familyi={S\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=SR}{%
+         family={Stojnic},
+         familyi={S\bibinitperiod},
+         given={Robert},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BL+1}
+    \strng{fullhash}{BLCGSTSR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2308.13418}
+    \field{title}{Nougat: Neural Optical Understanding for Academic Documents}
+    \field{year}{2023}
+  \endentry
+
+  \entry{wei2024got}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=WH}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Haoran},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Chenglong},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=CJ}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Jinyue},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WH+1}
+    \strng{fullhash}{WHLCCJ+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2409.01704}
+    \field{title}{General {OCR} Theory: Towards {OCR-2.0} via a Unified
+  End-to-end Model}
+    \field{year}{2024}
+  \endentry
+
+  \entry{dotsocr2025}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=r}{%
+         family={{rednote-hilab}},
+         familyi={r\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{r1}
+    \strng{fullhash}{r1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{\url{https://github.com/rednote-hilab/dots.ocr}}
+    \field{note}{Accessed: Nov. 30, 2026}
+    \field{title}{dots.ocr: Multilingual Document Layout Parsing in a Single
+  Vision-Language Model}
+    \field{year}{2025}
+  \endentry
+
+  \entry{niu2025mineru25}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=NJ}{%
+         family={Niu},
+         familyi={N\bibinitperiod},
+         given={Junbo},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{NJ+1}
+    \strng{fullhash}{NJ+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint}
+    \field{title}{{MinerU2.5}: A Decoupled Vision-Language Model for Efficient
+  High-Resolution Document Parsing}
+    \field{year}{2025}
+  \endentry
+
+  \entry{cui2025paddleocrvl}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=CC}{%
+         family={Cui},
+         familyi={C\bibinitperiod},
+         given={Cheng},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CC+1}
+    \strng{fullhash}{CC+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint}
+    \field{title}{{PaddleOCR-VL}: Boosting Multilingual Document Parsing via a
+  0.9B Ultra-Compact Vision-Language Model}
+    \field{year}{2025}
+  \endentry
+
+  \entry{chandra2025}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=D}{%
+         family={{Datalab}},
+         familyi={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{D1}
+    \strng{fullhash}{D1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{\url{https://github.com/datalab-to/chandra}}
+    \field{note}{Accessed: Nov. 30, 2026}
+    \field{title}{Chandra {OCR}}
+    \field{year}{2025}
+  \endentry
+
+  \entry{glmocr2025}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=Z}{%
+         family={{Z.ai}},
+         familyi={Z\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{Z1}
+    \strng{fullhash}{Z1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{\url{https://huggingface.co/zai-org/GLM-OCR}}
+    \field{note}{Accessed: Nov. 30, 2026}
+    \field{title}{{GLM-OCR} (model card)}
+    \field{year}{2025}
+  \endentry
+
+  \entry{wei2025deepseekocr}{misc}{}
+    \name{author}{3}{}{%
+      {{hash=WH}{%
+         family={Wei},
+         familyi={W\bibinitperiod},
+         given={Haoran},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=SY}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Yaofeng},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LY}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Yukun},
+         giveni={Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WH+1}
+    \strng{fullhash}{WHSYLY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint}
+    \field{title}{{DeepSeek-OCR}: Contexts Optical Compression}
+    \field{year}{2025}
+  \endentry
+
+  \entry{shen2021layoutparser}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=SZ}{%
+         family={Shen},
+         familyi={S\bibinitperiod},
+         given={Zejiang},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=ZR}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Ruochen},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=DM}{%
+         family={Dell},
+         familyi={D\bibinitperiod},
+         given={Melissa},
+         giveni={M\bibinitperiod},
+      }}%
+      {{hash=LBCG}{%
+         family={Lee},
+         familyi={L\bibinitperiod},
+         given={Benjamin Charles\bibnamedelima Germain},
+         giveni={B\bibinitperiod\bibinitdelim C\bibinitperiod\bibinitdelim
+  G\bibinitperiod},
+      }}%
+      {{hash=CJ}{%
+         family={Carlson},
+         familyi={C\bibinitperiod},
+         given={Jacob},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LW}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Weining},
+         giveni={W\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{SZ+1}
+    \strng{fullhash}{SZZRDMLBCGCJLW1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Document Analysis and Recognition
+  (ICDAR)}
+    \field{pages}{131\bibrangedash 146}
+    \field{series}{Lecture Notes in Computer Science}
+    \field{title}{{LayoutParser}: A Unified Toolkit for Deep Learning Based
+  Document Image Analysis}
+    \field{volume}{12821}
+    \field{year}{2021}
+  \endentry
+
+  \entry{wang2024mineru}{misc}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=WB}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Bin},
+         giveni={B\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WB+1}
+    \strng{fullhash}{WB+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv:2409.18839}
+    \field{title}{{MinerU}: An Open-Source Solution for Precise Document
+  Content Extraction}
+    \field{year}{2024}
+  \endentry
+
+  \entry{peng2025dfine}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=PY}{%
+         family={Peng},
+         familyi={P\bibinitperiod},
+         given={Yansong},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=LH}{%
+         family={Li},
+         familyi={L\bibinitperiod},
+         given={Hebei},
+         giveni={H\bibinitperiod},
+      }}%
+      {{hash=WP}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Peixi},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=ZY}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Yueyi},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=SX}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Xiaoyan},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=WF}{%
+         family={Wu},
+         familyi={W\bibinitperiod},
+         given={Feng},
+         giveni={F\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{PY+1}
+    \strng{fullhash}{PYLHWPZYSXWF1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Learning Representations (ICLR)}
+    \field{title}{{D-FINE}: Redefine Regression Task in {DETRs} as Fine-grained
+  Distribution Refinement}
+    \field{year}{2025}
+  \endentry
+
+  \entry{huang2025deim}{inproceedings}{}
+    \name{author}{6}{}{%
+      {{hash=HS}{%
+         family={Huang},
+         familyi={H\bibinitperiod},
+         given={Shihua},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=LZ}{%
+         family={Lu},
+         familyi={L\bibinitperiod},
+         given={Zhichao},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=CX}{%
+         family={Cun},
+         familyi={C\bibinitperiod},
+         given={Xiaodong},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=YY}{%
+         family={Yu},
+         familyi={Y\bibinitperiod},
+         given={Yongjun},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZX}{%
+         family={Zhou},
+         familyi={Z\bibinitperiod},
+         given={Xiao},
+         giveni={X\bibinitperiod},
+      }}%
+      {{hash=SX}{%
+         family={Shen},
+         familyi={S\bibinitperiod},
+         given={Xi},
+         giveni={X\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{HS+1}
+    \strng{fullhash}{HSLZCXYYZXSX1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{title}{{DEIM}: {DETR} with Improved Matching for Fast Convergence}
+    \field{year}{2025}
+  \endentry
+
+  \entry{wang2024dlaformer}{inproceedings}{}
+    \name{author}{5}{}{%
+      {{hash=WJ}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Jiawei},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=HK}{%
+         family={Hu},
+         familyi={H\bibinitperiod},
+         given={Kai},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=ZZ}{%
+         family={Zhong},
+         familyi={Z\bibinitperiod},
+         given={Zhuoyao},
+         giveni={Z\bibinitperiod},
+      }}%
+      {{hash=SL}{%
+         family={Sun},
+         familyi={S\bibinitperiod},
+         given={Lei},
+         giveni={L\bibinitperiod},
+      }}%
+      {{hash=HQ}{%
+         family={Huo},
+         familyi={H\bibinitperiod},
+         given={Qiang},
+         giveni={Q\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJ+2}
+    \strng{fullhash}{WJHKZZSLHQ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. Int. Conf. Document Analysis and Recognition
+  (ICDAR)}
+    \field{title}{{DLAFormer}: An End-to-End Transformer for Document Layout
+  Analysis}
+    \field{year}{2024}
+  \endentry
+
+  \entry{chen2024rodla}{inproceedings}{}
+    \name{author}{7}{}{%
+      {{hash=CY}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Yufan},
+         giveni={Y\bibinitperiod},
+      }}%
+      {{hash=ZJ}{%
+         family={Zhang},
+         familyi={Z\bibinitperiod},
+         given={Jiaming},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=PK}{%
+         family={Peng},
+         familyi={P\bibinitperiod},
+         given={Kunyu},
+         giveni={K\bibinitperiod},
+      }}%
+      {{hash=ZJ}{%
+         family={Zheng},
+         familyi={Z\bibinitperiod},
+         given={Junwei},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LR}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Ruiping},
+         giveni={R\bibinitperiod},
+      }}%
+      {{hash=TP}{%
+         family={Torr},
+         familyi={T\bibinitperiod},
+         given={Philip},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=SR}{%
+         family={Stiefelhagen},
+         familyi={S\bibinitperiod},
+         given={Rainer},
+         giveni={R\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{CY+1}
+    \strng{fullhash}{CYZJPKZJLRTPSR1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{title}{{RoDLA}: Benchmarking the Robustness of Document Layout
+  Analysis Models}
+    \field{year}{2024}
+  \endentry
+
+  \entry{rtdoclayout2026}{misc}{}
+    \name{author}{1}{}{%
+      {{hash=ARD}{%
+         family={Authors},
+         familyi={A\bibinitperiod},
+         given={RT-DocLayout},
+         giveni={R\bibinithyphendelim D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{ARD1}
+    \strng{fullhash}{ARD1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{howpublished}{arXiv preprint}
+    \field{title}{{RT-DocLayout}: Real-Time End-to-End Document Layout and
+  Reading Order Analysis}
+    \field{year}{2026}
+  \endentry
+
+  \entry{wang2024comphrdoc}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{3}{}{%
+      {{hash=WJ}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Jiapeng},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=LC}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Chongyu},
+         giveni={C\bibinitperiod},
+      }}%
+      {{hash=JL}{%
+         family={Jin},
+         familyi={J\bibinitperiod},
+         given={Lianwen},
+         giveni={L\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WJ+1}
+    \strng{fullhash}{WJLCJL+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. IEEE/CVF Conf. Computer Vision and Pattern
+  Recognition (CVPR)}
+    \field{title}{Detect-Order-Construct: A Tree Construction based Approach
+  for Hierarchical Document Structure Analysis}
+    \field{year}{2024}
+  \endentry
+
+  \entry{ke2017lightgbm}{inproceedings}{}
+    \name{author}{8}{}{%
+      {{hash=KG}{%
+         family={Ke},
+         familyi={K\bibinitperiod},
+         given={Guolin},
+         giveni={G\bibinitperiod},
+      }}%
+      {{hash=MQ}{%
+         family={Meng},
+         familyi={M\bibinitperiod},
+         given={Qi},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=FT}{%
+         family={Finley},
+         familyi={F\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=WT}{%
+         family={Wang},
+         familyi={W\bibinitperiod},
+         given={Taifeng},
+         giveni={T\bibinitperiod},
+      }}%
+      {{hash=CW}{%
+         family={Chen},
+         familyi={C\bibinitperiod},
+         given={Wei},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=MW}{%
+         family={Ma},
+         familyi={M\bibinitperiod},
+         given={Weidong},
+         giveni={W\bibinitperiod},
+      }}%
+      {{hash=YQ}{%
+         family={Ye},
+         familyi={Y\bibinitperiod},
+         given={Qiwei},
+         giveni={Q\bibinitperiod},
+      }}%
+      {{hash=LTY}{%
+         family={Liu},
+         familyi={L\bibinitperiod},
+         given={Tie-Yan},
+         giveni={T\bibinithyphendelim Y\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{KG+1}
+    \strng{fullhash}{KGMQFTWTCWMWYQLTY1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Advances in Neural Information Processing Systems
+  (NeurIPS)}
+    \field{title}{{LightGBM}: A Highly Efficient Gradient Boosting Decision
+  Tree}
+    \field{year}{2017}
+  \endentry
+
+  \entry{bolya2020tide}{inproceedings}{}
+    \name{author}{4}{}{%
+      {{hash=BD}{%
+         family={Bolya},
+         familyi={B\bibinitperiod},
+         given={Daniel},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=FS}{%
+         family={Foley},
+         familyi={F\bibinitperiod},
+         given={Sean},
+         giveni={S\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hays},
+         familyi={H\bibinitperiod},
+         given={James},
+         giveni={J\bibinitperiod},
+      }}%
+      {{hash=HJ}{%
+         family={Hoffman},
+         familyi={H\bibinitperiod},
+         given={Judy},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{BD+1}
+    \strng{fullhash}{BDFSHJHJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. European Conf. Computer Vision (ECCV)}
+    \field{title}{{TIDE}: A General Toolbox for Identifying Object Detection
+  Errors}
+    \field{year}{2020}
+  \endentry
+
+  \entry{wolf2020transformers}{inproceedings}{}
+    \true{moreauthor}
+    \true{morelabelname}
+    \name{author}{1}{}{%
+      {{hash=WT}{%
+         family={Wolf},
+         familyi={W\bibinitperiod},
+         given={Thomas},
+         giveni={T\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{WT+1}
+    \strng{fullhash}{WT+1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Proc. EMNLP: System Demonstrations}
+    \field{pages}{38\bibrangedash 45}
+    \field{title}{Transformers: State-of-the-Art Natural Language Processing}
+    \field{year}{2020}
+  \endentry
+\enddatalist
+\endinput

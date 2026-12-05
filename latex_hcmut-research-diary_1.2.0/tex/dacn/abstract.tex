@@ -1,20 +1,12 @@
-\chapter*{Tóm tắt}
-\addcontentsline{toc}{chapter}{Tóm tắt}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
 
-Phân tích bố cục tài liệu (Document Layout Analysis — DLA) là bước đặt trước nhận dạng ký tự trong các hệ thống xử lý tài liệu thông minh: xác định vị trí và loại
-của các vùng như khối văn bản, tiêu đề, bảng, hình, công thức, danh sách, đầu trang, chân trang. Đề tài xây dựng một pipeline phân tích bố cục ảnh tài liệu chạy được
-trên máy tính cá nhân có GPU 8~GB. Giai đoạn đồ án chuyên ngành tập trung xác định bài toán, chuẩn hóa dữ liệu, đánh giá các họ mô hình và thiết kế kiến trúc.
+Document Layout Analysis (DLA) is a critical preprocessing stage placed before Optical Character Recognition (OCR) in Intelligent Document Processing (IDP) systems, responsible for locating and classifying semantic regions such as text blocks, titles, tables, figures, formulas, list items, headers, and footers. This project designs and validates an end-to-end Document Layout Analysis pipeline capable of running on consumer hardware with an 8~GB GPU. The Specialized Project phase focuses on problem formulation, data and label standardization, rigorous multi-family benchmarking, targeted architectural improvements, and modular pipeline design.
 
-Về dữ liệu, nhóm khảo sát các bộ dữ liệu chuẩn, chọn DocLayNet (80.863 trang, 11 lớp, 6 miền, gán nhãn thủ công) làm dữ liệu chính, xây hệ nhãn hai cấp với quy tắc
-ánh xạ cho các bộ dữ liệu và mô hình khác, và đo đặc điểm chất lượng ảnh trên 4.999 trang test: 96,9\% trang văn bản nghiêng dưới $0{,}2^\circ$, nhiễu thấp, ngoại lệ đáng
-kể là trang quét xoay $90^\circ$ — dẫn tới thiết kế tiền xử lý có điều kiện. Về giải pháp, nhóm xây dựng bộ đánh giá thống nhất (mAP, P/R/F1 theo lớp, phân tích lỗi
-tách/gộp, thời gian, bộ nhớ) và chạy thực nghiệm kiểm chứng bảy mô hình thuộc ba họ: bộ phát hiện chỉ dùng ảnh, mô hình ảnh–văn bản và mô hình thị giác–ngôn ngữ
-đầu-cuối, đồng thời thử các hướng cải tiến (phát hiện hai giai đoạn, kết hợp nhiều mô hình, khai thác ngữ cảnh nhiều trang). Trên tập test, DINO+M2Doc chính xác nhất
-(Strict F1 0,898; mAP 78,7\%) nhưng cần lớp văn bản và chạy khoảng 2 trang/giây; các bộ phát hiện nhanh tinh chỉnh trên DocLayNet đạt F1 0,856–0,871 ở 24–51 trang/giây;
-mô hình thị giác–ngôn ngữ không hơn về bố cục nhưng chậm hơn hàng chục đến hàng trăm lần. Lỗi còn lại chủ yếu là định vị (lệch dưới pixel, tách/gộp hộp), không phải
-phân loại. Ngữ cảnh nhiều trang chỉ đóng góp khoảng +0,24 điểm mAP khi tách riêng.
+On the data side, we survey standard DLA benchmarks, select DocLayNet (80,863 pages, 11 classes, 6 domains, human-annotated) as our primary dataset, establish a two-level unified label taxonomy with explicit mapping rules across external models and datasets, and quantify image quality across all 4,999 test pages: 96.9\% of text pages exhibit skew below $0.2^\circ$ with low noise, while the main anomaly is $90^\circ$-rotated scans—motivating conditional preprocessing. On the modeling side, we build a unified evaluation framework (COCO mAP, per-class P/R/F1, document-specific split/merge error analysis, latency, and VRAM) and conduct controlled experiments across seven pretrained baselines from three families (vision-only detectors, multimodal vision--text models, and end-to-end Vision-Language Models), followed by early fast-detector book-context models (Methods~8--12), five single-page Zero-Init upgrades on \code{DINO+M2Doc} (Methods~15--19), six 2024--2026 next-generation architectures (Methods~20--25), and six Zero-Leakage Leave-One-Out Book-Context models on \code{DINO+M2Doc} (Methods~26--31, currently running).
 
-Từ các kết quả này, nhóm đề xuất kiến trúc pipeline năm mô-đun (nạp, tiền xử lý có điều kiện, phát hiện nhiều chế độ, hậu xử lý không gian, xuất) và kế hoạch cho đồ án
-tốt nghiệp gồm chín gói công việc với mốc kiểm tra. Báo cáo cũng công khai các điểm số liệu chưa nhất quán và một lỗi thư viện ảnh hưởng đến huấn luyện RT-DETRv2.
+In our unified Max-Setting evaluation of 20 models across all 4,999 DocLayNet TEST pages, the pretrained \code{DINO+M2Doc} baseline achieves 83.35\% mAP (33.63\% AP95, 89.83\% Strict F1). Every single one of our nine Zero-Init fine-tuned variants surpasses this baseline: \code{DFINE-DINO} (Method~20) leads pure-network accuracy at \textbf{85.13\% mAP} (88.34\% Macro F1); \code{HiRes5S-DINO} (Method~18) achieves the highest Strict F1 at \textbf{89.97\%} (45.04\% AP95); \code{DEIM-Align-DINO} (Method~21) reaches the highest AP50 (\textbf{93.87\%}) while reducing Merge GT to 3.53\% without NMS; and \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) paired with \code{cell-snap} achieve a breakthrough \textbf{91.41\% mAP} and \textbf{84.19\% AP95} (+50.56 points). Fast vision-only detectors reach 24--51 pages/sec (71.9--79.4\% mAP), whereas end-to-end VLMs offer no layout F1 advantage while running 70--5,000$\times$ slower.
 
-\noindent\textbf{Từ khóa:} Document Layout Analysis, pipeline, DocLayNet, chuẩn hóa nhãn, tiền xử lý ảnh tài liệu, RT-DETR, YOLO, M2Doc, hậu xử lý không gian.
+Synthesizing these findings, we propose a five-module pipeline architecture (Ingestion, Conditional Preprocessing, Multi-Mode Detection, Spatial Post-Processing, and Export) together with a 16-week Capstone Graduation Thesis plan featuring nine work packages and five verifiable milestones. We also transparently document early metric inconsistencies, their resolution via our unified benchmark, and a denoising-mask bug discovered in RT-DETRv2 under Transformers~4.49.
+
+\noindent\textbf{Keywords:} Document Layout Analysis, pipeline, DocLayNet, label standardization, DINO, M2Doc, D-FINE, DEIM, Book-Context, spatial post-processing.

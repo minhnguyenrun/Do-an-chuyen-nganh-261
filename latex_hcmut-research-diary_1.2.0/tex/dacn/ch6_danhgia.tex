@@ -1,263 +1,231 @@
-\chapter{Phương pháp đánh giá và kết quả ban đầu}
+\chapter{Evaluation Methodology and Preliminary Results}
 \label{chap:eval}
 
-Chương này trình bày cách kiểm chứng các mục tiêu (giao thức đánh giá), rồi các kết quả POC của giai đoạn ĐACN. Cần phân biệt hai mức bằng chứng:
-\emph{verification} — các mô-đun chạy đúng theo đặc tả (định dạng, ánh xạ nhãn, không rò rỉ dữ liệu); \emph{evaluation} — mức độ đạt mục tiêu của từng
-lựa chọn so với phương án thay thế. Một mô hình chạy được không tự chứng minh nó là lựa chọn tốt; vì vậy mọi kết quả dưới đây đều có đối chứng.
+This chapter presents how the project objectives are validated (the evaluation protocol), followed by the proof-of-concept (POC) results from the Specialized Project phase. Two levels of evidence must be distinguished: \emph{verification}---confirming that modules execute according to specification (output format, label mapping, zero data leakage); and \emph{evaluation}---measuring how well each design choice achieves the objectives compared to alternatives. A model that merely runs does not prove it is a strong choice; therefore, every result reported below is accompanied by controlled baselines.
 
-\section{Giao thức đánh giá}
+\section{Evaluation Protocol}
 \label{sec:protocol}
 
 \begin{table}[H]
 \centering
-\caption{Giao thức đánh giá của đề tài}
+\caption{Project evaluation protocol}
 \label{tab:protocol}
 \small
 \begin{tabularx}{\textwidth}{L{2.8cm}Y}
 \toprule
-\textbf{Thành phần} & \textbf{Nội dung} \\ \midrule
-Nhận định cần kiểm chứng & RQ1: xếp hạng và đánh đổi giữa các họ mô hình; RQ2: lỗi còn lại nằm ở định vị hay phân loại; RQ3: đóng góp riêng của ngữ
-cảnh sách. RQ3 bị bác bỏ nếu tắt nhánh ngữ cảnh không làm giảm độ chính xác vượt mức dao động giữa các lần chạy. \\
-Dữ liệu & DocLayNet test 4.999 trang (66.531 hộp) cho mọi mô hình nhanh; VLM chạy trên 50–200 trang đầu do chi phí. Validation 6.489 trang để chọn
-ngưỡng, ánh xạ nhãn và checkpoint. \\
-Đối chứng & Mô hình có sẵn ở cấu hình chính thức; với biến thể đề xuất: mô hình nền chưa tinh chỉnh, mô hình tinh chỉnh không ngữ cảnh
-(\code{heron\_ft}), và chính mô hình đó khi tắt nhánh mới (cổng = 0). \\
-Chỉ số & Strict/Loose P/R/F1 @IoU 0,5 (micro, macro, theo lớp); COCO mAP@0,5:0,95, AP50, AP75; phân tích lỗi @0,5/0,75/0,95; thời gian/trang, VRAM đỉnh. \\
-Quy trình & Mỗi phương pháp ghi dự đoán JSON; một script duy nhất (\code{scripts/evaluate\_predictions.py}) tính mọi chỉ số; thời gian đo sau đồng bộ
-CUDA, không tính nạp mô hình; kết quả ghi JSON. \\
-Phân tích & So sánh theo lớp và theo loại lỗi; ghi rõ khác biệt phần cứng và số trang; chênh lệch dưới khoảng 0,5 điểm mAP được coi là chưa kết luận khi
-chỉ có một lần huấn luyện. \\
+\textbf{Component} & \textbf{Specification} \\ \midrule
+Claims to verify & RQ1: ranking and trade-offs across model families; RQ2: whether remaining errors stem from localization or classification; RQ3: the isolated contribution of book-level context. RQ3 is refuted if disabling the context branch does not degrade accuracy beyond run-to-run variance. \\
+Dataset & DocLayNet test split of 4,999 pages (66,531 ground-truth boxes) for all fast models; VLMs evaluated on the first 50--200 pages due to computational cost. Validation split of 6,489 pages used to select thresholds, label mappings, and checkpoints. \\
+Baselines & Off-the-shelf models in their official configurations; for proposed variants: the pretrained base model without fine-tuning, a fine-tuned model without context (\code{heron\_ft}), and the proposed model itself with the new branch disabled (gate = 0). \\
+Metrics & Strict/Loose P/R/F1 @IoU 0.5 (micro, macro, per-class); COCO mAP@0.5:0.95, AP50, AP75; error analysis @0.5/0.75/0.95; latency per page, peak VRAM. \\
+Procedure & Each method writes JSON predictions; a single unified script (\code{scripts/evaluate\_predictions.py}) computes all metrics; latency is measured after CUDA synchronization, excluding model loading; results are saved to JSON. \\
+Analysis & Per-class and per-error-type comparisons; hardware and page-count differences are explicitly noted; differences below roughly 0.5 mAP points are treated as inconclusive when only a single training run is available. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Bộ đánh giá thống nhất}
+\section{Unified Evaluation Suite}
 \label{sec:eval-framework}
 
-Bộ đánh giá được xây \emph{trước} khi chạy bất kỳ mô hình nào, gồm các mô-đun trong thư mục \code{src/common/} và script
-đánh giá \code{evaluate\_predictions.py} trong thư mục \code{scripts/}, tổng cộng khoảng 1.900 dòng mã.
+The evaluation suite was built \emph{before} running any model. It comprises the modules under \code{src/common/} and the evaluation script \code{evaluate\_predictions.py} under \code{scripts/}, totaling approximately 1,900 lines of code.
 
-\paragraph{Quy ước tập.} Định nghĩa ở một chỗ (\code{splits.py}). Vì \code{image\_id} của DocLayNet đánh lại từ 1 trong mỗi tập, script đánh giá
-\emph{từ chối} các tổ hợp lẫn tập (ví dụ dự đoán trên test nhưng chấm bằng nhãn validation), cảnh báo khi đánh giá trên train, và nhắc khi dùng test.
+\paragraph{Split conventions.} Defined in a single place (\code{splits.py}). Because DocLayNet's \code{image\_id} restarts from 1 in each split, the evaluation script \emph{rejects} cross-split combinations (e.g., test predictions scored against validation annotations), warns when evaluating on the training split, and displays a reminder when evaluating on the test split.
 
-\paragraph{Ghép dự đoán và nhãn thật.} Hàm \code{match\_image} liệt kê mọi cặp có IoU $\ge\tau$ (và cùng nhãn ở chế độ Strict), sắp giảm dần theo IoU,
-lần lượt nhận cặp nếu cả hai chưa được ghép; từ đó tính TP/FP/FN theo lớp. COCO mAP dùng \code{pycocotools} với tối đa 100 phát hiện mỗi ảnh.
+\paragraph{Prediction-to-ground-truth matching.} The \code{match\_image} function enumerates all pairs with IoU $\ge\tau$ (and matching labels in Strict mode), sorts them in descending order of IoU, and greedily accepts pairs if neither box has been matched yet; per-class TP/FP/FN counts are computed from these matches. COCO mAP is computed via \code{pycocotools} with a maximum of 100 detections per image.
 
-\paragraph{Phân tích lỗi hai giai đoạn.}
+\paragraph{Two-stage error analysis.}
 \label{sec:error-analysis}
-Phần nhóm tự thiết kế để trả lời “mô hình sai ở đâu” (RQ2). Trên mỗi ảnh, hàm \code{analyze\_image} gán cho mỗi hộp nhãn thật một \emph{số phận} và
-mỗi dự đoán một \emph{nguồn gốc} (Thuật toán~\ref{alg:fate}). Điểm khác so với TIDE~\cite{bolya2020tide} — công cụ phân tích lỗi phổ biến cho ảnh tự
-nhiên — là nhóm \emph{tách/gộp} dựa trên IoA, vốn là hiện tượng chính của tài liệu nhưng hiếm gặp ở ảnh tự nhiên.
+This component was designed in-house to answer ``where does the model fail?'' (RQ2). On each image, \code{analyze\_image} assigns a \emph{fate} to every ground-truth box and a \emph{source} to every predicted box (Algorithm~\ref{alg:fate}). Unlike TIDE~\cite{bolya2020tide}---a standard error-analysis tool for natural images---our analysis explicitly introduces \emph{split/merge} categories based on IoA, which are the dominant failure modes in document layouts but rarely occur in natural scenes.
 
 \begin{figure}[H]
 \begin{algobox}
-\kw{Thuật toán 2.} Gán số phận nhãn thật và nguồn gốc dự đoán trên một trang\\[2pt]
-\kw{Vào:} nhãn thật $G=\{g_1,\dots,g_n\}$, dự đoán $P=\{p_1,\dots,p_m\}$, ngưỡng $\tau_e$, ngưỡng IoA $\alpha=0{,}8$.\\
-\kw{Ra:} số phận của mỗi nhãn thật, nguồn gốc của mỗi dự đoán.
+\kw{Algorithm 2.} Ground-truth fate and prediction source assignment on a single page\\[2pt]
+\kw{Input:} ground-truth boxes $G=\{g_1,\dots,g_n\}$, predictions $P=\{p_1,\dots,p_m\}$, threshold $\tau_e$, IoA threshold $\alpha=0.8$.\\
+\kw{Output:} fate of each ground-truth box, source of each prediction.
 \begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
-  \item Tính ma trận $\mathrm{IoU}$, $\mathrm{IoA}_{gt}=|g\cap p|/|g|$, $\mathrm{IoA}_{pred}=|g\cap p|/|p|$ kích thước $n\times m$.
-  \item $\mathit{good}_i\leftarrow$ số dự đoán có $\mathrm{IoU}(g_i,p)\ge\tau_e$.
-  \item \kw{for} mỗi $g_i$ có $\mathit{good}_i=0$ \kw{do} \cmt{ứng viên bị tách}
-  \item \quad $F\leftarrow\{p_j:\ g_i$ là nhãn chứa $p_j$ nhiều nhất, $\mathrm{IoA}_{pred}[i,j]\ge\alpha\}$
-  \item \quad \kw{if} $|F|\ge2$ và $\sum_{j\in F}\mathrm{IoA}_{gt}[i,j]\ge0{,}5$ \kw{then} thêm cạnh $(g_i,p_j)$, $\forall p_j\in F$
-  \item \kw{for} mỗi $p_j$ \kw{do} \cmt{ứng viên hộp gộp}
-  \item \quad $I\leftarrow\{g_i:\ \mathrm{IoA}_{gt}[i,j]\ge\alpha$, không có dự đoán khác khớp tốt $g_i\}$
-  \item \quad \kw{if} $|I|\ge2$ \kw{then} thêm cạnh $(g_i,p_j)$, $\forall g_i\in I$
-  \item Gom cạnh bằng union-find; thành phần có 1 nhãn thật là \emph{tách}, có 1 dự đoán là \emph{gộp}, còn lại là \emph{phức tạp}.
-  \item Ghép Hungarian trên các hộp chưa có số phận, giữ cặp có $\mathrm{IoU}\ge\tau_e$: cùng nhãn $\to$ “Đúng”, khác nhãn $\to$ “Sai nhãn”.
-  \item Dự đoán còn lại chồng lên nhãn đã được giải thích $\to$ “Trùng”; $\mathrm{IoU}<0{,}1$ với mọi nhãn $\to$ “Thừa”.
-  \item Nhãn còn lại: có dự đoán với $\mathrm{IoU}\in[0{,}5;\tau_e)$ $\to$ “Lệch”; ngược lại $\to$ “Bỏ sót”.
+  \item Compute $n\times m$ matrices $\mathrm{IoU}$, $\mathrm{IoA}_{gt}=|g\cap p|/|g|$, and $\mathrm{IoA}_{pred}=|g\cap p|/|p|$.
+  \item $\mathit{good}_i\leftarrow$ number of predictions with $\mathrm{IoU}(g_i,p)\ge\tau_e$.
+  \item \kw{for} each $g_i$ with $\mathit{good}_i=0$ \kw{do} \cmt{split candidates}
+  \item \quad $F\leftarrow\{p_j:\ g_i$ has the largest overlap with $p_j$, $\mathrm{IoA}_{pred}[i,j]\ge\alpha\}$
+  \item \quad \kw{if} $|F|\ge2$ and $\sum_{j\in F}\mathrm{IoA}_{gt}[i,j]\ge0.5$ \kw{then} add edge $(g_i,p_j)$, $\forall p_j\in F$
+  \item \kw{for} each $p_j$ \kw{do} \cmt{merge candidates}
+  \item \quad $I\leftarrow\{g_i:\ \mathrm{IoA}_{gt}[i,j]\ge\alpha$, no other prediction matches $g_i$ well$\}$
+  \item \quad \kw{if} $|I|\ge2$ \kw{then} add edge $(g_i,p_j)$, $\forall g_i\in I$
+  \item Group edges via union-find; components with 1 ground-truth box are \emph{Split}, those with 1 prediction are \emph{Merge}, and the rest are \emph{Complex}.
+  \item Run Hungarian matching on remaining unassigned boxes, retaining pairs with $\mathrm{IoU}\ge\tau_e$: same class $\to$ ``Correct'', different class $\to$ ``Misclassified''.
+  \item Remaining predictions overlapping an already-explained ground-truth box $\to$ ``Duplicate''; those with $\mathrm{IoU}<0.1$ against all ground-truth boxes $\to$ ``Spurious''.
+  \item Remaining ground-truth boxes: having a prediction with $\mathrm{IoU}\in[0.5,\tau_e)$ $\to$ ``Misaligned''; otherwise $\to$ ``Missed''.
 \end{enumerate}
 \end{algobox}
-\caption{Giả mã phân tích lỗi trên một trang (hàm \code{analyze\_image}).}
+\caption{Pseudocode for single-page error analysis (\code{analyze\_image}).}
 \label{alg:fate}
 \end{figure}
 
-Từ đó tính Det-P/R/F1 (phát hiện, không xét nhãn), Cls-Acc (độ chính xác phân loại \emph{trên các hộp đã định vị đúng}) và E2E-F1, với
-$\text{E2E-R}=\text{Det-R}\times\text{Cls-Acc}$. Cách tách này cho biết nên cải thiện bộ định vị hay bộ phân loại. Ngưỡng $\tau_e$ đặt độc lập với ngưỡng
-của Strict F1 (mặc định 0,95, kèm tóm tắt ở 0,50 và 0,75).
+From these assignments, we compute Det-P/R/F1 (class-agnostic detection), Cls-Acc (classification accuracy \emph{conditioned on correctly localized boxes}), and E2E-F1, where $\text{E2E-R}=\text{Det-R}\times\text{Cls-Acc}$. This decomposition isolates whether improvement efforts should target localization or classification. The threshold $\tau_e$ is configured independently of Strict F1 (default 0.95, accompanied by summaries at 0.50 and 0.75).
 
-\paragraph{Thang tham chiếu độ khít biên.} Để trả lời “IoU 0,95 khắt khe đến mức nào”, nhóm quy đổi ra pixel: \emph{dung sai} — số pixel tối đa mỗi cạnh
-được phép lệch mà IoU vẫn $\ge\tau$ (trung vị theo lớp); \emph{lệch biên} — sai lệch trung bình bốn cạnh giữa dự đoán và nhãn thật; \emph{trần $\pm k$} —
-lấy chính nhãn thật, dịch ngẫu nhiên mỗi cạnh trong $\pm k$ pixel, đo tỉ lệ còn đạt IoU $\ge\tau$; \emph{tương đương} — giá trị $k$ mà tại đó tỉ lệ đạt của
-nhãn bị làm nhiễu bằng tỉ lệ đạt của mô hình.
+\paragraph{Boundary tightness reference scale.} To quantify ``how strict is IoU 0.95?'', we convert IoU into pixel space: \emph{tolerance}---the maximum pixel shift allowed on each edge while maintaining IoU $\ge\tau$ (per-class median); \emph{boundary error}---mean absolute error across the four box edges between prediction and ground truth; \emph{$\pm k$ ceiling}---taking the ground truth itself, randomly perturbing each edge within $\pm k$ pixels, and measuring the fraction that still achieves IoU $\ge\tau$; and \emph{equivalent shift}---the value of $k$ at which perturbed ground truth matches the model's pass rate.
 
-\paragraph{Đo hiệu năng.} \code{profiling.py} đo thời gian mỗi trang (đồng bộ CUDA, không tính nạp mô hình), báo cáo trung bình, trung vị, p95, RAM và VRAM đỉnh.
+\paragraph{Performance profiling.} \code{profiling.py} measures per-page latency (with CUDA synchronization, excluding model loading), reporting mean, median, p95, peak RAM, and peak VRAM.
 
-\paragraph{Verification của bộ đánh giá.} Hai kiểm tra đã chạy khi viết báo cáo: (i) đưa chính nhãn thật của 4.999 trang test vào làm “dự đoán” (điểm
-1,0): script cho Strict F1 = 1,000 (TP = 66.531, FP = FN = 0), mAP@0,5:0,95 = 1,000, tỉ lệ tách/gộp 0\%, 4.999/4.999 trang hoàn hảo — tức bộ ghép và phân tích lỗi
-không tự sinh lỗi giả; (ii) gọi với tổ hợp lẫn tập (dự đoán tập test, nhãn tập valid) bị từ chối kèm thông báo hướng dẫn. Bộ kiểm thử tự động (pytest) cho
-\code{metrics.py} là việc của ĐATN.
+\paragraph{Verification of the evaluation suite.} Two checks were executed prior to writing this report: (i) feeding the exact ground truth of all 4,999 test pages as ``predictions'' (confidence 1.0) yielded Strict F1 = 1.000 (TP = 66,531, FP = FN = 0), mAP@0.5:0.95 = 1.000, 0\% split/merge rate, and 4,999/4,999 perfect pages---confirming that neither matching nor error analysis introduces artificial errors; (ii) invoking the script with a mismatched split combination (test predictions with validation annotations) was rejected with a clear error message. Automated unit testing (pytest) for \code{metrics.py} is scheduled for the Graduation Thesis phase.
 
-\section{Môi trường thực nghiệm}
+\section{Experimental Environment}
 \label{sec:impl-env}
 
 \begin{table}[H]
 \centering
-\caption{Phần cứng và môi trường phần mềm}
+\caption{Hardware and software environment}
 \label{tab:env}
 \small
 \begin{tabularx}{\textwidth}{L{3.2cm}Y}
 \toprule
-\textbf{Thành phần} & \textbf{Chi tiết} \\ \midrule
-Máy 1 & Laptop RTX 4060 8~GB, 20 luồng CPU, Windows 11 — baseline, thống kê dữ liệu, \code{heron\_ft} \\
-Máy 2 & Laptop RTX 4070 8~GB, Windows — huấn luyện Method 8–12, DINO+M2Doc \\
-Máy 3 & Laptop RTX 3050 Ti 4~GB — Method 2 \\
-Đám mây & Kaggle (GPU T4/P100) cho dots.ocr, dots.mocr, Chandra khi máy cá nhân không đủ \\
-Môi trường Python & \code{docling\_env} (Python 3.13, PyTorch CUDA 12.6, Transformers 4.49): Docling, dots.*, M2Doc; \code{paddleocr\_env}: PaddleOCR-VL (Paddle
-và PyTorch xung đột thư viện cuDNN nên phải tách); \code{chandra\_env} (Transformers 5.x): Chandra \\
-Thư viện chính & PyTorch, Transformers~\cite{wolf2020transformers}, Ultralytics, MMDetection (qua lớp thay thế), PaddleX, OpenCV, pycocotools, SciPy \\
-Quản lý mã & Git + GitHub, 46 commit, 3 Pull Request \\
+\textbf{Component} & \textbf{Details} \\ \midrule
+Machine 1 & Laptop with RTX 4060 8~GB, 20 CPU threads, Windows 11 --- baselines, dataset statistics, \code{heron\_ft} \\
+Machine 2 & Laptop with RTX 4070 8~GB, Windows --- training Methods 8--12, DINO+M2Doc \\
+Machine 3 & Laptop with RTX 3050 Ti 4~GB --- Method 2 \\
+Cloud & Kaggle (T4/P100 GPUs) for dots.ocr, dots.mocr, and Chandra when local machines lacked capacity \\
+Python environments & \code{docling\_env} (Python 3.13, PyTorch CUDA 12.6, Transformers 4.49): Docling, dots.*, M2Doc; \code{paddleocr\_env}: PaddleOCR-VL (isolated due to cuDNN library conflicts between Paddle and PyTorch); \code{chandra\_env} (Transformers 5.x): Chandra \\
+Core libraries & PyTorch, Transformers~\cite{wolf2020transformers}, Ultralytics, MMDetection (via compatibility shim), PaddleX, OpenCV, pycocotools, SciPy \\
+Version control & Git + GitHub, 46 commits, 3 Pull Requests \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Ràng buộc quan trọng nhất là 8~GB VRAM: chỉ chạy được một VLM tại một thời điểm; với dots.ocr, batch 1 nhanh hơn batch 4 khoảng 3,5 lần vì batch lớn tràn
-VRAM sang RAM.
+The primary hardware constraint is 8~GB of VRAM: only one VLM can be loaded at a time; for dots.ocr, batch size 1 runs roughly 3.5$\times$ faster than batch size 4 because larger batches spill from VRAM into system RAM.
 
-\section{Kết quả các mô hình có sẵn}
+\section{Off-the-Shelf Baseline Results}
 \label{sec:res-baselines}
 
 \begin{table}[H]
 \centering
-\caption{Kết quả các mô hình có sẵn trên DocLayNet test (IoU 0,5). P/R/F1 là Strict micro.}
+\caption{Off-the-shelf baseline results on DocLayNet test (IoU 0.5). P/R/F1 are Strict micro.}
 \label{tab:baseline-main}
 \small
 \setlength{\tabcolsep}{3.5pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Mô hình} & \textbf{Trang} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} &
-\makecell{\textbf{Loose}\\\textbf{F1}} & \textbf{mAP} & \makecell{\textbf{s/}\\\textbf{trang}} & \makecell{\textbf{VRAM}\\\textbf{(MB)}} \\ \midrule
-Docling (Heron) & 4.999 & 0,851 & 0,864 & 0,858 & 0,780 & 0,911 & 60,6 & 0,16 & 298 \\
-PaddleOCR-VL (PP-DocLayoutV2) & 4.999 & 0,604 & 0,677 & 0,638 & 0,583 & 0,837 & -- & \best{0,06} & 377 \\
-M2Doc (Cascade) & 4.999 & 0,823 & \best{0,924} & 0,871 & 0,851 & 0,895 & 76,6 & 0,28 & 3.117 \\
-DINO+M2Doc & 4.999 & \best{0,875} & 0,923 & \best{0,898} & \best{0,881} & \best{0,920} & \best{78,7} & 0,51 & 2.470 \\
-dots.ocr & 150 & 0,849 & 0,865 & 0,857 & 0,701 & 0,902 & (43,3)$^*$ & 14,6 & 6.082 \\
-dots.mocr & 200 & 0,854 & 0,873 & 0,863 & 0,734 & 0,911 & --$^*$ & 11,1 & 6.086 \\
-Chandra (4-bit) & 50 & 0,603 & 0,612 & 0,608 & 0,355 & 0,647 & --$^*$ & 108,6 & 5.205 \\
+\textbf{Model} & \textbf{Pages} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} &
+\makecell{\textbf{Loose}\\\textbf{F1}} & \textbf{mAP} & \makecell{\textbf{s/}\\\textbf{page}} & \makecell{\textbf{VRAM}\\\textbf{(MB)}} \\ \midrule
+Docling (Heron) & 4,999 & 0.851 & 0.864 & 0.858 & 0.780 & 0.911 & 60.6 & 0.16 & 298 \\
+PaddleOCR-VL (PP-DocLayoutV2) & 4,999 & 0.604 & 0.677 & 0.638 & 0.583 & 0.837 & -- & \best{0.06} & 377 \\
+M2Doc (Cascade) & 4,999 & 0.823 & \best{0.924} & 0.871 & 0.851 & 0.895 & 76.6 & 0.28 & 3,117 \\
+DINO+M2Doc & 4,999 & \best{0.875} & 0.923 & \best{0.898} & \best{0.881} & \best{0.920} & \best{78.7} & 0.51 & 2,470 \\
+dots.ocr & 150 & 0.849 & 0.865 & 0.857 & 0.701 & 0.902 & (43.3)$^*$ & 14.6 & 6,082 \\
+dots.mocr & 200 & 0.854 & 0.873 & 0.863 & 0.734 & 0.911 & --$^*$ & 11.1 & 6,086 \\
+Chandra (4-bit) & 50 & 0.603 & 0.612 & 0.608 & 0.355 & 0.647 & --$^*$ & 108.6 & 5,205 \\
 \bottomrule
-\multicolumn{10}{l}{\footnotesize $^*$ VLM không có điểm tin cậy theo hộp (gán hằng số) nên mAP không có ý nghĩa xếp hạng.}\\
-\multicolumn{10}{l}{\footnotesize Thời gian DINO+M2Doc đo trên 20 trang; các mô hình khác đo trên toàn bộ số trang đã chạy.}
+\multicolumn{10}{l}{\footnotesize $^*$ VLMs do not output per-box confidence scores (assigned a constant), so mAP is not meaningful for ranking.}\\
+\multicolumn{10}{l}{\footnotesize DINO+M2Doc latency was measured on 20 pages; all other models were timed across all evaluated pages.}
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\paragraph{Nhận xét.}
+\paragraph{Key observations.}
 \begin{enumerate}
-  \item \textbf{DINO+M2Doc dẫn đầu mọi độ đo chính xác} (F1 0,898, mAP 78,7\%), khẳng định giá trị của thông tin văn bản. mAP đo được thấp hơn công bố (89,3\%)
-  khoảng 10 điểm; nguyên nhân khả dĩ là ngưỡng điểm 0,3 cắt bớt hộp điểm thấp (làm giảm mAP), khác nguồn \code{pdf\_cells}, và lớp thay thế PyTorch cho toán tử
-  gốc. Nhóm chưa tách được nguyên nhân nào chiếm phần lớn.
-  \item \textbf{Docling} cân bằng tốt giữa tốc độ, bộ nhớ (298~MB) và F1 (0,858), nhưng mAP thấp (60,6\%) do mất lớp \textit{Title} và sinh 728 hộp ngoài hệ nhãn.
-  \item \textbf{PaddleOCR-VL} nhanh nhất (0,06 giây/trang) nhưng F1 chỉ 0,638: PP-DocLayoutV2 không có lớp \textit{List-item} (10.522 nhãn bị bỏ) và tách văn bản
-  theo quy ước khác (45.720 hộp \textit{Text} dự đoán so với 29.940 nhãn). Loose F1 đạt 0,837 — đây là lỗi do \emph{khác quy ước nhãn}, minh chứng cho vấn đề V1.
-  \item \textbf{VLM}: dots.ocr và dots.mocr có F1 micro (0,857–0,863) ngang Docling mà không cần tinh chỉnh trên DocLayNet, nhưng chậm hơn khoảng 70–90 lần và tốn
-  VRAM gấp 20 lần. Macro F1 thấp hơn vì lớp hiếm (\textit{Footnote}, \textit{Title}) yếu. Chandra kém nhất trong cấu hình 4-bit.
+  \item \textbf{DINO+M2Doc leads across all accuracy metrics} (F1 0.898, mAP 78.7\%), confirming the value of textual cues. Our measured mAP is about 10 points below the published figure (89.3\%); likely causes include the 0.3 score threshold discarding low-confidence detections (which reduces mAP), differences in \code{pdf\_cells} extraction, and our PyTorch replacement for custom CUDA operators. We have not yet isolated which factor dominates.
+  \item \textbf{Docling} achieves a strong balance among speed, memory footprint (298~MB), and F1 (0.858), but suffers from low mAP (60.6\%) due to missing the \textit{Title} class and emitting 728 out-of-taxonomy boxes.
+  \item \textbf{PaddleOCR-VL} is the fastest model (0.06~s/page) but attains only 0.638 F1: PP-DocLayoutV2 lacks the \textit{List-item} class (10,522 ground-truth boxes missed) and segments text under a different convention (45,720 predicted \textit{Text} boxes vs.\ 29,940 ground-truth boxes). Loose F1 reaches 0.837---confirming that the gap is driven by \emph{label-convention mismatch}, directly illustrating issue V1.
+  \item \textbf{VLMs}: dots.ocr and dots.mocr match Docling in micro F1 (0.857--0.863) without fine-tuning on DocLayNet, but are roughly 70--90$\times$ slower and consume 20$\times$ more VRAM. Macro F1 is lower due to weak performance on rare classes (\textit{Footnote}, \textit{Title}). Chandra performs worst in its 4-bit configuration.
 \end{enumerate}
 
 \begin{table}[H]
 \centering
-\caption{Strict F1 theo lớp trên 4.999 trang test (IoU 0,5)}
+\caption{Per-class Strict F1 on 4,999 test pages (IoU 0.5)}
 \label{tab:perclass-baseline}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Lớp} & \textbf{Nhãn thật} & \textbf{Docling} & \textbf{PaddleOCR-VL} & \textbf{M2Doc} & \textbf{DINO+M2Doc} \\ \midrule
-Text & 29.940 & 0,870 & 0,695 & 0,885 & \best{0,911} \\
-List-item & 10.522 & 0,864 & 0,000 & 0,877 & \best{0,896} \\
-Section-header & 8.550 & 0,861 & 0,786 & 0,841 & \best{0,886} \\
-Page-footer & 3.994 & 0,858 & 0,669 & 0,936 & \best{0,937} \\
-Picture & 3.534 & 0,810 & 0,556 & 0,764 & \best{0,814} \\
-Page-header & 3.366 & 0,884 & 0,686 & 0,885 & \best{0,902} \\
-Table & 2.394 & 0,860 & 0,836 & 0,864 & \best{0,867} \\
-Formula & 1.966 & 0,919 & 0,599 & 0,916 & \best{0,937} \\
-Caption & 1.543 & \best{0,840} & 0,529 & 0,772 & 0,832 \\
-Footnote & 387 & 0,811 & 0,784 & 0,832 & \best{0,876} \\
-Title & 335 & 0,000 & 0,275 & 0,791 & \best{0,837} \\
+\textbf{Class} & \textbf{GT Count} & \textbf{Docling} & \textbf{PaddleOCR-VL} & \textbf{M2Doc} & \textbf{DINO+M2Doc} \\ \midrule
+Text & 29,940 & 0.870 & 0.695 & 0.885 & \best{0.911} \\
+List-item & 10,522 & 0.864 & 0.000 & 0.877 & \best{0.896} \\
+Section-header & 8,550 & 0.861 & 0.786 & 0.841 & \best{0.886} \\
+Page-footer & 3,994 & 0.858 & 0.669 & 0.936 & \best{0.937} \\
+Picture & 3,534 & 0.810 & 0.556 & 0.764 & \best{0.814} \\
+Page-header & 3,366 & 0.884 & 0.686 & 0.885 & \best{0.902} \\
+Table & 2,394 & 0.860 & 0.836 & 0.864 & \best{0.867} \\
+Formula & 1,966 & 0.919 & 0.599 & 0.916 & \best{0.937} \\
+Caption & 1,543 & \best{0.840} & 0.529 & 0.772 & 0.832 \\
+Footnote & 387 & 0.811 & 0.784 & 0.832 & \best{0.876} \\
+Title & 335 & 0.000 & 0.275 & 0.791 & \best{0.837} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Lợi thế của văn bản (M2Doc, DINO+M2Doc) rõ nhất ở \textit{Page-footer} (0,936 so với 0,858 của Docling — số trang là chuỗi số), \textit{Title} và
-\textit{Footnote}. Docling tốt nhất ở \textit{Caption}.
+The advantage of textual cues (M2Doc, DINO+M2Doc) is most pronounced on \textit{Page-footer} (0.936 vs.\ 0.858 for Docling---page numbers are numeric strings), \textit{Title}, and \textit{Footnote}. Docling performs best on \textit{Caption}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_docling.png}
-\caption{Precision/Recall/F1 theo lớp (Strict) và so sánh Strict–Loose của Docling trên 4.999 trang test. \textit{Title} có Strict F1 = 0 nhưng Loose Recall
-0,696: hộp vẫn được tìm thấy, chỉ bị đổi nhãn thành \textit{Section-header}.}
+\caption{Per-class Strict Precision/Recall/F1 and Strict--Loose comparison of Docling on 4,999 test pages. \textit{Title} has Strict F1 = 0 but Loose Recall 0.696: the boxes are still detected, only mislabeled as \textit{Section-header}.}
 \label{fig:chart-docling}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_m2doc.png}
-\caption{Biểu đồ theo lớp của M2Doc trên 4.999 trang test.}
+\caption{Per-class metrics of M2Doc on 4,999 test pages.}
 \label{fig:chart-m2doc}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{chart_paddleocr_vl.png}
-\caption{Biểu đồ theo lớp của PaddleOCR-VL (PP-DocLayoutV2). \textit{List-item} bằng 0 vì mô hình không có lớp tương ứng.}
+\caption{Per-class metrics of PaddleOCR-VL (PP-DocLayoutV2). \textit{List-item} is 0 because the model has no corresponding class.}
 \label{fig:chart-paddle}
 \end{figure}
 
-\section{Phân tích lỗi}
+\section{Error Analysis}
 \label{sec:res-error}
 
 \begin{table}[H]
 \centering
-\caption{Phân tích lỗi hai giai đoạn trên 4.999 trang test}
+\caption{Two-stage error analysis on 4,999 test pages}
 \label{tab:error-baseline}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrr}
 \toprule
-\textbf{Chỉ số} & \textbf{Docling} & \textbf{M2Doc} & \textbf{PaddleOCR-VL} \\ \midrule
-Tỉ lệ số dự đoán / số nhãn & 1,015 & 1,122 & 1,120 \\
-Det-F1 / E2E-F1 @0,50 & 0,903 / 0,851 & 0,890 / 0,850 & -- \\
-Det-F1 / E2E-F1 @0,75 & 0,831 / 0,788 & 0,880 / 0,841 & -- \\
-Det-F1 / E2E-F1 @0,95 & 0,404 / 0,393 & 0,494 / 0,478 & -- \\
-Cls-Acc (hộp định vị đúng, IoU$\ge$0,95) & 97,25\% & 96,87\% & 86,90\% \\
-Tỉ lệ nhãn bị tách & 1,56\% & 4,18\% & 2,07\% \\
-Tỉ lệ nhãn bị gộp & 5,93\% & 4,32\% & 7,66\% \\
-Nhãn bị bỏ sót (hộp) & 878 & 701 & -- \\
-Dự đoán thừa / trùng (hộp) & 1.270 / 1.329 & 463 / 6.346 & -- \\
-Lệch biên trung bình (px) & 0,85 & 0,74 & -- \\
-Trang hoàn hảo @0,50 / @0,95 & 44,61\% / 2,02\% & 32,81\% / 1,98\% & -- \\
+\textbf{Metric} & \textbf{Docling} & \textbf{M2Doc} & \textbf{PaddleOCR-VL} \\ \midrule
+Prediction / GT ratio & 1.015 & 1.122 & 1.120 \\
+Det-F1 / E2E-F1 @0.50 & 0.903 / 0.851 & 0.890 / 0.850 & -- \\
+Det-F1 / E2E-F1 @0.75 & 0.831 / 0.788 & 0.880 / 0.841 & -- \\
+Det-F1 / E2E-F1 @0.95 & 0.404 / 0.393 & 0.494 / 0.478 & -- \\
+Cls-Acc (correctly localized, IoU$\ge$0.95) & 97.25\% & 96.87\% & 86.90\% \\
+Split GT rate & 1.56\% & 4.18\% & 2.07\% \\
+Merge GT rate & 5.93\% & 4.32\% & 7.66\% \\
+Missed GT (boxes) & 878 & 701 & -- \\
+Spurious / Duplicate predictions (boxes) & 1,270 / 1,329 & 463 / 6,346 & -- \\
+Mean boundary error (px) & 0.85 & 0.74 & -- \\
+Perfect pages @0.50 / @0.95 & 44.61\% / 2.02\% & 32.81\% / 1.98\% & -- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Ba phát hiện trả lời RQ2:
+Three findings directly answer RQ2:
 \begin{enumerate}
-  \item \textbf{Phân loại không phải nút thắt}: khi hộp đã đúng vị trí, độ chính xác phân loại khoảng 97\% với cả Docling lẫn M2Doc. E2E-F1 bị kéo xuống chủ yếu
-  bởi \emph{phát hiện}: ở IoU 0,95, Det-F1 chỉ 0,40–0,49.
-  \item \textbf{Gộp nhiều hơn tách}: Docling gộp 5,93\% nhãn thật; tổ hợp hay bị gộp nhất là nhiều đoạn \textit{Text} liền nhau (318 trường hợp),
-  \textit{Section-header} + \textit{Text} (187), \textit{Caption} + \textit{Picture} (57). M2Doc tách nhiều hơn (4,18\%) và sinh nhiều hộp trùng (6.346) do không lọc
-  ngưỡng điểm — đúng loại lỗi mô-đun hậu xử lý M3 nhắm tới.
-  \item \textbf{IoU 0,95 gần như là giới hạn của nhãn}: lệch biên trung bình chỉ 0,74–0,85~px. Docling khít tương đương nhãn thật bị dịch ngẫu nhiên $\pm1{,}7$~px mỗi
-  cạnh; với \textit{Section-header} và \textit{Page-header}, dung sai ở IoU 0,95 chỉ 0,28–0,34~px (chi tiết ở Phụ lục~\ref{app:docling-detail}).
+  \item \textbf{Classification is not the bottleneck}: once a box is accurately localized, classification accuracy is roughly 97\% for both Docling and M2Doc. E2E-F1 is dragged down primarily by \emph{detection}: at IoU 0.95, Det-F1 is only 0.40--0.49.
+  \item \textbf{Merges outnumber splits}: Docling merges 5.93\% of ground-truth boxes; the most frequently merged combinations are adjacent \textit{Text} paragraphs (318 cases), \textit{Section-header} + \textit{Text} (187), and \textit{Caption} + \textit{Picture} (57). M2Doc splits more frequently (4.18\%) and emits many duplicate boxes (6,346) due to lacking confidence-threshold filtering---precisely the failure mode targeted by post-processing module M3.
+  \item \textbf{IoU 0.95 approaches annotation noise}: mean boundary error is only 0.74--0.85~px. Docling's tightness is equivalent to ground truth randomly jittered by $\pm 1.7$~px per edge; for \textit{Section-header} and \textit{Page-header}, the tolerance at IoU 0.95 is only 0.28--0.34~px (see Appendix~\ref{app:docling-detail}).
 \end{enumerate}
 
 \begin{table}[H]
 \centering
-\caption{Các cặp nhầm nhãn nhiều nhất của Docling (trên cặp đã định vị đúng, IoU$\ge$0,95)}
+\caption{Most frequent misclassification pairs for Docling (correctly localized pairs, IoU$\ge$0.95)}
 \label{tab:confusion-docling}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llr}
 \toprule
-\textbf{Nhãn thật} & \textbf{Nhãn dự đoán} & \textbf{Số lượng} \\ \midrule
+\textbf{Ground Truth} & \textbf{Predicted Label} & \textbf{Count} \\ \midrule
 Text & List-item & 236 \\
 List-item & Text & 121 \\
 Title & Section-header & 78 \\
-Table & (ngoài hệ nhãn: \textit{key\_value\_region}, \textit{form}\ldots) & 63 \\
+Table & (out-of-taxonomy: \textit{key\_value\_region}, \textit{form}\ldots) & 63 \\
 Text & Section-header & 50 \\
-Text & (ngoài hệ nhãn) & 35 \\
+Text & (out-of-taxonomy) & 35 \\
 Section-header & Text & 31 \\
 Caption & Text & 20 \\
 Picture & Table & 16 \\
@@ -266,81 +234,75 @@ Picture & Table & 16 \\
 \end{adjustbox}
 \end{table}
 
-Các nhóm lỗi định tính: (1) \textit{Text}$\leftrightarrow$\textit{List-item} — đoạn văn có thụt lề hoặc gạch đầu dòng dễ bị coi là mục danh sách và ngược lại; quy ước
-DocLayNet phụ thuộc ý định tác giả. (2) \textit{Title}$\leftrightarrow$\textit{Section-header} — cần biết “đây có phải tiêu đề của cả tài liệu không”, thông tin cấp
-tài liệu thật sự. (3) Bảng dạng biểu mẫu bị gán \textit{key\_value\_region}/\textit{form} — hợp lý về ngữ nghĩa nhưng ngoài hệ nhãn. (4) Gộp đề mục với đoạn văn,
-chú thích với hình — làm hỏng mục lục và việc cắt hình kèm chú thích dù ảnh hưởng mAP nhỏ. (5) Lệch dưới một pixel ở hộp dẹt.
+Qualitative error categories: (1) \textit{Text}$\leftrightarrow$\textit{List-item}---indented or bulleted paragraphs are easily confused with list items and vice versa, as DocLayNet's convention depends on authorial intent. (2) \textit{Title}$\leftrightarrow$\textit{Section-header}---requires knowing whether a heading is the document-level title, which is genuinely document-level information. (3) Form-like tables labeled as \textit{key\_value\_region}/\textit{form}---semantically reasonable but outside the target taxonomy. (4) Merging headings with body paragraphs or captions with figures---corrupts tables of contents and figure-caption extraction despite having a minor impact on mAP. (5) Sub-pixel misalignment on thin horizontal boxes.
 
 \begin{figure}[H]
 \centering
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_merge.png}\caption{Ca gộp hộp}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_merge.png}\caption{Merge error case}\end{subfigure}
 \hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_split.png}\caption{Ca tách hộp}\end{subfigure}
-\caption{Hai ca lỗi điển hình của dots.mocr được công cụ \code{visualize\_split\_merge.py} tự động trích ra.}
+\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_split.png}\caption{Split error case}\end{subfigure}
+\caption{Two representative failure cases of dots.mocr automatically extracted by \code{visualize\_split\_merge.py}.}
 \label{fig:split-merge}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Phân tích lỗi đa ngưỡng của dots.ocr (150 trang) và theo lớp của dots.mocr (200 trang)}
+\caption{Multi-threshold error analysis of dots.ocr (150 pages) and per-class Strict F1 of dots.mocr (200 pages)}
 \label{tab:vlm-detail}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\multicolumn{6}{l}{\textit{dots.ocr — tóm tắt theo ngưỡng IoU}} \\
-\textbf{IoU} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Bị gộp} & \textbf{Trang hoàn hảo} \\ \midrule
-$\ge$0,50 & 0,889 & 0,951 & 0,845 & 126 & 32,67\% \\
-$\ge$0,75 & 0,787 & 0,955 & 0,752 & 126 & 12,00\% \\
-$\ge$0,95 & 0,413 & 0,983 & 0,406 & 132 & 0,00\% \\ \midrule
-\multicolumn{6}{l}{\textit{dots.mocr — Strict F1 theo lớp (IoU 0,5)}} \\
-\multicolumn{6}{l}{Text 0,917 \; Table 0,903 \; Page-footer 0,895 \; List-item 0,821 \; Section-header 0,805 \; Page-header 0,804} \\
-\multicolumn{6}{l}{Picture 0,779 \; Caption 0,680 \; Title 0,400 \; Footnote 0,333} \\
+\multicolumn{6}{l}{\textit{dots.ocr --- summary by IoU threshold}} \\
+\textbf{IoU} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Merged} & \textbf{Perfect Pages} \\ \midrule
+$\ge$0.50 & 0.889 & 0.951 & 0.845 & 126 & 32.67\% \\
+$\ge$0.75 & 0.787 & 0.955 & 0.752 & 126 & 12.00\% \\
+$\ge$0.95 & 0.413 & 0.983 & 0.406 & 132 & 0.00\% \\ \midrule
+\multicolumn{6}{l}{\textit{dots.mocr --- per-class Strict F1 (IoU 0.5)}} \\
+\multicolumn{6}{l}{Text 0.917 \; Table 0.903 \; Page-footer 0.895 \; List-item 0.821 \; Section-header 0.805 \; Page-header 0.804} \\
+\multicolumn{6}{l}{Picture 0.779 \; Caption 0.680 \; Title 0.400 \; Footnote 0.333} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-VLM phân loại rất chính xác khi hộp đúng vị trí (Cls-Acc 98,3\% với dots.ocr ở IoU 0,95) nhưng hộp kém khít: ở IoU 0,75, E2E-F1 của dots.ocr còn 0,752 (Docling:
-0,788) và không trang nào hoàn hảo ở IoU 0,95. Một giải thích khả dĩ (chưa kiểm chứng riêng) là tọa độ được sinh dưới dạng chuỗi số theo độ phân giải đã thu phóng,
-nên sai số lượng tử hóa cộng dồn. Tỉ lệ gộp hộp của dots.mocr (8,0\%) cao nhất trong các mô hình.
+VLMs classify very accurately when boxes are well localized (Cls-Acc 98.3\% for dots.ocr at IoU 0.95), but their bounding boxes are loose: at IoU 0.75, dots.ocr drops to 0.752 E2E-F1 (Docling: 0.788), with zero perfect pages at IoU 0.95. A plausible explanation (not yet verified independently) is that coordinates are generated as numeric tokens on resized images, causing quantization errors to accumulate. dots.mocr exhibits the highest merge rate (8.0\%) among all evaluated models.
 
-\section{Kết quả hướng B và C}
+\section{Results for Directions B and C}
 
 \begin{table}[H]
 \centering
-\caption{Kết quả Method 1 trên 4.999 trang test}
+\caption{Method 1 results on 4,999 test pages}
 \label{tab:m1}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Thành phần} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{mAP50} & \textbf{mAP} \\ \midrule
-Định vị (YOLOv8n không phân lớp, 1,9k ảnh) & 0,828 & 0,805 & 0,816 & 86,2 & 66,0 \\
-Định vị (YOLOv8n không phân lớp, 10,6k ảnh) & 0,843 & 0,830 & 0,836 & 89,0 & 68,8 \\
-Định vị + phân loại (Strict, 11 lớp) & 0,627 & 0,695 & 0,659 & -- & -- \\
+\textbf{Component} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{mAP50} & \textbf{mAP} \\ \midrule
+Localization (class-agnostic YOLOv8n, 1.9k images) & 0.828 & 0.805 & 0.816 & 86.2 & 66.0 \\
+Localization (class-agnostic YOLOv8n, 10.6k images) & 0.843 & 0.830 & 0.836 & 89.0 & 68.8 \\
+Localization + classification (Strict, 11 classes) & 0.627 & 0.695 & 0.659 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
-Giai đoạn định vị khá (F1 không phân lớp 0,836) nhưng sau phân loại Strict F1 chỉ còn 0,659 và macro F1 0,418: bộ phân loại hộp huấn luyện 10 epoch chưa học được lớp
-hiếm. So với Docling (Loose F1 0,911, Strict 0,858), hướng này kém ở cả hai giai đoạn.
+The localization stage is reasonable (class-agnostic F1 0.836), but after classification Strict F1 drops to 0.659 and macro F1 to 0.418: a box classifier trained for 10 epochs fails to learn rare classes. Compared to Docling (Loose F1 0.911, Strict F1 0.858), this direction underperforms at both stages.
 
 \begin{table}[H]
 \centering
-\caption{Cascaded Layout v2 (Method 2) trên 20 ảnh validation (226 hộp nhãn), F1 theo từng tầng}
+\caption{Cascaded Layout v2 (Method 2) on 20 validation images (226 GT boxes), per-stage F1}
 \label{tab:m2}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrr}
 \toprule
-\textbf{Bản} & \textbf{Tầng} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{P} & \textbf{R} & \textbf{F1@0,50} \\ \midrule
-S & PP-DocLayout-S & 104 & 64 & 122 & 61,9 & 46,0 & 52,8 \\
-S & + YOLO & 104 & 66 & 122 & 61,2 & 46,0 & 52,5 \\
-S & Cuối & 104 & 66 & 122 & 61,2 & 46,0 & 52,5 \\ \midrule
-V3 & PP-DocLayoutV3 & 118 & 77 & 108 & 60,5 & 52,2 & 56,1 \\
-V3 & + YOLO & 128 & 79 & 98 & 61,8 & 56,6 & 59,1 \\
-V3 & + khôi phục & 130 & 82 & 96 & 61,3 & 57,5 & 59,4 \\
-V3 & Cuối & 130 & 82 & 96 & 61,3 & 57,5 & \best{59,4} \\
+\textbf{Variant} & \textbf{Stage} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{P} & \textbf{R} & \textbf{F1@0.50} \\ \midrule
+S & PP-DocLayout-S & 104 & 64 & 122 & 61.9 & 46.0 & 52.8 \\
+S & + YOLO & 104 & 66 & 122 & 61.2 & 46.0 & 52.5 \\
+S & Final & 104 & 66 & 122 & 61.2 & 46.0 & 52.5 \\ \midrule
+V3 & PP-DocLayoutV3 & 118 & 77 & 108 & 60.5 & 52.2 & 56.1 \\
+V3 & + YOLO & 128 & 79 & 98 & 61.8 & 56.6 & 59.1 \\
+V3 & + recovery & 130 & 82 & 96 & 61.3 & 57.5 & 59.4 \\
+V3 & Final & 130 & 82 & 96 & 61.3 & 57.5 & \best{59.4} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -348,111 +310,103 @@ V3 & Cuối & 130 & 82 & 96 & 61,3 & 57,5 & \best{59,4} \\
 
 \begin{table}[H]
 \centering
-\caption{Chi phí của Cascaded v2 (không tính nạp mô hình)}
+\caption{Runtime cost of Cascaded v2 (excluding model loading)}
 \label{tab:m2-cost}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Bản} & \makecell{\textbf{Trung vị}\\\textbf{s/trang}} & \makecell{\textbf{P95}\\\textbf{s/trang}} &
-\makecell{\textbf{Vùng cắt}\\\textbf{MinerU}} & \makecell{\textbf{Token}\\\textbf{MinerU}} & \makecell{\textbf{Dòng chưa}\\\textbf{giải quyết}} \\ \midrule
-S & 15,84 & 32,96 & 71 & 7.774 & 7,03\% \\
-V3 & 21,88 & 74,81 & 81 & 7.868 & 18,06\% \\
+\textbf{Variant} & \makecell{\textbf{Median}\\\textbf{s/page}} & \makecell{\textbf{P95}\\\textbf{s/page}} &
+\makecell{\textbf{MinerU}\\\textbf{Crops}} & \makecell{\textbf{MinerU}\\\textbf{Tokens}} & \makecell{\textbf{Unresolved}\\\textbf{Lines}} \\ \midrule
+S & 15.84 & 32.96 & 71 & 7,774 & 7.03\% \\
+V3 & 21.88 & 74.81 & 81 & 7,868 & 18.06\% \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Trên cả hai biến thể, MinerU \emph{không được chấp nhận ở vùng nào}: lý do từ chối chủ yếu là “không đủ cải thiện chất lượng” (83 và 111 lần) và “thiếu dòng mục tiêu”
-(77 và 103 lần); 26 và 20 đầu ra MinerU sai định dạng. Mức tăng +3,3 điểm F1 của V3 đến hoàn toàn từ việc bổ sung hộp nhỏ của YOLO. Dual-Skip v4 tốn 23–55 giây/trang.
-Kết quả mới trên 20 ảnh nên chỉ có giá trị định hướng; nhưng chi phí đo được đủ để loại hướng này khỏi vai trò mô-đun phát hiện mặc định.
+Across both variants, MinerU outputs were \emph{never accepted on any crop}: primary rejection reasons were ``insufficient quality gain'' (83 and 111 times) and ``missing target lines'' (77 and 103 times); 26 and 20 MinerU outputs had malformed formatting. The +3.3 F1 gain of V3 came entirely from YOLO supplementing small boxes. Dual-Skip v4 required 23--55~s/page. Although evaluated on only 20 images (making the results indicative rather than definitive), the measured runtime cost is sufficient to rule out this direction as the default detection module.
 
-\section{Kết quả hướng ngữ cảnh sách}
+\section{Book-Context Direction Results}
 \label{sec:res-bookctx}
 
-\subsection{Các phiên bản đầu}
+\subsection{Early Iterations}
 \begin{table}[H]
 \centering
-\caption{Kết quả các phiên bản đầu (trên test, so với mô hình nền trong cùng thiết lập)}
+\caption{Results of early iterations (on test, compared against the base model under the same setup)}
 \label{tab:early-bookctx}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrr}
 \toprule
-\textbf{Phiên bản} & \textbf{Mô hình} & \textbf{mAP} & \textbf{AP50} & \textbf{Strict F1} & \textbf{Trang/s} \\ \midrule
-\multirow{2}{*}{Method 4 (tập nhỏ)} & Mô hình nền & -- & -- & 0,294 & -- \\
- & + chú ý chéo vào truy vấn & -- & -- & \textcolor{bad}{0,054} & -- \\ \midrule
-\multirow{2}{*}{Method 5 (4.999 trang)} & Heron gốc (17$\to$11 lớp) & 57,4 & 77,6 & 0,620 & 18,4 \\
- & + encoder 64 trang & 65,1 & 79,1 & 0,841 & 8,3 \\ \midrule
-\multirow{2}{*}{Method 7 (4.999 trang)} & Heron gốc (tiền xử lý đúng) & 68,6 & 85,8 & -- & 24,6 \\
- & + Sidecar từ dự đoán & 71,8 & 86,4 & -- & 29,2 \\
+\textbf{Version} & \textbf{Model} & \textbf{mAP} & \textbf{AP50} & \textbf{Strict F1} & \textbf{Pages/s} \\ \midrule
+\multirow{2}{*}{Method 4 (small subset)} & Base model & -- & -- & 0.294 & -- \\
+ & + cross-attention into queries & -- & -- & \textcolor{bad}{0.054} & -- \\ \midrule
+\multirow{2}{*}{Method 5 (4,999 pages)} & Base Heron (17$\to$11 classes) & 57.4 & 77.6 & 0.620 & 18.4 \\
+ & + 64-page encoder & 65.1 & 79.1 & 0.841 & 8.3 \\ \midrule
+\multirow{2}{*}{Method 7 (4,999 pages)} & Base Heron (proper preprocessing) & 68.6 & 85.8 & -- & 24.6 \\
+ & + Prediction-based Sidecar & 71.8 & 86.4 & -- & 29.2 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Hai điểm đáng chú ý: (i) chỉ riêng việc dùng đúng preprocessor của Heron đã nâng mAP mô hình nền từ 57,4\% lên 68,6\%; (ii) Sidecar không rò rỉ tăng thêm 3,2 điểm mAP,
-đặc biệt ở \textit{Page-footer} (52,4\% $\to$ 61,6\%) và \textit{List-item} (78,5\% $\to$ 82,6\%).
+Two points stand out: (i) simply using Heron's native preprocessor raised base-model mAP from 57.4\% to 68.6\%; (ii) the leakage-free Sidecar added another +3.2 mAP points, notably on \textit{Page-footer} (52.4\% $\to$ 61.6\%) and \textit{List-item} (78.5\% $\to$ 82.6\%).
 
-\subsection{Method 8 và Method 9}
+\subsection{Method 8 and Method 9}
 
 \begin{table}[H]
 \centering
-\caption{Tiến trình huấn luyện Method 8 (mAP validation nội bộ, giá trị cổng $g_3,g_4,g_5$)}
+\caption{Method 8 training trajectory (internal validation mAP and gate values $g_3,g_4,g_5$)}
 \label{tab:m8-history}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{rrrrrrr}
 \toprule
 \textbf{Epoch} & \textbf{Loss} & \textbf{Val mAP} & \textbf{Val AP50} & $g_3$ & $g_4$ & $g_5$ \\ \midrule
-1 & 9,735 & 76,89 & 92,34 & $-$0,001 & $-$0,486 & $-$0,327 \\
-2 & 8,009 & 78,38 & 93,38 & 0,040 & $-$0,558 & $-$0,315 \\
-4 & 7,157 & 79,02 & 93,68 & 0,036 & $-$0,739 & $-$0,372 \\
-6 & 6,912 & \best{79,41} & 93,77 & 0,075 & $-$0,893 & $-$0,453 \\
-8 & 6,802 & 79,12 & 93,69 & 0,069 & $-$0,817 & $-$0,466 \\
-10 & 6,631 & 79,19 & 93,44 & 0,095 & $-$0,954 & $-$0,572 \\
-12 & 6,479 & 79,08 & 93,40 & 0,117 & $-$1,066 & $-$0,645 \\
-14 & 6,331 & 79,20 & 93,36 & 0,087 & $-$1,181 & $-$0,752 \\
+1 & 9.735 & 76.89 & 92.34 & $-$0.001 & $-$0.486 & $-$0.327 \\
+2 & 8.009 & 78.38 & 93.38 & 0.040 & $-$0.558 & $-$0.315 \\
+4 & 7.157 & 79.02 & 93.68 & 0.036 & $-$0.739 & $-$0.372 \\
+6 & 6.912 & \best{79.41} & 93.77 & 0.075 & $-$0.893 & $-$0.453 \\
+8 & 6.802 & 79.12 & 93.69 & 0.069 & $-$0.817 & $-$0.466 \\
+10 & 6.631 & 79.19 & 93.44 & 0.095 & $-$0.954 & $-$0.572 \\
+12 & 6.479 & 79.08 & 93.40 & 0.117 & $-$1.066 & $-$0.645 \\
+14 & 6.331 & 79.20 & 93.36 & 0.087 & $-$1.181 & $-$0.752 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Mỗi epoch khoảng 65–70 phút (69.375 trang), VRAM đỉnh khoảng 3,7~GB. Val mAP gần như bão hòa sau epoch 4–6 trong khi loss train tiếp tục giảm. Độ lớn của cổng
-$g_4,g_5$ tăng dần (tới $-1{,}18$ và $-0{,}75$): mô hình \emph{có dùng} tín hiệu Sidecar ở các tầng thô (dấu âm không có nghĩa ngữ cảnh có hại, vì Sidecar tự học dấu của
-đặc trưng). Trên test, đánh giá nội bộ (torchmetrics) cho mAP 79,3\%; bộ đánh giá thống nhất (sau lọc ngưỡng tối ưu F1) cho mAP 77,1\%, Strict F1 0,856 (P 0,786, R 0,941),
-40 trang/giây (AMP).
+Each epoch takes roughly 65--70 minutes (69,375 pages) with peak VRAM around 3.7~GB. Validation mAP nearly saturates after epochs 4--6 while training loss continues to drop. The magnitudes of gates $g_4$ and $g_5$ grow steadily (reaching $-1.18$ and $-0.75$), showing that the model \emph{does utilize} the Sidecar signal at coarser scales (negative signs do not imply harmful context, as the Sidecar learns the feature polarity freely). On the test split, internal evaluation (torchmetrics) reports 79.3\% mAP; the unified evaluation suite (after F1-optimal score thresholding) reports 77.1\% mAP, Strict F1 0.856 (P 0.786, R 0.941), and 40~pages/s (AMP).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{m8_training.png}
-\caption{Tiến trình huấn luyện Method 8: loss, mAP validation, AP theo lớp và giá trị các cổng qua các epoch.}
+\caption{Method 8 training progress: loss, validation mAP, per-class AP, and gate values across epochs.}
 \label{fig:m8-training}
 \end{figure}
 
-Method 9 (Sidecar YOLO26) trên 4.999 trang test, bộ đánh giá thống nhất: Strict P/R/F1 = 0,849/0,894/\textbf{0,871}, macro F1 0,834, Loose F1 0,909; COCO mAP 75,9\%
-(\code{conf}$\ge$0,01) hoặc 69,7\% (\code{conf}$\ge$0,25); 50,8 trang/giây với AMP; VRAM 1.857~MB. Cổng sau huấn luyện $g=(0{,}065;0{,}073;-0{,}031)$ — nhỏ hơn nhiều so với
-Method 8, cho thấy YOLO26 dùng ít tín hiệu ngữ cảnh hơn.
+Method 9 (YOLO26 Sidecar) on 4,999 test pages under the unified evaluator achieves Strict P/R/F1 = 0.849/0.894/\textbf{0.871}, macro F1 0.834, Loose F1 0.909, COCO mAP 75.9\% (\code{conf}$\ge$0.01) or 69.7\% (\code{conf}$\ge$0.25), 50.8~pages/s with AMP, and 1,857~MB VRAM. Learned gates are $g=(0.065, 0.073, -0.031)$---much smaller than in Method 8, indicating that YOLO26 relies less on the context signal.
 
 \begin{table}[H]
 \centering
-\caption{Strict F1 theo lớp của Method 8, 9 so với Docling và M2Doc (4.999 trang)}
+\caption{Per-class Strict F1 of Methods 8 and 9 compared with Docling and M2Doc (4,999 pages)}
 \label{tab:m9-perclass}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
-\textbf{Lớp} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
-Text & 0,870 & 0,885 & 0,870 & \best{0,896} \\
-List-item & 0,864 & 0,877 & 0,854 & \best{0,888} \\
-Section-header & \best{0,861} & 0,841 & 0,852 & 0,847 \\
-Page-footer & 0,858 & \best{0,936} & 0,868 & 0,875 \\
-Picture & \best{0,810} & 0,764 & 0,779 & 0,793 \\
-Page-header & \best{0,884} & 0,885 & 0,847 & 0,824 \\
-Table & 0,860 & \best{0,864} & 0,845 & 0,859 \\
-Formula & \best{0,919} & 0,916 & 0,894 & 0,860 \\
-Caption & \best{0,840} & 0,772 & 0,809 & 0,730 \\
-Footnote & 0,811 & \best{0,832} & 0,808 & 0,818 \\
-Title & 0,000 & \best{0,791} & 0,778 & 0,779 \\
+\textbf{Class} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
+Text & 0.870 & 0.885 & 0.870 & \best{0.896} \\
+List-item & 0.864 & 0.877 & 0.854 & \best{0.888} \\
+Section-header & \best{0.861} & 0.841 & 0.852 & 0.847 \\
+Page-footer & 0.858 & \best{0.936} & 0.868 & 0.875 \\
+Picture & \best{0.810} & 0.764 & 0.779 & 0.793 \\
+Page-header & \best{0.884} & 0.885 & 0.847 & 0.824 \\
+Table & 0.860 & \best{0.864} & 0.845 & 0.859 \\
+Formula & \best{0.919} & 0.916 & 0.894 & 0.860 \\
+Caption & \best{0.840} & 0.772 & 0.809 & 0.730 \\
+Footnote & 0.811 & \best{0.832} & 0.808 & 0.818 \\
+Title & 0.000 & \best{0.791} & 0.778 & 0.779 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -460,86 +414,82 @@ Title & 0,000 & \best{0,791} & 0,778 & 0,779 \\
 
 \begin{table}[H]
 \centering
-\caption{Phân tích lỗi hai giai đoạn của Method 8, 9 so với baseline (4.999 trang)}
+\caption{Two-stage error analysis of Methods 8 and 9 compared with baselines (4,999 pages)}
 \label{tab:error-proposed}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
-\textbf{Chỉ số} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
-Tỉ lệ dự đoán/nhãn & 1,015 & 1,122 & 1,197 & 1,053 \\
-Det-F1 / E2E-F1 @0,50 & 0,903 / 0,851 & 0,890 / 0,850 & 0,867 / 0,832 & 0,901 / \best{0,853} \\
-Det-F1 / E2E-F1 @0,75 & 0,831 / 0,788 & 0,880 / \best{0,841} & 0,829 / 0,797 & 0,854 / 0,811 \\
-Det-F1 / E2E-F1 @0,95 & 0,404 / 0,393 & \best{0,494 / 0,478} & 0,477 / 0,467 & 0,463 / 0,453 \\
-Cls-Acc & 97,25\% & 96,87\% & \best{97,93\%} & 97,88\% \\
-Tỉ lệ tách / gộp & 1,56\% / 5,93\% & 4,18\% / 4,32\% & 6,72\% / \best{3,94\%} & 3,26\% / 5,93\% \\
-Bỏ sót / thừa / trùng & 878 / 1.270 / 1.329 & 701 / 463 / 6.346 & \best{117} / 1.032 / 7.697 & 673 / 822 / 3.481 \\
-Lệch biên TB / tương đương & 0,85 / $\pm$1,7~px & 0,74 / $\pm$1,1~px & \best{0,61 / $\pm$1,0~px} & 1,07 / $\pm$1,3~px \\
-Trang hoàn hảo @0,50 & \best{44,61\%} & 32,81\% & 31,97\% & 33,39\% \\
-Trang hoàn hảo @0,95 & 2,02\% & 1,98\% & \best{5,26\%} & 3,62\% \\
+\textbf{Metric} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
+Prediction / GT ratio & 1.015 & 1.122 & 1.197 & 1.053 \\
+Det-F1 / E2E-F1 @0.50 & 0.903 / 0.851 & 0.890 / 0.850 & 0.867 / 0.832 & 0.901 / \best{0.853} \\
+Det-F1 / E2E-F1 @0.75 & 0.831 / 0.788 & 0.880 / \best{0.841} & 0.829 / 0.797 & 0.854 / 0.811 \\
+Det-F1 / E2E-F1 @0.95 & 0.404 / 0.393 & \best{0.494 / 0.478} & 0.477 / 0.467 & 0.463 / 0.453 \\
+Cls-Acc & 97.25\% & 96.87\% & \best{97.93\%} & 97.88\% \\
+Split / Merge rate & 1.56\% / 5.93\% & 4.18\% / 4.32\% & 6.72\% / \best{3.94\%} & 3.26\% / 5.93\% \\
+Missed / Spurious / Duplicate & 878 / 1,270 / 1,329 & 701 / 463 / 6,346 & \best{117} / 1,032 / 7,697 & 673 / 822 / 3,481 \\
+Mean boundary error / equiv. & 0.85 / $\pm$1.7~px & 0.74 / $\pm$1.1~px & \best{0.61 / $\pm$1.0~px} & 1.07 / $\pm$1.3~px \\
+Perfect pages @0.50 & \best{44.61\%} & 32.81\% & 31.97\% & 33.39\% \\
+Perfect pages @0.95 & 2.02\% & 1.98\% & \best{5.26\%} & 3.62\% \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Method 8 và 9 phân loại tốt nhất (Cls-Acc 97,9\%) dù không dùng văn bản; Method 8 có hộp khít nhất (lệch biên 0,61~px; 5,26\% trang hoàn hảo ở IoU 0,95 — gấp 2,6 lần
-Docling) nhưng tách hộp nhiều nhất (6,72\%) và sinh 7.697 hộp trùng. Đây là ví dụ trực tiếp cho thấy cần mô-đun hậu xử lý: một bước khử trùng theo nhóm lớp có thể nâng
-F1 của Method 8 mà không cần huấn luyện lại. Docling có tỉ lệ trang hoàn hảo ở IoU 0,5 cao nhất (44,6\%) nhờ hậu xử lý quy tắc loại bỏ hộp trùng triệt để.
+Methods 8 and 9 achieve the highest classification accuracy (Cls-Acc 97.9\%) without using text. Method 8 produces the tightest bounding boxes (0.61~px boundary error; 5.26\% perfect pages at IoU 0.95---2.6$\times$ Docling), but suffers the highest split rate (6.72\%) and generates 7,697 duplicate boxes. This directly motivates a post-processing module: class-group deduplication alone can boost Method 8's F1 without retraining. Docling achieves the highest perfect-page rate at IoU 0.5 (44.6\%) thanks to rule-based post-processing that aggressively removes duplicates.
 
-\subsection{Method 10, Method 11 và thí nghiệm loại bỏ}
+\subsection{Method 10, Method 11, and Ablation Study}
 
 \begin{table}[H]
 \centering
-\caption{mAP validation (6.489 trang, COCOeval) theo epoch của Method 10 và 11. Epoch 0 là Heron gốc trước khi tinh chỉnh.}
+\caption{Validation mAP (6,489 pages, COCOeval) by epoch for Methods 10 and 11. Epoch 0 is pretrained Heron prior to fine-tuning.}
 \label{tab:m10-m11-history}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{rrrrr}
 \toprule
-\textbf{Epoch} & \textbf{M10 Val mAP} & \textbf{M10 cổng $(g_3,g_4,g_5)$} & \textbf{M11 Val mAP} & \textbf{M11 tỉ lệ $\|\Delta\|/\|P\|$} \\ \midrule
-0 & 64,30 & (0; 0; 0) & 64,30 & (0; 0; 0) \\
-1 & 77,20 & (0,001; $-$0,124; 0,149) & 76,62 & (0,03; 0,15; 0,18) \\
-2 & \best{78,51} & ($-$0,036; $-$0,145; 0,185) & 77,73 & (0,06; 0,13; 0,21) \\
-3 & 77,85 & ($-$0,027; $-$0,178; 0,211) & 76,99 & (0,05; 0,13; 0,26) \\
-4 & 78,17 & ($-$0,054; $-$0,211; 0,229) & 78,52 & (0,05; 0,14; 0,28) \\
-5 & 77,14 & ($-$0,076; $-$0,245; 0,245) & 77,10 & (0,08; 0,17; 0,29) \\
-6 & 73,44 & ($-$0,108; $-$0,273; 0,251) & 73,55 & (0,07; 0,16; 0,28) \\
-7 & -- & -- & 77,88 & (0,10; 0,19; 0,26) \\
-9 & -- & -- & 77,72 & (0,12; 0,22; 0,26) \\
-11 & -- & -- & \best{79,50} & (0,15; 0,25; 0,34) \\
-13 & -- & -- & 78,76 & (0,17; 0,28; 0,31) \\
-14 & -- & -- & 78,52 & -- \\
+\textbf{Epoch} & \textbf{M10 Val mAP} & \textbf{M10 gates $(g_3,g_4,g_5)$} & \textbf{M11 Val mAP} & \textbf{M11 ratio $\|\Delta\|/\|P\|$} \\ \midrule
+0 & 64.30 & (0, 0, 0) & 64.30 & (0, 0, 0) \\
+1 & 77.20 & (0.001, $-$0.124, 0.149) & 76.62 & (0.03, 0.15, 0.18) \\
+2 & \best{78.51} & ($-$0.036, $-$0.145, 0.185) & 77.73 & (0.06, 0.13, 0.21) \\
+3 & 77.85 & ($-$0.027, $-$0.178, 0.211) & 76.99 & (0.05, 0.13, 0.26) \\
+4 & 78.17 & ($-$0.054, $-$0.211, 0.229) & 78.52 & (0.05, 0.14, 0.28) \\
+5 & 77.14 & ($-$0.076, $-$0.245, 0.245) & 77.10 & (0.08, 0.17, 0.29) \\
+6 & 73.44 & ($-$0.108, $-$0.273, 0.251) & 73.55 & (0.07, 0.16, 0.28) \\
+7 & -- & -- & 77.88 & (0.10, 0.19, 0.26) \\
+9 & -- & -- & 77.72 & (0.12, 0.22, 0.26) \\
+11 & -- & -- & \best{79.50} & (0.15, 0.25, 0.34) \\
+13 & -- & -- & 78.76 & (0.17, 0.28, 0.31) \\
+14 & -- & -- & 78.52 & -- \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-Method 10 dừng sau epoch 6 vì val mAP giảm; checkpoint tốt nhất ở epoch 2. Method 11 tốt nhất ở epoch 11. Cả hai có cùng “cú rơi” ở epoch 6 (73,4–73,6\%) rồi hồi phục, gợi ý
-một hiện tượng chung của quá trình huấn luyện (lịch học, hoặc lỗi mặt nạ khử nhiễu ở mục~\ref{sec:dn-bug}) chứ không phải của mô-đun ngữ cảnh. Tổng thời gian huấn luyện
-Method 11 khoảng 25 giờ.
+Method 10 was stopped after epoch 6 due to declining validation mAP, with its best checkpoint at epoch 2. Method 11 peaked at epoch 11. Both models exhibited the same sharp dip at epoch 6 (73.4--73.6\%) before recovering, suggesting a shared training artifact (learning-rate schedule or the denoising-mask bug discussed in Section~\ref{sec:dn-bug}) rather than an issue with the context module. Total training time for Method 11 was approximately 25 hours.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{m11_charts.png}
-\caption{Đường cong huấn luyện Method 11: các thành phần loss và mAP/AP50/AP75 trên validation qua các epoch.}
+\caption{Method 11 training curves: loss components and validation mAP/AP50/AP75 across epochs.}
 \label{fig:m11-charts}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Kết quả test (4.999 trang, COCOeval) của nhánh RT-DETRv2 và các thí nghiệm loại bỏ}
+\caption{Test results (4,999 pages, COCOeval) for the RT-DETRv2 branch and ablation studies}
 \label{tab:m10-ablation}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Cấu hình} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP\textsubscript{S}} & \textbf{Trang/s} \\ \midrule
-\code{heron\_ft}: tinh chỉnh không ngữ cảnh ($\approx$6,1k trang, 3 epoch) & 77,46 & 91,58 & 83,85 & -- & -- \\
-Method 10, ngữ cảnh đúng theo tài liệu & 78,29 & 92,51 & 84,97 & 58,39 & 24,5 \\
-Method 10, chạy lại suy luận (cùng checkpoint) & 78,26 & 92,46 & 84,92 & 58,29 & -- \\
-Method 10, \textbf{cổng = 0} khi suy luận & 78,02 & 92,48 & 84,70 & 57,94 & -- \\
-Method 10, cả tập test coi là một tài liệu & 77,90 & 92,50 & 84,42 & 58,12 & -- \\
-Method 11 (Residual-Concat, loss chuẩn) & \best{78,72} & 91,73 & 84,34 & \best{59,78} & 23,9 \\
+\textbf{Configuration} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP\textsubscript{S}} & \textbf{Pages/s} \\ \midrule
+\code{heron\_ft}: fine-tuned without context ($\approx$6.1k pages, 3 epochs) & 77.46 & 91.58 & 83.85 & -- & -- \\
+Method 10, true per-document context & 78.29 & 92.51 & 84.97 & 58.39 & 24.5 \\
+Method 10, inference rerun (same checkpoint) & 78.26 & 92.46 & 84.92 & 58.29 & -- \\
+Method 10, \textbf{gate = 0} at inference & 78.02 & 92.48 & 84.70 & 57.94 & -- \\
+Method 10, entire test set treated as one document & 77.90 & 92.50 & 84.42 & 58.12 & -- \\
+Method 11 (Residual-Concat, standard loss) & \best{78.72} & 91.73 & 84.34 & \best{59.78} & 23.9 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -547,88 +497,77 @@ Method 11 (Residual-Concat, loss chuẩn) & \best{78,72} & 91,73 & 84,34 & \best
 
 \begin{table}[H]
 \centering
-\caption{AP@0,5:0,95 theo lớp (\%, COCOeval) của họ RT-DETRv2. Cột đầu là Heron gốc trên \emph{validation} (tham khảo); các cột còn lại trên test.}
+\caption{Per-class AP@0.5:0.95 (\%, COCOeval) of the RT-DETRv2 family. The first column is pretrained Heron on \emph{validation} (for reference); all other columns are on test.}
 \label{tab:rtdetr-perclass}
 \small
 \setlength{\tabcolsep}{4pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Lớp} & \makecell{\textbf{Heron gốc}\\\textbf{(val)}} & \makecell{\textbf{Method 8}\\\textbf{(nội bộ)}} & \makecell{\textbf{Method 10}\\\textbf{cổng = 0}} &
+\textbf{Class} & \makecell{\textbf{Base Heron}\\\textbf{(val)}} & \makecell{\textbf{Method 8}\\\textbf{(internal)}} & \makecell{\textbf{Method 10}\\\textbf{gate = 0}} &
 \textbf{Method 10} & \textbf{Method 11} \\ \midrule
-Caption & 85,7 & \best{79,3} & 77,1 & 77,6 & 77,1 \\
-Footnote & 62,8 & \best{81,7} & 77,8 & 77,7 & 79,8 \\
-Formula & 66,2 & 66,4 & \best{67,7} & \best{67,7} & 66,9 \\
-List-item & 80,2 & \best{85,9} & 85,1 & 85,4 & 84,8 \\
-Page-footer & 39,3 & \best{67,7} & 66,5 & 67,0 & 67,0 \\
-Page-header & 43,4 & \best{77,2} & 76,3 & 75,6 & 77,1 \\
-Picture & 85,8 & \best{81,6} & 80,5 & 81,2 & 79,5 \\
-Section-header & 54,8 & \best{73,8} & 71,7 & 72,7 & 72,9 \\
-Table & 79,9 & 88,5 & 88,0 & 87,8 & \best{88,7} \\
-Text & 78,7 & 88,2 & 88,0 & 88,2 & \best{88,4} \\
-Title & 30,5 & 82,7 & 79,5 & 80,3 & \best{83,7} \\ \midrule
-mAP & 64,3 & \best{79,3} & 78,0 & 78,3 & 78,7 \\
+Caption & 85.7 & \best{79.3} & 77.1 & 77.6 & 77.1 \\
+Footnote & 62.8 & \best{81.7} & 77.8 & 77.7 & 79.8 \\
+Formula & 66.2 & 66.4 & \best{67.7} & \best{67.7} & 66.9 \\
+List-item & 80.2 & \best{85.9} & 85.1 & 85.4 & 84.8 \\
+Page-footer & 39.3 & \best{67.7} & 66.5 & 67.0 & 67.0 \\
+Page-header & 43.4 & \best{77.2} & 76.3 & 75.6 & 77.1 \\
+Picture & 85.8 & \best{81.6} & 80.5 & 81.2 & 79.5 \\
+Section-header & 54.8 & \best{73.8} & 71.7 & 72.7 & 72.9 \\
+Table & 79.9 & 88.5 & 88.0 & 87.8 & \best{88.7} \\
+Text & 78.7 & 88.2 & 88.0 & 88.2 & \best{88.4} \\
+Title & 30.5 & 82.7 & 79.5 & 80.3 & \best{83.7} \\ \midrule
+mAP & 64.3 & \best{79.3} & 78.0 & 78.3 & 78.7 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\paragraph{Đóng góp thật của ngữ cảnh.} Thí nghiệm \emph{cổng = 0} là phép đo sạch nhất: cùng trọng số, chỉ tắt nhánh ngữ cảnh khi suy luận. Kết quả 78,26\% $\to$ 78,02\%:
-ngữ cảnh đóng góp \textbf{+0,24 điểm mAP}. Thay ngữ cảnh đúng bằng ngữ cảnh sai (cả tập như một tài liệu) giảm 0,36 điểm. Các lớp tăng mạnh nhất sau tinh chỉnh
-(\textit{Title}, \textit{Page-header}, \textit{Page-footer}, \textit{Section-header}) đúng là các lớp giả thuyết H3 nhắm tới — nhưng mức tăng này có ở cả cấu hình cổng = 0;
-riêng ngữ cảnh giúp nhiều nhất ở \textit{Section-header} (+1,0), \textit{Title} (+0,8) và làm \textit{Page-header} \emph{giảm} 0,7 — trái với kỳ vọng. Baseline tinh chỉnh không
-ngữ cảnh \code{heron\_ft} với chưa đến 10\% dữ liệu đã đạt 77,5\% test (val 78,0\% sau 4 epoch), nên phần lớn cải thiện so với Heron gốc đến từ \emph{tinh chỉnh}.
+\paragraph{True contribution of context.} The \emph{gate = 0} ablation provides the cleanest measurement: using identical weights and merely disabling the context branch at inference shifts mAP from 78.26\% to 78.02\%, yielding a net context gain of \textbf{+0.24 mAP points}. Replacing true document context with mismatched context (treating the entire test split as a single document) drops mAP by 0.36 points. The classes improving most after fine-tuning (\textit{Title}, \textit{Page-header}, \textit{Page-footer}, \textit{Section-header}) match those targeted by hypothesis H3---yet these gains appear even when gate = 0. Context alone helps most on \textit{Section-header} (+1.0) and \textit{Title} (+0.8), while unexpectedly \emph{reducing} \textit{Page-header} by 0.7. The context-free fine-tuned baseline \code{heron\_ft} already reaches 77.5\% test mAP (78.0\% val after 4 epochs) using under 10\% of the training data, indicating that most improvement over pretrained Heron comes from \emph{fine-tuning}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\textwidth]{m10_contribution.png}
-\caption{Phần cộng thêm từ ngữ cảnh sách của Method 10 tại $P_3,P_4,P_5$ trên bốn trang cùng tài liệu. Độ tương đồng cosine giữa phần cộng thêm của các trang ở $P_5$ là
-0,999–1,000: ngữ cảnh gần như là \emph{hằng số} cho mọi trang trong tài liệu.}
+\caption{Additive book-context contribution of Method 10 at $P_3,P_4,P_5$ across four pages from the same document. Cosine similarity between per-page additive terms at $P_5$ is 0.999--1.000: the context acts almost as a \emph{constant} across all pages of a document.}
 \label{fig:m10-contribution}
 \end{figure}
 
-\paragraph{Vì sao ngữ cảnh đóng góp ít?} (1) \emph{Ngữ cảnh thoái hóa thành hằng số theo tài liệu} (bằng chứng mạnh, Hình~\ref{fig:m10-contribution},
-Hình~\ref{fig:m10-average}): trung bình đặc trưng của hàng chục trang chỉ còn một “trang trung bình” mờ tập trung ở viền, tương đương một độ lệch học được theo tài liệu.
-(2) \emph{Thông tin vị trí đã có trong từng trang} (bằng chứng trung bình): phân bố vị trí của đầu/chân trang ổn định trên toàn tập (mục~\ref{sec:data}), nên mô hình đơn
-trang học được. (3) \emph{Nút thắt là định vị dưới pixel, không phải phân loại} (bằng chứng mạnh): Cls-Acc đã 97–98\%; ngữ cảnh ở lưới $80\times80$ (mỗi ô khoảng 8 px)
-không mang thông tin dưới pixel. (4) \emph{Lỗi huấn luyện có thể che lấp tác dụng} (chưa xác minh, mục~\ref{sec:dn-bug}).
+\paragraph{Why is the context contribution small?} (1) \emph{Context collapses into a per-document constant} (strong evidence, Figure~\ref{fig:m10-contribution}, Figure~\ref{fig:m10-average}): averaging features over dozens of pages produces a blurred ``average page'' concentrated along margins, equivalent to a learned per-document bias. (2) \emph{Positional cues already exist within a single page} (moderate evidence): header and footer spatial distributions are consistent across the dataset (Section~\ref{sec:data}), so single-page detectors already learn them. (3) \emph{The bottleneck is sub-pixel localization, not classification} (strong evidence): Cls-Acc is already 97--98\%; context on an $80\times80$ grid ($\approx$8~px per cell) carries no sub-pixel boundary signal. (4) \emph{A training bug may mask context utility} (unverified, Section~\ref{sec:dn-bug}).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{m10_layout_repeat.png}\\[4pt]
 \includegraphics[width=\textwidth]{m10_average_page.png}
-\caption{Trên: bố cục lặp lại giữa các trang của cùng tài liệu (đầu trang, chân trang, lề). Dưới: “trang trung bình” của tài liệu — thứ mà phép gộp trung bình LOO thực
-sự đưa vào mô hình.}
+\caption{Top: recurring layout patterns across pages of the same document (headers, footers, margins). Bottom: the document's ``average page''---the representation actually injected by LOO mean pooling.}
 \label{fig:m10-average}
 \end{figure}
 
-\paragraph{Method 12 — giai đoạn 01.} YOLO26-DocLayNet (26,2 triệu tham số) không tinh chỉnh: validation mAP 62,3\%, Strict F1 0,894 (ngưỡng 0,35); test mAP 60,7\%, AP50 82,9\%,
-Strict F1 0,863; 22 trang/giây. Đây là mốc so sánh cho các giai đoạn tiếp theo.
+\paragraph{Method 12 --- Stage 01.} Pretrained YOLO26-DocLayNet (26.2M parameters) without fine-tuning achieves 62.3\% validation mAP, 0.894 Strict F1 (threshold 0.35), 60.7\% test mAP, 82.9\% AP50, 0.863 Strict F1, and 22~pages/s. This serves as the reference point for subsequent stages.
 
-\section{So sánh tổng hợp và đánh đổi}
+\section{Overall Comparison and Trade-Offs}
 \label{sec:overall}
 
 \begin{table}[H]
 \centering
-\caption{So sánh tổng hợp trên 4.999 trang test}
+\caption{Overall comparison on 4,999 test pages}
 \label{tab:overall}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrr}
 \toprule
-\textbf{Mô hình} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} & \makecell{\textbf{Loose}\\\textbf{F1}} &
-\textbf{mAP} & \textbf{AP50} & \textbf{Trang/s} \\ \midrule
-Docling & 0,851 & 0,864 & 0,858 & 0,780 & 0,911 & 60,6 & 75,3 & 6,2 \\
-M2Doc & 0,823 & 0,924 & 0,871 & 0,851 & 0,895 & 76,6 & 86,9 & 3,6 \\
-DINO+M2Doc & \best{0,875} & 0,923 & \best{0,898} & \best{0,881} & \best{0,920} & \best{78,7} & 88,4 & 2,0 \\
-Method 1 & 0,627 & 0,695 & 0,659 & 0,418 & -- & -- & -- & -- \\
-Method 8 (Sidecar RT-DETRv2) & 0,786 & \best{0,941} & 0,856 & 0,837 & 0,872 & 77,1 & \best{90,0} & 40,0 \\
-Method 9 (Sidecar YOLO26) & 0,849 & 0,894 & 0,871 & 0,834 & 0,909 & 75,9 & \best{90,0} & \best{50,8} \\
-Method 10$^\dagger$ & -- & -- & -- & -- & -- & 78,3 & 92,5 & 24,5 \\
-Method 11$^\dagger$ & -- & -- & -- & -- & -- & \best{78,7} & 91,7 & 23,9 \\
+\textbf{Model} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} & \makecell{\textbf{Loose}\\\textbf{F1}} &
+\textbf{mAP} & \textbf{AP50} & \textbf{Pages/s} \\ \midrule
+Docling & 0.851 & 0.864 & 0.858 & 0.780 & 0.911 & 60.6 & 75.3 & 6.2 \\
+M2Doc & 0.823 & 0.924 & 0.871 & 0.851 & 0.895 & 76.6 & 86.9 & 3.6 \\
+DINO+M2Doc & \best{0.875} & 0.923 & \best{0.898} & \best{0.881} & \best{0.920} & \best{78.7} & 88.4 & 2.0 \\
+Method 1 & 0.627 & 0.695 & 0.659 & 0.418 & -- & -- & -- & -- \\
+Method 8 (Sidecar RT-DETRv2) & 0.786 & \best{0.941} & 0.856 & 0.837 & 0.872 & 77.1 & \best{90.0} & 40.0 \\
+Method 9 (Sidecar YOLO26) & 0.849 & 0.894 & 0.871 & 0.834 & 0.909 & 75.9 & \best{90.0} & \best{50.8} \\
+Method 10$^\dagger$ & -- & -- & -- & -- & -- & 78.3 & 92.5 & 24.5 \\
+Method 11$^\dagger$ & -- & -- & -- & -- & -- & \best{78.7} & 91.7 & 23.9 \\
 \bottomrule
-\multicolumn{9}{l}{\footnotesize $^\dagger$ Đo bằng COCOeval trong notebook huấn luyện (không lọc ngưỡng); chưa chạy qua \code{evaluate\_predictions.py}.}
+\multicolumn{9}{l}{\footnotesize $^\dagger$ Measured via COCOeval inside the training notebook (unfiltered); not yet run through \code{evaluate\_predictions.py}.}
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -639,9 +578,9 @@ Method 11$^\dagger$ & -- & -- & -- & -- & -- & \best{78,7} & 91,7 & 23,9 \\
 \begin{tikzpicture}[font=\small]
   \foreach \x in {0.56,3.36,6.16,8.96,11.76} \draw[gray!25] (\x,0) -- (\x,7.6);
   \foreach \y in {0.44,2.64,4.84,7.04} \draw[gray!25] (0,\y) -- (12.2,\y);
-  \draw[->] (0,0) -- (12.4,0) node[below left=12pt]{Tốc độ (trang/giây, thang log)};
+  \draw[->] (0,0) -- (12.4,0) node[below left=12pt]{Speed (pages/s, log scale)};
   \draw[->] (0,0) -- (0,7.9) node[above]{Strict F1 (\%)};
-  \foreach \x/\l in {0.56/0{,}01,3.36/0{,}1,6.16/1,8.96/10,11.76/100} \node[below,font=\scriptsize] at (\x,0) {\l};
+  \foreach \x/\l in {0.56/0.01,3.36/0.1,6.16/1,8.96/10,11.76/100} \node[below,font=\scriptsize] at (\x,0) {\l};
   \foreach \y/\l in {0.44/60,2.64/70,4.84/80,7.04/90} \node[left,font=\scriptsize] at (0,\y) {\l};
   \fill[red!70] (0.46,0.62) circle (3pt) node[right,font=\scriptsize]{Chandra};
   \fill[red!70] (2.90,6.09) circle (3pt) node[below left,font=\scriptsize]{dots.ocr};
@@ -654,119 +593,186 @@ Method 11$^\dagger$ & -- & -- & -- & -- & -- & \best{78,7} & 91,7 & 23,9 \\
   \fill[good] (10.94,6.40) circle (3pt) node[above right,font=\scriptsize]{M9};
 \end{tikzpicture}
 \end{adjustbox}
-\caption{Đánh đổi tốc độ–độ chính xác (Strict F1 @0,5). Đỏ: VLM; cam: đa phương thức; xanh dương: detector có sẵn; xanh lá: biến thể của nhóm. Tốc độ M8/M9 đo trên RTX 4070
-với AMP, các mô hình khác trên RTX 4060 — chỉ so sánh được theo bậc độ lớn. Góc trên bên phải là vùng tốt nhất.}
+\caption{Speed--accuracy trade-off (Strict F1 @0.5). Red: VLMs; orange: multimodal; blue: off-the-shelf detectors; green: our proposed variants. M8/M9 speeds were measured on RTX 4070 with AMP, others on RTX 4060---comparisons are valid at the order-of-magnitude level. Upper-right is optimal.}
 \label{fig:tradeoff}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\caption{Ước tính thời gian xử lý 10.000 trang trên một GPU 8~GB (chỉ bước bố cục)}
+\caption{Estimated processing time for 10,000 pages on a single 8~GB GPU (layout detection stage only)}
 \label{tab:deploy}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrl}
 \toprule
-\textbf{Mô hình} & \textbf{s/trang} & \textbf{10.000 trang} & \textbf{Ghi chú} \\ \midrule
-Method 9 (AMP) & 0,020 & $\approx$ 3,3 phút & + lượt mô hình nền để dựng ngữ cảnh \\
-Method 8 (AMP) & 0,025 & $\approx$ 4,2 phút & + lượt mô hình nền \\
-Method 11 & 0,042 & $\approx$ 7,0 phút & + lượt backbone \\
-PaddleOCR-VL (bố cục) & 0,063 & $\approx$ 10,5 phút & Lệch quy ước nhãn \\
-Docling & 0,16 & $\approx$ 27 phút & Chạy được trên CPU \\
-M2Doc & 0,28 & $\approx$ 46 phút & Cần \code{pdf\_cells}/OCR \\
-DINO+M2Doc & 0,51 & $\approx$ 85 phút & Cần \code{pdf\_cells}/OCR \\
-dots.mocr & 11,1 & $\approx$ 31 giờ & Sinh cả nội dung, thứ tự đọc \\
-dots.ocr & 14,6 & $\approx$ 41 giờ & Sinh cả nội dung, thứ tự đọc \\
-Method 2 (Cascaded S) & 15,8 & $\approx$ 44 giờ & Sinh cả nội dung OCR \\
-Chandra (4-bit) & 108,6 & $\approx$ 12,6 ngày & Sinh HTML đầy đủ \\
+\textbf{Model} & \textbf{s/page} & \textbf{10,000 pages} & \textbf{Notes} \\ \midrule
+Method 9 (AMP) & 0.020 & $\approx$ 3.3 min & + base-model pass to build context \\
+Method 8 (AMP) & 0.025 & $\approx$ 4.2 min & + base-model pass \\
+Method 11 & 0.042 & $\approx$ 7.0 min & + backbone pass \\
+PaddleOCR-VL (layout) & 0.063 & $\approx$ 10.5 min & Label-convention mismatch \\
+Docling & 0.16 & $\approx$ 27 min & Supports CPU execution \\
+M2Doc & 0.28 & $\approx$ 46 min & Requires \code{pdf\_cells}/OCR \\
+DINO+M2Doc & 0.51 & $\approx$ 85 min & Requires \code{pdf\_cells}/OCR \\
+dots.mocr & 11.1 & $\approx$ 31 hr & Also outputs text and reading order \\
+dots.ocr & 14.6 & $\approx$ 41 hr & Also outputs text and reading order \\
+Method 2 (Cascaded S) & 15.8 & $\approx$ 44 hr & Also outputs OCR text \\
+Chandra (4-bit) & 108.6 & $\approx$ 12.6 days & Outputs full HTML \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\section{Trả lời các câu hỏi nghiên cứu ở mức ĐACN}
+\section{Unified Max-Setting Evaluation of 20 Models (Including Methods 15--25)}
+\label{sec:res-maxeval}
+
+To eliminate measurement discrepancies across earlier stages (Section~\ref{sec:consistency}) and fairly evaluate the new Methods~15--25 series, we built the \code{benchmarks/overall\_max\_eval/} framework running a \textbf{single unified scoring engine} across all \textbf{4,999 DocLayNet TEST pages} (66,531 ground-truth boxes) under \emph{max-setting} conditions (no premature score filtering when computing COCO mAP, with best validation-selected inference options enabled such as NMS for M16 and \code{cell-snap} for M17/M22). Table~\ref{tab:overall-max20} and Figure~\ref{fig:overall-max20} present the full results for all 20 models.
+
+\begin{table}[H]
+\centering
+\caption{Unified Max-Setting evaluation of 20 models on all 4,999 DocLayNet TEST pages (sorted by descending mAP; unit: \%)}
+\label{tab:overall-max20}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+\textbf{Rank} & \textbf{Model / Method} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{ClsAcc} & \textbf{Mrg$\downarrow$} & \textbf{Spl$\downarrow$} & \textbf{Mis$\downarrow$} & \textbf{Perf$\uparrow$} \\ \midrule
+1 & \best{Method 22 (Synergy-DINO + snap)} & \best{91.41} & 93.71 & 92.17 & 84.14 & 77.30 & 89.79 & 88.19 & \best{96.63} & 3.95 & 0.36 & 0.98 & 42.67 \\
+2 & \best{Method 17 (TypoOCR-DINO + snap)} & \best{91.41} & 93.70 & \best{92.20} & \best{84.19} & \best{77.48} & 89.91 & 88.19 & 96.61 & 3.99 & 0.37 & 1.00 & 42.85 \\
+3 & \best{Method 20 (DFINE-DINO, pure net)} & 85.13 & 93.72 & 92.01 & 44.13 & 65.92 & 89.89 & \best{88.34} & 96.62 & 3.99 & 0.38 & 1.06 & 42.85 \\
+4 & Method 18 (HiRes5S-DINO, P2-Dec) & 85.01 & 93.69 & 91.88 & 45.04 & 65.14 & \best{89.97} & 88.26 & 96.61 & 4.01 & 0.36 & 1.05 & 43.09 \\
+5 & Method 15 (Relation-DINO) & 84.94 & 93.69 & 91.86 & 44.47 & 65.05 & 89.91 & 88.17 & 96.60 & 4.11 & 0.36 & 0.95 & 43.05 \\
+6 & Method 25 (Axial-RoDLA-DINO) & 84.84 & 93.68 & 91.88 & 44.08 & 64.79 & 89.88 & 88.16 & 96.62 & 4.08 & 0.36 & 0.96 & 42.85 \\
+7 & Method 19 (StructRel-DINO) & 84.78 & 93.70 & 91.81 & 43.33 & 64.80 & 89.91 & 88.30 & 96.62 & 4.09 & 0.36 & 1.08 & 43.05 \\
+8 & Method 21 (DEIM-Align-DINO, 0 NMS) & 84.60 & \best{93.87} & 91.39 & 43.74 & 67.41 & 89.45 & 87.92 & 96.58 & 3.53 & 0.31 & 0.60 & 40.49 \\
+9 & Method 16 (Align-DINO + NMS) & 84.35 & 93.70 & 91.27 & 43.03 & 67.78 & 88.81 & 87.22 & 96.51 & 3.21 & \best{0.27} & 0.45 & 37.63 \\
+\midrule
+10 & DINO+M2Doc (Base baseline) & 83.35 & 93.62 & 91.98 & 33.63 & 65.16 & 89.83 & 88.16 & 96.60 & 4.05 & 0.38 & 0.91 & \best{43.29} \\
+11 & M2Doc (Base baseline) & 80.40 & 91.61 & 89.18 & 26.35 & 59.87 & 87.07 & 85.12 & 95.48 & 2.57 & 0.31 & 1.19 & 32.81 \\
+12 & Method 8 (Heron + BookMap) & 79.35 & 92.68 & 85.31 & 39.66 & 59.33 & 79.39 & 76.91 & 95.75 & 1.19 & 0.29 & \best{0.19} & 20.94 \\
+13 & Method 11 (Heron + ResConcat) & 78.73 & 91.74 & 84.36 & 40.06 & 59.78 & 83.11 & 80.64 & 95.36 & 1.55 & 0.46 & 0.25 & 24.98 \\
+14 & Method 10 (Heron + BookFeat) & 78.27 & 92.50 & 84.95 & 32.67 & 58.27 & 77.78 & 76.76 & 95.69 & \best{0.87} & 0.38 & 0.20 & 20.08 \\
+15 & Method 9 (YOLO26 + BookMap) & 71.94 & 85.81 & 77.57 & 32.72 & 50.96 & 87.40 & 83.88 & 94.91 & 4.77 & 0.41 & 1.50 & 34.49 \\
+16 & Docling Heron (Base baseline) & 68.18 & 84.90 & 73.19 & 27.61 & 41.12 & 73.70 & 70.16 & 93.82 & 1.73 & 0.73 & 0.38 & 18.04 \\
+17 & Method 23 (DEIM-DFINE-DocLayout) & 65.76 & 81.71 & 71.62 & 23.44 & 36.61 & 69.56 & 63.16 & 93.54 & 1.82 & 0.52 & 0.87 & 6.80 \\
+18 & Method 12 Stage-02 & 63.41 & 85.17 & 66.70 & 22.25 & 33.50 & 86.85 & 83.50 & 95.83 & 4.97 & 0.50 & 1.38 & 31.79 \\
+19 & Method 24 (CellGraph-DINO GAT) & 62.30 & 68.29 & 62.72 & 50.25 & 35.61 & 73.97 & 76.70 & 96.10 & 5.49 & 5.23 & 0.90 & 18.48 \\
+20 & Method 1 (Two-Stage YOLO+BERT) & 28.67 & 38.71 & 30.85 & 8.91 & 14.40 & 69.40 & 42.09 & 84.16 & 7.09 & 0.61 & 13.06 & 6.54 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{overall_max_20models.png}
+\caption{Unified Max-Setting comparison of 20 models on all 4,999 DocLayNet TEST pages by mAP@0.5:0.95 and AP95.}
+\label{fig:overall-max20}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{m15_25_tradeoff_ap95_merge.png}
+\caption{Ultra-tight boundary localization (AP95) and Merge-GT vs.\ mAP trade-off across the DINO+M2Doc family (Methods~15--25).}
+\label{fig:m15-25-tradeoff}
+\end{figure}
+
+\paragraph{Key quantitative findings from Table~\ref{tab:overall-max20} and Figure~\ref{fig:m15-25-tradeoff}:}
+\begin{enumerate}
+  \item \textbf{All 9 fine-tuned variants on \code{DINO+M2Doc} (M15--M22, M25) surpass the base \code{DINO+M2Doc} baseline (83.35\% mAP)}: with just 1 epoch on 1,400 stratified pages and Zero-Init design, every pure-network variant improves mAP by +1.00 to +1.78 points and dramatically raises \textbf{AP95 from 33.63\% to 43.03--45.04\%} (+9.4 to +11.4 points).
+  \item \textbf{Breakthrough in boundary localization with \code{cell-snap} (Methods~17 and~22)}: achieving \textbf{91.41\% mAP} (+8.06 points over baseline), \textbf{84.19\% AP95} (+50.56 points), and \textbf{77.48\% AP\textsubscript{small}} (+12.32 points), confirming RQ2 that the bulk of remaining error in top models is sub-pixel boundary offset rather than misclassification (Cls-Acc is already 96.6\%). Method~22 further reduces the merge rate (3.95\% vs.\ 3.99\%) and achieves the highest Cls-Acc in the entire table (96.63\%).
+  \item \textbf{Pure-network leaders without heuristic post-processing}: \textbf{Method~20 (\code{DFINE-DINO})} attains the highest pure-network mAP (\textbf{85.13\%}) and the highest Macro F1 overall (\textbf{88.34\%}); \textbf{Method~18 (\code{HiRes5S-DINO})} achieves the highest pure-network AP95 (\textbf{45.04\%}) and the highest Strict F1 overall (\textbf{89.97\%}).
+  \item \textbf{Reducing merge errors without NMS}: \textbf{Method~21 (\code{DEIM-Align-DINO})} achieves the highest AP50 overall (\textbf{93.87\%}), reducing Merge from 4.05\% to \textbf{3.53\%} and Missed from 0.91\% to \textbf{0.60\%} while preserving end-to-end 1-to-1 matching (overcoming Method~16's dependence on NMS).
+  \item \textbf{Potential and limits of the standalone branch (M23) and GAT graph branch (M24)}: Method~23 (purely visual, no mBERT) reaches 65.76\% mAP after only 1 epoch on 1,400 pages (approaching Docling's 68.18\%); Method~24 reaches \textbf{50.25\% AP95} (surpassing every non-\code{cell-snap} network) by learning boundaries directly on text cells, but drops in overall mAP (62.30\%) due to a high split rate (5.23\%) during graph clustering---a clear target for refinement in the Graduation Thesis phase.
+\end{enumerate}
+
+\section{Evaluation Framework for Book-Context on DINO+M2Doc (Methods 26--31)}
+\label{sec:res-bookctx-dino}
+
+Six Zero-Leakage LOO Book-Context architectures on the \code{DINO+M2Doc} backbone (Methods~26--31, Section~\ref{sec:dir-g}) have completed implementation, been registered in \code{full\_train.py}, and passed 100\% of unit tests (step-0 output discrepancy $= 0.0$, non-zero gradients, and NaN-free execution on real test data). The 6-model experimental suite is currently being trained and evaluated on all 4,999 DocLayNet TEST pages (estimated $\approx 6.5$ hours on an RTX 4060 8~GB); Table~\ref{tab:bookctx-dino-pending} is prepared to incorporate the results upon completion.
+
+\begin{table}[H]
+\centering
+\caption{Summary framework for LOO Book-Context models on DINO+M2Doc (Methods~26--31, DocLayNet TEST 4,999 pages)}
+\label{tab:bookctx-dino-pending}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Method} & \textbf{Architecture Name} & \textbf{LOO Context Mechanism} & \textbf{mAP (\%)} & \textbf{AP50 (\%)} & \textbf{AP95 (\%)} & \textbf{St-F1 (\%)} & \textbf{Merge$\downarrow$} & \textbf{Status} \\ \midrule
+Baseline & Base \code{DINO+M2Doc} & No context (control) & 83.35 & 93.62 & 33.63 & 89.83 & 4.05\% & Measured \\ \midrule
+Method 26 & \code{BookMap-DINO} & 22-ch Prior Heatmap Sidecar & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+Method 27 & \code{BookProto-DINO} & 11-Class Style Prototypes Attn & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+Method 28 & \code{BookFeat-DINO} & Visual LOO P4/P5 ResConcat & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+Method 29 & \code{AnchorQuery-DINO} & 3--5 Anchor Pages + Query Injection & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+Method 30 & \code{BookTypo-DINO} & 12-ch Book Typo + Parity (+snap) & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+Method 31 & \code{BookConsist-DINO} & D-FINE + Neighbor $t\pm 1,2$ + Loss & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Answers to Research Questions at the Specialized Project Level}
 \label{sec:answers}
 
-\paragraph{RQ1 — đánh đổi giữa các họ.} Khoảng cách chi phí giữa nhóm nhanh nhất và chậm nhất là bốn bậc độ lớn, trong khi chênh lệch F1 bố cục chỉ vài điểm. Đa phương thức
-(DINO+M2Doc) chính xác nhất nhưng cần văn bản và chậm khoảng 25 lần so với detector nhanh; VLM không hơn detector về bố cục mà đắt hơn hàng trăm lần. Detector chỉ dùng ảnh tinh
-chỉnh trên DocLayNet (Method 9, 11) nằm trên biên Pareto ở vùng tốc độ cao. Kết luận này dẫn tới thiết kế M2 nhiều chế độ (mục~\ref{sec:choice}).
+\paragraph{RQ1 --- Trade-offs across model families.} Runtime cost spans four orders of magnitude between the fastest and slowest families, whereas layout F1 differs by only a few points. Multimodal detectors (\code{DINO+M2Doc} and the M15--M25 series) lead decisively in accuracy---reaching \textbf{91.41\% mAP / 84.19\% AP95} (M17/M22 + \code{cell-snap}) or \textbf{85.13\% mAP} purely via neural networks (M20)---but require text extraction and run roughly 25$\times$ slower than fast detectors. VLMs do not outperform specialized detectors on layout analysis while costing hundreds of times more. Vision-only detectors fine-tuned on DocLayNet (Methods 9, 11, and the new Method~23) sit on the Pareto frontier in the high-throughput regime. This finding directly motivates the multi-mode design of module M2 (Section~\ref{sec:choice}).
 
-\paragraph{RQ2 — lỗi còn lại.} Lỗi nằm ở \emph{định vị} (khít dưới pixel ở hộp dẹt; tách/gộp theo quy ước) chứ không ở phân loại (Cls-Acc 97–98\%). Một phần lỗi — hộp trùng,
-hộp gộp đoạn văn liền nhau — có thể xử lý bằng hậu xử lý không gian; phần lệch dưới pixel gần mức bất đồng của chính nhãn.
+\paragraph{RQ2 --- Nature of remaining errors.} Errors stem from \emph{localization} (sub-pixel boundary tightness on thin boxes; convention-driven splits and merges) rather than classification (Cls-Acc 96.6--98\%). Direct evidence: applying \code{cell-snap} (M17/M22) boosts AP95 from 33.63\% to \textbf{84.19\%} (+50.56 points); in pure neural architectures, D-FINE's four-edge distribution (M20) and the $P_2$ decoder level (M18) raise AP95 by +10.5 to +11.4 points; meanwhile, DEIM-Align (M21) reduces merge errors from 4.05\% to 3.53\% without NMS.
 
-\paragraph{RQ3 — ngữ cảnh sách.} Có tác dụng nhưng nhỏ (+0,24 điểm mAP trong thí nghiệm cổng = 0, một lần huấn luyện); chưa đủ để kết luận có ý nghĩa thống kê. Giả thuyết H1
-(tách phát hiện–phân loại) không được xác nhận; H2 (kết hợp nhiều mô hình) được xác nhận một phần: bổ sung hộp từ detector thứ hai có ích, gọi VLM có chọn lọc thì chưa.
+\paragraph{RQ3 --- Book-level context.} On fast detectors (M8--M11), the isolated contribution of context is small (+0.24 mAP points under the gate = 0 ablation, single training run). We have extended this investigation to our strongest backbone (\code{DINO+M2Doc}) via six Zero-Leakage LOO architectures (Methods~26--31) currently under evaluation to establish a statistically rigorous conclusion in the next phase. Hypothesis H1 (decoupling detection from classification) is refuted; H2 (multi-model ensembling) is partially confirmed.
 
-\section{Tính nhất quán của số liệu và các mối đe dọa tới tính hợp lệ}
+\section{Metric Consistency and Threats to Validity}
 \label{sec:consistency}
 
-\subsection{Các điểm số liệu chưa nhất quán}
-Khi tổng hợp báo cáo, nhóm rà soát chéo mọi con số và công khai các điểm chưa nhất quán thay vì chọn con số có lợi.
+\subsection{Metric Inconsistencies}
+During report compilation, we cross-checked all figures and transparently documented every discrepancy rather than cherry-picking favorable numbers.
 
 \begin{longtable}{L{2.6cm}L{6.4cm}L{5.0cm}}
-\caption{Các điểm số liệu chưa nhất quán và cách xử lý}\label{tab:inconsistency}\\
+\caption{Metric inconsistencies and their resolution}\label{tab:inconsistency}\\
 \toprule
-\textbf{Mục} & \textbf{Mô tả} & \textbf{Xử lý} \\ \midrule
+\textbf{Item} & \textbf{Description} & \textbf{Resolution} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mục} & \textbf{Mô tả} & \textbf{Xử lý} \\ \midrule
+\textbf{Item} & \textbf{Description} & \textbf{Resolution} \\ \midrule
 \endhead
-Method 8 mAP & 79,3\% (torchmetrics, không lọc) so với 77,1\% (bộ đánh giá thống nhất, sau lọc ngưỡng tối ưu F1). & Báo cáo cả hai, ghi rõ công cụ; lọc ngưỡng làm mất hộp
-điểm thấp nên giảm mAP. \\
-Method 9 mAP & Văn bản trong notebook huấn luyện ghi 81,15\% mAP nhưng không có kết quả chạy tương ứng; bộ đánh giá thống nhất cho 75,9\%. & Chỉ dùng 75,9\%. \\
-Method 9 lịch sử huấn luyện & Trong \code{train\_history\_15epochs.json}, mAP50 tăng đúng +0,95 và mAP tăng đúng +0,85 điểm mỗi epoch — một cấp số cộng hoàn hảo, không thể
-là kết quả đo thực. & \textbf{Không dùng} tệp này; không đưa đường cong huấn luyện Method 9 vào báo cáo; chạy lại có ghi nhật ký tự động. \\
-Method 9 validation & Đánh giá validation trong notebook cho 55,8\% mAP (\textit{Page-footer} 5,8\%), thấp bất thường so với 75,9\% trên test. & Nghi lỗi xử lý tọa độ/NMS trong
-đoạn mã đánh giá riêng; đánh giá lại bằng script thống nhất. \\
-Method 9 AP theo lớp & AP theo lớp trong notebook so sánh tổng hợp có trung bình 66,1\%, không khớp 75,9\% hay 69,7\%. & Không dùng AP theo lớp của Method 9 để kết luận. \\
-Số liệu tài liệu & Một số notebook ghi số liệu “Faster R-CNN 67,3\%, Mask R-CNN 68,5\%” không khớp bài báo DocLayNet. & Không sử dụng; chỉ so sánh với mô hình nhóm tự chạy. \\
-Method 10/11 & Chỉ có mAP từ COCOeval trong notebook, chưa có F1 từ bộ đánh giá thống nhất. & Đánh dấu $^\dagger$ trong Bảng~\ref{tab:overall}. \\
+Method 8 mAP & 79.3\% (torchmetrics, unfiltered) vs.\ 77.1\% (unified evaluator, after F1-optimal score thresholding). & Report both and state the tool; score thresholding discards low-confidence boxes and lowers mAP. \\
+Method 9 mAP & Text in the training notebook states 81.15\% mAP without a corresponding execution output; unified evaluator yields 75.9\%. & Report only 75.9\%. \\
+Method 9 training log & In \code{train\_history\_15epochs.json}, mAP50 increases by exactly +0.95 and mAP by exactly +0.85 every epoch---a perfect arithmetic progression that cannot reflect real measurements. & \textbf{Discarded}; omitted Method 9 training curves from the report; scheduled rerun with automated logging. \\
+Method 9 validation & Notebook validation reported 55.8\% mAP (\textit{Page-footer} 5.8\%), anomalously low compared to 75.9\% on test. & Suspected coordinate/NMS bug in custom evaluation code; re-evaluate with unified script. \\
+Method 9 per-class AP & Per-class AP in the comparison notebook averages 66.1\%, matching neither 75.9\% nor 69.7\%. & Excluded Method 9 per-class AP from conclusions. \\
+Literature numbers & Several notebooks cited ``Faster R-CNN 67.3\%, Mask R-CNN 68.5\%'', which do not match the DocLayNet paper. & Discarded; comparisons restricted to models run by our team. \\
+Methods 10/11 & Only COCOeval mAP from notebooks is available; unified-evaluator F1 is not yet computed. & Marked with $^\dagger$ in Table~\ref{tab:overall}. \\
 \bottomrule
 \end{longtable}
 
-Nguyên nhân gốc là quy trình: một số notebook được sinh bằng script có chứa sẵn đoạn nhận xét và bảng số liệu gõ tay, viết \emph{trước} khi có kết quả chạy thật. Bài học: mọi
-con số phải được đọc từ tệp kết quả do chương trình ghi; nhận xét viết sau khi chạy. Kế hoạch ĐATN có một gói công việc riêng cho việc này.
+The root cause was procedural: several notebooks were generated by scripts containing hardcoded commentary and manually typed tables written \emph{before} actual runs completed. Lesson learned: every reported number must be read programmatically from machine-generated result files, and commentary must be written only after execution. A dedicated work package in the Graduation Thesis plan enforces this rule.
 
-\subsection{Lỗi mặt nạ khử nhiễu của RT-DETRv2 trong Transformers 4.49}
+\subsection{RT-DETRv2 Denoising Mask Bug in Transformers 4.49}
 \label{sec:dn-bug}
-Khi xây baseline \code{heron\_ft}, nhóm nhận thấy loss phân loại chính ở chế độ train cao bất thường: trên cùng một batch, VFL là 7,9 ở chế độ train nhưng 0,36 ở chế độ eval.
-Truy vết mã nguồn cho thấy hàm tạo nhóm khử nhiễu trả về mặt nạ kiểu \emph{bool} (True = bị chặn), trong khi tầng tự chú ý của decoder \emph{cộng} mặt nạ vào trọng số chú ý —
-True được hiểu là $+1$ thay vì $-\infty$. Hệ quả: truy vấn thường nhìn thấy truy vấn khử nhiễu (tạo từ hộp nhãn thật) khi huấn luyện, một dạng rò rỉ đáp án làm hành vi train
-và eval khác nhau. Đổi sang mặt nạ cộng $-\infty$, VFL ở chế độ train trên cùng batch còn 0,42. \code{heron\_ft} vá lỗi này mặc định. Method 8, 10, 11 \emph{có khả năng} đã
-được huấn luyện với lỗi này; nhóm chưa xác minh được vì phiên bản thư viện trên máy huấn luyện chưa được ghi lại. Đây là mục ưu tiên của ĐATN.
+While building the \code{heron\_ft} baseline, we noticed abnormally high classification loss during training: on the exact same batch, VFL was 7.9 in train mode versus 0.36 in eval mode. Tracing the library source revealed that the denoising-group generator returned a \emph{boolean} mask (True = masked out), whereas the decoder self-attention layer \emph{added} the mask to attention logits---causing True to be interpreted as $+1$ instead of $-\infty$. Consequently, regular queries attended to denoising queries (constructed from ground-truth boxes) during training, leaking answers and creating a train--eval mismatch. Switching to an additive $-\infty$ mask reduced training VFL on the same batch to 0.42. \code{heron\_ft} patches this bug by default. Methods 8, 10, and 11 were \emph{potentially} trained with this bug; we could not confirm because the exact library version on the training machine was not logged. Addressing this is a top priority for the Graduation Thesis phase.
 
-\subsection{Các mối đe dọa tới tính hợp lệ}
-\paragraph{Nội tại.} Tốc độ của Method 8/9 đo trên RTX 4070 với AMP, baseline trên RTX 4060 — chỉ so sánh được theo bậc độ lớn. Mỗi cấu hình chỉ huấn luyện một lần, chưa có
-khoảng tin cậy; chạy lại suy luận Method 10 chênh 0,03 điểm, nhưng biến thiên do huấn luyện chưa đo — các chênh lệch dưới khoảng 0,5 điểm mAP (như +0,24 của ngữ cảnh) cần kiểm
-định thêm. Lỗi thư viện ở mục~\ref{sec:dn-bug} có thể ảnh hưởng mọi mô hình RT-DETRv2 tự huấn luyện.
+\subsection{Threats to Validity}
+\paragraph{Internal validity.} Method 8/9 speeds were measured on an RTX 4070 with AMP, whereas baselines ran on an RTX 4060---making speed comparisons valid only at the order-of-magnitude level. Each configuration was trained only once without confidence intervals; rerunning Method 10 inference varied by 0.03 points, but training variance remains unmeasured, so gaps below roughly 0.5 mAP points (such as +0.24 from context) require further statistical testing. The library bug in Section~\ref{sec:dn-bug} may have affected all self-trained RT-DETRv2 models.
 
-\paragraph{Ngoại suy.} VLM chỉ đánh giá trên 50–200 trang \emph{đầu} tập test (không phải mẫu ngẫu nhiên; phần đầu thuộc báo cáo tài chính). Chỉ đánh giá trên DocLayNet; kết luận
-chưa chắc đúng với tài liệu tiếng Việt, ảnh quét hay ảnh chụp. Ánh xạ nhãn ảnh hưởng mạnh tới mô hình có hệ nhãn khác: kết quả của chúng phản ánh mức \emph{phù hợp với quy ước
-DocLayNet}, không hoàn toàn là chất lượng mô hình. Thống kê chất lượng ảnh chỉ làm trên tập test.
+\paragraph{External validity.} VLMs were evaluated only on the \emph{first} 50--200 test pages (not a random sample; the initial slice consists mainly of financial reports). All evaluations were restricted to DocLayNet; conclusions may not transfer directly to Vietnamese documents, scans, or camera-captured images. Label mapping strongly influences models with different taxonomies: their scores reflect \emph{alignment with DocLayNet conventions} rather than intrinsic model quality alone. Image quality statistics were computed only on the test split.
 
-\paragraph{Kết luận.} Cấu hình (ánh xạ nhãn, ngưỡng) được chọn trên validation; nhưng việc nhóm xem kết quả test của nhiều phiên bản (Method 3–11) rồi chọn hướng phát triển là một
-dạng “chọn trên test” gián tiếp; ĐATN sẽ chốt cấu hình cuối hoàn toàn trên validation.
+\paragraph{Conclusion validity.} Configurations (label mappings, thresholds) were selected on validation, yet inspecting test results across multiple iterations (Methods 3--11) to guide architectural choices constitutes indirect test-set selection. In the Graduation Thesis phase, final configurations will be frozen strictly on validation.
 
-\section{Kế hoạch đánh giá cho giai đoạn ĐATN}
+\section{Evaluation Plan for the Graduation Thesis Phase}
 \label{sec:eval-plan}
 
 \begin{longtable}{L{3.0cm}L{5.6cm}L{5.4cm}}
-\caption{Thiết kế đánh giá cho các mô-đun còn lại}\label{tab:eval-plan}\\
+\caption{Evaluation design for remaining modules}\label{tab:eval-plan}\\
 \toprule
-\textbf{Đối tượng} & \textbf{Thiết kế thí nghiệm} & \textbf{Chỉ số và tiêu chí} \\ \midrule
+\textbf{Target} & \textbf{Experimental Design} & \textbf{Metrics and Acceptance Criteria} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Đối tượng} & \textbf{Thiết kế thí nghiệm} & \textbf{Chỉ số và tiêu chí} \\ \midrule
+\textbf{Target} & \textbf{Experimental Design} & \textbf{Metrics and Acceptance Criteria} \\ \midrule
 \endhead
-M1 tiền xử lý & Bộ kiểm tra độ bền: làm nhiễu có kiểm soát DocLayNet test (xoay $\pm1,2,5^\circ$ và $90^\circ$, nhiễu Gauss, mờ, JPEG) kèm biến đổi nhãn; so sánh M2 có/không
-có M1. Thêm FUNSD, UIT-DODV làm ảnh quét thật. & Mức suy giảm mAP so với ảnh sạch; M1 được giữ nếu giảm suy giảm mà không làm giảm mAP trên ảnh sạch quá 0,2 điểm. \\
-M3 hậu xử lý & Chạy bộ đánh giá trước/sau từng bước với Method 8, 9, 11 trên validation, chốt cấu hình, xác nhận một lần trên test. & F1, tỉ lệ trang hoàn hảo, số hộp trùng; mAP
-không giảm quá 0,3 điểm. \\
-Thứ tự đọc & Gán nhãn thứ tự cho khoảng 100 trang DocLayNet test đa miền; so XY-cut, sắp tô-pô, thứ hạng PP-DocLayoutV2. & Kendall $\tau$ giữa thứ tự dự đoán và nhãn; tỉ lệ
-trang đúng hoàn toàn. \\
-Ngữ cảnh sách & 3 seed mỗi cấu hình (không ngữ cảnh / ngữ cảnh đúng / ngữ cảnh tài liệu khác), sau khi vá lỗi mặt nạ; bootstrap theo tài liệu. & Khoảng tin cậy 95\% của
-chênh lệch mAP; kết luận có/không ý nghĩa. \\
-Tổng quát hóa & Đánh giá theo 6 miền DocLayNet; chéo PubLayNet (hệ rút gọn); UIT-DODV (4 lớp); tập tiếng Việt tự gán nhãn. & mAP@0,5, F1 theo miền/bộ dữ liệu. \\
-Pipeline đầu-cuối & Chạy toàn pipeline trên 1.000 trang & Thông lượng thực tế (tính cả M1, M3, lượt ngữ cảnh), VRAM đỉnh, tỉ lệ trang lỗi. \\
+M1 Preprocessing & Robustness benchmark: controlled perturbations on DocLayNet test (rotation $\pm 1, 2, 5^\circ$ and $90^\circ$, Gaussian noise, blur, JPEG compression) with transformed annotations; compare M2 with vs.\ without M1. Add FUNSD and UIT-DODV as real scanned documents. & mAP degradation relative to clean images; retain M1 only if it reduces degradation without lowering clean-image mAP by more than 0.2 points. \\
+M3 Post-processing & Run evaluator before/after each step on Methods 8, 9, and 11 on validation; freeze configuration; confirm once on test. & F1, perfect-page rate, duplicate count; mAP drop must not exceed 0.3 points. \\
+Reading Order & Annotate reading order on $\approx$100 multi-domain DocLayNet test pages; compare XY-cut, topological sort, and PP-DocLayoutV2 ordering. & Kendall's $\tau$ between predicted and ground-truth order; exact-match page rate. \\
+Book Context & 3 random seeds per configuration (no context / true context / mismatched-document context) after patching the mask bug; document-level bootstrap. & 95\% confidence interval of mAP delta; statistically significant decision. \\
+Generalization & Evaluate across all 6 DocLayNet domains; cross-evaluate on PubLayNet (reduced taxonomy), UIT-DODV (4 classes), and an in-house Vietnamese test set. & Per-domain and per-dataset mAP@0.5 and F1. \\
+End-to-End Pipeline & Execute the full pipeline on 1,000 pages. & Effective throughput (including M1, M3, and context pass), peak VRAM, and page failure rate. \\
 \bottomrule
 \end{longtable}

@@ -1,14 +1,10 @@
 % !TEX program = lualatex
-% Báo cáo Đồ án chuyên ngành HK261 — Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu
-% Biên dịch (từ thư mục gốc của template):  make full DIR=dacn
-%   hoặc:  latexmk -lualatex tex/dacn/main.tex
-% Overleaf: Menu > Compiler = LuaLaTeX, Main document = tex/dacn/main.tex
-% Class nạp babel[english]; truyền thêm tiếng Việt cho babel rồi chuyển ngôn ngữ chính khi bắt đầu tài liệu.
-\PassOptionsToPackage{vietnamese}{babel}
-\documentclass[11pt]{nguyenpandaReport}
-\AtBeginDocument{\selectlanguage{vietnamese}}
+% Specialized Project Report (Semester 261) — Document Layout Analysis Pipeline
+% Compile (from template root): lualatex -output-directory=tex/dacn tex/dacn/main.tex
+%   then: BIBINPUTS=".;tex/dacn;" bibtex tex/dacn/main && lualatex x2
+\documentclass[11pt,defaultfont]{nguyenpandaReport}
 
-% ---------------- Gói bổ sung cho nội dung báo cáo ----------------
+% ---------------- Additional Packages ----------------
 \usepackage{ifthen}
 \usepackage{float}
 \usepackage{longtable}
@@ -17,35 +13,31 @@
 \usepackage{makecell}
 \usepackage{subcaption}
 \usepackage{bm}
-\usepackage{icomma}
 \usepackage{xurl}
-\usepackage{adjustbox}                 % thu nhỏ bảng/hình TikZ khi rộng hơn dòng
+\usepackage{adjustbox}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 \graphicspath{{media/}{media/figures/}}
 
-% Chương và mục: đánh số mục theo chương (class mặc định bỏ số chương khỏi số mục)
 \counterwithin{section}{chapter}
 \setcounter{tocdepth}{2}
 
-% Chú thích hình/bảng: hình ở dưới, bảng ở trên
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \captionsetup[table]{position=top}
 \setlength{\parskip}{3pt}
 \renewcommand{\arraystretch}{1.15}
-\setlength{\tabcolsep}{4pt}            % font Work Sans rộng hơn Times: thu hẹp khoảng cách cột
-\setlength{\emergencystretch}{3em}     % tránh tràn lề khi gặp tên tệp/mã dài
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
 
-% ---------------- Lệnh tiện ích ----------------
+% ---------------- Helper Commands ----------------
 \definecolor{good}{RGB}{0,110,60}
 \definecolor{bad}{RGB}{170,30,30}
 \definecolor{hl}{RGB}{230,242,255}
 \newcommand{\best}[1]{\textbf{#1}}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\ph}[1]{\textcolor{red}{[#1]}}       % chỗ cần điền
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-% Hộp giả mã
 \newsavebox{\algsavebox}
 \newenvironment{algobox}{\begin{lrbox}{\algsavebox}\begin{minipage}{0.95\textwidth}\small\setstretch{1.1}}%
   {\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\algsavebox}}}
@@ -54,50 +46,50 @@
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
         keepspaces=true,showstringspaces=false,backgroundcolor=\color{gray!6}}
 
-% ---------------- Tài liệu tham khảo ----------------
+% ---------------- Bibliography ----------------
 \addbibresource{refs/dacn.bib}
 
-% ---------------- Thông tin tài liệu ----------------
-\newcommand{\docTitle}{Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu}
-\newcommand{\docAuthor}{Nguyễn Thiện Minh và cộng sự}
-\newcommand{\docDate}{Tháng 12/2026}
-\newcommand{\institution}{HCMUT -- Khoa Khoa học và Kỹ thuật Máy tính}
+% ---------------- Document Metadata ----------------
+\newcommand{\docTitle}{Building a Pipeline for Document Layout Analysis}
+\newcommand{\docAuthor}{Nguyen Thien Minh et al.}
+\newcommand{\docDate}{December 2026}
+\newcommand{\institution}{HCMUT -- Faculty of Computer Science and Engineering}
 
-% ---------------- Trang bìa ----------------
+% ---------------- Cover Page ----------------
 \coverTitle{\docTitle}
-\coverType{ĐỒ ÁN CHUYÊN NGÀNH -- HỌC KỲ 261}
-\reportPlace{TP. Hồ Chí Minh}
-\coverHeader{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
-TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
-KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+\coverType{SPECIALIZED PROJECT -- SEMESTER 261}
+\reportPlace{Ho Chi Minh City}
+\coverHeader{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\\
+HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY\\
+FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
 \coverImage{logo/hcmut.png}
 \coverAuthor{\parbox[c]{0.85\linewidth}{\centering\normalsize
-  Giảng viên hướng dẫn: \ph{Họ tên giảng viên}\\[8pt]
-  Sinh viên thực hiện:\\[2pt]
-  Nguyễn Thiện Minh -- \ph{MSSV}\\
-  \ph{Họ tên} (GitHub: \code{manhyeuanime2}) -- \ph{MSSV}\\
-  \ph{Họ tên} (GitHub: \code{xuanday}) -- \ph{MSSV}}}
+  Supervisor: Dr. Tran Tuan Anh\\[8pt]
+  Students:\\[2pt]
+  Nguyen Thien Minh -- 2312097\\
+  Nguyen Dang The Hoang -- \ph{Student ID}\\
+  Nguyen Van Xuan -- \ph{Student ID}}}
 \coverEmail{}
-\reportTime{THÁNG 12/2026}
+\reportTime{DECEMBER 2026}
 
 \hypersetup{
     pdftitle    ={\docTitle},
     pdfauthor   ={\docAuthor},
-    pdfsubject  ={Đồ án chuyên ngành},
-    pdfkeywords ={Document Layout Analysis, pipeline, DocLayNet},
+    pdfsubject  ={Specialized Project},
+    pdfkeywords ={Document Layout Analysis, Pipeline, DocLayNet, DINO, M2Doc},
 }
 
 %%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Đồ án chuyên ngành HK261}
+\lhead{\small Specialized Project -- Semester 261}
 \rhead{\small\nouppercase{\leftmark}}
 \lfoot{\small HCMUT}
-\cfoot{\small\textit{Trang \thepage}}
-\rfoot{\small Pipeline phân tích bố cục ảnh tài liệu}
+\cfoot{\small\textit{Page \thepage}}
+\rfoot{\small Document Layout Analysis Pipeline}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{\small\textit{Trang \thepage}}%
+\fancypagestyle{plain}{\fancyhf{}\cfoot{\small\textit{Page \thepage}}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -107,13 +99,9 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     \pagenumbering{roman}
     \setcounter{page}{2}
 
-    \chapter*{Lời cam đoan}
-    \addcontentsline{toc}{chapter}{Lời cam đoan}
-    Nhóm thực hiện cam đoan nội dung báo cáo là kết quả làm việc của nhóm trong học kỳ 261. Mọi số liệu thực
-    nghiệm được trích từ các tệp kết quả (\code{*.json}, notebook đã thực thi) trong kho mã nguồn của đề tài; mọi mô hình,
-    mã nguồn, bộ dữ liệu và tài liệu của bên thứ ba đều được trích dẫn. Những chỗ số liệu giữa các lần đo không nhất quán
-    được ghi chú rõ (mục~\ref{sec:consistency}) thay vì chọn con số có lợi. Hình ảnh trang tài liệu trong báo cáo lấy từ
-    bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}; không sử dụng hình ảnh do AI sinh ra.
+    \chapter*{Declaration of Authorship}
+    \addcontentsline{toc}{chapter}{Declaration of Authorship}
+    We declare that this report represents our original work conducted during Semester 261. All experimental metrics are extracted directly from program-generated result files (\code{*.json} and executed notebooks) stored in the project repository; all third-party models, source code, datasets, and publications are properly cited. Any discrepancies across early measurement rounds are explicitly documented (Section~\ref{sec:consistency}) rather than selectively omitted. All document page visualizations in this report originate from DocLayNet~\cite{pfitzmann2022doclaynet}; no AI-generated images are used.
 
     \input{tex/dacn/abstract}
 
@@ -121,32 +109,34 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     \listoffigures
     \listoftables
 
-    \chapter*{Danh mục từ viết tắt}
-    \addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+    \chapter*{List of Abbreviations}
+    \addcontentsline{toc}{chapter}{List of Abbreviations}
     \begin{longtable}{L{3cm}L{12cm}}
     \toprule
-    \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \midrule
-    AP / mAP & Average Precision / mean Average Precision (chuẩn COCO, trung bình IoU 0,50:0,95) \\
-    AP50, AP75 & AP tại ngưỡng IoU 0,50 và 0,75 \\
-    DLA & Document Layout Analysis — phân tích bố cục tài liệu \\
-    IDP & Intelligent Document Processing — xử lý tài liệu thông minh \\
-    OCR & Optical Character Recognition — nhận dạng ký tự quang học \\
+    \textbf{Abbreviation} & \textbf{Meaning} \\ \midrule
+    AP / mAP & Average Precision / mean Average Precision (COCO standard, averaged over IoU 0.50:0.95) \\
+    AP50, AP75, AP95 & AP at IoU thresholds 0.50, 0.75, and 0.95 (ultra-tight boundary precision) \\
+    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation (D-FINE) \\
+    MAL & Matchability-Aware Loss (DEIM) \\
+    GAT & Graph Attention Network \\
+    DLA & Document Layout Analysis \\
+    IDP & Intelligent Document Processing \\
+    OCR & Optical Character Recognition \\
     DETR & DEtection TRansformer \\
-    RT-DETR & Real-Time DETR (bản v2 là nền của mô hình Docling Heron) \\
+    RT-DETR & Real-Time DETR (v2 serves as the backbone of Docling Heron) \\
     DINO & DETR with Improved deNoising anchOr boxes \\
-    VLM & Vision-Language Model — mô hình thị giác–ngôn ngữ \\
-    GT & Ground Truth — nhãn thật \\
+    VLM & Vision-Language Model \\
+    GT & Ground Truth \\
     IoU / IoA & Intersection over Union / Intersection over Area \\
     NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
-    FPS & Số trang xử lý mỗi giây (trong báo cáo: trang/giây) \\
+    FPS & Pages processed per second (pages/sec) \\
     VFL & Varifocal Loss \\
     GIoU & Generalized IoU \\
-    LOO & Leave-One-Out — loại trừ chính trang đang xét khi tính ngữ cảnh \\
-    E2E & End-to-end: đúng vị trí và đúng nhãn \\
+    LOO & Leave-One-Out (strictly excluding the current page when aggregating document context) \\
+    E2E & End-to-End (both localization and classification correct) \\
     TP / FP / FN & True Positive / False Positive / False Negative \\
-    POC & Proof of Concept — thực nghiệm kiểm chứng khả thi \\
-    ĐACN / ĐATN & Đồ án chuyên ngành / Đồ án tốt nghiệp \\
-    VRAM & Bộ nhớ GPU \\
+    POC & Proof of Concept \\
+    VRAM & GPU Video Memory \\
     \bottomrule
     \end{longtable}
 
@@ -162,7 +152,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     \input{tex/dacn/ch7_kehoach}
     \input{tex/dacn/ch8_ketluan}
 
-    \printbibliography[heading=bibintoc, title={Tài liệu tham khảo}]
+    \printbibliography[heading=bibintoc, title={References}]
 
     \appendix
     \input{tex/dacn/appendix}
