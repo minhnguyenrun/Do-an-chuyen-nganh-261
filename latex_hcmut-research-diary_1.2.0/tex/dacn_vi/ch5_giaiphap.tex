@@ -54,7 +54,7 @@ Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử l�
   \item \textbf{Đánh giá trước, xây dựng sau}: bộ đánh giá thống nhất được xây đầu tiên; mọi lựa chọn mô-đun dựa trên số liệu của nó.
   \item \textbf{Quyết định dựa trên dữ liệu}: tiền xử lý chỉ thêm khi đo được vấn đề (mục~\ref{sec:data-quality}); hậu xử lý nhắm vào loại lỗi đo
   được (tách/gộp, trùng).
-  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:label-norm}).
+  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:th-formats}).
   \item \textbf{An toàn khi thêm thành phần}: mô-đun mới không được làm kết quả kém hơn khi không có tín hiệu (khởi tạo đóng góp bằng 0, cổng
   chấp nhận thay đổi có ngưỡng).
 \end{enumerate}
@@ -584,7 +584,7 @@ DocLayNet; ĐATN sẽ đánh giá trên một tập nhỏ tự gán nhãn thứ 
 bước 2–3 và việc tách thành mô-đun chung dùng được với mọi mô hình phát hiện là công việc của ĐATN.
 
 \section{Mô-đun M4 và giao diện vào–ra}
-M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:label-norm}) có thêm trường thứ hạng đọc và
+M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:th-formats}) có thêm trường thứ hạng đọc và
 nhãn rút gọn, và cắt ảnh từng vùng cho OCR hoặc bộ nhận dạng bảng (Table Transformer ở phần mở rộng). Toàn bộ pipeline được gọi qua một giao diện dòng lệnh duy
 nhất với tham số chọn chế độ phát hiện (mặc định / chính xác); mỗi lần chạy ghi lại cấu hình, phiên bản mô hình và thời gian của từng mô-đun để truy vết.
 

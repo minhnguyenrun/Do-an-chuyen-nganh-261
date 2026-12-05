@@ -154,7 +154,7 @@ Connected components $\le4$ px & median 270/page, 95th percentile 1,532/page \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{dq_outliers.png}
-\caption{Four DocLayNet test pages with the largest estimated skew angles. Left two: full-page photographs (false alarms). Right two: scanned pages rotated by $90^\circ$ with text running vertically along the right margin—a page-orientation issue rather than minor skew.}
+\caption{Four representative DocLayNet test pages: (a) clean digital financial report, (b) two-column scientific article, (c) grayscale scanned patent with elevated noise ($\hat\sigma=6.24$), and (d) dark-background/high-ink outlier triggering false alarms in skew estimators.}
 \label{fig:dq-outliers}
 \end{figure}
 
@@ -166,48 +166,6 @@ Connected components $\le4$ px & median 270/page, 95th percentile 1,532/page \\
   \item Because evaluating on clean DocLayNet cannot quantify preprocessing gains, the Graduation Thesis phase requires a \textbf{robustness benchmark}: applying controlled synthetic degradations (rotations of $\pm1$–$5^\circ$, Gaussian noise, blur, JPEG compression) to DocLayNet test with matching label transforms to measure detector degradation with and without preprocessing.
 \end{enumerate}
 Indirect evidence that ``correct preprocessing'' matters more than ``heavy preprocessing'': simply using the exact image preprocessor (resizing and normalization) expected by Heron raised its mAP from 57.4\% to 68.6\% (Table~\ref{tab:early-bookctx}).
-
-\section{Label Taxonomy and Format Normalization}
-\label{sec:label-norm}
-
-\subsection{Two-Tier Target Taxonomy}
-The project specification defines six target classes (Text Block, Title, Table, Figure, List, Formula), whereas the primary dataset has 11 classes. We adopt a \textbf{two-tier taxonomy}: the fine-grained tier comprises the 11 DocLayNet classes (used for training and evaluation because ground-truth annotations are available at this granularity), and the coarse tier comprises the six specification classes plus an \emph{Auxiliary Page Element} class for headers and footers. Retaining this auxiliary class is essential because downstream OCR pipelines must \emph{exclude} headers and footers from the main reading stream rather than merging them into Text Block. The mapping from the fine-grained tier to the coarse tier is deterministic (Table~\ref{tab:label-map}), so every 11-class evaluation result can be directly projected.
-
-\begin{longtable}{L{2.0cm}L{2.2cm}L{1.9cm}L{2.0cm}L{1.8cm}L{3.2cm}}
-\caption{Label mapping across the target taxonomy, datasets, and models (— : no corresponding class)}\label{tab:label-map}\\
-\toprule
-\textbf{Coarse Label} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Model Outputs (examples)} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Coarse Label} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Model Outputs (examples)} \\ \midrule
-\endhead
-Text Block & Text, Caption, Footnote & Text & — & Caption & Heron: text, caption, footnote; dots.ocr: Text, Caption, Footnote \\
-Title & Title, Section-header & Title & — & — & Heron: title, section\_header \\
-List & List-item & List (whole block) & — & — & Heron: list\_item; PP-DocLayoutV2: \emph{absent} \\
-Table & Table & Table & table & Table & Heron: table; Docling occasionally: form, key\_value\_region \\
-Figure & Picture & Figure & figure, natural image, logo & Figure & Heron: picture; PP: image, chart \\
-Formula & Formula & — & — & Formula & Heron: formula \\
-Page Auxiliary & Page-header, Page-footer & — & — & — & PP: header, footer, number (position-based) \\
-\textit{Out-of-taxonomy} & — & — & signature & — & Heron: code, checkbox, form, document\_index \\
-\bottomrule
-\end{longtable}
-
-Three mapping rules are enforced uniformly across all models:
-\begin{enumerate}
-  \item \textbf{Map only under clear semantic correspondence}; non-obvious mappings are selected on the validation split and then fixed for testing. For example, in PP-DocLayoutV2: \textit{vision\_footnote} $\rightarrow$ \textit{Caption}, and \textit{number} $\rightarrow$ \textit{Page-header} or \textit{Page-footer} based on vertical page position (selected on 400 validation pages).
-  \item \textbf{Out-of-taxonomy labels are never dropped}; they are counted as false positives (FP) in Strict evaluation mode to prevent artificially inflating scores.
-  \item \textbf{Granularity mismatches are explicitly noted rather than forced}: PubLayNet annotates \emph{entire list blocks}, whereas DocLayNet annotates \emph{individual list items}; cross-dataset evaluation on the List class therefore requires box-merging rules, and reported scores reflect convention differences as well as model quality.
-\end{enumerate}
-
-Projecting DocLayNet test boxes to the coarse taxonomy yields: Text Block 31,870, Title 8,885, List 10,522, Table 2,394, Figure 3,534, Formula 1,966, and Page Auxiliary 7,360 (total 66,531). Because the coarse Title class is dominated by \textit{Section-header}, the \textit{Title}$\leftrightarrow$\textit{Section-header} confusion—a major error mode in the 11-class setting—disappears under the coarse taxonomy. This illustrates how taxonomy choices directly affect headline metrics; accordingly, this report always specifies the active taxonomy.
-
-\subsection{Pipeline Interchange Formats}
-\begin{itemize}
-  \item \textbf{Ground truth}: COCO JSON (native DocLayNet format), with \code{category\_id} 1–11.
-  \item \textbf{Predictions}: one JSON file per page under \code{outputs/predictions/<method>/<dataset>/}, containing a list of \code{\{bbox:[x,y,w,h], category\_id, score\}} entries in the 11-class taxonomy along with metadata (\code{inference\_time\_s}, model version, and label-mapping version). Storing metadata enables automated re-inference of stale predictions whenever mappings change.
-  \item \textbf{YOLO training}: COCO-to-YOLO TXT conversion via~\eqref{eq:coco2yolo} (implemented in Method~1's \code{prepare\_doclaynet\_yolo.py}), with 0-indexed class IDs.
-  \item \textbf{Pascal VOC}: not yet implemented; required for IIIT-AR-13K in the Graduation Thesis phase. Converters will be verified via round-trip tests (COCO $\rightarrow$ X $\rightarrow$ COCO) with a maximum coordinate discrepancy of 0.5 px.
-\end{itemize}
 
 \section{Project Requirements Specification}
 \label{sec:requirements}
@@ -224,7 +182,7 @@ Aligned directly with the three official requirement groups registered for the S
 \endhead
 \multicolumn{4}{l}{\textit{Group 1: Data Research \& Standardization}} \\
 R1 & \textbf{Benchmark dataset survey}: analyze and compare public DLA datasets (PubLayNet, DocBank, DocLayNet, IIIT-AR-13K, FUNSD, CORD, and Vietnamese UIT-DODV) to select the primary dataset. & O1 & Met — Chapter~\ref{chap:related}, Section~\ref{sec:data} \\
-R2 & \textbf{Label taxonomy \& format standardization}: evaluate the 6 target labels (Text Block, Title, Table, Figure, List, Formula), map to DocLayNet's 11 classes, and standardize exchange formats (COCO JSON, YOLO; Pascal VOC planned). & O1 & Met — Section~\ref{sec:label-norm} (VOC in Thesis) \\
+R2 & \textbf{Label taxonomy \& format standardization}: evaluate the 6 target labels (Text Block, Title, Table, Figure, List, Formula), map to DocLayNet's 11 classes, and standardize exchange formats (COCO JSON, YOLO; Pascal VOC planned). & O1 & Met — Section~\ref{sec:th-formats} (VOC in Thesis) \\
 R3 & \textbf{Image quality \& noise profiling}: quantify resolution, class imbalance, skew, and scan noise to specify appropriate OpenCV preprocessing. & O2 & Met across 4,999 test pages — Section~\ref{sec:data-quality} \\
 \midrule
 \multicolumn{4}{l}{\textit{Group 2: Solution Exploration \& Evaluation}} \\
