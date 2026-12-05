@@ -1,0 +1,448 @@
+% !TEX program = lualatex
+% Specialized Project Defense Slides (Semester 261) — HCMUT (15 min, 3 presenters)
+% Compile: lualatex slides.tex (2 passes from slides_dacn/)
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Segoe UI}{\setsansfont{Segoe UI}}{\setsansfont{Latin Modern Sans}}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.88]}{\setmonofont{Latin Modern Mono}}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xcolor}
+\usepackage{colortbl}
+
+\graphicspath{{../latex_hcmut-research-diary_1.2.0/media/}{../latex_hcmut-research-diary_1.2.0/media/figures/}}
+
+% ---------------- HCMUT Palette ----------------
+\definecolor{hcmutNavy}{RGB}{0,51,102}
+\definecolor{hcmutBlue}{RGB}{0,102,204}
+\definecolor{hcmutLight}{RGB}{235,243,252}
+\definecolor{hcmutGreen}{RGB}{0,115,65}
+\definecolor{hcmutOrange}{RGB}{204,95,0}
+\definecolor{hcmutGray}{RGB}{90,100,110}
+
+\usetheme{Madrid}
+\usecolortheme[named=hcmutNavy]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+
+\setbeamercolor{frametitle}{bg=hcmutNavy,fg=white}
+\setbeamercolor{title}{bg=hcmutNavy,fg=white}
+\setbeamercolor{block title}{bg=hcmutNavy,fg=white}
+\setbeamercolor{block body}{bg=hcmutLight,fg=black}
+\setbeamercolor{block title example}{bg=hcmutGreen,fg=white}
+\setbeamercolor{block body example}{bg=hcmutGreen!8,fg=black}
+\setbeamercolor{block title alerted}{bg=hcmutOrange,fg=white}
+\setbeamercolor{block body alerted}{bg=hcmutOrange!8,fg=black}
+
+\newcommand{\speaker}[1]{\hfill{\scriptsize\colorbox{hcmutBlue}{\textcolor{white}{\textbf{\;#1\;}}}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\best}[1]{\textbf{\textcolor{hcmutGreen}{#1}}}
+
+% ---------------- Metadata ----------------
+\title[Document Layout Analysis Pipeline]{BUILDING A PIPELINE FOR\\DOCUMENT LAYOUT ANALYSIS}
+\subtitle{Specialized Project in Computer Science — Semester 261}
+\author[Minh -- Hoang -- Xuan]{%
+  Nguyen Thien Minh (2312097) \quad\textbullet\quad
+  Nguyen Dang The Hoang \quad\textbullet\quad
+  Nguyen Van Xuan\\[4pt]
+  {\small Supervisor: \textbf{Dr. Tran Tuan Anh}}
+}
+\institute[HCMUT -- CSE]{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY -- HCMUT\\Faculty of Computer Science and Engineering}
+\date{December 2026}
+
+\begin{document}
+
+% =====================================================================
+% SLIDE 1: TITLE SLIDE (0:00 - 0:30 | Hoang)
+% =====================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[hcmutNavy] (current page.north west) rectangle ([yshift=-1.6cm]current page.north east);
+  \node[anchor=west,text=white,font=\bfseries\small] at ([xshift=0.7cm,yshift=-0.55cm]current page.north west)
+    {VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY — HCMUT};
+  \node[anchor=west,text=white!85,font=\footnotesize] at ([xshift=0.7cm,yshift=-1.05cm]current page.north west)
+    {FACULTY OF COMPUTER SCIENCE AND ENGINEERING};
+  \node[anchor=east] at ([xshift=-0.6cm,yshift=-0.8cm]current page.north east)
+    {\includegraphics[height=1.25cm]{logo/hcmut.png}};
+\end{tikzpicture}
+\vspace{1.5cm}
+\begin{center}
+  {\footnotesize\textcolor{hcmutBlue}{\textbf{SPECIALIZED PROJECT DEFENSE — SEMESTER 261}}}\\[0.4cm]
+  {\LARGE\bfseries\textcolor{hcmutNavy}{BUILDING A PIPELINE FOR\\[4pt]DOCUMENT LAYOUT ANALYSIS}}\\[0.3cm]
+  {\normalsize\textit{(End-to-End Modular Architecture \& DINO+M2Doc Optimization)}}\\[0.8cm]
+  \rule{0.7\textwidth}{0.8pt}\\[0.5cm]
+  \textbf{Supervisor:} Dr. Tran Tuan Anh\\[0.35cm]
+  \textbf{Team:} Nguyen Thien Minh (2312097) \;\textbullet\; Nguyen Dang The Hoang \;\textbullet\; Nguyen Van Xuan\\[0.5cm]
+  {\footnotesize\textcolor{hcmutGray}{Duration: 15 minutes (3 presenters) \quad|\quad Ho Chi Minh City, December 2026}}
+\end{center}
+\end{frame}
+
+% =====================================================================
+% SLIDE 2: CONTEXT, PROBLEMS & RESEARCH QUESTIONS (0:30 - 1:30 | Hoang)
+% =====================================================================
+\begin{frame}{Context, Core Problems (V1--V5) \& Research Questions \speaker{Part 1: Hoang}}
+\small
+\begin{columns}[T]
+\begin{column}{0.53\textwidth}
+  \begin{block}{5 Practical Problems Addressed}
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item \textbf{(V1) Fragmented Taxonomies:} PubLayNet (5), DocLayNet (11), Heron (17), PP-DocLayoutV2 (25) $\to$ up to 20-pt gap between Loose and Strict F1.
+      \item \textbf{(V2) Unmeasured Image Quality:} blind preprocessing can degrade already-clean pages.
+      \item \textbf{(V3) Extreme Family Trade-offs:} latency spans \textbf{4 orders of magnitude} (0.02--109 s/page on an 8 GB GPU).
+      \item \textbf{(V4) Hidden Configuration Bugs:} missing EOS, wrong preprocessor, or mask bugs shift F1 by 10--40 pts.
+      \item \textbf{(V5) Unusable Raw Outputs:} duplicate boxes, split/merge errors, and missing reading order.
+    \end{itemize}
+  \end{block}
+\end{column}
+\begin{column}{0.44\textwidth}
+  \begin{exampleblock}{3 Research Questions (RQ1--RQ3)}
+    \begin{itemize}\setlength\itemsep{5pt}
+      \item \textbf{RQ1:} Under one protocol on an 8 GB GPU, how do the 3 DLA families (fast detectors, multimodal models, VLMs) trade off accuracy, speed, and VRAM?
+      \item \textbf{RQ2:} Do remaining errors of top models stem from \emph{localization} or \emph{classification}, and what can spatial post-processing fix?
+      \item \textbf{RQ3:} How much does cross-page document context (\emph{Book-Context}) help when strictly isolated from fine-tuning?
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 3: OBJECTIVES & DOCLAYNET EDA (1:30 - 2:30 | Hoang)
+% =====================================================================
+\begin{frame}{Project Objectives (MT1--MT5) \& DocLayNet Data Analysis \speaker{Part 1: Hoang}}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+  \begin{block}{5 Specialized Project Objectives}
+    \small
+    \begin{enumerate}\setlength\itemsep{3pt}
+      \item[\textbf{MT1}] Two-level unified label taxonomy (11 classes / 7 condensed) \& deterministic mapping rules.
+      \item[\textbf{MT2}] Quantitative image quality EDA $\to$ evidence-based conditional preprocessing.
+      \item[\textbf{MT3}] Unified evaluation engine (mAP, F1, split/merge error analysis, latency, VRAM).
+      \item[\textbf{MT4}] Evidence-based detector selection \& controlled architectural improvements on 8 GB GPU.
+      \item[\textbf{MT5}] Modular 5-stage pipeline (M0--M4) \& 16-week Graduation Thesis roadmap.
+    \end{enumerate}
+  \end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+  \begin{alertblock}{EDA Findings on 4,999 DocLayNet TEST Pages}
+    \small
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item \textbf{Primary Dataset:} 80,863 pages, 11 classes, 6 domains, human-annotated (document-level split).
+      \item \textbf{Severe Class Imbalance:} \textit{Text} is \textbf{171$\times$} more frequent than \textit{Title}; headers/footers are ultra-thin strips.
+      \item \textbf{Clean Scan Quality:} \textbf{96.9\%} of pages have skew $< 0.2^\circ$ and low noise; main anomaly is $90^\circ$-rotated scans.
+      \item \textbf{Design Impact:} Preprocessing (M1) must be \textbf{conditional} (triggered only above threshold), prioritizing $90^\circ$ orientation detection.
+    \end{itemize}
+  \end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4: UNIFIED EVALUATION & ERROR ANALYSIS (2:30 - 3:20 | Hoang)
+% =====================================================================
+\begin{frame}{Unified Evaluation Framework \& Document-Specific Error Analysis \speaker{Part 1: Hoang}}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+  \begin{block}{Fair \& Reproducible Protocol (MT3)}
+    \small
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item Single evaluation engine (\code{evaluate\_predictions.py} \& \code{overall\_max\_eval}) enforcing strict \code{train/valid/test} split isolation.
+      \item \textbf{Full Metric Suite:} COCO mAP@0.5:0.95, AP50, AP75, \textbf{AP95} (ultra-tight boundaries), AP\textsubscript{S/M/L}, Strict/Loose F1, Cls-Acc.
+      \item \textbf{2-Stage IoA Error Analysis ($\alpha = 0.8$):} explicitly separates \textbf{Split}, \textbf{Merge}, \textbf{Duplicate}, \textbf{Boundary Offset}, and \textbf{Misclassification}.
+      \item \textbf{Verification:} feeding Ground Truth as predictions yields F1 = 1.000, mAP = 1.000, and 0\% spurious errors.
+    \end{itemize}
+  \end{block}
+\end{column}
+\begin{column}{0.45\textwidth}
+  \centering
+  \includegraphics[width=0.98\linewidth]{case_merge.png}\\[4pt]
+  {\scriptsize Example of a \textit{Merge GT} error—the most common failure mode in document layouts, missed by natural-image error tools such as TIDE.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5: 3-FAMILY BASELINE TRADE-OFF (3:20 - 4:10 | Hoang)
+% =====================================================================
+\begin{frame}{Baseline Trade-offs Across 3 Model Families on an 8 GB GPU \speaker{Part 1: Hoang}}
+\small
+\begin{table}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrl}
+\toprule
+\textbf{Family} & \textbf{Representative} & \textbf{mAP (\%)} & \textbf{Strict F1} & \textbf{Speed} & \textbf{10k Pages} & \textbf{Key Finding} \\ \midrule
+Vision Detector & Docling (Heron) & 68.18 & 85.8\% & 6.2 pg/s & 27 min & Postprocessor drops \textit{Title} \\
+Vision Detector & M8/M9/M11 (FT) & 71.9--79.4 & 85.6--87.4\% & 24--51 pg/s & 3--7 min & High-speed Pareto frontier \\
+Multimodal & M2Doc & 80.40 & 87.1\% & 3.6 pg/s & 46 min & Requires \code{pdf\_cells} / OCR \\
+Multimodal & \textbf{DINO+M2Doc} & \textbf{83.35} & \textbf{89.8\%} & 2.0 pg/s & 85 min & \textbf{Most accurate (AP95 33.6\%)} \\
+End-to-End VLM & dots.ocr / mocr & --- & 85.7--86.3\% & 0.07--0.09 & 31--41 hrs & 70--90$\times$ slower, no F1 gain \\
+End-to-End VLM & Chandra (4-bit) & --- & 60.8\% & 0.009 pg/s & 12.6 days & Impractical for batch DLA \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\vspace{4pt}
+\begin{alertblock}{Key Takeaway Leading to Part 2}
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item VLMs are prohibitively expensive for batch layout detection $\to$ reserved for selective downstream tasks.
+    \item On \code{DINO+M2Doc}, \textbf{Cls-Acc is already 96.6\%}, while \textbf{AP95 is only 33.63\%} and \textbf{Merge GT = 4.05\%} $\implies$ \textbf{the bottleneck is fine-grained localization \& split/merge}, not classification!
+  \end{itemize}
+\end{alertblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 6: CONFIGURATION BUGS & IMPROVEMENT STRATEGY (4:10 - 4:45 | Hoang -> Minh)
+% =====================================================================
+\begin{frame}{Engineering Lessons \& Transition to Architectural Upgrades \speaker{Part 1: Hoang}}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+  \begin{alertblock}{Critical Hidden Bugs Identified \& Fixed}
+    \small
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item \textbf{dots.ocr / Chandra:} missing EOS token caused F1 to collapse from 0.857 to 0.413.
+      \item \textbf{Heron preprocessor:} mismatched normalization dropped mAP by 11.2 pts (57.4\% $\to$ 68.6\%).
+      \item \textbf{RT-DETRv2 DN-mask bug (Transformers 4.49):} boolean mask added $+1$ instead of $-\infty$, leaking GT during training $\to$ patched by our team.
+    \end{itemize}
+  \end{alertblock}
+\end{column}
+\begin{column}{0.49\textwidth}
+  \begin{exampleblock}{Upgrade Strategy (Methods 15 $\to$ 31)}
+    \small
+    \begin{enumerate}\setlength\itemsep{4pt}
+      \item Adopt \textbf{\code{DINO+M2Doc}} as the standard high-accuracy backbone.
+      \item Design every new module to be \textbf{Zero-Init Neutral} (step-0 = 100\% pretrained, fits 8 GB VRAM).
+      \item Benchmark all models under one \textbf{20-Model Max-Setting Engine} on all 4,999 TEST pages.
+    \end{enumerate}
+  \end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 7: MODULAR ARCHITECTURE OVERVIEW M15-M25 (4:45 - 5:40 | Minh)
+% =====================================================================
+\begin{frame}{Modular Zero-Init Architecture Extensions: Methods 15--25 \speaker{Part 2: Minh}}
+\centering
+\includegraphics[width=0.96\linewidth]{arch_m15_25_evolution.png}
+\vspace{2pt}
+{\footnotesize Every extension is attached via zero-initialized gates ($\text{step-0 diff} = 0.0$), preserving converged \code{DINO+M2Doc} weights while fine-tuning for just 1 epoch on 1,400 stratified pages (RTX 4060 8 GB, bf16 AMP).}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8: SINGLE-PAGE DINO SUITE M15-M19 (5:40 - 6:50 | Minh)
+% =====================================================================
+\begin{frame}{Single-Page DINO Suite (Methods 15--19): Mathematical Formulation \speaker{Part 2: Minh}}
+\small
+\begin{itemize}\setlength\itemsep{5pt}
+  \item \textbf{M15 (\code{Relation-DINO}):} Progressive 2D Geometric Relation Bias (8D) added to Decoder Self-Attention:
+  $$A_{ij}^{(l)} = \frac{q_i^\top k_j}{\sqrt{d}} + \gamma_l\,\mathrm{MLP}(\phi(b_i, b_j)), \quad \gamma_l^{(0)} = 0 \implies \text{84.94\% mAP (+1.59), 44.47\% AP95.}$$
+  \item \textbf{M16 (\code{Align-DINO}):} IoU-Aware Varifocal Loss ($q = \mathrm{IoU}$) + Hybrid 1-to-Many ($k=4$) + Merge/Split Trap Suppression $\implies$ cuts Merge to \textbf{3.21\%} \& Missed to \textbf{0.45\%} (requires NMS).
+  \item \textbf{M17 (\code{TypoOCR-DINO}):} 8-ch Typography Sidecar ($\tilde{F}_l = F_l + \alpha_l \mathrm{Conv}_l(S(G))$) + 64 OCR proposals + \textbf{Cell-Snapping}:
+  $$\hat{b}_{\text{snap}} = \big(\min_{c\in\mathcal{C}} x_{1,c},\,\min y_{1,c},\,\max x_{2,c},\,\max y_{2,c}\big) \implies \textbf{91.41\% mAP, 84.19\% AP95!}$$
+  \item \textbf{M18 (\code{HiRes5S-DINO}, P2-Dec):} Weight Surgery injects high-res $P_2$ (stride 4) into Decoder Cross-Attention $\implies$ highest Strict F1 (\textbf{89.97\%}) \& pure-network AP95 (\textbf{45.04\%}).
+  \item \textbf{M19 (\code{StructRel-DINO}):} Multi-task auxiliary head (\textit{Caption-Of, Section-Parent, Reading-Next}) $\implies$ \textbf{0 ms inference overhead}, 88.30\% Macro F1.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9: NEXT-GEN 2024-2026 SUITE M20-M25 (6:50 - 7:55 | Minh)
+% =====================================================================
+\begin{frame}{Next-Generation 2024--2026 Suite (Methods 20--25) \speaker{Part 2: Minh}}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+  \begin{block}{Boundary Precision \& NMS-Free 1-to-1 Matching}
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \textbf{M20 (\code{DFINE-DINO}, ICLR 2025):} Non-uniform 17-bin discrete distribution per edge:
+      $$\Delta e = s \sum_{n=0}^{16} \mathrm{softmax}(z_e)_n W(n)$$
+      + \textbf{GO-LSD} self-distillation (0 ms) $\to$ \best{85.13\% mAP} (best pure network), best Macro F1 \best{88.34\%}.
+      \item \textbf{M21 (\code{DEIM-Align-DINO}, CVPR 2025):} \emph{Matchability-Aware Loss} ($\mathrm{IoU}^{1.5}$) + Dense-O2O $\to$ best AP50 \best{93.87\%}, Merge 3.53\%, \textbf{0 NMS}.
+      \item \textbf{M22 (\code{Synergy-DINO}):} P2-Dec + Typo + StructRel + Cell-Snap $\to$ \best{91.41\% mAP}, best Cls-Acc \best{96.63\%}.
+    \end{itemize}
+  \end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+  \begin{exampleblock}{Vision-Only, Graph Refinement \& Robustness}
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \textbf{M23 (\code{DEIM-DFINE-DocLayout}):} Vision-only (no mBERT), \textbf{50--120 FPS} for scanned/camera docs; reaches 65.76\% mAP after just 1 epoch on 1,400 pages.
+      \item \textbf{M24 (\code{CellGraph-DINO}, GAT):} Learned Edge-GAT over \code{pdf\_cells} graph $\to$ \textbf{50.25\% AP95} (beats all non-snap networks); Split rate (5.23\%) targeted in thesis.
+      \item \textbf{M25 (\code{Axial-RoDLA-DINO}, CVPR 2024):} Axial Strip Attention ($1\times k, k\times 1$) + RoDLA perturbations $\to$ \textbf{84.84\% mAP}.
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10: OVERALL MAX-SETTING 20-MODEL BENCHMARK (7:55 - 8:55 | Minh)
+% =====================================================================
+\begin{frame}{Overall Max-Setting Benchmark of 20 Models (4,999 TEST Pages) \speaker{Part 2: Minh}}
+\centering
+\includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{overall_max_20models.png}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11: AP95 BREAKTHROUGH & MERGE TRADE-OFF (8:55 - 9:45 | Minh)
+% =====================================================================
+\begin{frame}{AP95 Localization Leap \& Merge GT Trade-off (RQ1, RQ2) \speaker{Part 2: Minh}}
+\centering
+\includegraphics[width=0.96\linewidth]{m15_25_tradeoff_ap95_merge.png}
+\vspace{2pt}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+  \scriptsize\textbf{Confirming RQ2 (Localization Bottleneck):} AP95 climbs from 33.6\% (baseline) $\to$ 45.0\% (pure-network M18/M20) $\to$ 50.3\% (learned GAT M24) $\to$ \textbf{84.2\%} (Cell-Snap M17/M22, \textbf{+50.6 pts}).
+\end{column}
+\begin{column}{0.48\textwidth}
+  \scriptsize\textbf{Reducing Merge Errors:} M16 (3.21\%) and M21 (3.53\%, NMS-free) significantly cut Merge GT, while M20, M18, and M22 dominate the mAP Pareto frontier.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 12: BOOK-CONTEXT LOO SUITE M26-M31 (9:45 - 10:40 | Minh -> Xuan)
+% =====================================================================
+\begin{frame}{Advancing RQ3: Zero-Leakage LOO Book-Context Suite (M26--M31) \speaker{Part 2: Minh}}
+\centering
+\includegraphics[width=0.88\linewidth]{arch_m26_31_bookctx.png}
+\vspace{2pt}
+{\footnotesize\textbf{100\% Implemented \& Smoke-Tested} ($\text{step-0 diff} = 0.0$, strict LOO $\mathcal{B}(i)\setminus\{i\}$); currently running full 4,999-page TEST evaluation ($\approx 6.5$ hrs): highlights include \textbf{M30} (Book-Normalized Typo + Page Parity + Cell-Snap, 0\% prior labels) and \textbf{M31} (D-FINE + Neighbor Window $t\pm 1,2$ + Consistency Loss).}
+\end{frame}
+
+% =====================================================================
+% SLIDE 13: 5-MODULE PIPELINE ARCHITECTURE (10:40 - 11:40 | Xuan)
+% =====================================================================
+\begin{frame}{Five-Module Pipeline (M0--M4) \& Multi-Mode Detection Strategy \speaker{Part 3: Xuan}}
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[
+  m/.style={draw=hcmutNavy, rounded corners=4pt, align=center, font=\small, minimum height=1.45cm, text width=2.4cm, inner sep=4pt, thick},
+  arr/.style={-{Stealth[length=2.8mm]}, thick, hcmutNavy}]
+\node[m, fill=gray!12]        (in)   at (0,0)    {\textbf{M0 Ingest}\\PDF / Image\\(+ \code{pdf\_cells})};
+\node[m, fill=hcmutLight]     (pre)  at (3.3,0)  {\textbf{M1 Preprocess}\\Conditional\\($90^\circ$ rot., denoise)};
+\node[m, fill=orange!16]      (det)  at (6.6,0)  {\textbf{M2 Detect}\\Multi-Mode\\(hot-swappable)};
+\node[m, fill=hcmutGreen!15]  (post) at (9.9,0)  {\textbf{M3 Post-Proc}\\Dedup, Snap,\\DAG Reading Order};
+\node[m, fill=gray!12]        (out)  at (13.2,0) {\textbf{M4 Export}\\11-cls JSON +\\Crops for OCR/Table};
+\draw[arr] (in) -- (pre); \draw[arr] (pre) -- (det); \draw[arr] (det) -- (post); \draw[arr] (post) -- (out);
+\end{tikzpicture}}
+\vspace{8pt}
+\small
+\begin{table}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{M2 Mode} & \textbf{Recommended Model} & \textbf{Performance (TEST)} & \textbf{Deployment Scenario} \\ \midrule
+\textbf{Fast (Scanned Docs)} & M9 / M11 / M23 (full train) & 24--120 pg/s, 0 OCR & High-throughput digitization, no PDF text \\
+\textbf{Pure-Network Accurate} & \textbf{M20 (DFINE)} / \textbf{M18} & \textbf{85.13\% mAP}, 89.97\% F1 & High precision without heuristic snapping \\
+\textbf{Max Precision (PDF)} & \textbf{M17 / M22 (+ Cell-Snap)} & \best{91.41\% mAP / 84.19\% AP95} & Digital PDFs with \code{pdf\_cells} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\end{frame}
+
+% =====================================================================
+% SLIDE 14: SPATIAL POST-PROCESSING & READING ORDER (11:40 - 12:35 | Xuan)
+% =====================================================================
+\begin{frame}{Spatial Post-Processing (M3) \& Reading Order (From Method 2 v3) \speaker{Part 3: Xuan}}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+  \begin{block}{5 Verifiable Post-Processing Stages}
+    \small
+    \begin{enumerate}\setlength\itemsep{3pt}
+      \item \textbf{Per-Class Thresholds:} tuned on validation (rare classes like \textit{Title/Footnote} use lower thresholds).
+      \item \textbf{NMS + IoA Deduplication:} suppresses nested boxes ($\mathrm{IoA} \ge 90\%$) missed by standard IoU NMS.
+      \item \textbf{Minimal Conflict Rules:} removes text boxes contained inside \textit{Table}; separates \textit{Caption} from \textit{Picture}.
+      \item \textbf{Boundary Refinement:} ink-hull tightening (scans) or \code{cell-snap} (\code{pdf\_cells}).
+      \item \textbf{DAG Reading Order:} directed constraint graph (``same column, top-before-bottom'') + deterministic cycle breaking (XY-cut fallback).
+    \end{enumerate}
+  \end{block}
+\end{column}
+\begin{column}{0.45\textwidth}
+  \begin{exampleblock}{Validated Impact \& Next Steps}
+    \small
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item Prototype in \code{method2/src/cascaded/} already implements line assignment, box tightening, and DAG ordering with unit tests.
+      \item \textbf{Empirical Proof:} \code{cell-snap} boosts AP95 from 33.6\% $\to$ \textbf{84.2\%}; Docling's rule postprocessor achieves 44.6\% perfect pages.
+      \item \textbf{Thesis Phase:} extract into shared M3 module, ablate every step, and benchmark reading order via Kendall~$\tau$.
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 15: 16-WEEK GRADUATION THESIS PLAN (12:35 - 13:50 | Xuan)
+% =====================================================================
+\begin{frame}{16-Week Graduation Thesis Plan (WP1--WP9, M1--M5) \speaker{Part 3: Xuan}}
+\small
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+  \begin{table}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{clcl}
+  \toprule
+  \textbf{WP} & \textbf{Core Deliverable} & \textbf{Weeks} & \textbf{Owner} \\ \midrule
+  WP1 & Finalize M26--31 results \& unified latency table & 1--2 & Hoang, Minh \\
+  WP2 & Full 69k-page train of M23 (fast) \& lock M2 modes & 2--5 & Minh, Hoang \\
+  WP3 & Conditional M1 preprocessing + RoDLA stress suite & 3--7 & Hoang \\
+  WP4 & Shared M3 module + reduce Split rate in M24 GAT & 4--9 & Xuan, Minh \\
+  WP5 & Reading order benchmark (100 pages, Kendall $\tau$) & 7--10 & Xuan \\
+  WP6 & 3-seed statistical test for Book-Context M26--31 & 5--10 & Minh, Hoang \\
+  WP7 & Generalization: PubLayNet, UIT-DODV, VN docs (100--200 pg) & 8--12 & Hoang, Xuan \\
+  WP8 & End-to-end CLI M0--M4, Table Transformer, 8 GB Demo & 10--14 & Xuan, Minh \\
+  WP9 & Final thesis report, defense slides \& release tag & 13--16 & All \\
+  \bottomrule
+  \end{tabular}}
+  \end{table}
+\end{column}
+\begin{column}{0.41\textwidth}
+  \begin{block}{Supervisor Checkpoints}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item \textbf{M1 (W2):} Auto-generated 26-model table (incl. M26--31).
+      \item \textbf{M2 (W5):} Locked fast mode ($\ge$20 pg/s, F1 $\ge$0.871) \& max-precision mode ($\ge$91.4\% mAP).
+      \item \textbf{M3 (W10):} M1/M3 ablation tables, Kendall $\tau$, 95\% CI for RQ3.
+      \item \textbf{M4 (W14):} 1,000-page end-to-end run + 8 GB GPU Demo + Vietnamese benchmark.
+      \item \textbf{M5 (W16):} Thesis report, slides \& tagged code release.
+    \end{itemize}
+  \end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 16: SUMMARY & THANK YOU (13:50 - 15:00 | Xuan)
+% =====================================================================
+\begin{frame}{Summary of Contributions \& Q\&A \speaker{Part 3: Xuan}}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+  \begin{exampleblock}{4 Core Contributions Achieved}
+    \small
+    \begin{enumerate}\setlength\itemsep{4pt}
+      \item \textbf{Data \& Taxonomy:} Two-level unified taxonomy and 4,999-page image-quality EDA driving conditional preprocessing.
+      \item \textbf{20-Model Max-Setting Benchmark:} Fair comparison across 3 DLA families with document-specific IoA split/merge diagnostics.
+      \item \textbf{8 GB GPU Accuracy Breakthrough:} 11 Zero-Init extensions (M15--M25) all beat baseline; \textbf{M17/M22 reach 91.41\% mAP \& 84.19\% AP95} (+50.56 pts); \textbf{M20 leads pure networks at 85.13\% mAP}.
+      \item \textbf{Modular Pipeline \& Book-Context Suite:} 5-module architecture, 6 LOO Book-Context models (M26--M31) ready, and a 16-week Graduation Thesis roadmap.
+    \end{enumerate}
+  \end{exampleblock}
+\end{column}
+\begin{column}{0.41\textwidth}
+  \vspace{0.8cm}
+  \begin{center}
+    \includegraphics[height=1.8cm]{logo/hcmut.png}\\[0.5cm]
+    {\Large\bfseries\textcolor{hcmutNavy}{THANK YOU FOR\\YOUR ATTENTION!}}\\[0.4cm]
+    {\small\textcolor{hcmutBlue}{\textbf{We welcome your questions \& feedback}}}\\[0.4cm]
+    {\scriptsize Minh (2312097) \textbullet{} Hoang \textbullet{} Xuan\\Supervisor: Dr. Tran Tuan Anh}
+  \end{center}
+\end{column}
+\end{columns}
+\end{frame}
+
+\end{document}

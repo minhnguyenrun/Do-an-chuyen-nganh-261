@@ -1,0 +1,44 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Distribution of estimated skew angles (log scale) on text-dominant pages; (b) noise index $\hat \sigma $ by document domain (outliers omitted). Source: \texttt {outputs/reports/data\_quality\_test.json}.}}{27}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Four DocLayNet test pages with the largest estimated skew angles. Left two: full-page photographs (false alarms). Right two: scanned pages rotated by $90^\circ $ with text running vertically along the right margin—a page-orientation issue rather than minor skew.}}{28}{figure.caption.39}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Layout analysis pipeline architecture. Solid arrows denote the inference dataflow; dashed arrows denote the evaluation flow. Module M2 optionally ingests document-level context in the research variants.}}{36}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Pseudocode for the conditional preprocessing module.}}{38}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Four initial solution directions for the detection module. Baseline findings and error profiles from Direction~A directly inform Directions B, C, and D.}}{39}{figure.caption.48}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Cascaded Layout v2.1 architecture (Method~2): output-level fusion of PP-DocLayout, DocLayout-YOLO, PP-OCRv5, and MinerU2.5 with OCR-line verification and baseline-preservation fallback.}}{43}{figure.caption.57}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Illustration of Method~6. The middle heatmap aligns line-for-line with ground truth because it was rasterized from target-page labels—constituting label leakage. The 73.97\% mAP shown is therefore \emph {invalid}.}}{44}{figure.caption.64}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Spatial Sidecar architecture (Methods~7/8, RT-DETRv2). Method~9 applies the same design to YOLO26.}}{45}{figure.caption.66}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Modular Zero-Init extension architectures for Methods 15--19 and Methods 20--25 built atop \texttt {DINO+M2Doc}, alongside the high-speed vision-only branch Method~23.}}{47}{figure.caption.71}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Zero-Leakage LOO Book-Context architecture suite (Methods~26--31) sharing \texttt {BookContextStore} with step-0 neutral injection into the Neck, Pre-Decoder, and final Decoder layers of \texttt {DINO+M2Doc}.}}{49}{figure.caption.72}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Pseudocode for single-page error analysis (\texttt {analyze\_image}).}}{58}{figure.caption.83}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Per-class Strict Precision/Recall/F1 and Strict--Loose comparison of Docling on 4,999 test pages. \textit {Title} has Strict F1 = 0 but Loose Recall 0.696: the boxes are still detected, only mislabeled as \textit {Section-header}.}}{61}{figure.caption.91}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Per-class metrics of M2Doc on 4,999 test pages.}}{62}{figure.caption.92}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Per-class metrics of PaddleOCR-VL (PP-DocLayoutV2). \textit {List-item} is 0 because the model has no corresponding class.}}{62}{figure.caption.93}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Two representative failure cases of dots.mocr automatically extracted by \texttt {visualize\_split\_merge.py}.}}{64}{figure.caption.96}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Method 8 training progress: loss, validation mAP, per-class AP, and gate values across epochs.}}{68}{figure.caption.103}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Method 11 training curves: loss components and validation mAP/AP50/AP75 across epochs.}}{71}{figure.caption.107}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Additive book-context contribution of Method 10 at $P_3,P_4,P_5$ across four pages from the same document. Cosine similarity between per-page additive terms at $P_5$ is 0.999--1.000: the context acts almost as a \emph {constant} across all pages of a document.}}{73}{figure.caption.111}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Top: recurring layout patterns across pages of the same document (headers, footers, margins). Bottom: the document's ``average page''---the representation actually injected by LOO mean pooling.}}{74}{figure.caption.113}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Speed--accuracy trade-off (Strict F1 @0.5). Red: VLMs; orange: multimodal; blue: off-the-shelf detectors; green: our proposed variants. M8/M9 speeds were measured on RTX 4070 with AMP, others on RTX 4060---comparisons are valid at the order-of-magnitude level. Upper-right is optimal.}}{75}{figure.caption.116}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces Unified Max-Setting comparison of 20 models on all 4,999 DocLayNet TEST pages by mAP@0.5:0.95 and AP95.}}{77}{figure.caption.119}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces Ultra-tight boundary localization (AP95) and Merge-GT vs.\ mAP trade-off across the DINO+M2Doc family (Methods~15--25).}}{77}{figure.caption.120}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Gantt chart for the Graduation Thesis phase (16 working weeks). M1--M5 denote advisor review checkpoints.}}{88}{figure.caption.132}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Qualitative comparison of ground truth (left) and Docling predictions (right) on page 1 of the test split.}}{102}{figure.caption.145}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Method 10 predictions on a page from document SG248459 (a multi-page technical manual with recurring layout).}}{103}{figure.caption.146}%
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Method 10 training curves (loss and validation mAP; stopped after epoch 6).}}{103}{figure.caption.147}%
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Per-class metrics of dots.mocr on the first 200 test pages.}}{104}{figure.caption.148}%
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Per-class metrics of dots.ocr on the first 150 test pages.}}{104}{figure.caption.149}%
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Per-class metrics of Chandra (4-bit) on the first 50 test pages (Strict F1 0.608).}}{104}{figure.caption.150}%
+\contentsline {figure}{\numberline {D.7}{\ignorespaces Simplified architecture diagram of Method 2.}}{105}{figure.caption.151}%
+\addvspace {10\p@ }

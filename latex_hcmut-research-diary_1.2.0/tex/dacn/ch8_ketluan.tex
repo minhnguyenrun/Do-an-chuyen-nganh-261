@@ -1,30 +1,18 @@
-\chapter{Kết luận}
+\chapter{Conclusion}
 \label{chap:conclusion}
 
-\section{Những gì giai đoạn ĐACN đã xác lập}
-Đề tài “Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu” đã đi qua ba nhóm yêu cầu đã đăng ký và xác lập được các điểm sau.
+\section{Key Achievements of the Specialized Project Phase}
+The project ``Building a Pipeline for Document Layout Analysis'' has addressed all three registered requirement groups and established four core results:
 
 \begin{enumerate}
-  \item \textbf{Dữ liệu và chuẩn hóa.} DocLayNet được chọn làm dữ liệu chính sau khi so sánh với PubLayNet, DocBank, IIIT-AR-13K, FUNSD, CORD, UIT-DODV và các bộ mới hơn.
-  Hệ nhãn hai cấp (11 lớp DocLayNet và 7 nhãn rút gọn theo mô tả đề tài) cùng quy tắc ánh xạ cho phép đưa mọi mô hình về một chuẩn. Thống kê trên 4.999 trang test
-  cho thấy dữ liệu mất cân bằng mạnh (\textit{Text} gấp 171 lần \textit{Title}), đầu/chân trang là đối tượng nhỏ, và ảnh gần như không nghiêng (96,9\% trang văn bản
-  nghiêng dưới $0{,}2^\circ$), nhiễu thấp; ngoại lệ đáng kể là trang quét xoay $90^\circ$. Từ đó, tiền xử lý được thiết kế \emph{có điều kiện}, ưu tiên phát hiện hướng trang.
-  \item \textbf{Khảo sát và đánh giá giải pháp.} Bộ đánh giá thống nhất (mAP@0,5, mAP@0,5:0,95, P/R/F1 theo lớp, phân tích lỗi tách/gộp, thời gian, VRAM) được dùng để chạy
-  POC bảy mô hình có sẵn thuộc ba họ. DINO+M2Doc chính xác nhất (Strict F1 0,898; mAP 78,7\%) nhưng cần văn bản và chạy khoảng 2 trang/giây; VLM đầu-cuối ngang Docling về
-  F1 bố cục nhưng chậm hơn 70–90 lần; các detector chỉ dùng ảnh tinh chỉnh trên DocLayNet đạt F1 0,856–0,871 ở 24–51 trang/giây. Phân tích lỗi cho thấy lỗi còn lại nằm ở
-  định vị (dưới pixel, tách/gộp) chứ không ở phân loại (Cls-Acc khoảng 97\%).
-  \item \textbf{Thiết kế pipeline.} Kiến trúc năm mô-đun (nạp, tiền xử lý, phát hiện, hậu xử lý, xuất) với giao diện JSON chung, mô-đun phát hiện nhiều chế độ (mặc định: detector
-  nhanh chỉ dùng ảnh; chính xác: DINO+M2Doc), hậu xử lý nhắm vào các loại lỗi đo được, và lộ trình ĐATN có mốc kiểm tra.
-  \item \textbf{Câu hỏi nghiên cứu về ngữ cảnh sách.} Đóng góp có thật nhưng nhỏ (+0,24 điểm mAP khi tắt riêng nhánh ngữ cảnh); phần lớn cải thiện so với mô hình gốc đến từ tinh chỉnh.
-  Vì vậy ngữ cảnh sách chưa được đưa vào cấu hình mặc định.
+  \item \textbf{Data and Label Standardization.} DocLayNet was selected as the primary dataset after comparing PubLayNet, DocBank, IIIT-AR-13K, FUNSD, CORD, UIT-DODV, and recent benchmarks. A two-level taxonomy (11 DocLayNet classes and 7 condensed labels) with deterministic mapping rules brings heterogeneous models onto one standard. Quantitative analysis over all 4,999 test pages revealed severe class imbalance (\textit{Text} is $171\times$ more frequent than \textit{Title}), thin header/footer geometry, and clean image quality (96.9\% of text pages skewed $< 0.2^\circ$), directly justifying conditional preprocessing focused on $90^\circ$ orientation detection.
+  \item \textbf{Unified Evaluation and 20-Model Max-Setting Breakthrough.} Our unified evaluation engine on all 4,999 DocLayNet TEST pages established that the pretrained \code{DINO+M2Doc} baseline reaches 83.35\% mAP (33.63\% AP95), and all nine Zero-Init fine-tuned variants (Methods~15--22, 25) outperform it. Highlights include \code{DFINE-DINO} (Method~20) leading pure-network accuracy at \textbf{85.13\% mAP} (88.34\% Macro F1), \code{HiRes5S-DINO} (Method~18) achieving the highest Strict F1 (\textbf{89.97\%}, 45.04\% AP95), \code{DEIM-Align-DINO} (Method~21) lowering Merge GT to 3.53\% without NMS, and \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) with \code{cell-snap} reaching \textbf{91.41\% mAP} and \textbf{84.19\% AP95} (+50.56 points).
+  \item \textbf{Modular Five-Stage Pipeline Architecture.} We designed a five-module architecture (Ingestion, Conditional Preprocessing, Multi-Mode Detection, Spatial Post-Processing, and Export) with a unified JSON interface supporting three operating modes (high-speed vision-only: Methods~9/11/23; high-accuracy pure-network: Method~20; ultra-precision PDF-assisted: Methods~17/22), backed by a 16-week Graduation Thesis roadmap.
+  \item \textbf{Book-Context Research Direction (RQ3).} On fast detectors (Methods~8--11), isolated context contribution was modest (+0.24 mAP). To answer RQ3 rigorously on the strongest backbone, we implemented the Zero-Leakage LOO \code{BookContextStore} and six new architectures on \code{DINO+M2Doc} (Methods~26--31), all passing unit and integration smoke tests and currently undergoing full 4,999-page test evaluation.
 \end{enumerate}
 
-\section{Giới hạn}
-Mô-đun tiền xử lý, hậu xử lý chung và xuất mới ở mức thiết kế hoặc nguyên mẫu; thứ tự đọc chưa được đánh giá định lượng. Các VLM mới được đánh giá trên 50–200 trang đầu tập test.
-Các mô hình tự huấn luyện chỉ chạy một lần, chưa có khoảng tin cậy; một số số liệu (Method 9, Method 10/11 theo script thống nhất) cần tái lập; lỗi mặt nạ khử nhiễu của thư viện
-chưa được lượng hóa. Mọi kết quả mới chỉ trên DocLayNet; tính tổng quát cho tài liệu tiếng Việt và ảnh quét chưa được kiểm chứng.
+\section{Limitations}
+The preprocessing module (M1), unified post-processing module (M3), and export module (M4) remain at design or prototype maturity; reading order has not yet been quantitatively benchmarked. End-to-end VLMs were evaluated on the first 50--200 test pages due to compute cost. Self-trained models were executed with a single random seed without confidence intervals; full-dataset training for the standalone vision-only branch (Method~23) and complete test numbers for Methods~26--31 are pending. All evaluations thus far are on DocLayNet; generalization to Vietnamese documents and real-world camera scans remains to be verified.
 
-\section{Nội dung còn lại}
-Giai đoạn ĐATN tập trung vào: tái lập số liệu tự động; chốt mô-đun phát hiện mặc định; hiện thực và kiểm chứng tiền xử lý bằng bộ kiểm tra độ bền; tách hậu xử lý thành
-mô-đun chung và đánh giá từng bước; đánh giá thứ tự đọc; kết luận RQ3 có kiểm định thống kê; đánh giá tổng quát hóa trên dữ liệu ngoài DocLayNet và tiếng Việt; tích hợp thành
-pipeline chạy đầu-cuối (Chương~\ref{chap:plan}).
+\section{Remaining Work for the Graduation Thesis}
+The upcoming 16-week Graduation Thesis phase (Chapter~\ref{chap:plan}) focuses on: finalizing Methods~26--31 and 3-seed statistical testing for RQ3; full 69,375-page training of Method~23 for the fast vision-only mode; implementing and stress-testing M1 under RoDLA perturbations; extracting M3 into a shared post-processing module with reading-order evaluation (Kendall~$\tau$); cross-dataset and Vietnamese document generalization; and packaging the end-to-end CLI and interactive 8~GB GPU demo.
