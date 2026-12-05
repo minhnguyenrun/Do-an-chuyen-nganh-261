@@ -1,168 +1,128 @@
 \chapter{Introduction}
 \label{chap:intro}
 
-\section{Background}
+\section{Background and Motivation}
 
-In Intelligent Document Processing (IDP) systems, the most common inputs are PDF files or scanned images of human-readable
-documents such as financial reports, legal texts, tender documents, technical manuals, patents, and scientific papers. Both PDFs
-and scanned images encode only \emph{where} characters and graphical strokes appear on a page, not their semantic \emph{role}.
-An optical character recognition (OCR) engine reading a page line by line from top to bottom merges headings with body paragraphs,
-reads across two-column layouts, and collapses numerical tables into flat sequences of numbers devoid of row--column structure.
+In Intelligent Document Processing (IDP) systems, the primary inputs are digital PDFs or scanned images of documents formatted
+for human readers—such as financial reports, legal statutes, government tenders, technical manuals, patents, and scientific articles.
+Both PDFs and scanned images encode \emph{where} glyphs and graphic primitives appear on a page, but not their \emph{semantic roles}.
+Feeding a page directly to an Optical Character Recognition (OCR) engine that reads top-to-bottom merges headings into body text,
+reads horizontally across multi-column layouts, and flattens structured tables into unstructured character streams.
 
-Document Layout Analysis (DLA) precedes OCR to address this problem: given a page image, DLA outputs a set of rectangular regions,
-each assigned a semantic label such as text block, heading, table, figure, formula, list, page header, or page footer. This output
-determines how downstream modules process each region:
+Document Layout Analysis (DLA) sits directly before OCR to solve this problem: given a page image, DLA outputs a set of bounding boxes
+with semantic labels such as text block, title, table, picture, formula, list item, page header, and page footer. The accuracy of DLA
+governs every downstream stage:
 \begin{itemize}
-  \item \textit{Table} regions are routed to table structure recognition, \textit{Formula} regions to \LaTeX{} formula conversion,
-  and text regions to OCR;
-  \item recurring headers and footers are filtered out of the main text flow, and regions are ordered according to reading order;
-  \item when documents are chunked for search or retrieval-augmented generation (RAG), headings and tables remain intact rather than
-  being split arbitrarily by character count.
+  \item \textit{Table} regions are routed to table-structure recognizers, \textit{Formula} regions to \LaTeX\ converters, and text regions to OCR;
+  \item recurring headers and footers are filtered from the main text stream while remaining blocks are sorted into proper reading order;
+  \item when chunking documents for retrieval-augmented generation (RAG), section headings and tables remain semantically intact rather than split mid-block.
 \end{itemize}
-Consequently, errors in DLA propagate to every downstream stage. The DocLayNet paper~\cite{pfitzmann2022doclaynet} shows that
-models trained on scientific articles (PubLayNet) suffer a sharp drop in accuracy on other document types such as financial reports
-or legal texts; thus, a layout detector that performs well on a single benchmark does not necessarily generalize to diverse
-real-world documents.
+Consequently, layout errors propagate throughout the entire IDP pipeline. Moreover, the DocLayNet benchmark~\cite{pfitzmann2022doclaynet}
+demonstrates that detectors trained on narrow domains (e.g., scientific papers) suffer sharp accuracy drops on diverse business and legal
+documents, motivating a rigorous, end-to-end, empirically validated DLA pipeline.
 
-\section{Problem Statement and Motivation}
+\section{Problem Statement}
 \label{sec:problem}
 
-This project is registered under the title \emph{``Building a Pipeline for Document Image Layout Analysis''}. The deliverable is an
-end-to-end \emph{pipeline} (a modular processing chain), the task is \emph{layout analysis}, and the input consists of
-\emph{document images}. Before implementation, we identify five concrete problems that such a pipeline must address, each grounded
-in the literature or in our own empirical measurements during this phase:
+This project aims to build an \emph{end-to-end Document Layout Analysis pipeline} capable of running reliably on consumer hardware
+equipped with an 8~GB GPU. Achieving this goal requires addressing five core challenges:
 
 \begin{enumerate}[label=(P\arabic*)]
-  \item \textbf{Inconsistent datasets and label taxonomies.} Each public dataset adopts its own label schema and annotation format:
-  PubLayNet defines 5 classes~\cite{zhong2019publaynet}, DocBank defines 12 token-level classes~\cite{li2020docbank}, DocLayNet
-  defines 11 classes~\cite{pfitzmann2022doclaynet}, and IIIT-AR-13K defines 5 graphical-object classes~\cite{mondal2020iiitar13k};
-  public models likewise use distinct taxonomies (Docling Heron with 17 classes, PP-DocLayoutV2 with 25 classes). In our initial
-  evaluation on DocLayNet, PP-DocLayoutV2 achieved a Loose F1 (location only) of 0.837 but a Strict F1 (location and label) of only
-  0.638, primarily because it lacks a \textit{List-item} class and segments text under a different convention
-  (Section~\ref{sec:res-baselines}). Without label standardization, models can neither be fairly compared nor combined.
-  \item \textbf{Uncharacterized image quality in the data.} The project specification calls for rotation/deskewing and denoising
-  preprocessing, yet applying unnecessary preprocessing can degrade clean born-digital images. Skew, noise, resolution, and class
-  imbalance must be measured before deciding which preprocessing operations to enable.
-  \item \textbf{Large trade-offs across model families and lack of a unified benchmark protocol.} Three competing model families---specialized
-  object detectors, multimodal image--text models, and end-to-end vision--language models (VLMs)---report results under incompatible
-  protocols. On the same 8~GB GPU, we measured inference latency ranging from 0.02 seconds/page to over 100 seconds/page (a span of
-  four orders of magnitude, Table~\ref{tab:deploy}), whereas F1 differences are only a few points. Selecting a detector for the
-  pipeline must rely on measured trade-offs rather than model recency.
-  \item \textbf{Implementation details can impact accuracy more than model choice.} During this phase, several configuration bugs
-  caused large discrepancies: a missing end-of-sequence (EOS) token reduced dots.ocr F1 from 0.857 to 0.413, and diverging from the
-  native image preprocessor dropped Heron's mAP from 68.6\% to 57.4\% (Section~\ref{sec:baseline-fixes}). A unified evaluation suite
-  is needed to catch such discrepancies reliably.
-  \item \textbf{Raw detector outputs are not directly usable.} Detectors produce duplicate boxes, nested boxes, split or over-merged
-  regions, and unordered predictions. On the DocLayNet test set, Docling merges 5.93\% of ground-truth boxes and Method~8 generates
-  7,697 duplicate boxes (Table~\ref{tab:error-proposed}). A spatial post-processing module is therefore essential.
+  \item \textbf{Fragmented datasets and label taxonomies.} Public benchmarks and pretrained detectors adopt incompatible label sets
+  (PubLayNet with 5 classes~\cite{zhong2019publaynet}, DocLayNet with 11~\cite{pfitzmann2022doclaynet}, DocBank with 12~\cite{li2020docbank},
+  Docling Heron with 17, PP-DocLayoutV2 with 25). Without a unified taxonomy and deterministic mapping rules, models cannot be compared
+  fairly or hot-swapped inside a pipeline.
+  \item \textbf{Lack of quantitative basis for preprocessing.} Blindly applying deskewing or denoising can blur sharp text on already-clean
+  pages. Skew, noise, and page orientation must be quantitatively profiled before designing preprocessing steps.
+  \item \textbf{Extreme accuracy--efficiency trade-offs under 8~GB VRAM.} Three competing DLA paradigms—vision-only detectors, multimodal
+  vision--text models, and end-to-end Vision-Language Models (VLMs)—span four orders of magnitude in latency on an 8~GB GPU
+  (Chapter~\ref{chap:eval}), while published benchmarks rely on inconsistent protocols.
+  \item \textbf{High sensitivity to configuration details and lack of unified evaluation.} Subtle mismatches in decoding tokens, image
+  preprocessors, or training masks can shift accuracy by tens of percentage points. A single reproducible evaluation engine is required
+  to catch hidden bugs and ensure fair comparisons.
+  \item \textbf{Raw detector outputs are not deployment-ready.} Direct model predictions still exhibit duplicate boxes, split/merge errors,
+  sub-pixel boundary offsets on thin text strips, and no reading order—necessitating both targeted model improvements and dedicated
+  spatial post-processing.
 \end{enumerate}
 
-These findings indicate that ``building a pipeline'' is not merely wiring a detector to an OCR engine: every module must be chosen
-and verified based on data and quantitative measurements.
-
-\section{Project Type}
-According to the report classification guidelines, this is a \textbf{hybrid} project: the final product is an application pipeline
-(requiring functional correctness, feasibility on target hardware, and clean input--output interfaces), while selecting and improving
-the layout detection module is a research question requiring controlled experimentation. Accordingly, this report addresses both
-\emph{verification} (pipeline correctness and feasibility) and \emph{evaluation} (the empirical value of technical choices against
-alternatives).
-
-\section{Purpose, Objectives, and Tasks}
+\section{Objectives and Research Questions}
 \label{sec:objectives}
 
-\paragraph{Purpose.} Enable reliable conversion of document page images into semantically labeled, reading-ordered layout regions
-suitable as input for OCR and downstream IDP systems.
+This project integrates two complementary goals: engineering a modular \emph{application pipeline} that runs within 8~GB VRAM, and
+conducting \emph{controlled empirical research} to select and improve the layout detection core. Three research questions guide the work:
 
-\paragraph{Research Questions.} The research component centers on three questions:
 \begin{description}
-  \item[RQ1.] Under a unified protocol and commodity hardware (8~GB GPU), how do DLA model families trade off accuracy, speed, and
-  memory, and which family is best suited as the pipeline's detection module?
-  \item[RQ2.] Are the remaining errors of top-performing models driven by localization or classification, which classes are most
-  affected, and which errors can be mitigated by spatial post-processing?
-  \item[RQ3.] Can cross-page layout regularities within the same document (\emph{book context}) improve a fast detector, and how
-  much gain remains once isolated from fine-tuning effects?
+  \item[RQ1.] Under a unified protocol on an 8~GB GPU, how do the three DLA model families trade off accuracy, speed, and memory, and
+  which detector fits each deployment scenario of the pipeline?
+  \item[RQ2.] Do the remaining errors of top-performing models arise primarily from localization or classification, in which classes, and
+  which errors can be resolved via architectural upgrades versus spatial post-processing?
+  \item[RQ3.] Does recurring cross-page layout context within the same document (\emph{Book-Context}) improve detection and classification
+  when strictly isolated from fine-tuning effects?
 \end{description}
-RQ3 is our own hypothesis, motivated by the observation that headers, footers, and heading styles recur across pages of a single
-document (Section~\ref{sec:hypotheses}).
 
-\paragraph{Objectives.} Objectives are stated as \emph{deliverable outcomes}, while the corresponding activities are listed
-separately under main tasks.
+Table~\ref{tab:objectives} summarizes the concrete objectives, tasks, and verification criteria for the Specialized Project phase.
 
 \begin{longtable}{C{0.9cm}L{4.6cm}L{4.4cm}L{4.4cm}}
-\caption{Objectives, tasks, and verification criteria for the Specialized Project phase}\label{tab:objectives}\\
+\caption{Objectives, tasks, and verification criteria of the Specialized Project phase}\label{tab:objectives}\\
 \toprule
-\textbf{ID} & \textbf{Objective (Target Outcome)} & \textbf{Main Tasks} & \textbf{Verification Criteria} \\ \midrule
+\textbf{ID} & \textbf{Objective (Target Outcome)} & \textbf{Key Tasks} & \textbf{Verification Criteria} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{ID} & \textbf{Objective (Target Outcome)} & \textbf{Main Tasks} & \textbf{Verification Criteria} \\ \midrule
+\textbf{ID} & \textbf{Objective (Target Outcome)} & \textbf{Key Tasks} & \textbf{Verification Criteria} \\ \midrule
 \endhead
-O1 & Unified label taxonomy and data format across datasets and pipeline models &
-Survey benchmarks; construct label mapping tables; convert COCO/YOLO/VOC & All models emit a single format; label mapping handles
-out-of-taxonomy classes explicitly; format conversion introduces zero box distortion \\
-O2 & Quantitative understanding of the data sufficient to guide preprocessing and imbalance handling & Perform EDA on class
-distribution and geometry; measure skew, noise, and resolution & Metrics reported for every property; every preprocessing decision
-is backed by measurements \\
-O3 & Fair and reproducible comparison across all methods & Build a unified evaluation suite; enforce train/valid/test splits & A
-single script evaluates every method and outputs mAP@0.5, mAP@0.5:0.95, per-class P/R/F1, error analysis, latency, and VRAM \\
-O4 & Evidence-based selection of the layout detection module & Run POC baselines across all three model families; test improvement
-directions & Accuracy--speed--memory table on DocLayNet test; scenario-based model selection rationale \\
-O5 & End-to-end pipeline architecture with clear module interfaces and completion roadmap & Design block diagram, I/O specifications,
-and per-module status; draft Graduation Thesis plan & Every module has a specification, status (implemented / prototype / proposed),
-and evaluation plan; roadmap includes checkpoints \\
+O1 & Unified label taxonomy and data format across datasets and models &
+Survey benchmarks; define label mapping rules; standardize COCO/YOLO formats & All models emit one JSON schema; deterministic rules for out-of-taxonomy labels; zero box distortion \\
+O2 & Quantitative understanding of data quality to guide preprocessing & Profile class imbalance, geometry, skew, noise, and orientation on test pages & Numerical evidence for every property; every preprocessing decision cites measured data \\
+O3 & Fair, reproducible comparison of all methods & Build a unified evaluation engine; enforce strict train/valid/test split conventions & Single engine computes mAP, AP95, per-class P/R/F1, split/merge rates, latency, and VRAM \\
+O4 & Evidence-based selection and improvement of the detection module on 8~GB GPU & Benchmark 3 model families; design and ablate single-page and book-context upgrades & Unified Max-Setting table across 4,999 DocLayNet test pages; justified multi-mode selection \\
+O5 & End-to-end 5-module pipeline architecture and Graduation Thesis roadmap & Specify module interfaces, build post-processing prototype, and draft 16-week plan & Clear I/O specs and maturity status for M0--M4; thesis plan with verifiable milestones \\
 \bottomrule
 \end{longtable}
 
-These objectives align directly with the three registered project requirement groups: O1--O2 correspond to ``Data Research and
-Standardization,'' O3--O4 to ``Solution Survey and Evaluation,'' and O5 to ``Approach Formulation and Pipeline Design.'' We do not
-impose absolute quantitative thresholds for the Specialized Project phase prior to establishing baselines; quantitative targets for
-the Graduation Thesis (Chapter~\ref{chap:plan}) are defined \emph{after} measuring the baselines in this report.
+\section{Object, Scope, and Constraints}
 
-\section{Object of Study and Scope}
+\paragraph{Research Object:} Geometric and semantic layout structure of document pages, together with methods for region detection,
+classification, boundary refinement, and reading-order reconstruction.
 
-\paragraph{Object of Study.} The geometric--semantic layout structure of document page images and methods for detecting,
-classifying, and post-processing layout regions. End users of the pipeline (IDP systems, data engineers) are not subjects of study,
-and no user survey is conducted.
-
-\paragraph{Scope.}
+\paragraph{Scope:}
 \begin{itemize}
-  \item \textbf{Core scope}: detection and classification of page layout regions (bounding box, label, confidence score); unified
-  evaluation suite; DocLayNet (11 classes, 6 domains, manually annotated) as the primary dataset.
-  \item \textbf{Supporting scope}: label and format standardization; data quality analysis; image preprocessing; spatial
-  post-processing (duplicate suppression, box refinement, reading order).
-  \item \textbf{Extensibility} (Graduation Thesis): Vietnamese documents, noisy scanned/photographed images, table structure
-  recognition (Table Transformer), and OCR integration.
-  \item \textbf{Out of scope}: OCR text-content accuracy, entity-level form understanding (key--value linking as in FUNSD or CORD),
-  and training a new VLM from scratch.
+  \item \textbf{Core scope:} page-level layout detection and classification (bounding boxes, 11-class labels, confidence scores); unified
+  evaluation framework; controlled architectural improvements on the primary benchmark DocLayNet (80,863 pages, 11 classes, 6 domains).
+  \item \textbf{Supporting scope:} label and format standardization; quantitative image-quality analysis; conditional preprocessing design;
+  spatial post-processing (IoU/IoA deduplication, boundary tightening, DAG reading order).
+  \item \textbf{Graduation Thesis extensions:} generalization to Vietnamese documents and noisy camera/scanned pages; integration of
+  table-structure recognition (Table Transformer) and end-to-end CLI packaging.
+  \item \textbf{Out of scope:} OCR text-recognition accuracy, key--value form entity extraction (e.g., FUNSD, CORD), and training new VLMs from scratch.
 \end{itemize}
 
-\paragraph{Resource Constraints.} Three students, three laptops (RTX 4060 8~GB, RTX 4070 8~GB, RTX 3050 Ti 4~GB) plus Kaggle, over
-one semester. The 8~GB VRAM ceiling is a practical requirement of the task: the target pipeline must run on commodity personal
-hardware.
+\paragraph{Resource Constraints:} Three students working over one semester with three personal laptops (RTX 4060 8~GB, RTX 4070 8~GB,
+RTX 3050 Ti 4~GB) and Kaggle. The 8~GB VRAM budget is an explicit practical constraint: all improvements and the target pipeline must
+operate smoothly on consumer GPUs.
 
-\section{General Methodology}
-The project follows the sequence ``data $\rightarrow$ evaluation protocol $\rightarrow$ baselines $\rightarrow$ improvements
-$\rightarrow$ pipeline design'': (1) survey literature and datasets; (2) perform quantitative data analysis; (3) build the unified
-evaluation suite before running any model; (4) reproduce representative models from all three families under the same protocol, fix
-configuration issues, and analyze errors; (5) test detection-module improvements with ablation experiments; and (6) synthesize the
-results into a pipeline architecture and Graduation Thesis roadmap. All metrics are generated programmatically and stored in JSON
-files for traceability.
+\section{Methodology and Key Contributions}
 
-\section{Expected Contributions and Specialized Project Outcomes}
+The project follows a closed-loop workflow: \emph{data profiling $\rightarrow$ unified evaluation $\rightarrow$ baseline reproduction
+$\rightarrow$ error diagnosis $\rightarrow$ controlled architectural upgrades $\rightarrow$ modular pipeline design}. Every metric is
+programmatically generated and persisted in JSON files for traceability. Our main contributions in this phase are:
+
 \begin{enumerate}
-  \item Label mapping tables and a unified format convention for major DLA datasets and models, together with DocLayNet test image
-  quality statistics (skew, noise, background) justifying conditional preprocessing.
-  \item A unified evaluation suite featuring document-specific error diagnostics (split/merge errors and boundary tightness expressed
-  in pixels).
-  \item Proof-of-concept benchmarks of seven pretrained models spanning three families and our experimental variants, accompanied by
-  a catalog of discovered configuration pitfalls.
-  \item A five-module pipeline architecture, scenario-based detector selection guidelines, and a milestone-driven Graduation Thesis
-  plan.
+  \item \textbf{Data Standardization and Quality Profiling:} a two-level label taxonomy (11 standard classes and 7 condensed labels) and
+  quantitative image-quality statistics over all 4,999 DocLayNet test pages, motivating conditional preprocessing.
+  \item \textbf{Unified Evaluation and Document-Specific Error Diagnostics:} a two-stage IoA-based fate-assignment algorithm separating
+  split and merge errors, pixel-level boundary tolerance calibration, and discovery/patching of critical configuration bugs (including the
+  RT-DETRv2 denoising-mask bug in Transformers~4.49).
+  \item \textbf{20-Model Max-Setting Benchmark and Zero-Init Upgrades on 8~GB VRAM:} controlled evaluation of three model families plus
+  11 new architectures (Methods~15--25), where all 9 Zero-Init variants on \code{DINO+M2Doc} surpass the pretrained baseline (83.35\% mAP),
+  reaching \textbf{85.13\% pure-network mAP} (Method~20) and \textbf{91.41\% mAP / 84.19\% AP95} with \code{cell-snap} (Methods~17, 22).
+  \item \textbf{Five-Module Pipeline, Zero-Leakage Book-Context Suite, and Thesis Roadmap:} a hot-swappable multi-mode architecture (M0--M4),
+  6 fully implemented and smoke-tested Zero-Leakage LOO Book-Context models on \code{DINO+M2Doc} (Methods~26--31, currently running), and a
+  16-week Graduation Thesis plan.
 \end{enumerate}
 
 \section{Report Organization}
-Chapter~\ref{chap:theory} presents the theoretical foundations required for subsequent chapters. Chapter~\ref{chap:related} surveys
-benchmark datasets, model families, and existing pipelines, identifying research gaps. Chapter~\ref{chap:analysis} analyzes the
-problem and dataset, establishes label standardization, and states system requirements. Chapter~\ref{chap:solution} details the
-pipeline architecture, module alternatives, and design rationale. Chapter~\ref{chap:eval} describes the evaluation methodology and
-initial experimental results. Chapter~\ref{chap:plan} outlines the plan for the Graduation Thesis, and Chapter~\ref{chap:conclusion}
-concludes the report. The Appendices provide execution instructions, hyperparameters, and detailed tables.
+Chapter~\ref{chap:theory} reviews the theoretical foundations of DLA and modern object detectors. Chapter~\ref{chap:related} surveys
+datasets, related methods (including 2024--2026 advances), and research gaps. Chapter~\ref{chap:analysis} analyzes DocLayNet data,
+standardizes labels, and specifies system requirements. Chapter~\ref{chap:solution} details the five-module pipeline, mathematical
+formulations of Methods~1--31, and selection rationale. Chapter~\ref{chap:eval} presents the evaluation protocol, 20-model Max-Setting
+results, and answers to RQ1--RQ3. Chapter~\ref{chap:plan} reviews project execution and presents the 16-week Graduation Thesis plan.
+Chapter~\ref{chap:conclusion} concludes the report, followed by References and Appendices.
