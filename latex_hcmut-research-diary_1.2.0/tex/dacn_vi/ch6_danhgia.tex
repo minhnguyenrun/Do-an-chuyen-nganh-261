@@ -100,10 +100,9 @@ không tự sinh lỗi giả; (ii) gọi với tổ hợp lẫn tập (dự đo�
 \begin{tabularx}{\textwidth}{L{3.2cm}Y}
 \toprule
 \textbf{Thành phần} & \textbf{Chi tiết} \\ \midrule
-Máy 1 & Laptop RTX 4060 8~GB, 20 luồng CPU, Windows 11 — baseline, thống kê dữ liệu, \code{heron\_ft} \\
-Máy 2 & Laptop RTX 4070 8~GB, Windows — huấn luyện Method 8–12, DINO+M2Doc \\
-Máy 3 & Laptop RTX 3050 Ti 4~GB — Method 2 \\
-Đám mây & Kaggle (GPU T4/P100) cho dots.ocr, dots.mocr, Chandra khi máy cá nhân không đủ \\
+Máy 1 & Laptop RTX 4060, 20 luồng CPU, Windows 11 — baseline, thống kê dữ liệu, \code{heron\_ft} \\
+Máy 2 & Laptop RTX 4070, Windows — huấn luyện Method 8–12, DINO+M2Doc \\
+Đám mây & Kaggle (GPU T4/P100) cho các lượt chạy dots.ocr, dots.mocr và Chandra \\
 Môi trường Python & \code{docling\_env} (Python 3.13, PyTorch CUDA 12.6, Transformers 4.49): Docling, dots.*, M2Doc; \code{paddleocr\_env}: PaddleOCR-VL (Paddle
 và PyTorch xung đột thư viện cuDNN nên phải tách); \code{chandra\_env} (Transformers 5.x): Chandra \\
 Thư viện chính & PyTorch, Transformers~\cite{wolf2020transformers}, Ultralytics, MMDetection (qua lớp thay thế), PaddleX, OpenCV, pycocotools, SciPy \\
@@ -112,8 +111,7 @@ Quản lý mã & Git + GitHub, 46 commit, 3 Pull Request \\
 \end{tabularx}
 \end{table}
 
-Ràng buộc quan trọng nhất là 8~GB VRAM: chỉ chạy được một VLM tại một thời điểm; với dots.ocr, batch 1 nhanh hơn batch 4 khoảng 3,5 lần vì batch lớn tràn
-VRAM sang RAM.
+Trong phép đo dots.mocr, xử lý từng trang nhanh hơn xử lý bốn trang mỗi lượt khoảng 3,5 lần vì cấu hình xử lý đồng thời nhiều trang phải sử dụng thêm RAM hệ thống.
 
 \section{Kết quả các mô hình có sẵn}
 \label{sec:res-baselines}
@@ -233,7 +231,7 @@ Ba phát hiện trả lời RQ2:
   bởi \emph{phát hiện}: ở IoU 0,95, Det-F1 chỉ 0,40–0,49.
   \item \textbf{Gộp nhiều hơn tách}: Docling gộp 5,93\% nhãn thật; tổ hợp hay bị gộp nhất là nhiều đoạn \textit{Text} liền nhau (318 trường hợp),
   \textit{Section-header} + \textit{Text} (187), \textit{Caption} + \textit{Picture} (57). M2Doc tách nhiều hơn (4,18\%) và sinh nhiều hộp trùng (6.346) do không lọc
-  ngưỡng điểm — đúng loại lỗi mô-đun hậu xử lý M3 nhắm tới.
+  ngưỡng điểm. Đây là căn cứ để xem xét các cách lọc trùng trong hậu xử lý.
   \item \textbf{IoU 0,95 gần như là giới hạn của nhãn}: lệch biên trung bình chỉ 0,74–0,85~px. Docling khít tương đương nhãn thật bị dịch ngẫu nhiên $\pm1{,}7$~px mỗi
   cạnh; với \textit{Section-header} và \textit{Page-header}, dung sai ở IoU 0,95 chỉ 0,28–0,34~px (chi tiết ở Phụ lục~\ref{app:docling-detail}).
 \end{enumerate}
@@ -295,7 +293,7 @@ VLM phân loại rất chính xác khi hộp đúng vị trí (Cls-Acc 98,3\% v�
 0,788) và không trang nào hoàn hảo ở IoU 0,95. Một giải thích khả dĩ (chưa kiểm chứng riêng) là tọa độ được sinh dưới dạng chuỗi số theo độ phân giải đã thu phóng,
 nên sai số lượng tử hóa cộng dồn. Tỉ lệ gộp hộp của dots.mocr (8,0\%) cao nhất trong các mô hình.
 
-\section{Kết quả hướng B và C}
+\section{Thực nghiệm phát hiện và phân loại hai giai đoạn (Method 1)}
 
 \begin{table}[H]
 \centering
@@ -312,43 +310,6 @@ nên sai số lượng tử hóa cộng dồn. Tỉ lệ gộp hộp của dots.
 \end{table}
 Giai đoạn định vị khá (F1 không phân lớp 0,836) nhưng sau phân loại Strict F1 chỉ còn 0,659 và macro F1 0,418: bộ phân loại hộp huấn luyện 10 epoch chưa học được lớp
 hiếm. So với Docling (Loose F1 0,911, Strict 0,858), hướng này kém ở cả hai giai đoạn.
-
-\begin{table}[H]
-\centering
-\caption{Cascaded Layout v2 (Method 2) trên 20 ảnh validation (226 hộp nhãn), F1 theo từng tầng}
-\label{tab:m2}
-\small
-\begin{tabular}{llrrrrrr}
-\toprule
-\textbf{Bản} & \textbf{Tầng} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{P} & \textbf{R} & \textbf{F1@0,50} \\ \midrule
-S & PP-DocLayout-S & 104 & 64 & 122 & 61,9 & 46,0 & 52,8 \\
-S & + YOLO & 104 & 66 & 122 & 61,2 & 46,0 & 52,5 \\
-S & Cuối & 104 & 66 & 122 & 61,2 & 46,0 & 52,5 \\ \midrule
-V3 & PP-DocLayoutV3 & 118 & 77 & 108 & 60,5 & 52,2 & 56,1 \\
-V3 & + YOLO & 128 & 79 & 98 & 61,8 & 56,6 & 59,1 \\
-V3 & + khôi phục & 130 & 82 & 96 & 61,3 & 57,5 & 59,4 \\
-V3 & Cuối & 130 & 82 & 96 & 61,3 & 57,5 & \best{59,4} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Chi phí của Cascaded v2 (không tính nạp mô hình)}
-\label{tab:m2-cost}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Bản} & \makecell{\textbf{Trung vị}\\\textbf{s/trang}} & \makecell{\textbf{P95}\\\textbf{s/trang}} &
-\makecell{\textbf{Vùng cắt}\\\textbf{MinerU}} & \makecell{\textbf{Token}\\\textbf{MinerU}} & \makecell{\textbf{Dòng chưa}\\\textbf{giải quyết}} \\ \midrule
-S & 15,84 & 32,96 & 71 & 7.774 & 7,03\% \\
-V3 & 21,88 & 74,81 & 81 & 7.868 & 18,06\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Trên cả hai biến thể, MinerU \emph{không được chấp nhận ở vùng nào}: lý do từ chối chủ yếu là “không đủ cải thiện chất lượng” (83 và 111 lần) và “thiếu dòng mục tiêu”
-(77 và 103 lần); 26 và 20 đầu ra MinerU sai định dạng. Mức tăng +3,3 điểm F1 của V3 đến hoàn toàn từ việc bổ sung hộp nhỏ của YOLO. Dual-Skip v4 tốn 23–55 giây/trang.
-Kết quả mới trên 20 ảnh nên chỉ có giá trị định hướng; nhưng chi phí đo được đủ để loại hướng này khỏi vai trò mô-đun phát hiện mặc định.
 
 \section{Kết quả hướng ngữ cảnh sách}
 \label{sec:res-bookctx}
@@ -627,7 +588,7 @@ với AMP, các mô hình khác trên RTX 4060 — chỉ so sánh được theo 
 
 \begin{table}[H]
 \centering
-\caption{Ước tính thời gian xử lý 10.000 trang trên một GPU 8~GB (chỉ bước bố cục)}
+\caption{Ước tính thời gian của bước bố cục cho 10.000 trang từ số đo thực nghiệm}
 \label{tab:deploy}
 \small
 \begin{tabular}{lrrl}
@@ -640,106 +601,98 @@ PaddleOCR-VL (bố cục) & 0,063 & $\approx$ 10,5 phút & Lệch quy ước nh�
 Docling & 0,16 & $\approx$ 27 phút & Chạy được trên CPU \\
 M2Doc & 0,28 & $\approx$ 46 phút & Cần \code{pdf\_cells}/OCR \\
 DINO+M2Doc & 0,51 & $\approx$ 85 phút & Cần \code{pdf\_cells}/OCR \\
-dots.mocr & 11,1 & $\approx$ 31 giờ & Sinh cả nội dung, thứ tự đọc \\
-dots.ocr & 14,6 & $\approx$ 41 giờ & Sinh cả nội dung, thứ tự đọc \\
-Method 2 (Cascaded S) & 15,8 & $\approx$ 44 giờ & Sinh cả nội dung OCR \\
+dots.mocr & 11,1 & $\approx$ 31 giờ & Sinh tọa độ và nhãn vùng \\
+dots.ocr & 14,6 & $\approx$ 41 giờ & Sinh tọa độ và nhãn vùng \\
 Chandra (4-bit) & 108,6 & $\approx$ 12,6 ngày & Sinh HTML đầy đủ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Đánh giá tổng thể Max-Setting 20 mô hình (bao gồm Method 15--25)}
+\section{Đánh giá tổng thể các bộ phát hiện bố cục}
 \label{sec:res-maxeval}
 
-Để giải quyết triệt để các sai lệch công cụ đo giữa các giai đoạn trước (mục~\ref{sec:consistency}) và đánh giá công bằng chuỗi cải tiến mới Method~15--25, nhóm xây dựng bộ khung \code{benchmarks/overall\_max\_eval/} chạy \textbf{cùng một động cơ chấm điểm duy nhất} trên toàn bộ \textbf{4.999 trang DocLayNet TEST} (66.531 hộp nhãn thật) ở thiết lập tối đa (\emph{max-setting}). Bảng~\ref{tab:overall-max20} và Hình~\ref{fig:overall-max20} trình bày kết quả đầy đủ của cả 20 mô hình.
+Để giải quyết triệt để các sai lệch công cụ đo giữa các giai đoạn trước (mục~\ref{sec:consistency}) và đánh giá công bằng các biến thể phát hiện trên từng trang cũng như ngữ cảnh tài liệu, nhóm xây dựng bộ khung \code{benchmarks/overall\_max\_eval/} chạy \textbf{cùng một động cơ chấm điểm duy nhất} trên toàn bộ \textbf{4.999 trang DocLayNet TEST} (66.531 hộp nhãn thật) ở thiết lập tối đa (\emph{max-setting}). Bảng~\ref{tab:overall-max20} trình bày kết quả của cả 25 mô hình đã hoàn tất đánh giá trên tập test (bao gồm các mô hình đối chứng, chuỗi đơn trang Method 15--25 và năm biến thể ngữ cảnh tài liệu Method 26, 27, 29, 30, 31).
 
 \begin{table}[H]
 \centering
-\caption{Bảng đánh giá tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST (sắp giảm dần theo mAP; đơn vị: \%)}
+\caption{Bảng đánh giá tổng thể Max-Setting 25 mô hình trên toàn bộ 4.999 trang DocLayNet TEST (sắp giảm dần theo mAP; đơn vị: \%)}
 \label{tab:overall-max20}
 \small
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrrrrrrrr}
 \toprule
 \textbf{Hạng} & \textbf{Mô hình / Method} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{ClsAcc} & \textbf{Mrg$\downarrow$} & \textbf{Spl$\downarrow$} & \textbf{Mis$\downarrow$} & \textbf{Perf$\uparrow$} \\ \midrule
-1 & \best{Method 22 (Synergy-DINO + snap)} & \best{91,41} & 93,71 & 92,17 & 84,14 & 77,30 & 89,79 & 88,19 & \best{96,63} & 3,95 & 0,36 & 0,98 & 42,67 \\
-2 & \best{Method 17 (TypoOCR-DINO + snap)} & \best{91,41} & 93,70 & \best{92,20} & \best{84,19} & \best{77,48} & 89,91 & 88,19 & 96,61 & 3,99 & 0,37 & 1,00 & 42,85 \\
-3 & \best{Method 20 (DFINE-DINO, thuần mạng)} & 85,13 & 93,72 & 92,01 & 44,13 & 65,92 & 89,89 & \best{88,34} & 96,62 & 3,99 & 0,38 & 1,06 & 42,85 \\
-4 & Method 18 (HiRes5S-DINO, P2-Dec) & 85,01 & 93,69 & 91,88 & 45,04 & 65,14 & \best{89,97} & 88,26 & 96,61 & 4,01 & 0,36 & 1,05 & 43,09 \\
-5 & Method 15 (Relation-DINO) & 84,94 & 93,69 & 91,86 & 44,47 & 65,05 & 89,91 & 88,17 & 96,60 & 4,11 & 0,36 & 0,95 & 43,05 \\
-6 & Method 25 (Axial-RoDLA-DINO) & 84,84 & 93,68 & 91,88 & 44,08 & 64,79 & 89,88 & 88,16 & 96,62 & 4,08 & 0,36 & 0,96 & 42,85 \\
-7 & Method 19 (StructRel-DINO) & 84,78 & 93,70 & 91,81 & 43,33 & 64,80 & 89,91 & 88,30 & 96,62 & 4,09 & 0,36 & 1,08 & 43,05 \\
-8 & Method 21 (DEIM-Align-DINO, 0 NMS) & 84,60 & \best{93,87} & 91,39 & 43,74 & 67,41 & 89,45 & 87,92 & 96,58 & 3,53 & 0,31 & 0,60 & 40,49 \\
-9 & Method 16 (Align-DINO + NMS) & 84,35 & 93,70 & 91,27 & 43,03 & 67,78 & 88,81 & 87,22 & 96,51 & 3,21 & \best{0,27} & 0,45 & 37,63 \\
+1 & \best{M30 BookTypo-DINO + snap} & \best{91,45} & 93,76 & 92,14 & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 96,55 & 3,84 & 0,39 & 0,91 & 42,99 \\
+2 & \best{M22 Synergy-DINO + snap} & 91,41 & 93,71 & 92,17 & 84,14 & 77,30 & 89,79 & 88,19 & \best{96,63} & 3,95 & 0,36 & 0,98 & 42,67 \\
+3 & \best{M17 TypoOCR-DINO + snap} & 91,41 & 93,70 & \best{92,20} & 84,19 & 77,48 & 89,91 & 88,19 & 96,61 & 3,99 & 0,37 & 1,00 & 42,85 \\
+4 & \best{M26 BookMap-DINO} & 85,52 & 93,76 & 91,84 & 46,75 & 67,51 & 89,71 & 88,07 & 96,57 & 3,80 & 0,40 & 0,86 & 42,67 \\
+5 & M31 BookConsist-DINO & 85,43 & 93,74 & 91,82 & 46,00 & 67,74 & 89,80 & 88,24 & 96,62 & 3,86 & 0,42 & 0,97 & 43,07 \\
+6 & M29 AnchorQuery-DINO & 85,28 & 93,73 & 91,72 & 45,86 & 67,66 & 89,71 & 87,99 & 96,57 & 3,86 & 0,38 & 0,84 & 42,83 \\
+7 & M27 BookProto-DINO & 85,19 & 93,73 & 91,72 & 45,36 & 67,68 & 89,76 & 88,08 & 96,58 & 3,86 & 0,39 & 0,88 & 43,07 \\
+8 & \best{M20 DFINE-DINO, thuần mạng} & 85,13 & 93,72 & 92,01 & 44,13 & 65,92 & 89,89 & \best{88,34} & 96,62 & 3,99 & 0,38 & 1,06 & 42,85 \\
+9 & M18 HiRes5S-DINO, P2-Dec & 85,01 & 93,69 & 91,88 & 45,04 & 65,14 & \best{89,97} & 88,26 & 96,61 & 4,01 & 0,36 & 1,05 & 43,09 \\
+10 & M15 Relation-DINO & 84,94 & 93,69 & 91,86 & 44,47 & 65,05 & 89,91 & 88,17 & 96,60 & 4,11 & 0,36 & 0,95 & 43,05 \\
+11 & M25 Axial-RoDLA-DINO & 84,84 & 93,68 & 91,88 & 44,08 & 64,79 & 89,88 & 88,16 & 96,62 & 4,08 & 0,36 & 0,96 & 42,85 \\
+12 & M19 StructRel-DINO & 84,78 & 93,70 & 91,81 & 43,33 & 64,80 & 89,91 & 88,30 & 96,62 & 4,09 & 0,36 & 1,08 & 43,05 \\
+13 & M21 DEIM-Align-DINO, 0 NMS & 84,60 & \best{93,87} & 91,39 & 43,74 & 67,41 & 89,45 & 87,92 & 96,58 & 3,53 & 0,31 & 0,60 & 40,49 \\
+14 & M16 Align-DINO + NMS & 84,35 & 93,70 & 91,27 & 43,03 & 67,78 & 88,81 & 87,22 & 96,51 & 3,21 & \best{0,27} & 0,45 & 37,63 \\
 \midrule
-10 & DINO+M2Doc (Baseline gốc) & 83,35 & 93,62 & 91,98 & 33,63 & 65,16 & 89,83 & 88,16 & 96,60 & 4,05 & 0,38 & 0,91 & \best{43,29} \\
-11 & M2Doc (Baseline gốc) & 80,40 & 91,61 & 89,18 & 26,35 & 59,87 & 87,07 & 85,12 & 95,48 & 2,57 & 0,31 & 1,19 & 32,81 \\
-12 & Method 8 (Heron + BookMap) & 79,35 & 92,68 & 85,31 & 39,66 & 59,33 & 79,39 & 76,91 & 95,75 & 1,19 & 0,29 & \best{0,19} & 20,94 \\
-13 & Method 11 (Heron + ResConcat) & 78,73 & 91,74 & 84,36 & 40,06 & 59,78 & 83,11 & 80,64 & 95,36 & 1,55 & 0,46 & 0,25 & 24,98 \\
-14 & Method 10 (Heron + BookFeat) & 78,27 & 92,50 & 84,95 & 32,67 & 58,27 & 77,78 & 76,76 & 95,69 & \best{0,87} & 0,38 & 0,20 & 20,08 \\
-15 & Method 9 (YOLO26 + BookMap) & 71,94 & 85,81 & 77,57 & 32,72 & 50,96 & 87,40 & 83,88 & 94,91 & 4,77 & 0,41 & 1,50 & 34,49 \\
-16 & Docling Heron (Baseline gốc) & 68,18 & 84,90 & 73,19 & 27,61 & 41,12 & 73,70 & 70,16 & 93,82 & 1,73 & 0,73 & 0,38 & 18,04 \\
-17 & Method 23 (DEIM-DFINE-DocLayout) & 65,76 & 81,71 & 71,62 & 23,44 & 36,61 & 69,56 & 63,16 & 93,54 & 1,82 & 0,52 & 0,87 & 6,80 \\
-18 & Method 12 Stage-02 & 63,41 & 85,17 & 66,70 & 22,25 & 33,50 & 86,85 & 83,50 & 95,83 & 4,97 & 0,50 & 1,38 & 31,79 \\
-19 & Method 24 (CellGraph-DINO GAT) & 62,30 & 68,29 & 62,72 & 50,25 & 35,61 & 73,97 & 76,70 & 96,10 & 5,49 & 5,23 & 0,90 & 18,48 \\
-20 & Method 1 (Two-Stage YOLO+BERT) & 28,67 & 38,71 & 30,85 & 8,91 & 14,40 & 69,40 & 42,09 & 84,16 & 7,09 & 0,61 & 13,06 & 6,54 \\
+15 & DINO+M2Doc (Baseline gốc) & 83,35 & 93,62 & 91,98 & 33,63 & 65,16 & 89,83 & 88,16 & 96,60 & 4,05 & 0,38 & 0,91 & \best{43,29} \\
+16 & M2Doc (Baseline gốc) & 80,40 & 91,61 & 89,18 & 26,35 & 59,87 & 87,07 & 85,12 & 95,48 & 2,57 & 0,31 & 1,19 & 32,81 \\
+17 & Method 8 (Heron + BookMap) & 79,35 & 92,68 & 85,31 & 39,66 & 59,33 & 79,39 & 76,91 & 95,75 & 1,19 & 0,29 & \best{0,19} & 20,94 \\
+18 & Method 11 (Heron + ResConcat) & 78,73 & 91,74 & 84,36 & 40,06 & 59,78 & 83,11 & 80,64 & 95,36 & 1,55 & 0,46 & 0,25 & 24,98 \\
+19 & Method 10 (Heron + BookFeat) & 78,27 & 92,50 & 84,95 & 32,67 & 58,27 & 77,78 & 76,76 & 95,69 & \best{0,87} & 0,38 & 0,20 & 20,08 \\
+20 & Method 9 (YOLO26 + BookMap) & 71,94 & 85,81 & 77,57 & 32,72 & 50,96 & 87,40 & 83,88 & 94,91 & 4,77 & 0,41 & 1,50 & 34,49 \\
+21 & Docling Heron (Baseline gốc) & 68,18 & 84,90 & 73,19 & 27,61 & 41,12 & 73,70 & 70,16 & 93,82 & 1,73 & 0,73 & 0,38 & 18,04 \\
+22 & M23 DEIM-DFINE-DocLayout & 65,76 & 81,71 & 71,62 & 23,44 & 36,61 & 69,56 & 63,16 & 93,54 & 1,82 & 0,52 & 0,87 & 6,80 \\
+23 & Method 12 Stage-02 & 63,41 & 85,17 & 66,70 & 22,25 & 33,50 & 86,85 & 83,50 & 95,83 & 4,97 & 0,50 & 1,38 & 31,79 \\
+24 & M24 CellGraph-DINO GAT & 62,30 & 68,29 & 62,72 & 50,25 & 35,61 & 73,97 & 76,70 & 96,10 & 5,49 & 5,23 & 0,90 & 18,48 \\
+25 & Method 1 (Two-Stage YOLO+BERT) & 28,67 & 38,71 & 30,85 & 8,91 & 14,40 & 69,40 & 42,09 & 84,16 & 7,09 & 0,61 & 13,06 & 6,54 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{overall_max_20models.png}
-\caption{So sánh tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST theo mAP@0,5:0,95 và AP95.}
-\label{fig:overall-max20}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{m15_25_tradeoff_ap95_merge.png}
-\caption{Phân tích định vị biên siêu chặt (AP95) và đánh đổi tỉ lệ gộp hộp (Merge GT) vs mAP trong họ mô hình DINO+M2Doc (Method~15--25).}
-\label{fig:m15-25-tradeoff}
-\end{figure}
-
-\section{Khung đánh giá chuỗi Book-Context trên DINO+M2Doc (Method 26--31)}
+\section{Kết quả khai thác ngữ cảnh tài liệu}
 \label{sec:res-bookctx-dino}
 
-Sáu phương pháp Book-Context Zero-Leakage LOO trên nền \code{DINO+M2Doc} (Method~26--31, mục~\ref{sec:dir-g}) đã hoàn thiện mã nguồn, đăng ký vào \code{full\_train.py} và vượt qua 100\% kiểm thử đơn vị; Bảng~\ref{tab:bookctx-dino-pending} chờ cập nhật kết quả sau khi hoàn tất thực nghiệm trên 4.999 trang TEST.
+Các phương pháp ở mục~\ref{sec:dir-g} (Method 26--31) đều được tinh chỉnh từ \code{DINO+M2Doc} với bộ nhớ đệm ngữ cảnh Leave-One-Out dùng chung. Nhóm dùng 700 trang huấn luyện lấy mẫu phân tầng theo miền tài liệu và 300 trang xác thực để chọn checkpoint và tùy chọn suy luận (như \code{cell-snap}). Bảng~\ref{tab:bookctx-dino} trình bày chi tiết kết quả đã lưu trên 4.999 trang kiểm thử DocLayNet TEST.
 
 \begin{table}[H]
 \centering
-\caption{Khung tổng hợp kết quả chuỗi Book-Context LOO trên nền DINO+M2Doc (Method~26--31, DocLayNet TEST 4.999 trang)}
-\label{tab:bookctx-dino-pending}
+\caption{Kết quả chuỗi ngữ cảnh tài liệu (Method 26--31) trên tập kiểm thử DocLayNet (\%)}
+\label{tab:bookctx-dino}
 \small
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llccccccc}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-\textbf{Method} & \textbf{Tên kiến trúc} & \textbf{Cơ chế ngữ cảnh LOO} & \textbf{mAP (\%)} & \textbf{AP50 (\%)} & \textbf{AP95 (\%)} & \textbf{St-F1 (\%)} & \textbf{Merge$\downarrow$} & \textbf{Trạng thái} \\ \midrule
-Baseline & \code{DINO+M2Doc} gốc & Không ngữ cảnh (đối chứng) & 83,35 & 93,62 & 33,63 & 89,83 & 4,05\% & Đã đo \\ \midrule
-Method 26 & \code{BookMap-DINO} & 22-ch Prior Heatmap Sidecar & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
-Method 27 & \code{BookProto-DINO} & 11-Class Style Prototypes Attn & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
-Method 28 & \code{BookFeat-DINO} & Visual LOO P4/P5 ResConcat & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
-Method 29 & \code{AnchorQuery-DINO} & 3--5 trang neo + Query Injection & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
-Method 30 & \code{BookTypo-DINO} & 12-ch Book Typo + Parity (+snap) & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
-Method 31 & \code{BookConsist-DINO} & D-FINE + Neighbor $t\pm 1,2$ + Loss & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Đang chạy \\
+\textbf{Mô hình / Method} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{s/trang} \\ \midrule
+DINO+M2Doc gốc & 83,35 & 93,62 & 91,98 & 33,63 & 65,16 & \best{89,83} & 88,16 & 4,05 & -- \\
+Method 26 -- BookMap-DINO & 85,52 & \best{93,76} & 91,84 & 46,75 & 67,51 & 89,71 & 88,07 & \best{3,80} & 0,427 \\
+Method 27 -- BookProto-DINO & 85,19 & 93,73 & 91,72 & 45,36 & 67,68 & 89,76 & 88,08 & 3,86 & 0,430 \\
+Method 28 -- BookFeat-DINO$^*$ & -- & -- & -- & -- & -- & -- & -- & -- & -- \\
+Method 29 -- AnchorQuery-DINO & 85,28 & 93,73 & 91,72 & 45,86 & 67,66 & 89,71 & 87,99 & 3,86 & 0,429 \\
+Method 30 -- BookTypo-DINO + cell-snap & \best{91,45} & \best{93,76} & \best{92,14} & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 3,84 & 0,427 \\
+Method 31 -- BookConsist-DINO & 85,43 & 93,74 & 91,82 & 46,00 & 67,74 & 89,80 & \best{88,24} & 3,86 & 0,440 \\
 \bottomrule
+\multicolumn{10}{l}{\footnotesize $^*$ Method 28 đã hoàn tất huấn luyện 700 trang (đạt 87,56\% mAP, 52,30\% AP95 và 91,10\% Strict F1 trên tập xác thực 300 trang), chưa chạy test.}
 \end{tabular}
 \end{adjustbox}
 \end{table}
+
+Năm biến thể đã hoàn tất đánh giá trên tập test đều vượt mô hình nền \code{DINO+M2Doc} ở mAP tổng thể lẫn AP95. Trong nhóm không dùng \code{cell-snap}, Method 26 (BookMap-DINO) đạt \textbf{85,52\% mAP} (+2,17 điểm) và giảm tỉ lệ gộp xuống thấp nhất nhóm (3,80\%), còn Method 31 (BookConsist-DINO) đạt \textbf{85,43\% mAP} cùng Macro F1 cao nhất nhóm (88,24\%). Với \code{cell-snap}, Method 30 (BookTypo-DINO) đạt \textbf{91,45\% mAP}, \textbf{84,31\% AP95} và \textbf{79,72\% AP\textsubscript{S}} — tăng +14,56 điểm AP\textsubscript{S} so với \code{DINO+M2Doc} gốc và vượt 2,24 điểm AP\textsubscript{S} so với phiên bản đơn trang Method 17 (TypoOCR-DINO, 77,48\%), cho thấy chuẩn hóa cỡ chữ theo toàn tài liệu giúp định vị tốt hơn các vùng chữ nhỏ. Strict F1 của năm biến thể nằm trong khoảng 89,71--89,80\%, gần mức 89,83\% của \code{DINO+M2Doc} gốc; thời gian suy luận duy trì quanh 0,43--0,44 giây/trang.
 
 \section{Trả lời các câu hỏi nghiên cứu ở mức ĐACN}
 \label{sec:answers}
 
 \paragraph{RQ1 — đánh đổi giữa các họ.} Khoảng cách chi phí giữa nhóm nhanh nhất và chậm nhất là bốn bậc độ lớn, trong khi chênh lệch F1 bố cục chỉ vài điểm. Đa phương thức
-(DINO+M2Doc) chính xác nhất nhưng cần văn bản và chậm khoảng 25 lần so với detector nhanh; VLM không hơn detector về bố cục mà đắt hơn hàng trăm lần. Detector chỉ dùng ảnh tinh
-chỉnh trên DocLayNet (Method 9, 11) nằm trên biên Pareto ở vùng tốc độ cao. Kết luận này dẫn tới thiết kế M2 nhiều chế độ (mục~\ref{sec:choice}).
+(DINO+M2Doc và các biến thể Method 15--31) chính xác nhất nhưng cần văn bản và chậm khoảng 20--25 lần so với detector nhanh; VLM không hơn detector về bố cục mà đắt hơn hàng trăm lần. Detector chỉ dùng ảnh tinh
+chỉnh trên DocLayNet (Method 9, 11, 23) nằm trên biên Pareto ở vùng tốc độ cao trong phép so sánh này. Kết quả giúp xác định các ứng viên cần đánh giá tiếp (mục~\ref{sec:choice}).
 
-\paragraph{RQ2 — lỗi còn lại.} Lỗi nằm ở \emph{định vị} (khít dưới pixel ở hộp dẹt; tách/gộp theo quy ước) chứ không ở phân loại (Cls-Acc 97–98\%). Một phần lỗi — hộp trùng,
-hộp gộp đoạn văn liền nhau — có thể xử lý bằng hậu xử lý không gian; phần lệch dưới pixel gần mức bất đồng của chính nhãn.
+\paragraph{RQ2 — lỗi còn lại.} Lỗi nằm ở \emph{định vị} (khít dưới pixel ở hộp dẹt; tách/gộp theo quy ước) chứ không ở phân loại (Cls-Acc 96,6--98\%). Một phần lỗi — hộp trùng,
+hộp gộp đoạn văn liền nhau — có thể xử lý bằng hậu xử lý không gian hoặc các hàm phạt gộp/tách (Method 16, 21); phần lệch dưới pixel ở các vùng chữ có thể được thu hẹp mạnh nhờ \code{cell-snap} (đưa AP95 từ 33,6\% lên trên 84\% ở Method 17, 22, 30) hoặc cải thiện thuần mạng lên 44--47\% (Method 18, 20, 26, 31).
 
-\paragraph{RQ3 — ngữ cảnh sách.} Có tác dụng nhưng nhỏ (+0,24 điểm mAP trong thí nghiệm cổng = 0, một lần huấn luyện); chưa đủ để kết luận có ý nghĩa thống kê. Giả thuyết H1
-(tách phát hiện–phân loại) không được xác nhận; H2 (kết hợp nhiều mô hình) được xác nhận một phần: bổ sung hộp từ detector thứ hai có ích, gọi VLM có chọn lọc thì chưa.
+\paragraph{RQ3 — ngữ cảnh sách.} Thí nghiệm loại bỏ trên các phiên bản trước ghi nhận mức tăng khoảng 0,24 điểm mAP. Trên nền \code{DINO+M2Doc}, cả năm biến thể ngữ cảnh tài liệu đã đo (Method 26, 27, 29, 30, 31) đều cải thiện mAP (+1,84 đến +2,17 điểm ở nhóm không \code{cell-snap}) và AP95 (+11,73 đến +13,12 điểm) so với mô hình gốc, đồng thời giảm nhẹ lỗi gộp (từ 4,05\% xuống 3,80--3,86\%). Cấu hình Method 30 (BookTypo-DINO) đạt mAP cao nhất toàn bảng (91,45\%) với \code{cell-snap} và cải thiện rõ rệt AP\textsubscript{S} (79,72\%) so với biến thể đơn trang tương ứng (Method 17, 77,48\%).
 
 \section{Tính nhất quán của số liệu và các mối đe dọa tới tính hợp lệ}
 \label{sec:consistency}
@@ -802,15 +755,15 @@ dạng “chọn trên test” gián tiếp; ĐATN sẽ chốt cấu hình cuố
 \toprule
 \textbf{Đối tượng} & \textbf{Thiết kế thí nghiệm} & \textbf{Chỉ số và tiêu chí} \\ \midrule
 \endhead
-M1 tiền xử lý & Bộ kiểm tra độ bền: làm nhiễu có kiểm soát DocLayNet test (xoay $\pm1,2,5^\circ$ và $90^\circ$, nhiễu Gauss, mờ, JPEG) kèm biến đổi nhãn; so sánh M2 có/không
-có M1. Thêm FUNSD, UIT-DODV làm ảnh quét thật. & Mức suy giảm mAP so với ảnh sạch; M1 được giữ nếu giảm suy giảm mà không làm giảm mAP trên ảnh sạch quá 0,2 điểm. \\
-M3 hậu xử lý & Chạy bộ đánh giá trước/sau từng bước với Method 8, 9, 11 trên validation, chốt cấu hình, xác nhận một lần trên test. & F1, tỉ lệ trang hoàn hảo, số hộp trùng; mAP
+Tiền xử lý & Bộ kiểm tra độ bền: làm nhiễu có kiểm soát DocLayNet test (xoay $\pm1,2,5^\circ$ và $90^\circ$, nhiễu Gauss, mờ, JPEG) kèm biến đổi nhãn. So sánh cùng bộ phát hiện
+khi bật và tắt hiệu chỉnh ảnh. Thêm FUNSD, UIT-DODV làm ảnh quét thật. & Mức suy giảm mAP so với ảnh sạch. Giữ bước hiệu chỉnh nếu cải thiện kết quả trên ảnh nhiễu và mAP trên ảnh sạch giảm tối đa 0,2 điểm. \\
+Hậu xử lý & Chạy bộ đánh giá trước/sau từng bước với Method 8, 9, 11 trên validation, chốt cấu hình, xác nhận một lần trên test. & F1, tỉ lệ trang hoàn hảo, số hộp trùng; mAP
 không giảm quá 0,3 điểm. \\
 Thứ tự đọc & Gán nhãn thứ tự cho khoảng 100 trang DocLayNet test đa miền; so XY-cut, sắp tô-pô, thứ hạng PP-DocLayoutV2. & Kendall $\tau$ giữa thứ tự dự đoán và nhãn; tỉ lệ
 trang đúng hoàn toàn. \\
 Ngữ cảnh sách & 3 seed mỗi cấu hình (không ngữ cảnh / ngữ cảnh đúng / ngữ cảnh tài liệu khác), sau khi vá lỗi mặt nạ; bootstrap theo tài liệu. & Khoảng tin cậy 95\% của
 chênh lệch mAP; kết luận có/không ý nghĩa. \\
 Tổng quát hóa & Đánh giá theo 6 miền DocLayNet; chéo PubLayNet (hệ rút gọn); UIT-DODV (4 lớp); tập tiếng Việt tự gán nhãn. & mAP@0,5, F1 theo miền/bộ dữ liệu. \\
-Pipeline đầu-cuối & Chạy toàn pipeline trên 1.000 trang & Thông lượng thực tế (tính cả M1, M3, lượt ngữ cảnh), VRAM đỉnh, tỉ lệ trang lỗi. \\
+Pipeline đầu-cuối & Chạy toàn pipeline trên 1.000 trang. Chấm bố cục trên đầu ra sau hậu xử lý. & mAP, F1, thời gian mỗi trang, thông lượng tính trên toàn pipeline, VRAM đỉnh và tỉ lệ trang lỗi. \\
 \bottomrule
 \end{longtable}

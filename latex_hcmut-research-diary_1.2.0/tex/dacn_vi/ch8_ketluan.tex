@@ -9,9 +9,9 @@
   Hệ nhãn hai cấp (11 lớp DocLayNet và 7 nhãn rút gọn theo mô tả đề tài) cùng quy tắc ánh xạ cho phép đưa mọi mô hình về một chuẩn. Thống kê trên 4.999 trang test
   cho thấy dữ liệu mất cân bằng mạnh (\textit{Text} gấp 171 lần \textit{Title}), đầu/chân trang là đối tượng nhỏ, và ảnh gần như không nghiêng (96,9\% trang văn bản
   nghiêng dưới $0{,}2^\circ$), nhiễu thấp; ngoại lệ đáng kể là trang quét xoay $90^\circ$. Từ đó, tiền xử lý được thiết kế \emph{có điều kiện}, ưu tiên phát hiện hướng trang.
-  \item \textbf{Khảo sát, cải tiến và đánh giá tổng thể Max-Setting 20 mô hình.} Bộ đánh giá thống nhất trên toàn bộ 4.999 trang DocLayNet TEST cho thấy \code{DINO+M2Doc} gốc đạt 83,35\% mAP (AP95 33,63\%); toàn bộ chín phương pháp tinh chỉnh Zero-Init trên nền này (Method~15--22, 25) đều vượt baseline. Nổi bật là \code{DFINE-DINO} (Method~20) dẫn đầu thuần mạng với \textbf{85,13\% mAP} (Macro F1 88,34\%), \code{HiRes5S-DINO} (Method~18) đạt Strict F1 cao nhất (\textbf{89,97\%}, AP95 45,04\%), \code{DEIM-Align-DINO} (Method~21) giảm lỗi gộp xuống 3,53\% mà không cần NMS, và \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) kết hợp \code{cell-snap} đạt đột phá \textbf{91,41\% mAP} và \textbf{84,19\% AP95} (+50,56 điểm).
-  \item \textbf{Thiết kế pipeline.} Kiến trúc năm mô-đun (nạp, tiền xử lý, phát hiện, hậu xử lý, xuất) với giao diện JSON chung, mô-đun phát hiện nhiều chế độ (nhanh không cần OCR: Method~9/11/23; chính xác thuần mạng: Method~20; chính xác cực đại có \code{pdf\_cells}: Method~17/22), hậu xử lý nhắm đúng lỗi đo được, và lộ trình ĐATN 16 tuần có mốc kiểm tra.
-  \item \textbf{Câu hỏi nghiên cứu về ngữ cảnh sách (RQ3).} Trên các detector nhanh (M8--M11), đóng góp riêng của ngữ cảnh nhỏ (+0,24 điểm mAP). Nhóm đã xây dựng kho ngữ cảnh \code{BookContextStore} Zero-Leakage LOO và triển khai 6 kiến trúc mới trên nền \code{DINO+M2Doc} (Method~26--31), hiện đang chạy thực nghiệm trên 4.999 trang test để hoàn tất kiểm chứng thống kê.
+  \item \textbf{Khảo sát, cải tiến và đánh giá tổng thể Max-Setting 20 mô hình.} Bộ đánh giá thống nhất trên toàn bộ 4.999 trang DocLayNet TEST cho thấy \code{DINO+M2Doc} gốc đạt 83,35\% mAP (AP95 33,63\%); toàn bộ chín phương pháp tinh chỉnh Zero-Init trên nền này đều vượt baseline. Nổi bật là \code{DFINE-DINO} dẫn đầu thuần mạng với \textbf{85,13\% mAP} (Macro F1 88,34\%), \code{HiRes5S-DINO} đạt Strict F1 cao nhất (\textbf{89,97\%}, AP95 45,04\%), \code{DEIM-Align-DINO} giảm lỗi gộp xuống 3,53\% mà không cần NMS, và \code{TypoOCR-DINO} / \code{Synergy-DINO} kết hợp \code{cell-snap} đạt đột phá \textbf{91,41\% mAP} và \textbf{84,19\% AP95} (+50,56 điểm).
+  \item \textbf{Thực nghiệm phục vụ lựa chọn pipeline.} Các biến thể phát hiện trên từng trang khảo sát quan hệ hình học, định vị biên, thông tin ô chữ và những cách kết hợp các cải tiến này. DEIM-DFINE-DocLayout là nhánh thuần thị giác để khảo sát tốc độ khi đầu vào chỉ có ảnh.
+  \item \textbf{Khai thác ngữ cảnh tài liệu.} Nhóm phát triển sáu biến thể khai thác ngữ cảnh trên nền DINO+M2Doc. Năm biến thể đã có kết quả trên 4.999 trang test. BookTypo-DINO đạt 91,45\% mAP và 84,31\% AP95 với \code{cell-snap}. Cần đối chứng cùng cấu hình để xác định riêng đóng góp của ngữ cảnh. BookFeat-DINO có kết quả huấn luyện và xác thực.
 \end{enumerate}
 
 \section{Giới hạn}
@@ -20,6 +20,7 @@ Các mô hình tự huấn luyện chỉ chạy một lần, chưa có khoảng 
 chưa được lượng hóa. Mọi kết quả mới chỉ trên DocLayNet; tính tổng quát cho tài liệu tiếng Việt và ảnh quét chưa được kiểm chứng.
 
 \section{Nội dung còn lại}
-Giai đoạn ĐATN tập trung vào: tái lập số liệu tự động; chốt mô-đun phát hiện mặc định; hiện thực và kiểm chứng tiền xử lý bằng bộ kiểm tra độ bền; tách hậu xử lý thành
-mô-đun chung và đánh giá từng bước; đánh giá thứ tự đọc; kết luận RQ3 có kiểm định thống kê; đánh giá tổng quát hóa trên dữ liệu ngoài DocLayNet và tiếng Việt; tích hợp thành
-pipeline chạy đầu-cuối (Chương~\ref{chap:plan}).
+Giai đoạn ĐATN hướng tới hoàn thiện pipeline đầu-cuối có tốc độ xử lý cao và kết quả phân tích bố cục chính xác (Chương~\ref{chap:plan}).
+Nhóm sẽ tái lập số liệu để chọn mô-đun phát hiện mặc định, kiểm chứng tiền xử lý, đánh giá từng bước hậu xử lý và thứ tự đọc, rồi đo cả độ chính xác bố cục
+lẫn thông lượng của pipeline tích hợp. Nhóm cũng sẽ kiểm định đóng góp của ngữ cảnh sách (RQ3) và khả năng tổng quát hóa trên dữ liệu ngoài DocLayNet,
+bao gồm tài liệu tiếng Việt.

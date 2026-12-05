@@ -15,9 +15,9 @@ DO-AN-261/
 |-- methods/
 |   |-- docling/ paddleocr_vl/ m2doc/ dino_m2doc/
 |   |-- dots_ocr/ dots_mocr/ chandra/          # baseline
-|   |-- method1/ method8/ ... method12/        # de xuat
+|   |-- method15/ ... method31/                # cac bien the phat trien
+|   |-- dino_common/                           # huan luyen va ngu canh dung chung
 |   `-- heron_ft/                              # baseline tinh chinh khong ngu canh
-|-- method2/                # Dual-Skip v4, Cascaded v1-v3 (+ tests/)
 |-- kaggle/                 # cau hinh Kaggle Kernels
 |-- notebooks/overall_benchmark_comparison.ipynb
 |-- visualization/scripts/  # ve GT vs du doan, ca tach/gop
@@ -210,13 +210,6 @@ $\ge$0,95 & 0,401 & 0,407 & 0,404 & 0,972 & 0,393 & 1.041 & 3.943 & 878 & 2,02\%
 \includegraphics[width=\textwidth]{chart_chandra.png}
 \caption{Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}
 \label{fig:chart-chandra}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{m2_minimal.png}
-\caption{Sơ đồ rút gọn kiến trúc Method 2.}
-\label{fig:m2-minimal}
 \end{figure}
 
 \chapter{Lịch sử commit}

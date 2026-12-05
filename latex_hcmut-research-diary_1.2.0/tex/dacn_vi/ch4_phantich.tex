@@ -12,25 +12,24 @@ sách yêu cầu có tiêu chí chấp nhận.
 Tùy nguồn, trang có thể kèm lớp văn bản PDF (\code{pdf\_cells}: hộp và nội dung từng cụm ký tự). Pipeline phải chạy được khi \emph{không}
 có lớp văn bản.
 
-\paragraph{Đầu ra.} Với mỗi trang, một danh sách có thứ tự các vùng
-$\hat{\mathcal{B}}_i=\big[(\hat b_k,\hat c_k,\hat s_k,\hat o_k)\big]_{k=1}^{K}$, trong đó $\hat b_k=(x,y,w,h)$ là hộp theo tọa độ ảnh gốc,
-$\hat c_k\in\mathcal{C}$ là nhãn, $\hat s_k\in[0,1]$ là điểm tin cậy và $\hat o_k$ là thứ hạng đọc (chỉ cho vùng văn bản).
+\paragraph{Đầu ra.} Với mỗi trang, phương pháp trả về các vùng $\hat{\mathcal{B}}_i=\big[(\hat b_k,\hat c_k)\big]_{k=1}^{K}$,
+trong đó $\hat b_k=(x,y,w,h)$ là hộp theo tọa độ ảnh gốc và $\hat c_k\in\mathcal{C}$ là nhãn. Điểm tin cậy và thứ tự đọc được ghi thêm
+khi phương pháp có cung cấp các thông tin này.
 
-\paragraph{Cấu trúc pipeline.} Pipeline là hợp của các ánh xạ
+\paragraph{Mô hình hóa bài toán phát hiện.} Với phương pháp $m$, tập vùng dự đoán của trang $i$ được viết dưới dạng
 \begin{equation}
-\hat{\mathcal{B}}_i = \mathrm{Post}\Big(\mathrm{Det}\big(\mathrm{Pre}(I_i),\; \mathcal{X}_{D\setminus i}\big)\Big),
+\hat{\mathcal{B}}_i = f_m(I_i,\mathcal{X}_i),
 \label{eq:pipeline}
 \end{equation}
-với $\mathrm{Pre}$ là tiền xử lý (trả về ảnh đã chuẩn hóa và phép biến đổi hình học $T_i$ để ánh xạ hộp về ảnh gốc), $\mathrm{Det}$ là bộ
-phát hiện (có thể dùng thêm thông tin $\mathcal{X}_{D\setminus i}$ từ các trang khác của cùng tài liệu — phần nghiên cứu RQ3), và
-$\mathrm{Post}$ là hậu xử lý không gian (lọc, tinh chỉnh hộp, sắp thứ tự đọc, áp $T_i^{-1}$).
+trong đó $\mathcal{X}_i$ là thông tin bổ sung tùy phương pháp, chẳng hạn lớp văn bản của trang hoặc ngữ cảnh từ các trang khác của cùng tài liệu.
+Với mô hình chỉ dùng ảnh, $\mathcal{X}_i=\varnothing$. Kết quả được quy về hệ nhãn và tọa độ chung để đánh giá.
 
-\paragraph{Ràng buộc.} (i) Phần cứng: một GPU 8~GB; (ii) không dùng nhãn thật của trang đang xử lý ở bất kỳ bước nào (lúc triển khai không
-có nhãn); (iii) các trang của tập kiểm thử không được dùng để huấn luyện hay chọn siêu tham số.
+\paragraph{Ràng buộc.} Các bước của pipeline không dùng nhãn thật của trang đang xử lý. Các trang thuộc tập kiểm thử không được dùng
+để huấn luyện hay chọn siêu tham số.
 
 \paragraph{Tiêu chí.} Độ chính xác so với nhãn thật $\mathcal{B}_i$ đo bằng mAP@0,5, mAP@0,5:0,95, Precision/Recall/F1 theo lớp
-(mục~\ref{sec:th-metrics}); chi phí đo bằng thời gian mỗi trang và bộ nhớ đỉnh. Hai nhóm tiêu chí có vai trò ngang nhau vì mục tiêu triển
-khai là máy cá nhân.
+(mục~\ref{sec:th-metrics}). Tốc độ được đo bằng thời gian mỗi trang và thông lượng. Nhóm ghi nhận thêm bộ nhớ đỉnh và cấu hình đo
+để đối chiếu kết quả thực nghiệm.
 
 \section{Dữ liệu chính: DocLayNet}
 \label{sec:data}
@@ -84,7 +83,7 @@ Các quan sát và hệ quả đối với thiết kế:
 \begin{itemize}
   \item \textbf{Mất cân bằng lớp}: \textit{Text} nhiều gấp 171 lần \textit{Title}. Độ đo micro bị chi phối bởi \textit{Text},
   \textit{List-item}, \textit{Section-header}; vì vậy bộ đánh giá phải báo cáo thêm F1 macro và AP từng lớp. Khi huấn luyện, có thể dùng
-  trọng số lớp trong hàm mất mát (đã thử ở Method 5/8/10) — nhưng trọng số quá lệch làm hy sinh lớp đông (mục~\ref{sec:method10-11}).
+  trọng số lớp trong hàm mất mát (đã thử ở Method 5/8/10). Cần đo tác động lên cả lớp hiếm lẫn lớp phổ biến khi điều chỉnh trọng số.
   \item \textbf{Mật độ}: trung bình 12,77 hộp/trang, trung vị 11, tối đa 176; 95\% số trang có dưới 28 hộp. Giới hạn 100 phát hiện/trang
   của COCO và 300 truy vấn của RT-DETR là đủ.
   \item \textbf{Miền tài liệu của tập test}: báo cáo tài chính 1.755 trang (35\%), bài báo khoa học 943, sách hướng dẫn 802, luật 784,
@@ -278,11 +277,11 @@ YC3 & \textbf{Đánh giá chất lượng ảnh \& nhiễu}: thống kê độ p
 \midrule
 \multicolumn{4}{l}{\textit{Nhóm 2: Khảo sát \& Đánh giá giải pháp (Solution Exploration)}} \\
 YC4 & \textbf{Nghiên cứu các họ mô hình chính}: khảo sát nhóm Vision-only (YOLO, Faster R-CNN, Deformable DETR/RT-DETR), Multimodal/Layout-VLM (LayoutLMv3, DocFormer, M2Doc, DINO+M2Doc, VLM) và mô hình chuyên dụng bảng (Table-Transformer, Cascade R-CNN). & MT4 & Đạt — Chương~\ref{chap:theory}, Chương~\ref{chap:related} \\
-YC5 & \textbf{Đánh giá trade-off}: so sánh định lượng giữa độ chính xác (mAP), tốc độ (FPS), tài nguyên (RAM/VRAM trên GPU 8~GB) và khả năng mở rộng khi đóng gói vào pipeline. & MT4 & Đạt — Chương~\ref{chap:eval} \\
-YC6 & \textbf{Thực nghiệm Baseline (POC)}: yêu cầu tối thiểu đánh giá sơ bộ 1--2 baseline trên tập nhỏ để thu thập benchmark ban đầu. & MT4 & \textbf{Vượt yêu cầu} — đánh giá 20 mô hình Max-Setting trên trọn vẹn 4.999 trang test (Method~1--25) và triển khai thêm Method~26--31 \\
+YC5 & \textbf{Đánh giá tốc độ và độ chính xác}: so sánh mAP, thời gian mỗi trang và thông lượng, đồng thời ghi nhận bộ nhớ đỉnh và khả năng tích hợp vào pipeline. & MT4 & Đạt — Chương~\ref{chap:eval} \\
+YC6 & \textbf{Thực nghiệm Baseline (POC)}: yêu cầu tối thiểu đánh giá sơ bộ 1--2 baseline trên tập nhỏ để thu thập benchmark ban đầu. & MT4 & \textbf{Vượt yêu cầu} — đánh giá 20 mô hình Max-Setting trên trọn vẹn 4.999 trang test và triển khai thêm các biến thể khai thác ngữ cảnh tài liệu \\
 \midrule
 \multicolumn{4}{l}{\textit{Nhóm 3: Định hình hướng tiếp cận \& Thiết kế Pipeline (Approach Formulation)}} \\
-YC7 & \textbf{Thiết kế kiến trúc Pipeline tổng thể}: sơ đồ khối chi tiết gồm các mô-đun nối tiếp \emph{Image Preprocessing (Deskew/Denoise)} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing (tinh chỉnh biên, thứ tự đọc)} kèm đặc tả giao diện JSON. & MT5 & Đạt — Chương~\ref{chap:solution} (nguyên mẫu M3 trong Method~2) \\
+YC7 & \textbf{Thiết kế kiến trúc Pipeline tổng thể}: sơ đồ khối chi tiết gồm các mô-đun nối tiếp \emph{Image Preprocessing (Deskew/Denoise)} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing (tinh chỉnh biên, thứ tự đọc)} kèm đặc tả giao diện JSON. & MT5 & Đã phát triển và đánh giá các bộ phát hiện cùng kỹ thuật tinh chỉnh biên. Tích hợp và đánh giá toàn hệ thống thuộc kế hoạch ĐATN. \\
 YC8 & \textbf{Xác định bộ chỉ số đánh giá}: thống nhất chuẩn đo gồm mAP@0,5, mAP@0,5:0,95, IoU, Precision, Recall theo từng loại vùng bố cục (mở rộng thêm AP95 và phân tích tách/gộp theo IoA). & MT3 & Đạt — \code{src/common/metrics.py}, mục~\ref{sec:eval-framework} \\
 YC9 & \textbf{Lập Roadmap triển khai}: xác định giới hạn bài toán, rủi ro kỹ thuật và kế hoạch chi tiết (gói công việc, lịch Gantt, nhân sự, mốc kiểm tra) cho giai đoạn Khóa luận / ĐATN. & MT5 & Đạt — Chương~\ref{chap:plan} (16 tuần, WP1--WP9, M1--M5) \\
 \bottomrule

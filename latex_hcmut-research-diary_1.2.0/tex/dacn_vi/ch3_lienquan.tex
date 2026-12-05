@@ -179,7 +179,7 @@ Song song với các pipeline thực dụng, các công trình 2024--2026 tập 
   \item \textbf{Quan hệ cấu trúc và độ bền trên tài liệu thực tế}: \textbf{DLAFormer}~\cite{wang2024dlaformer} (ICDAR 2024) thống nhất phát hiện vùng với quan hệ logic; \textbf{RoDLA}~\cite{chen2024rodla} (CVPR 2024) chuẩn hóa đánh giá độ bền trước 12 loại nhiễu quét/chụp tài liệu; \textbf{RT-DocLayout}~\cite{rtdoclayout2026} hướng tới bộ phát hiện thuần thị giác thời gian thực kèm dự đoán thứ tự đọc.
   \item \textbf{Cấu trúc phân cấp nhiều trang}: \textbf{Comp-HRDoc}~\cite{wang2024comphrdoc} (CVPR 2024) phân tích cấu trúc phân cấp tài liệu dài ở mức cây đề mục, gợi ý việc biểu diễn thông tin cấp sách bằng các nguyên mẫu gọn nhẹ thay vì trung bình bản đồ đặc trưng toàn trang.
 \end{itemize}
-Những tiến bộ này là cơ sở lý thuyết trực tiếp để nhóm thiết kế chuỗi cải tiến Method~15--25 và chuỗi Book-Context trên DINO+M2Doc (Method~26--31) ở Chương~\ref{chap:solution}.
+Những công trình này cung cấp cơ sở cho các cải tiến bộ phát hiện và các biến thể khai thác ngữ cảnh trên nền DINO+M2Doc ở Chương~\ref{chap:solution}.
 
 \subsection{Ngữ cảnh nhiều trang}
 Hầu hết các công trình trên xử lý từng trang độc lập; DocLayNet chia dữ liệu theo tài liệu nhưng giao thức đánh giá vẫn là đơn trang. Nhóm
@@ -189,9 +189,9 @@ giúp được bao nhiêu” chưa có câu trả lời định lượng trong p
 \section{Tổng hợp và khoảng trống}
 \label{sec:rel-summary}
 
-Bảng~\ref{tab:related-compare} đối chiếu các nhóm giải pháp theo tiêu chí xuất phát từ nhu cầu của pipeline: có bằng chứng định lượng trên dữ
-liệu đa miền gán nhãn thủ công, chạy được trên GPU 8~GB với thông lượng đủ cho số hóa hàng loạt, không phụ thuộc lớp văn bản, có hậu xử lý và
-thứ tự đọc. Cột cuối là căn cứ; các ô “cần đo” là những điều nhóm phải tự kiểm chứng ở Chương~\ref{chap:eval} chứ không suy ra từ công bố.
+Bảng~\ref{tab:related-compare} đối chiếu các nhóm giải pháp theo độ chính xác trên dữ liệu đa miền gán nhãn thủ công, tốc độ xử lý,
+mức phụ thuộc vào lớp văn bản, khả năng hậu xử lý và sắp xếp thứ tự đọc. Cột cuối nêu căn cứ đối chiếu. Các ô “cần đo” được kiểm chứng
+bằng thực nghiệm ở Chương~\ref{chap:eval}.
 
 \begin{longtable}{L{2.5cm}L{2.4cm}L{2.2cm}L{1.6cm}L{2.0cm}L{2.5cm}}
 \caption{Đối chiếu các nhóm giải pháp theo nhu cầu của pipeline}\label{tab:related-compare}\\
@@ -216,8 +216,8 @@ Bộ công cụ (LayoutParser, Docling) & Phụ thuộc mô hình & Tùy mô hì
 
 Từ khảo sát, nhóm rút ra bốn khoảng trống có liên quan trực tiếp đến đề tài:
 \begin{enumerate}[label=(K\arabic*)]
-  \item \textbf{Thiếu so sánh trên cùng giao thức} giữa ba họ mô hình (detector, đa phương thức, VLM), có tính đến chi phí trên phần cứng phổ
-  thông. Không thể chọn mô-đun phát hiện cho pipeline chỉ từ số liệu công bố vì chúng dùng bộ dữ liệu, hệ nhãn và độ đo khác nhau.
+  \item \textbf{Thiếu so sánh trên cùng giao thức} về tốc độ và độ chính xác giữa ba họ mô hình (detector, đa phương thức, VLM).
+  Việc lựa chọn mô-đun phát hiện cần thực nghiệm đối chứng vì các công trình công bố dùng bộ dữ liệu, hệ nhãn và độ đo khác nhau.
   \item \textbf{Thiếu chuẩn hóa nhãn và định dạng} giữa các bộ dữ liệu và mô hình, làm khó việc thay mô hình hoặc đánh giá chéo.
   \item \textbf{Thiếu công cụ phân tích lỗi đặc thù cho tài liệu}, tách được lỗi phát hiện với lỗi phân loại và lỗi tách/gộp với lỗi lệch
   biên — thông tin cần để thiết kế mô-đun hậu xử lý.

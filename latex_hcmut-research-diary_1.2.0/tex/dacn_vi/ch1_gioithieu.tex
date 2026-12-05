@@ -26,8 +26,8 @@ và pháp lý đa dạng, đặt ra yêu cầu xây dựng một pipeline phân 
 \section{Đặt vấn đề}
 \label{sec:problem}
 
-Đề tài hướng tới xây dựng một \emph{pipeline phân tích bố cục ảnh tài liệu đầu-cuối} vận hành được trên máy tính cá nhân
-có GPU phổ thông (8~GB VRAM). Để đạt được mục tiêu này, nhóm xác định năm vấn đề cốt lõi cần giải quyết:
+Đề tài hướng tới xây dựng một \emph{pipeline phân tích bố cục ảnh tài liệu đầu-cuối} xử lý nhanh, đồng thời định vị và phân loại
+chính xác các vùng bố cục trên nhiều loại tài liệu. Nhóm xác định năm vấn đề cốt lõi cần giải quyết:
 
 \begin{enumerate}[label=(V\arabic*)]
   \item \textbf{Dữ liệu và hệ nhãn không thống nhất.} Các bộ dữ liệu và mô hình công khai sử dụng hệ nhãn rất phân mảnh
@@ -37,9 +37,9 @@ có GPU phổ thông (8~GB VRAM). Để đạt được mục tiêu này, nhóm 
   \item \textbf{Thiếu căn cứ định lượng cho bước tiền xử lý.} Tiền xử lý xoay nghiêng hay khử nhiễu theo cảm tính có thể làm
   mờ nét chữ và giảm chất lượng ảnh vốn sạch. Cần đo đạc định lượng độ nghiêng, độ nhiễu và hướng trang trên dữ liệu mục tiêu
   trước khi thiết kế mô-đun tiền xử lý.
-  \item \textbf{Đánh đổi lớn giữa các họ mô hình trên phần cứng giới hạn.} Ba họ mô hình DLA hiện nay — bộ phát hiện chỉ dùng ảnh,
+  \item \textbf{Đánh đổi lớn giữa tốc độ và độ chính xác của các họ mô hình.} Ba họ mô hình DLA hiện nay — bộ phát hiện chỉ dùng ảnh,
   mô hình đa phương thức ảnh--văn bản và mô hình thị giác--ngôn ngữ (VLM) đầu-cuối — có tốc độ xử lý chênh lệch tới bốn bậc độ lớn
-  trên cùng GPU 8~GB (Chương~\ref{chap:eval}), trong khi độ chính xác trên các bài báo lại được công bố theo các giao thức khác nhau.
+  trong thực nghiệm (Chương~\ref{chap:eval}), trong khi độ chính xác trên các bài báo được công bố theo các giao thức khác nhau.
   \item \textbf{Độ nhạy cao với chi tiết cài đặt và thiếu bộ đánh giá thống nhất.} Các sai lệch nhỏ về cấu hình suy luận, bộ tiền
   xử lý hoặc mặt nạ huấn luyện có thể làm độ chính xác thay đổi hàng chục điểm phần trăm. Pipeline cần một bộ đánh giá thống nhất
   để kiểm chứng, tái lập và phát hiện sớm các lỗi ẩn.
@@ -51,13 +51,13 @@ có GPU phổ thông (8~GB VRAM). Để đạt được mục tiêu này, nhóm 
 \section{Mục tiêu và câu hỏi nghiên cứu}
 \label{sec:objectives}
 
-Đề tài kết hợp giữa hai mục tiêu song hành: xây dựng kiến trúc \emph{pipeline ứng dụng} chạy được trên GPU 8~GB với giao diện mô-đun
-rõ ràng, đồng thời thực hiện \emph{nghiên cứu có đối chứng} để lựa chọn và cải tiến mô-đun phát hiện bố cục. Ba câu hỏi nghiên cứu
-xuyên suốt đề tài gồm:
+Mục tiêu của đề tài là xây dựng một pipeline phân tích bố cục nhanh và chính xác, từ nạp PDF hoặc ảnh đến xuất các vùng bố cục đã xử lý.
+Trong giai đoạn ĐACN, nhóm dùng thực nghiệm có đối chứng để lựa chọn và cải tiến các phương pháp theo tốc độ xử lý và chất lượng đầu ra.
+Ba câu hỏi nghiên cứu xuyên suốt đề tài gồm:
 
 \begin{description}
-  \item[RQ1.] Trên cùng giao thức đánh giá và phần cứng GPU 8~GB, ba họ mô hình DLA đánh đổi giữa độ chính xác, tốc độ và bộ nhớ
-  như thế nào, và cấu hình nào phù hợp cho từng kịch bản triển khai của pipeline?
+  \item[RQ1.] Theo cùng giao thức đánh giá, ba họ mô hình DLA đánh đổi giữa độ chính xác và tốc độ như thế nào, và kết quả đó giúp
+  lựa chọn cấu hình phát hiện cho pipeline ra sao?
   \item[RQ2.] Sai số còn lại của các mô hình chính xác nhất nằm chủ yếu ở định vị hay phân loại, ở những lớp nào, và có thể khắc phục
   bằng cải tiến kiến trúc hay hậu xử lý không gian?
   \item[RQ3.] Thông tin bố cục lặp lại giữa các trang của cùng một tài liệu (\emph{ngữ cảnh sách — Book-Context}) có cải thiện được
@@ -80,10 +80,10 @@ MT2 & Hiểu biết định lượng về dữ liệu làm căn cứ thiết k�
 nhiễu, hướng trang trên tập test & Có số liệu thống kê cho từng đặc điểm; mọi quyết định tiền xử lý đều dẫn chiếu được số liệu \\
 MT3 & Khả năng so sánh công bằng và tái lập mọi phương pháp & Xây bộ đánh giá thống nhất; quy ước chặt tập train/valid/test & Một động cơ duy nhất
 chấm mọi mô hình (mAP, AP95, P/R/F1 theo lớp, phân tích tách/gộp, thời gian, VRAM) \\
-MT4 & Lựa chọn và cải tiến mô-đun phát hiện có căn cứ đánh đổi trên GPU 8~GB & Chạy baseline 3 họ mô hình; thiết kế và đối chứng chuỗi cải tiến
+MT4 & Lựa chọn và cải tiến mô-đun phát hiện dựa trên tốc độ và độ chính xác & Chạy baseline 3 họ mô hình; thiết kế và đối chứng chuỗi cải tiến
 (đơn trang và ngữ cảnh sách) & Bảng so sánh Max-Setting trên 4.999 trang DocLayNet test; lập luận chọn mô hình theo kịch bản \\
-MT5 & Kiến trúc pipeline đầu-cuối năm mô-đun và lộ trình hoàn thiện ĐATN & Thiết kế sơ đồ khối, đặc tả vào--ra, nguyên mẫu hậu xử lý; lập kế hoạch
-16 tuần & Mỗi mô-đun có đặc tả, trạng thái hiện thực rõ ràng và kế hoạch ĐATN có mốc kiểm tra \\
+MT5 & Thử nghiệm các hướng xử lý và xác định công việc tích hợp cho ĐATN & Đánh giá nguyên mẫu, xác định yêu cầu đầu vào và đầu ra, lập kế hoạch
+16 tuần & Có kết quả thử nghiệm và các mốc đánh giá pipeline đầu-cuối \\
 \bottomrule
 \end{longtable}
 
@@ -103,10 +103,6 @@ tinh chỉnh biên và sắp xếp thứ tự đọc vùng bố cục.
   \item \textbf{Ngoài phạm vi}: đánh giá độ chính xác nội dung OCR, trích xuất thực thể biểu mẫu (như FUNSD, CORD) và huấn luyện VLM từ đầu.
 \end{itemize}
 
-\paragraph{Ràng buộc nguồn lực:} Nhóm gồm ba sinh viên, sử dụng ba máy tính xách tay cá nhân (RTX 4060 8~GB, RTX 4070 8~GB,
-RTX 3050 Ti 4~GB) và nền tảng Kaggle trong một học kỳ. Ràng buộc 8~GB VRAM là yêu cầu thực tế xuyên suốt: mọi cải tiến và pipeline
-đích đều phải chạy ổn định trên phần cứng phổ thông.
-
 \section{Phương pháp thực hiện và đóng góp chính}
 
 Đề tài được triển khai theo quy trình khép kín \emph{dữ liệu $\rightarrow$ bộ đánh giá thống nhất $\rightarrow$ tái hiện baseline
@@ -119,17 +115,17 @@ tự động từ mã nguồn và lưu tệp JSON để truy vết. Các đóng 
   \item \textbf{Bộ đánh giá thống nhất và phân tích lỗi đặc thù tài liệu:} hiện thực thuật toán gán số phận hai giai đoạn theo IoA
   tách riêng lỗi tách/gộp hộp, quy đổi độ khít biên theo pixel, đồng thời phát hiện và vá các lỗi cấu hình ẩn (bao gồm lỗi mặt nạ
   khử nhiễu RT-DETRv2 trong Transformers~4.49).
-  \item \textbf{Bảng đối chứng Max-Setting 20 mô hình và chuỗi cải tiến Zero-Init trên 8~GB VRAM:} đánh giá đồng bộ ba họ mô hình
-  cùng 11 kiến trúc mới (Method~15--25), trong đó toàn bộ 9 biến thể tinh chỉnh trên \code{DINO+M2Doc} đều vượt baseline gốc (83,35\% mAP),
-  đạt \textbf{85,13\% mAP thuần mạng} (Method~20) và \textbf{91,41\% mAP / 84,19\% AP95} khi kết hợp \code{cell-snap} (Method~17, 22).
-  \item \textbf{Kiến trúc pipeline năm mô-đun, nhánh Book-Context LOO và lộ trình ĐATN:} thiết kế pipeline đa chế độ (M0--M4), hoàn thiện
-  cài đặt 6 mô hình Book-Context Zero-Leakage LOO trên \code{DINO+M2Doc} (Method~26--31, đang thực nghiệm) và lập kế hoạch ĐATN 16 tuần chi tiết.
+  \item \textbf{Bảng đối chứng Max-Setting 20 mô hình và chuỗi cải tiến Zero-Init:} đánh giá đồng bộ ba họ mô hình
+  cùng 11 biến thể mới. Chín biến thể tinh chỉnh từ DINO+M2Doc đều vượt mức 83,35\% mAP của mô hình nền. DFINE-DINO đạt
+  \textbf{85,13\% mAP} với đầu ra trực tiếp. Khi dùng \code{cell-snap}, TypoOCR-DINO và Synergy-DINO đều đạt 91,41\% mAP sau khi làm tròn.
+  \item \textbf{Phát triển sáu biến thể dùng ngữ cảnh tài liệu:} triển khai các biến thể trên nền DINO+M2Doc, thử các cách biểu diễn
+  và tích hợp ngữ cảnh liên trang. Năm biến thể đã có kết quả trên toàn bộ tập kiểm thử DocLayNet, còn BookFeat-DINO có kết quả xác thực.
 \end{enumerate}
 
 \section{Cấu trúc báo cáo}
 Chương~\ref{chap:theory} trình bày cơ sở lý thuyết về phân tích bố cục và các họ mô hình phát hiện đối tượng. Chương~\ref{chap:related}
 khảo sát các bộ dữ liệu, công trình liên quan (bao gồm các tiến bộ 2024--2026) và rút ra khoảng trống nghiên cứu. Chương~\ref{chap:analysis}
-phân tích dữ liệu DocLayNet, chuẩn hóa nhãn và phát biểu yêu cầu hệ thống. Chương~\ref{chap:solution} trình bày kiến trúc pipeline năm mô-đun,
-cơ sở toán học của các chuỗi cải tiến (Method~1--31) và lập luận lựa chọn. Chương~\ref{chap:eval} trình bày giao thức đánh giá, kết quả
+phân tích dữ liệu DocLayNet, chuẩn hóa nhãn và phát biểu yêu cầu hệ thống. Chương~\ref{chap:solution} trình bày các hướng đã thử nghiệm,
+cách cải tiến bộ phát hiện và khai thác ngữ cảnh tài liệu. Chương~\ref{chap:eval} trình bày giao thức đánh giá, kết quả
 tổng thể 20 mô hình Max-Setting và thảo luận các câu hỏi nghiên cứu. Chương~\ref{chap:plan} tổng kết quá trình thực hiện và lập kế hoạch
 16 tuần cho giai đoạn ĐATN. Chương~\ref{chap:conclusion} kết luận đề tài, theo sau là Danh mục tài liệu tham khảo và các Phụ lục chi tiết.
