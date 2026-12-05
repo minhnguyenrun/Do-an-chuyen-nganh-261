@@ -56,7 +56,8 @@ from methods.dino_common.trainer import (  # noqa: E402
 )
 
 DEFAULT_NEW_KEYWORDS = ("rel_bias", "relation", "typo_", "ocr_query", "cell_snap", "struct_rel", "p2_", "hires_",
-                        "aux_", "gate", "fdr_", "axial_")
+                        "aux_", "gate", "fdr_", "axial_",
+                        "book_map", "book_proto", "book_feat", "book_anchor", "book_typo", "neighbor_")
 
 METHODS: Dict[str, Dict[str, Any]] = {
     "dino_m2doc": dict(builder="methods.dino_common.dino_loader:build_base_dino_m2doc"),
@@ -99,6 +100,38 @@ METHODS: Dict[str, Dict[str, Any]] = {
     "method25": dict(
         builder="methods.method25.models.axial_rodla_dino:build_axial_rodla_dino",
         new_keywords=("axial_enhancer.",),
+    ),
+    # --- Methods 26-31 (Book-Context Suite on DINO+M2Doc, Zero-Leakage LOO) ---
+    "method26": dict(
+        builder="methods.method26.models.book_map_dino:build_book_map_dino",
+        ds_kwargs=dict(book_context_mode="book_map"),
+        new_keywords=("book_map_sidecar.",),
+    ),
+    "method27": dict(
+        builder="methods.method27.models.book_proto_dino:build_book_proto_dino",
+        ds_kwargs=dict(book_context_mode="book_proto"),
+        new_keywords=("book_proto_attn.",),
+    ),
+    "method28": dict(
+        builder="methods.method28.models.book_feat_dino:build_book_feat_dino",
+        ds_kwargs=dict(book_context_mode="book_feat"),
+        new_keywords=("book_feat_fusion.",),
+    ),
+    "method29": dict(
+        builder="methods.method29.models.anchor_query_dino:build_book_anchor_dino",
+        ds_kwargs=dict(book_context_mode="book_anchor"),
+        new_keywords=("book_anchor_module.",),
+    ),
+    "method30": dict(
+        builder="methods.method30.models.book_typo_dino:build_book_typo_dino",
+        ds_kwargs=dict(book_context_mode="book_typo"),
+        new_keywords=("book_typo_sidecar.",),
+        try_cell_snap=True,
+    ),
+    "method31": dict(
+        builder="methods.method31.models.book_consist_dino:build_book_consist_dino",
+        ds_kwargs=dict(book_context_mode="book_neighbor"),
+        new_keywords=("neighbor_window_attn.", "fdr_heads."),
     ),
 }
 

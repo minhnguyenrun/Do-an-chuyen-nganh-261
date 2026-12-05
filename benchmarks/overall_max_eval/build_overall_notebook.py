@@ -94,6 +94,12 @@ MODEL_ORDER = [
     ("method17",     "M17 TypoOCR (+Snap)",     "DINO M15–19", "#059669"),
     ("method18",     "M18 HiRes5S (P2-Dec)",    "DINO M15–19", "#7c3aed"),
     ("method19",     "M19 StructRel-DINO",      "DINO M15–19", "#dc2626"),
+    ("method20",     "M20 DFINE-DINO (Raw)",    "NextGen M20–25", "#0284c7"),
+    ("method21",     "M21 DEIM-Align (+NMS)",   "NextGen M20–25", "#ea580c"),
+    ("method22",     "M22 Synergy (+Snap)",     "NextGen M20–25", "#16a34a"),
+    ("method23",     "M23 PureVision D-FINE",   "NextGen M20–25", "#0d9488"),
+    ("method24",     "M24 CellGraph GAT",       "NextGen M20–25", "#9333ea"),
+    ("method25",     "M25 Axial-RoDLA-DINO",    "NextGen M20–25", "#e11d48"),
 ]
 
 plt.rcParams.update({

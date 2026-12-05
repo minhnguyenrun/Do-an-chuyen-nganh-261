@@ -66,10 +66,60 @@ METHOD_META: dict[str, dict[str, Any]] = {
         "drive_file": "method19_structrel_dino_best.pth",
         "infer_note": "with_geo_bias=True, rel_loss_weight=0.5",
     },
+    "method20": {
+        "short": "M20 DFINE",
+        "label": "Method 20 — DFINE-DINO",
+        "arch": "FDR Edge-Distribution Refinement + GO-LSD + P2 Decoder",
+        "color": "#0284c7",
+        "drive_file": "method20_dfine_dino_best.pth",
+        "infer_note": "Suy luận thô (không cell-snap), P2 decoder + FDR",
+    },
+    "method21": {
+        "short": "M21 DEIM-Align",
+        "label": "Method 21 — DEIM-Align-DINO",
+        "arch": "DEIM Matchability-Aware Loss (MAL) + Merge/Split Suppression",
+        "color": "#ea580c",
+        "drive_file": "method21_deim_align_dino_best.pth",
+        "infer_note": "Post-hoc NMS class-wise IoU 0.5 (chọn trên valid)",
+    },
+    "method22": {
+        "short": "M22 Synergy",
+        "label": "Method 22 — Synergy-DINO",
+        "arch": "P2-Dec (M18) + TypoSidecar (M17) + StructRel (M19) + Merge/Split (M16)",
+        "color": "#16a34a",
+        "drive_file": "method22_synergy_dino_best.pth",
+        "infer_note": "Cell-snap theo ô text PDF lúc suy luận",
+    },
+    "method23": {
+        "short": "M23 PureVision",
+        "label": "Method 23 — DEIM-DFINE-DocLayout",
+        "arch": "Pure-Vision D-FINE-Large (640px, 0 mBERT) + DEIM MAL + Reading-Order",
+        "color": "#0d9488",
+        "drive_file": "method23_deim_dfine_best.pth",
+        "infer_note": "Thuần thị giác 640px (không mBERT, không pdf_cells)",
+    },
+    "method24": {
+        "short": "M24 CellGraph",
+        "label": "Method 24 — CellGraph-DINO",
+        "arch": "Top-Down DINO + Bottom-Up 3-Layer Edge-Conditioned GAT trên pdf_cells",
+        "color": "#9333ea",
+        "drive_file": "method24_cellgraph_gat_best.pth",
+        "infer_note": "Hậu tinh chỉnh đồ thị GAT trên pdf_cells (link_thr=0.5)",
+    },
+    "method25": {
+        "short": "M25 Axial-RoDLA",
+        "label": "Method 25 — Axial-RoDLA-DINO",
+        "arch": "Zero-Gated Horizontal/Vertical Strip Attention (4-Scale Neck) + RoDLA",
+        "color": "#e11d48",
+        "drive_file": "method25_axial_rodla_dino_best.pth",
+        "infer_note": "Suy luận thô, không hậu xử lý",
+    },
 }
 
 ALL_METHODS = ["dino_m2doc", "method15", "method16", "method17", "method18", "method19"]
 METHODS_15_19 = ["method15", "method16", "method17", "method18", "method19"]
+METHODS_20_25 = ["method20", "method21", "method22", "method23", "method24", "method25"]
+ALL_METHODS_15_25 = ["dino_m2doc", *METHODS_15_19, *METHODS_20_25]
 DOCLAYNET_CLASSES = [
     "Text", "List-item", "Section-header", "Page-footer", "Picture",
     "Page-header", "Table", "Formula", "Caption", "Footnote", "Title",
@@ -469,12 +519,19 @@ def load_method_report(root: Path, method: str) -> dict[str, Any]:
     eval_json = rep_dir / "test_full_eval.json"
     if eval_json.exists():
         data["test_json"] = json.loads(eval_json.read_text(encoding="utf-8"))
+    elif (rep_dir / "test_eval_from_exports.json").exists():
+        raw_exp = json.loads((rep_dir / "test_eval_from_exports.json").read_text(encoding="utf-8"))
+        data["test_json"] = raw_exp.get(method, raw_exp)
     raw_json = rep_dir / "test_full_eval_raw.json"
     if raw_json.exists():
         data["test_raw_json"] = json.loads(raw_json.read_text(encoding="utf-8"))
     state_json = rep_dir / "full_train_state.json"
     if state_json.exists():
         data["train_state"] = json.loads(state_json.read_text(encoding="utf-8"))
+    elif (rep_dir / "train_state.json").exists():
+        data["train_state"] = json.loads((rep_dir / "train_state.json").read_text(encoding="utf-8"))
+    else:
+        data["train_state"] = {}
     eval_txt = rep_dir / "evaluation_doclaynet_test.txt"
     if eval_txt.exists():
         data["eval_txt"] = parse_eval_txt(eval_txt)

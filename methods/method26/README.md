@@ -1,0 +1,14 @@
+# Method 26 — BookMap-DINO (LOO Spatial Book-Prior Heatmap Sidecar)
+
+## 1. Ý tưởng cốt lõi (Book-Context trên nền `DINO+M2Doc` — Zero-Leakage Leave-One-Out)
+Chuyển giao trực tiếp kỹ thuật **22-Channel Spatial Book Sidecar** đã giúp **Method 8 & Method 9** tăng mạnh trên RT-DETR/YOLO lên nền `DINO_w_M2Doc`:
+- Từ dự đoán thô trên **các trang khác trong cùng cuốn sách** (loại trừ hoàn toàn trang hiện tại — Leave-One-Out), dựng **22-ch Book Prior Heatmap `[22, 80, 80]`** gồm 11 kênh mật độ trung bình toàn sách và 11 kênh làm sắc vùng lặp cố định (như `Page-header`, `Page-footer`, lề cột).
+- Đưa qua `BookHeatmapSidecarCNN` và hòa trộn **Zero-Gated** (`book_map_gates = 0`) vào cả 4 tầng Neck `P3–P6` của DINO → bước 0 khớp 100% `dino_m2doc_r50.pth`.
+- **Lỗi mục tiêu**: Khử nhầm lẫn `Page-header ↔ Section-header`, `Page-footer ↔ Text/Footnote` và giảm `Merge GT rate`.
+
+## 2. Cách triển khai & Huấn luyện
+```bash
+python methods/dino_common/full_train.py --method method26 --train-subset 1400
+python methods/method26/run_inference.py --split test
+python scripts/evaluate_predictions.py --method method26 --split test --loose --plot
+```

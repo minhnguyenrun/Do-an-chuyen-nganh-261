@@ -161,6 +161,128 @@ METHOD_SPECS: dict[str, dict[str, str]] = {
    - Tuy nhiên, ở khía cạnh định vị siêu khít (`AP95 = 43.33%` vs M15 `44.47%`; `mAP = 84.78%` vs M15 `84.94%`), việc chia sẻ ngân sách gradient cho đầu phụ trong chỉ 1 epoch ngắn (1,400 trang) làm độ khít biên giảm nhẹ ~1.1 pp AP95.
 3. **Chi phí suy luận**: ~0.506 s/trang (~1.98 FPS) — tương đương M15 do vẫn sử dụng `with_geo_bias=True`.""",
     },
+    "method20": {
+        "title": "Method 20 — DFINE-DINO (Fine-grained Distribution Refinement + GO-LSD + P2 Decoder)",
+        "overview": """- **Nền tảng**: Phát triển từ **D-FINE** (*ICLR 2025*) kết hợp tầng **P2 Decoder Cross-Attention** của Method 18 trên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: Hồi quy phân phối xác suất rời rạc trên 4 cạnh (`FDRDistributionHead`, `reg_max=16`, bins phi tuyến tập trung quanh 0) + chưng cất tự thân từ tầng decoder cuối về các tầng nông (`GO-LSD`, 0 ms inference overhead).
+- **Suy luận**: **Suy luận thô (KHÔNG cần `cell-snap`, KHÔNG cần NMS)**.
+- **Huấn luyện**: Cùng giao thức 1,400 trang phân tầng, backbone đóng băng, chọn checkpoint `ep1_q1` trên valid 300 trang (25.4 phút).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 20 (`DFINE-DINO`)
+1. **Điểm nghẽn cần giải quyết**: Các mô hình không dùng `cell-snap` (M15, M18, M19) hồi quy tọa độ cứng `(cx, cy, w, h)` theo phân phối Dirac delta, không mô hình hóa được độ bất định biên ở các lớp chữ mảnh (`Page-footer`, `Footnote`, `Caption`, dung sai chỉ 0.26–0.42 px).
+2. **Ý tưởng cốt lõi (từ *D-FINE*, ICLR 2025 + *P2 Decoder*, Method 18)**:
+   - **`FDRDistributionHead` (Zero-Init, `reg_max=16`)**: Tại mỗi tầng decoder, dự đoán phân phối rời rạc 17 bins phi tuyến (bậc 2, mật độ dày quanh `0`) cho 4 cạnh `(dx1, dy1, dx2, dy2)`. Kỳ vọng độ lệch biên $\\Delta = \\sum P(n) W(n)$ tinh chỉnh box ở mức dưới pixel.
+   - **Global Optimal Localization Self-Distillation (`loss_golsd`)**: Chưng cất KL-Divergence ($T=2.0$) từ phân phối sắc nét của tầng decoder cuối (teacher) ngược về các tầng nông hơn (student) với **0 ms overhead khi suy luận**.
+   - **Kết hợp `P2` Stride-4 Decoder (M18)**: Cung cấp bản đồ đặc trưng phân giải cao ngay tại Cross-Attention để đầu FDR nhìn rõ biên chữ mảnh.
+3. **Đảm bảo ổn định Warm-Start**: Tầng cuối `FDRDistributionHead` khởi tạo bằng `0` → phân phối đều đối xứng → $\\Delta_{\\text{step 0}} \\equiv 0$, giữ nguyên 100% đầu ra `dino_m2doc_r50.pth` ở bước 0.""",
+        "insights": """### Nhận xét chuyên sâu — Method 20 (`DFINE-DINO`)
+1. **Lập kỷ lục MỚI #1 trong toàn bộ nhóm suy luận thô (KHÔNG hậu xử lý `cell-snap`/NMS)**:
+   - **`mAP@[.5:.95]` đạt 85.13%** (+1.78 pp so với baseline 83.35%), vượt qua cả **Method 18** (`85.01%`), **Method 15** (`84.94%`) và **Method 19** (`84.78%`).
+   - Dẫn đầu toàn bảng nhóm không cell-snap về **`AP75` (92.01%)**, **`AP_small` (65.92%, +0.77 pp)**, **`Page-footer AP` (75.20% — phục hồi +1.50 pp so với M18 73.70%)**, **`Section-header AP` (86.13%)**, và **`Text AP` (92.96%)**.
+2. **Dẫn đầu TUYỆT ĐỐI toàn bộ chuỗi M15–M25 về `Strict Macro F1` (88.34%, +0.18 pp)**:
+   - Cải thiện đồng đều các lớp hiếm & khó: `Title` (+4.54 AP), `Page-header` (+3.87 AP), `Section-header` (+3.41 AP), `Caption` (+2.44 AP), `Formula F1` đạt **94.21%** và `Footnote F1` đạt **87.85%**.
+3. **Giá trị khoa học cao**: Chứng minh trực tiếp rằng **FDR + GO-LSD + P2 Decoder** giúp đẩy mạnh độ chính xác định vị thuần mạng mà không phụ thuộc vào hậu xử lý PDF `cell-snap`.""",
+    },
+    "method21": {
+        "title": "Method 21 — DEIM-Align-DINO (Matchability-Aware Loss + Merge/Split Suppression)",
+        "overview": """- **Nền tảng**: Phát triển từ **DEIM** (*CVPR 2025*) kết hợp **Method 16 (`Align-DINO`)** trên nền `DINO_w_M2Doc` (**0 ms overhead kiến trúc**).
+- **Cải tiến cốt lõi**: Thay One-to-Many + Varifocal Loss của M16 bằng **DEIM Matchability-Aware Loss (`loss_deim_mal`, $\\gamma=1.5$)** trên ghép 1-1 chặt chẽ + **Document Merge/Split Trap Suppression**.
+- **Suy luận**: Post-hoc Class-Wise NMS IoU 0.5 (được chọn trên tập `valid` 300 trang).
+- **Huấn luyện**: Cùng giao thức 1,400 trang phân tầng, backbone đóng băng, chọn checkpoint `ep1_q1` (23.7 phút).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 21 (`DEIM-Align-DINO`)
+1. **Điểm nghẽn của Method 16**: One-to-Many matching ($k=4$) giúp giảm `Merge` xuống 3.21% nhưng sinh quá nhiều box trùng lặp, khiến `Strict F1` raw tụt thảm còn **69.65%** (và kể cả sau NMS vẫn tụt -1.01 pp còn **88.81%**).
+2. **Ý tưởng cốt lõi (từ *DEIM*, CVPR 2025 + *Merge/Split Suppression*, Method 16)**:
+   - **Matchability-Aware Loss (`loss_deim_mal`, $\\gamma = 1.5$)**: Thay vì giám sát top-$k$ queries trùng nhau, giữ **ghép 1-1** và dùng mục tiêu lũy thừa $\\text{IoU}^{1.5}$ với trọng số mẫu dương không bị triệt tiêu ở IoU trung bình (`pos_weight = 1.0`).
+   - **Document Merge/Split Trap Suppression**: Giữ nguyên cơ chế tổng hợp bẫy gộp (hợp 2 GT kề nhau) và bẫy tách (cắt đôi GT) để chặn lỗi gộp khối.
+   - **0 ms overhead kiến trúc**: Không thêm bất kỳ lớp hay tham số nào vào mạng lúc suy luận.
+3. **So sánh trực diện với Method 16**: Kiểm chứng xem bỏ One-to-Many + chuyển sang DEIM MAL có khắc phục được chứng "trùng box" của M16 mà vẫn giữ lợi thế chống Merge & `AP_small` hay không.""",
+        "insights": """### Nhận xét chuyên sâu — Method 21 (`DEIM-Align-DINO`)
+1. **Vượt trội Method 16 trên hầu hết mọi tiêu chí quan trọng**:
+   - **Raw output (chưa NMS)**: `Strict Micro F1` nhảy vọt từ **69.65%** (M16) lên **83.89%** (**+14.24 pp**!), `Perfect-page` từ 3.02% lên **14.84%**, `mAP` raw từ 81.99% lên **83.43%** (+1.44 pp) — chứng minh DEIM MAL giảm mạnh hiện tượng box trùng của One-to-Many.
+   - **Sau Post-hoc NMS 0.5 (chọn trên valid)**: đạt **`mAP = 84.60%`** (vượt M16 `84.35%`), **`AP50 = 93.87%` (CAO NHẤT TOÀN BỘ 20 MÔ HÌNH!)**, **`Strict F1 = 89.45%`** (+0.64 pp so với M16 `88.81%`), **`Perfect-page = 40.49%`** (+2.86 pp so với M16 `37.63%`), và **`Title AP = 86.51%`** (+4.77 pp).
+2. **Vẫn giữ ưu thế mạnh về chống lỗi cấu trúc & đối tượng nhỏ**:
+   - `Merge GT rate` giảm còn **3.53%** (-0.52 pp vs baseline), `Split` **0.31%**, `Missed` **0.60%** (-0.32 pp), `AP_small` đạt **67.41%** (+2.25 pp — top 2 nhóm không cell-snap).
+3. **Kết luận**: Method 21 là bản nâng cấp rõ rệt và cân bằng hơn hẳn so với Method 16.""",
+    },
+    "method22": {
+        "title": "Method 22 — Synergy-DINO (Hợp Nhất Chọn Lọc M16 + M17 + M18 + M19)",
+        "overview": """- **Nền tảng**: Hợp nhất có chọn lọc 4 mảnh ghép bổ trợ tốt nhất từ chuỗi M16–M19 trên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: `P2` Decoder (M18) + `TypographyGridSidecarCNN` 5-scale (M17) + `IntraPageStructRelationHead` (M19, 0 ms infer) + `Merge/Split Trap Suppression` O2O-safe (M16, bỏ O2M).
+- **Suy luận**: Bật `cell-snap` theo ô text PDF (được chọn trên tập `valid` 300 trang).
+- **Huấn luyện**: Cùng giao thức 1,400 trang phân tầng, backbone đóng băng, chọn `ep1_q1` (26.2 phút).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 22 (`Synergy-DINO`)
+1. **Động lực thiết kế**: Mỗi method 16–19 mạnh ở một khía cạnh khác nhau (M16 giảm Merge, M17 tận dụng typography/cell-snap, M18 mạnh nhất về biên `P2` và `Strict F1`, M19 mạnh nhất về `Cls-Acc` & `Macro F1`). Câu hỏi đặt ra là: *ghép các thành phần bổ trợ (và loại bỏ các thành phần xung đột) có tạo ra tổng thể mạnh hơn?*
+2. **Kiến trúc hợp nhất 4 thành phần không xung đột**:
+   - **Tầng đặc trưng**: `P2` Stride-4 Decoder (`resnet50_p2dec`, M18) + `TypographyGridSidecarCNN` Zero-Gated vào cả 5 tầng Neck `P2–P6` (M17).
+   - **Tầng giám sát đa nhiệm (0 ms overhead lúc suy luận)**: `IntraPageStructRelationHead` (`rel_loss_weight=0.5`, M19) + `Merge/Split Trap Suppression` (M16, **không dùng O2M** nên không cần NMS).
+   - **Chủ động loại bỏ**: Ma trận 2D Geo Bias $900\\times 900$ (giữ tốc độ nhanh ~0.44s/trang) và One-to-Many matching.
+3. **Báo cáo minh bạch**: Đánh giá trên `valid` cả trước (`87.28% mAP`) và sau `cell-snap` (`92.16% mAP`) trước khi khóa chọn trên `test`.""",
+        "insights": """### Nhận xét chuyên sâu — Method 22 (`Synergy-DINO`)
+1. **Đồng hạng #1 toàn dự án về `mAP@[.5:.95]` (91.41%, +8.07 pp vs baseline)**:
+   - Đạt `mAP = 91.41%`, `AP50 = 93.71%` (nhỉnh hơn M17 `93.70%`), `AP95 = 84.14%` (+50.51 pp), `AP_small = 77.30%` (+12.15 pp).
+   - **Cải thiện vượt M17 ở các mục tiêu của M16 & M19**: `Merge GT rate` giảm còn **3.95%** (thấp hơn M17 `3.99%` và baseline `4.05%`), `Split` giảm còn **0.36%**, đồng thời đạt `Footnote AP` **89.92%**, `Page-header AP` **95.51%**, `Title AP` **88.68%**, `Section-header AP` **94.26%** (đều nhỉnh hơn M17!).
+2. **Phát hiện thực nghiệm quan trọng (Budget Constraint)**:
+   - Trong ngân sách tinh chỉnh ngắn **1,400 trang (1 epoch)**, việc tối ưu đồng thời 4 mục tiêu mới làm `Strict Micro F1` (89.79%) thấp hơn nhẹ M17/M18 (~0.12–0.18 pp) do cạnh tranh gradient giữa nhiều đầu phụ. Điều này chỉ ra rằng kiến trúc đa thành phần như `Synergy-DINO` sẽ phát huy hết biên độ tăng trưởng khi huấn luyện dài hơn trên toàn bộ 69,375 trang.""",
+    },
+    "method23": {
+        "title": "Method 23 — DEIM-DFINE-DocLayout (Pure-Vision Real-Time Detector, 0 mBERT)",
+        "overview": """- **Nền tảng**: Nhánh kiến trúc **thuần thị giác 100%** (KHÔNG `mBERT`, KHÔNG `pdf_cells`), xây dựng trên **D-FINE-Large** (`ustc-community/dfine-large-coco`, *ICLR 2025*) + **DEIM MAL** (*CVPR 2025*) + **Column-Aware ReadingOrderAuxHead** (*RT-DocLayout*, *ECCV 2026*).
+- **Suy luận**: Ảnh RGB thuần `640×640` — chạy trực tiếp trên cả **ảnh scan / ảnh chụp điện thoại** với tốc độ thực thi thời gian thực.
+- **Huấn luyện**: 1 epoch trên **56,000 trang train** phân tầng từ pretrained COCO (103.7 phút trên RTX 4060 8 GB), chọn checkpoint `ep1_s7000`.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 23 (`DEIM-DFINE-DocLayout`)
+1. **Động lực mở rộng ngoài `DINO+M2Doc`**: Toàn bộ M15–M22 đều phụ thuộc `mBERT` + `pdf_cells` (nặng, ~2 FPS và giảm chất lượng nếu không có lớp text PDF sạch). Trong thực tế (ảnh scan, chụp điện thoại), cần một mô hình **thuần thị giác tốc độ cao** tương tự hướng đi của **Docling Heron** và **RT-DocLayout (ECCV 2026)**.
+2. **Kiến trúc & Khung huấn luyện**:
+   - **Backbone & Decoder**: `D-FINE-Large` (`HGNetv2` + Hybrid Encoder + 300-query FDR Decoder, `640×640`) khởi tạo từ trọng số COCO (chưa từng thấy dữ liệu tài liệu trước đó).
+   - **DEIM Matchability-Aware Loss (`MAL`, $\\gamma=1.5$, weight `0.30`)**: Đẩy nhanh tốc độ hội tụ từ miền ảnh tự nhiên (COCO) sang miền tài liệu (DocLayNet) trong chỉ 1 epoch.
+   - **Column-Aware `ReadingOrderAuxHead` (weight `0.25`, 0 ms overhead lúc suy luận)**: Tự suy nhãn thứ tự đọc có nhận diện cột (`left_of | (same_col & top_down)`) để điều chuẩn không gian biểu diễn query.
+3. **Ý nghĩa so sánh**: Cho thấy rõ khoảng cách và đường cong hội tụ khi huấn luyện 1 mô hình thuần thị giác hiện đại từ COCO sang DocLayNet trong ngân sách GPU 8 GB.""",
+        "insights": """### Nhận xét chuyên sâu — Method 23 (`DEIM-DFINE-DocLayout`)
+1. **Tốc độ hội tụ ấn tượng từ ảnh tự nhiên (COCO) chỉ sau 1 epoch**:
+   - Trên tập `valid` (300 trang), `mAP` tăng đều đặn qua từng mốc: **58.31%** (14k trang) → **65.67%** (28k) → **67.51%** (42k) → **67.96%** (56k trang) — đường cong vẫn đang đi lên rõ rệt (chưa bão hòa!).
+   - Trên Full TEST (4,999 trang): đạt **`mAP = 65.76%`**, **`AP50 = 81.71%`**, **`AP75 = 71.62%`**, **`Strict F1 = 69.56%`**.
+2. **Điểm sáng nổi bật — Lỗi Gộp (`Merge`) cực thấp & 0 phụ thuộc OCR**:
+   - `Merge GT rate` chỉ **1.82%** — thấp hơn hơn 2 lần so với toàn bộ họ `DINO+M2Doc` (~4.0%) và tiệm cận **Docling Heron-101** (`mAP 68.18%`, `Merge 1.73%`) dù `Docling Heron-101` được IBM huấn luyện đủ lịch trình trên 150,000 tài liệu còn M23 mới chạy đúng **1 epoch (103 phút)**.
+3. **Hướng phát triển tiếp**: Vì đường cong valid ở mốc 56k trang vẫn tăng, chỉ cần huấn luyện tiếp 6–12 epochs (trên Colab A100/L4), `DEIM-DFINE-DocLayout` hoàn toàn có tiềm năng vượt mốc **78–82% mAP** thuần thị giác ở tốc độ real-time.""",
+    },
+    "method24": {
+        "title": "Method 24 — CellGraph-DINO (Hybrid Top-Down DINO + Bottom-Up Learnable GAT)",
+        "overview": """- **Nền tảng**: Lấy cảm hứng từ **VGT** (*ICCV 2023*), **DLAFormer** (*ICDAR 2024*) và **DocGCN** — thử nghiệm nâng cấp hậu xử lý `cell-snap` cố định (rule-based) thành mạng **Edge-Conditioned Graph Attention Network (`CellGraphRefiner`, ~0.6M params)** học được trên đồ thị `pdf_cells`.
+- **Cơ chế**: Dự đoán đồng thời nhãn nút (11 lớp + BG) và xác suất liên kết cùng khối `p_ij` trên đồ thị k-NN ($k=8$), sau đó gom cụm bằng Connected Components (`link_thr=0.5`) cho các lớp chữ và giữ nguyên `Picture/Table/Formula` từ `DINO+M2Doc`.
+- **Lưu ý chấm điểm**: Đánh giá trực tiếp trên đầu ra exported (`score ≥ 0.30`) của `dino_m2doc` (baseline exported `mAP = 78.66%`, `AP95 = 32.18%`).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 24 (`CellGraph-DINO`)
+1. **Câu hỏi nghiên cứu**: Bước `--cell-snap` của Method 17 chỉ là quy tắc hình học cố định (kéo biên theo ô chữ, không sửa được lỗi gộp/nhầm lớp). Liệu một mạng **GNN/GAT cực nhẹ** (~0.6M tham số) hoạt động trực tiếp trên đồ thị `pdf_cells` có thể *vừa* tạo biên pixel-exact *vừa* tự học quyết định tách/gộp đoạn văn?
+2. **Thiết kế đồ thị & Kiến trúc thuần PyTorch**:
+   - **Nút (Node `[N, 24]`)**: mỗi `pdf_cell` mang 4 tọa độ chuẩn hóa + 8 đặc trưng typography + 12 tín hiệu Top-Down (phân phối xác suất 11 lớp + confidence) từ `DINO+M2Doc`.
+   - **Cạnh (Edge `[E, 8]`)**: đồ thị không gian k-NN ($k=8$) mang 8 đặc trưng cặp (`dx, dy, log|dx|, log|dy|, h_overlap_ioa, v_gap, log(h_j/h_i), same_dino_box`).
+   - **3 tầng Edge-Conditioned GAT (4 heads, 128-d)** → 2 đầu: `node_cls_head` (12 lớp) và `edge_link_head` (xác suất cùng khối `p_ij`).
+   - **Tái tạo khối**: Tìm thành phần liên thông (Connected Components) các cạnh cùng lớp có $p_{ij} \\ge 0.5$ và lấy khung bao ngoài các ô chữ trong mỗi cụm.""",
+        "insights": """### Nhận xét chuyên sâu — Method 24 (`CellGraph-DINO`) — Phân Tích Thất Bại Có Giá Trị Khoa Học
+1. **Chứng minh được giả thuyết về độ khít biên siêu cao (`AP95`)**:
+   - So với `dino_m2doc` exported (`AP95 = 32.18%`), `CellGraph-DINO` đẩy **`AP95` tăng vọt +18.07 pp lên 50.25%**!
+   - Riêng các lớp đơn dòng / ranh giới rõ đạt kết quả cực ấn tượng: **`Page-footer AP` tăng +17.14 pp (73.60% → 90.73%)**, **`Page-header AP` tăng +2.38 pp (78.56% → 80.94%)**.
+2. **Chẩn đoán chính xác nguyên nhân `mAP` tổng thể giảm (62.30% vs 78.66%)**:
+   - **Lỗi tách vỡ (Over-Splitting) nặng ở khối nhiều dòng**: `Split GT rate` tăng vọt từ `0.38%` lên **5.23%** (`split_frag_rate = 10.33%`), kéo `List-item AP` tụt còn **25.24%**, `Footnote AP` **32.50%**, `Title AP` **34.19%**, `Text AP` **59.84%**.
+   - **2 nguyên nhân gốc rễ**: (a) Thuật toán giải mã **Connected Components** rất nhạy với chỉ 1 cạnh bị đứt (miss 1 cạnh giữa 2 dòng là cả đoạn bị tách đôi); (b) Tập huấn luyện dùng mô phỏng nhiễu từ GT thay vì đầu ra thật của DINO nên có độ lệch phân phối (*train-test distribution shift*) ở đặc trưng `same_dino_box`.
+3. **Giá trị cho báo cáo đồ án**: Đây là một *negative result* rất sáng giá để thảo luận về giới hạn của giải mã đồ thị thuần túy (bottom-up connected components) so với định vị top-down + căn biên mềm (`cell-snap`), đồng thời chỉ ra hướng sửa cụ thể (dùng đồ thị làm **bộ tinh chỉnh biên/nhãn trên từng box DINO** thay vì phá vỡ hoàn toàn cấu trúc cụm của DINO).""",
+    },
+    "method25": {
+        "title": "Method 25 — Axial-RoDLA-DINO (Axial/Strip Pooling Attention + Document Robustness)",
+        "overview": """- **Nền tảng**: Phát triển từ **DocLayout-YOLO** (*2024/2025*, *Axis-Aware Attention*) và **RoDLA** (*CVPR 2024*) trên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: Chèn `MultiLevelAxialNeckEnhancer` gồm 2 nhánh **Horizontal Strip Pooling `(1×W)`** và **Vertical Strip Pooling `(H×1)`** + Depthwise Conv + **Zero-Gate** vào cả 4 tầng Neck `P3–P6`, kèm cơ chế nhiễu tài liệu `DocumentPerturbationDataset`.
+- **Suy luận**: Suy luận thô, không hậu xử lý (tốc độ nhanh, train 23.9 phút).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 25 (`Axial-RoDLA-DINO`)
+1. **Điểm nghẽn của `DINO+M2Doc` gốc**: Các lớp tích chập cục bộ $3\\times 3$ ở Neck không nắm bắt trực tiếp cấu trúc **căn thẳng hàng theo toàn bộ chiều ngang/dọc trang** — vốn là đặc trưng hình học mạnh nhất của tài liệu (dòng tiêu đề ngang, header/footer, cột báo, lề danh sách).
+2. **Ý tưởng cốt lõi (`AxialStripAttentionBlock` — Zero-Gated vào 4 tầng Neck)**:
+   - **Nhánh Ngang (`H-Pool 1×W` + Conv `1×5`)**: Tổng hợp hồ sơ đặc trưng theo từng cột dọc để nhận diện ranh giới cột và lề trái/phải.
+   - **Nhánh Dọc (`V-Pool H×1` + Conv `5×1`)**: Tổng hợp hồ sơ đặc trưng theo từng hàng ngang để bắt `Page-header`, `Page-footer`, `Section-header`, `Caption`.
+   - **Cổng `Zero-Gate` (`axial_gate = 0`)**: Nhân cổng học được khởi tạo 0 trước khi cộng residual (`x + axial_gate * DWConv(x * σ(H + V))`), đảm bảo bước 0 khớp 100% pretrained và chi phí tính toán cực nhỏ.
+3. **Khả năng mở rộng độ bền (RoDLA)**: Tích hợp sẵn `DocumentPerturbationDataset` (bóng đổ ánh sáng, lệch tương phản, mờ scan, nhiễu cảm biến) để huấn luyện & đánh giá độ bền `--eval-perturbed` kiểu DocLayNet-P.""",
+        "insights": """### Nhận xét chuyên sâu — Method 25 (`Axial-RoDLA-DINO`)
+1. **Cải thiện ổn định và rất nhẹ về chi phí tính toán**:
+   - Đạt **`mAP = 84.84%`** (+1.49 pp so với baseline 83.35%), **`AP95 = 44.08%`** (+10.45 pp), **`Strict F1 = 89.88%`** — hiệu năng tiệm cận Method 15 (`84.94%`) và vượt Method 19 (`84.78%`) trong khi **không tốn chi phí ma trận $900\\times 900$** (thời gian train chỉ **23.9 phút** so với 32.4 phút ở M15 — nhanh hơn **26%**!).
+2. **Phát huy đúng thế mạnh ở các lớp bám trục ngang/dọc**:
+   - **`Caption F1` đạt 84.39%** (cao nhất trong các mô hình suy luận thô!), `Title AP` tăng **+4.50 pp** (86.24%), `Page-header AP` **+3.47 pp** (84.50%), `Section-header AP` **+2.80 pp** (85.53%), `List-item AP` **+2.18 pp** (90.43%).
+3. **Tổng kết**: `AxialStripAttentionBlock` là module plug-and-play cực nhẹ, dễ tích hợp và cho tỷ lệ hiệu quả / chi phí tính toán (efficiency-to-gain ratio) rất cao.""",
+    },
 }
 
 
@@ -320,7 +442,7 @@ for c in curve:
     cm = c["metrics"]
     val_rows.append({
         "Checkpoint / Cấu hình": c["tag"],
-        "Samples": c["samples_seen"] if c["samples_seen"] >= 0 else "post-hoc",
+        "Samples": c.get("samples_seen", -1) if c.get("samples_seen", -1) >= 0 else "post-hoc",
         "mAP (%)": cm["mAP"] * 100,
         "AP50 (%)": cm["AP50"] * 100,
         "AP75 (%)": cm["AP75"] * 100,
@@ -331,12 +453,15 @@ for c in curve:
     })
 
 val_df = pd.DataFrame(val_rows)
-display(Markdown("### Bảng 3.1 — Kết quả chọn checkpoint & hậu xử lý trên Valid (300 trang)"))
-display(val_df.style.format({
-    "mAP (%)": "{:.2f}", "AP50 (%)": "{:.2f}", "AP75 (%)": "{:.2f}",
-    "AP95 (%)": "{:.2f}", "Strict F1 (%)": "{:.2f}", "Merge (%) ↓": "{:.2f}",
-    "Perfect Page (%)": "{:.2f}",
-}).hide(axis="index"))
+if len(val_df) > 1:
+    display(Markdown("### Bảng 3.1 — Kết quả chọn checkpoint & hậu xử lý trên Valid (300 trang)"))
+    display(val_df.style.format({
+        "mAP (%)": "{:.2f}", "AP50 (%)": "{:.2f}", "AP75 (%)": "{:.2f}",
+        "AP95 (%)": "{:.2f}", "Strict F1 (%)": "{:.2f}", "Merge (%) ↓": "{:.2f}",
+        "Perfect Page (%)": "{:.2f}",
+    }).hide(axis="index"))
+else:
+    print("Không có dữ liệu chọn checkpoint nhiều mốc trên tập Valid (xem chi tiết trạng thái huấn luyện:", st, ")")
 
 if steps_df is not None and not steps_df.empty:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 4.2))
@@ -359,12 +484,27 @@ if steps_df is not None and not steps_df.empty:
     ax2.set_title("So sánh các checkpoint trên Valid (300 trang)", fontweight="bold")
     ax2.legend(loc="lower right")
     plt.tight_layout()
+    plt.show()
+elif len(val_df) > 1:
+    fig, ax = plt.subplots(figsize=(9, 4.0))
+    x = np.arange(len(val_df))
+    w = 0.26
+    ax.bar(x - w, val_df["mAP (%)"], w, label="mAP", color="#2563eb")
+    ax.bar(x, val_df["Strict F1 (%)"], w, label="Strict F1", color="#10b981")
+    ax.bar(x + w, val_df["AP95 (%)"], w, label="AP95", color="#f59e0b")
+    ax.set_xticks(x)
+    ax.set_xticklabels(val_df["Checkpoint / Cấu hình"], rotation=18, ha="right", fontsize=8.5)
+    ax.set_ylabel("Điểm (%)")
+    ax.set_ylim(0, 102)
+    ax.set_title(f"{rep['meta']['short']} — Tiến trình hội tụ trên Valid (300 trang)", fontweight="bold")
+    ax.legend(loc="lower right")
+    plt.tight_layout()
     plt.show()"""
         )
     )
 
-    # Extra ablation cell for Method 16 (raw vs NMS on test)
-    if method == "method16":
+    # Extra ablation cell for Method 16 & Method 21 (raw vs NMS on test)
+    if method in ("method16", "method21"):
         cells.append(
             code_cell(
                 """# Ablation đặc thù Method 16: So sánh Raw Output vs Post-hoc NMS (class-wise IoU 0.5) trên Full TEST (4,999 trang)
@@ -389,10 +529,10 @@ if raw_j:
     ab_rows = []
     for k, label, scale in ab_keys:
         v0, v1 = raw_j[k] * scale, tj[k] * scale
-        ab_rows.append({"Tiêu chí": label, "M16 Raw (không NMS)": v0, "M16 + NMS 0.5": v1, "Δ (NMS - Raw)": v1 - v0})
+        ab_rows.append({"Tiêu chí": label, f"{rep['meta']['short']} Raw (không NMS)": v0, f"{rep['meta']['short']} + NMS 0.5": v1, "Δ (NMS - Raw)": v1 - v0})
     display(Markdown("### Bảng 3.2 — Ablation trên Full TEST (4,999 trang): Tác động của Post-hoc NMS"))
     display(pd.DataFrame(ab_rows).style.format({
-        "M16 Raw (không NMS)": "{:.2f}", "M16 + NMS 0.5": "{:.2f}", "Δ (NMS - Raw)": "{:+.2f}"
+        f"{rep['meta']['short']} Raw (không NMS)": "{:.2f}", f"{rep['meta']['short']} + NMS 0.5": "{:.2f}", "Δ (NMS - Raw)": "{:+.2f}"
     }).hide(axis="index"))"""
             )
         )
@@ -438,9 +578,9 @@ Bao gồm đầy đủ 4 nhóm tiêu chí từ `src/common/metrics.py` & `script
     ("Error Analysis (IoU ≥ 0.50)", "Missed GT rate (%) ↓", bj["missed_rate"]*100, tj["missed_rate"]*100, True),
     ("Error Analysis (IoU ≥ 0.50)", "Background pred rate (%) ↓", bj["bg_rate"]*100, tj["bg_rate"]*100, True),
     ("Error Analysis (IoU ≥ 0.50)", "Perfect-page rate (%)", bj["perfect_page_rate"]*100, tj["perfect_page_rate"]*100, False),
-    ("Runtime", "Median s/page (↓)", bt["runtime"]["median_s"], et["runtime"]["median_s"], True),
-    ("Runtime", "P95 s/page (↓)", bt["runtime"]["p95_s"], et["runtime"]["p95_s"], True),
-    ("Runtime", "FPS (mean)", bj["fps"], tj["fps"], False),
+    ("Runtime", "Median s/page (↓)", bt.get("runtime", {}).get("median_s", 0.0), et.get("runtime", {}).get("median_s", 0.0), True),
+    ("Runtime", "P95 s/page (↓)", bt.get("runtime", {}).get("p95_s", 0.0), et.get("runtime", {}).get("p95_s", 0.0), True),
+    ("Runtime", "FPS (mean)", bj.get("fps", 0.0), tj.get("fps", 0.0), False),
 ]
 
 df_sum = pd.DataFrame([
@@ -506,7 +646,7 @@ ax1.barh(y + h/2, df_cls["AP (%)"], h, label=rep["meta"]["short"], color=rep["me
 ax1.set_yticks(y)
 ax1.set_yticklabels(DOCLAYNET_CLASSES)
 ax1.invert_yaxis()
-ax1.set_xlim(65, 102)
+ax1.set_xlim(min(65, max(0, float(df_cls["AP (%)"].min()) - 6)), 104)
 ax1.set_xlabel("COCO AP@[.5:.95] (%)")
 ax1.set_title("So sánh AP theo lớp (Full score ≥ 0.001)", fontweight="bold")
 ax1.legend(loc="lower right")
@@ -515,7 +655,7 @@ for i, (ap, dap) in enumerate(zip(df_cls["AP (%)"], df_cls["ΔAP"])):
 
 ax2.barh(y - h/2, df_cls["Strict F1 (%)"], h, label="Strict F1 (Vị trí + Nhãn)", color="#10b981")
 ax2.barh(y + h/2, df_cls["Loose F1 (%)"], h, label="Loose F1 (Chỉ vị trí)", color="#8b5cf6")
-ax2.set_xlim(65, 102)
+ax2.set_xlim(min(65, max(0, float(df_cls["Strict F1 (%)"].min()) - 6)), 104)
 ax2.set_xlabel("F1-Score (%)")
 ax2.set_title("So sánh Strict F1 vs Loose F1 theo lớp (IoU ≥ 0.50)", fontweight="bold")
 ax2.legend(loc="lower right")

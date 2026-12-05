@@ -223,15 +223,25 @@ def evaluate_and_save(
 
 
 def sync_dino_common_results() -> None:
-    """Copy already-evaluated max-setting results of dino_m2doc and methods 15-19 into results/."""
-    for m in ["dino_m2doc", "method15", "method16", "method17", "method18", "method19"]:
+    """Copy already-evaluated max-setting results of dino_m2doc and methods 15-25 into results/."""
+    for m in [
+        "dino_m2doc",
+        "method15", "method16", "method17", "method18", "method19",
+        "method20", "method21", "method22", "method23", "method24", "method25",
+    ]:
         src = ROOT_DIR / "methods" / m / "report"
         dst = RESULTS_ROOT / m
         dst.mkdir(parents=True, exist_ok=True)
-        for fname in ("test_full_eval.json", "evaluation_doclaynet_test.txt"):
-            if (src / fname).exists():
-                shutil.copy2(src / fname, dst / fname)
-    print("[eval_engine] Synced dino_m2doc + method15..19 official max-setting results.")
+        if (src / "test_full_eval.json").exists():
+            shutil.copy2(src / "test_full_eval.json", dst / "test_full_eval.json")
+        elif (src / "test_eval_from_exports.json").exists():
+            raw = json.loads((src / "test_eval_from_exports.json").read_text(encoding="utf-8"))
+            (dst / "test_full_eval.json").write_text(
+                json.dumps(raw.get(m, raw), indent=2, ensure_ascii=False), encoding="utf-8"
+            )
+        if (src / "evaluation_doclaynet_test.txt").exists():
+            shutil.copy2(src / "evaluation_doclaynet_test.txt", dst / "evaluation_doclaynet_test.txt")
+    print("[eval_engine] Synced dino_m2doc + method15..25 official max-setting results.")
 
 
 if __name__ == "__main__":

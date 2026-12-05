@@ -102,3 +102,19 @@ Bảng so sánh đầy đủ (16 metric, AP/F1 theo class): `outputs/reports/din
 | **Method 24** | `CellGraph-DINO` | **VGT** + **DLAFormer** (*ICDAR 2024*) + **DocGCN** | Mạng **Edge-Conditioned GAT** học tinh chỉnh nhãn & liên kết gộp trên đồ thị `pdf_cells` | Thay `cell-snap` heuristic bằng hậu tinh chỉnh **học được** | Rất nhẹ |
 | **Method 25** | `Axial-RoDLA-DINO` | **DocLayout-YOLO** + **RoDLA** (*CVPR 2024*) | `AxialStripAttentionBlock` (Zero-Gated vào 4 tầng Neck) + `DocumentPerturbation` | Tách cột/hàng sắc hơn & bền vững trước nhiễu scan | Rất nhẹ |
 
+---
+
+## Chuỗi Phương Pháp Book-Context trên nền `DINO+M2Doc` (Method 26 → Method 31, Zero-Leakage LOO)
+
+Tất cả 6 phương pháp dùng chung `BookContextStore` ([`book_context.py`](book_context.py)) với cơ chế **Leave-One-Out (LOO)** tuyệt đối loại trừ trang hiện tại và **Zero-Init Neutral** tại step 0 (khớp 100% `DINO+M2Doc` gốc):
+
+| Method | Tên kiến trúc | Nguồn cảm hứng | Cải tiến cốt lõi | Lỗi / Điểm nghẽn mục tiêu | Overhead Inference |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Method 26** | `BookMap-DINO` | Method 8/9 + `DINO+M2Doc` | Sidecar CNN 22-ch LOO Book Layout Prior Heatmap (`Zero-Gate` vào 4 tầng Neck) | `Page-header ↔ Section-header`, `Page-footer ↔ Footnote`, giảm `Merge` | Nhẹ |
+| **Method 27** | `BookProto-DINO` | Comp-HRDoc / Prototype Memory | 11 Book Style Prototypes `[B, 11, 16]` + Zero-Gated Cross-Attention tầng cuối Decoder | Không làm nhòe khi bố cục các trang khác nhau; chỉ ~11 KB/book | Rất nhẹ |
+| **Method 28** | `BookFeat-DINO` | Method 10 + Residual-Concat | Hợp nhất đặc trưng visual `P4/P5` LOO từ memmap + `Context Dropout (0.1)` | Giữ tín hiệu visual toàn sách mà không phá vỡ phân phối Neck pretrained | Nhẹ |
+| **Method 29** | `AnchorQuery-DINO` | Few-Shot Template Prompting | Tiêm box/descriptor từ 3–5 trang neo LOO vào đuôi query (`pre_decoder`) + Late Anchor Cross-Attn | Khôi phục các khối lặp bị sót (`Header`, `Footer`, `Footnote`, `Title`) | Rất nhẹ |
+| **Method 30** | `BookTypo-DINO` | Method 17 + Book Typography | 12-ch Book-Normalized Typography Grid (`h / book_median_h`, `P90`, lề, chẵn/lẻ `page_no % 2`) + `cell-snap` | Giải quyết sai tỉ lệ font trên trang ít chữ / trang bảng, **0% nhãn cần trước** | Nhẹ |
+| **Method 31** | `BookConsist-DINO` | Method 20 (`D-FINE`) + Neighbor Window | `D-FINE` (FDR + GO-LSD) + Neighbor-Page Window (`t±1, t±2`) Cross-Attn + Cross-Page Consistency Loss | Chống dao động nhãn giữa các trang liên tiếp & biên sắc nét mức sub-pixel | Rất nhẹ |
+
+

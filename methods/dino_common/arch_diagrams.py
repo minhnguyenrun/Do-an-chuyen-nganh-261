@@ -462,12 +462,242 @@ def draw_method19_arch():
     return fig
 
 
+def draw_method20_arch():
+    fig, ax = _init_canvas(
+        "Method 20 — DFINE-DINO: Fine-grained Distribution Refinement (FDR) + GO-LSD + P2 Decoder",
+        "Cảm hứng từ D-FINE (ICLR 2025) | Hồi quy phân phối rời rạc 4 cạnh (reg_max=16) + Chưng cất tầng sâu→nông (0 ms overhead)",
+    )
+    _box(ax, 0.3, 4.35, 2.0, 1.35, "Đầu vào đơn trang", "Ảnh RGB (1025px)\n+ mBERT Chargrid", "input")
+    _box(ax, 2.65, 4.35, 2.55, 1.35, "ResNet-50 + 5-Scale Neck", "P2 (stride 4) + P3–P6\n(Phẫu thuật 4→5 tầng)", "base")
+    _box(ax, 5.55, 4.35, 2.8, 1.35, "4-Scale Encoder +\n5-Scale P2 Decoder", "P2 chỉ đưa vào Decoder\n(vừa GPU 8 GB VRAM)", "accent")
+    _box(ax, 8.75, 4.35, 3.85, 1.35, "FDRDistributionHead (×6 tầng Decoder)",
+         "MLP(256→256→4×17) Zero-Init + Bins phi tuyến\nΔ_edge = Σ P(n)·W(n) → Tinh chỉnh 4 cạnh dưới pixel", "new")
+    _box(ax, 13.0, 4.35, 2.75, 1.35, "Đầu ra (Suy luận thô)", "mAP 85.13% (#1 raw)\nMacro F1 88.34% (#1)\nKhông cần cell-snap!", "output")
+
+    _box(ax, 0.3, 1.2, 15.45, 2.2, "CƠ CHẾ HUẤN LUYỆN D-FINE — Phân Phối Biên & Chưng Cất Tự Thân (GO-LSD)",
+         "• (1) FDR Distribution Focal Loss (`loss_fdr_dfl`) + Smooth-L1 (`loss_fdr_l1`): giám sát phân phối xác suất 17 bins tập trung quanh 0 (bậc 2)\n"
+         "• (2) Global Optimal Localization Self-Distillation (`loss_golsd`, T=2.0): chưng cất KL-Divergence từ phân phối sắc nét tầng Decoder 6 → các tầng 1..5\n"
+         "• (3) Zero-Init Neutrality: tầng cuối MLP khởi tạo 0 → phân phối đều đối xứng → Δ_edge ≡ 0 ở bước 0 (khớp 100% pretrained DINO+M2Doc)",
+         "loss", title_fs=9.0, sub_fs=7.7)
+
+    _arrow(ax, (2.3, 5.02), (2.65, 5.02))
+    _arrow(ax, (5.2, 5.02), (5.55, 5.02))
+    _arrow(ax, (8.35, 5.02), (8.75, 5.02))
+    _arrow(ax, (12.6, 5.02), (13.0, 5.02))
+    _arrow(ax, (10.65, 4.35), (10.65, 3.4), color="#d97706", ls="--", label="Train Loss (DFL + GO-LSD)", label_pos=(12.0, 3.88))
+
+    _legend(ax, [
+        ("input", "Đầu vào"),
+        ("base", "Backbone & Neck"),
+        ("accent", "P2 Decoder (M18)"),
+        ("new", "FDR Distribution Head"),
+        ("loss", "DFL + GO-LSD (Chỉ Train)"),
+        ("output", "Đầu ra (Thô)"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method21_arch():
+    fig, ax = _init_canvas(
+        "Method 21 — DEIM-Align-DINO: Matchability-Aware Loss (MAL) + Merge/Split Suppression",
+        "Cảm hứng từ DEIM (CVPR 2025) + M16 | 0 ms overhead kiến trúc | Đạt AP50 93.87% (#1 toàn bảng) & vượt M16 trên mọi tiêu chí F1/mAP",
+    )
+    _box(ax, 0.3, 4.45, 2.05, 1.3, "Đầu vào đơn trang", "Ảnh RGB (1025px)\n+ mBERT Chargrid", "input")
+    _box(ax, 2.75, 4.45, 2.5, 1.3, "ResNet-50 + 4-Scale Neck", "Backbone đóng băng\nP3–P6 (256-d)", "base")
+    _box(ax, 5.65, 4.45, 3.25, 1.3, "DINO Encoder + Decoder (6L + 6L)", "Giữ nguyên 100% kiến trúc\n(0 ms overhead kiến trúc)", "base")
+    _box(ax, 9.3, 4.45, 2.4, 1.3, "Cls / BBox Head", "900 Queries\n(Strict 1-to-1)", "base")
+    _box(ax, 12.1, 4.45, 1.85, 1.3, "Class-Wise NMS", "IoU = 0.50\n(Chọn trên Valid)", "post")
+    _box(ax, 14.3, 4.45, 1.45, 1.3, "Đầu ra", "AP50 93.87%\nMerge 3.53%", "output")
+
+    _box(ax, 0.3, 1.1, 7.5, 2.3, "1. DEIM Matchability-Aware Loss (`loss_deim_mal`, γ = 1.5)",
+         "• Ghép 1-1 chặt chẽ (bỏ One-to-Many k=4 của M16 để giảm mạnh box trùng)\n"
+         "• Nhãn mục tiêu lũy thừa `IoU^1.5` với trọng số mẫu dương không bị suy giảm\n"
+         "• Raw F1 tăng từ 69.65% (M16) → 83.89% (+14.24 pp) trước cả khi bật NMS", "loss")
+
+    _box(ax, 8.2, 1.1, 7.55, 2.3, "2. Document Merge/Split Suppression + Dense-O2O",
+         "• Tổng hợp bẫy Gộp (union 2 GT kề nhau) & bẫy Tách (cắt đôi GT) mỗi trang\n"
+         "• Phạt nặng query khớp bẫy → Merge giảm còn 3.53% (-0.52 pp vs baseline)\n"
+         "• Tùy chọn `DocumentDenseO2ODataset`: ghép đồng bộ ảnh + GT + text_instances", "loss")
+
+    _arrow(ax, (2.35, 5.1), (2.75, 5.1))
+    _arrow(ax, (5.25, 5.1), (5.65, 5.1))
+    _arrow(ax, (8.9, 5.1), (9.3, 5.1))
+    _arrow(ax, (11.7, 5.1), (12.1, 5.1), color="#7c3aed")
+    _arrow(ax, (13.95, 5.1), (14.3, 5.1))
+    _arrow(ax, (10.1, 4.45), (4.5, 3.4), color="#d97706", ls="--")
+    _arrow(ax, (10.9, 4.45), (12.0, 3.4), color="#d97706", ls="--")
+
+    _legend(ax, [
+        ("input", "Đầu vào"),
+        ("base", "DINO+M2Doc (0 ms overhead)"),
+        ("loss", "DEIM MAL + Merge/Split (Chỉ Train)"),
+        ("post", "Post-hoc NMS (Chọn trên Valid)"),
+        ("output", "Đầu ra 11 lớp"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method22_arch():
+    fig, ax = _init_canvas(
+        "Method 22 — Synergy-DINO: Hợp Nhất Chọn Lọc Tinh Hoa M16 + M17 + M18 + M19",
+        "P2-Dec (M18) + TypoSidecar 5-Scale (M17) + StructRel (M19) + Merge/Split (M16) | Đạt mAP 91.41% (#1) & Merge 3.95%",
+    )
+    _box(ax, 0.3, 4.5, 1.95, 1.3, "Ảnh + pdf_cells", "RGB (1025px)\n+ mBERT + Typo 8ch", "input")
+    _box(ax, 2.6, 4.5, 2.3, 1.3, "ResNet-50 + 5-Scale", "C2–C5 → P2–P6\n(Weight Surgery)", "base")
+    _box(ax, 5.25, 4.5, 2.65, 1.3, "Zero-Gated Typo\nSidecar (5 tầng)", "feat_l + gate_l·typo_l\n(từ Method 17)", "new")
+    _box(ax, 8.25, 4.5, 2.75, 1.3, "4-Scale Enc +\n5-Scale P2 Dec", "P2 stride-4 ở Decoder\n(từ Method 18)", "accent")
+    _box(ax, 11.35, 4.5, 2.0, 1.3, "Cls / BBox Head", "900 Queries\n(Bỏ 2D Geo Bias)", "base")
+    _box(ax, 13.7, 4.5, 2.05, 1.3, "Cell-Snap\n(Inference)", "mAP 91.41% (#1)\nAP95 84.14%\nMerge 3.95%", "post")
+
+    _box(ax, 0.3, 1.2, 7.5, 2.15, "Nhánh Phụ 1 (Train, 0 ms Infer): IntraPageStructRelationHead (M19)",
+         "• Học 4 quan hệ cấu trúc nội trang: No-Relation, Caption-Of, Section-Parent, Reading-Next\n"
+         "• Điều chuẩn không gian đặc trưng query để phân tách cặp lớp dễ nhầm (`Title`, `Footnote`, `Header`)", "loss")
+    _box(ax, 8.2, 1.2, 7.55, 2.15, "Nhánh Phụ 2 (Train, 0 ms Infer): Merge/Split Trap Suppression (M16)",
+         "• Chỉ lấy phần chống gộp/tách (KHÔNG dùng One-to-Many) → không sinh box trùng, không cần NMS\n"
+         "• Hạ Merge GT rate xuống 3.95% (tốt hơn cả M17 3.99% và baseline 4.05%)", "loss")
+
+    _arrow(ax, (2.25, 5.15), (2.6, 5.15))
+    _arrow(ax, (4.9, 5.15), (5.25, 5.15))
+    _arrow(ax, (7.9, 5.15), (8.25, 5.15))
+    _arrow(ax, (11.0, 5.15), (11.35, 5.15))
+    _arrow(ax, (13.35, 5.15), (13.7, 5.15), color="#7c3aed")
+    _arrow(ax, (12.0, 4.5), (4.5, 3.35), color="#d97706", ls="--")
+    _arrow(ax, (12.6, 4.5), (12.0, 3.35), color="#d97706", ls="--")
+
+    _legend(ax, [
+        ("input", "Đầu vào"),
+        ("base", "Backbone & Head"),
+        ("new", "TypoSidecar (M17)"),
+        ("accent", "P2 Decoder (M18)"),
+        ("loss", "StructRel (M19) + Suppress (M16)"),
+        ("post", "Cell-Snap (Inference)"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method23_arch():
+    fig, ax = _init_canvas(
+        "Method 23 — DEIM-DFINE-DocLayout: Detector Thuần Thị Giác Real-Time (0 mBERT, 0 PDF Text)",
+        "Cảm hứng từ D-FINE (ICLR 2025) + DEIM (CVPR 2025) + RT-DocLayout (ECCV 2026) | Chạy độc lập trên ảnh scan 640px",
+    )
+    _box(ax, 0.3, 4.4, 2.1, 1.35, "Ảnh RGB thuần", "640 × 640 px\n(KHÔNG mBERT,\nKHÔNG pdf_cells)", "input")
+    _box(ax, 2.8, 4.4, 3.0, 1.35, "HGNetv2 Backbone\n+ Hybrid Encoder", "Pretrained D-FINE-Large\n(ustc-community/dfine-large-coco)", "base")
+    _box(ax, 6.2, 4.4, 3.3, 1.35, "D-FINE FDR Decoder", "300 Queries\nFine-grained Distribution\nRefinement + GO-LSD", "accent")
+    _box(ax, 9.9, 4.4, 2.6, 1.35, "Cls / BBox Head", "11 lớp DocLayNet\n(Real-Time ~50+ FPS)", "new")
+    _box(ax, 12.9, 4.4, 2.85, 1.35, "Đầu ra (1 Epoch, 56k)", "mAP 65.76% | AP50 81.71%\nMerge 1.82% (rất thấp!)\nChạy tốt trên ảnh scan", "output")
+
+    _box(ax, 0.3, 1.2, 7.5, 2.1, "1. DEIM Matchability-Aware Loss (`MAL`, γ=1.5, ×0.30)",
+         "• Đồng bộ điểm tin cậy phân loại với chất lượng box IoU trên ghép 1-1\n"
+         "• Tăng tốc hội tụ khi huấn luyện từ COCO sang DocLayNet trong chỉ 1 epoch", "loss")
+    _box(ax, 8.2, 1.2, 7.55, 2.1, "2. Column-Aware ReadingOrderAuxHead (×0.25, 0 ms Infer)",
+         "• Dự đoán ma trận thứ tự đọc [G, G] nhận diện cột (cột trái → cột phải, trên → dưới)\n"
+         "• Đóng vai trò điều chuẩn cấu trúc trang lúc train, tắt hoàn toàn khi suy luận", "loss")
+
+    _arrow(ax, (2.4, 5.08), (2.8, 5.08))
+    _arrow(ax, (5.8, 5.08), (6.2, 5.08))
+    _arrow(ax, (9.5, 5.08), (9.9, 5.08))
+    _arrow(ax, (12.5, 5.08), (12.9, 5.08))
+    _arrow(ax, (10.8, 4.4), (4.5, 3.3), color="#d97706", ls="--")
+    _arrow(ax, (11.5, 4.4), (12.0, 3.3), color="#d97706", ls="--")
+
+    _legend(ax, [
+        ("input", "Ảnh RGB thuần (Scan-ready)"),
+        ("base", "D-FINE Backbone/Encoder"),
+        ("accent", "FDR Decoder"),
+        ("new", "Detection Head"),
+        ("loss", "DEIM MAL + ReadingOrder (Train)"),
+        ("output", "Đầu ra Real-Time"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method24_arch():
+    fig, ax = _init_canvas(
+        "Method 24 — CellGraph-DINO: Lai Top-Down (DINO) + Bottom-Up Learnable Cell-Graph GAT",
+        "Cảm hứng từ VGT (ICCV 2023) & DLAFormer (ICDAR 2024) | Nâng cấp `cell-snap` từ rule-based thành mạng GAT học được (~0.6M params)",
+    )
+    _box(ax, 0.3, 4.5, 2.2, 1.3, "Đầu vào đơn trang", "Dự đoán sơ bộ DINO\n+ Danh sách pdf_cells", "input")
+    _box(ax, 2.9, 4.5, 3.1, 1.3, "Xây Đồ Thị Ô Chữ (k-NN, k=8)", "Node [N, 24]: coords + typo + DINO\nEdge [E, 8]: dx, dy, IoA, v_gap, same_box", "new")
+    _box(ax, 6.4, 4.5, 3.3, 1.3, "3-Layer Edge-Conditioned GAT", "Thuần PyTorch (4 heads, 128-d)\nTruyền tin có điều kiện theo cạnh hình học", "accent")
+    _box(ax, 10.1, 4.5, 2.55, 1.3, "2 Đầu Dự Đoán GAT", "• Node Class (11 + BG)\n• Edge Link p_ij ∈ (0,1)", "new")
+    _box(ax, 13.05, 4.5, 2.7, 1.3, "Connected Components", "Gom ô chữ p_ij ≥ 0.5\n+ Giữ Picture/Table/Formula\n→ AP95 50.25% (+18 pp)", "post")
+
+    _box(ax, 0.3, 1.2, 15.45, 2.1, "PHÂN TÍCH ĐẶC THÙ THIẾT KẾ & BÀI HỌC THỰC NGHIỆM",
+         "• Ưu điểm: Khi ô chữ gom đúng cụm, biên box khớp pixel-exact (AP95 tăng từ 32.18% → 50.25%, Page-footer AP đạt 90.73% vs 73.60%)\n"
+         "• Điểm nghẽn thực nghiệm: Tái tạo khối bằng Connected Components thuần túy dễ gây tách vỡ đoạn văn/danh sách dài (`split_gt_rate = 5.23%`, `List-item AP = 25.24%`)\n"
+         "• Hướng khắc phục: Huấn luyện GAT trực tiếp trên dự đoán thật của DINO (thay vì mô phỏng nhiễu) + bổ sung ràng buộc mềm từ box DINO gốc",
+         "loss", title_fs=8.8, sub_fs=7.6)
+
+    _arrow(ax, (2.5, 5.15), (2.9, 5.15))
+    _arrow(ax, (6.0, 5.15), (6.4, 5.15))
+    _arrow(ax, (9.7, 5.15), (10.1, 5.15))
+    _arrow(ax, (12.65, 5.15), (13.05, 5.15), color="#7c3aed")
+
+    _legend(ax, [
+        ("input", "Đầu vào (DINO + pdf_cells)"),
+        ("new", "Graph Builder & GAT Heads"),
+        ("accent", "Edge-Conditioned GAT"),
+        ("post", "Graph Block Reconstruction"),
+        ("loss", "Phân tích & Hướng cải tiến"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method25_arch():
+    fig, ax = _init_canvas(
+        "Method 25 — Axial-RoDLA-DINO: Strip/Axial Pooling Attention + Document Robustness",
+        "Cảm hứng từ DocLayout-YOLO (2024/2025) & RoDLA (CVPR 2024) | Chèn Axial Strip Attention Zero-Gate vào 4 tầng Neck",
+    )
+    _box(ax, 0.3, 4.4, 2.1, 1.35, "Đầu vào đơn trang", "Ảnh RGB (1025px)\n+ mBERT Chargrid\n(+ RoDLA Perturb)", "input")
+    _box(ax, 2.8, 4.4, 2.45, 1.35, "ResNet-50 + Neck", "Backbone đóng băng\n4 tầng P3–P6 (256-d)", "base")
+    _box(ax, 5.65, 4.4, 3.85, 1.35, "MultiLevelAxialNeckEnhancer (×4 tầng)",
+         "H-Pool (1×W) + V-Pool (H×1) → Sigmoid Attn\n→ Depthwise Conv 3×3 → feat + axial_gate·Δ", "accent")
+    _box(ax, 9.9, 4.4, 2.8, 1.35, "DINO Encoder + Decoder", "6L Enc + 6L Dec\n900 Queries (Thô)", "base")
+    _box(ax, 13.1, 4.4, 2.65, 1.35, "Đầu ra 11 lớp", "mAP 84.84% (+1.49)\nAP95 44.08% (+10.45)\nCaption F1 84.39%", "output")
+
+    _box(ax, 0.3, 1.2, 7.5, 2.1, "1. Cấu Trúc Dual-Branch Axial Strip Pooling",
+         "• Horizontal Strip (1×W, kernel 1×5): nắm bắt ranh giới cột, lề trái/phải, danh sách\n"
+         "• Vertical Strip (H×1, kernel 5×1): nắm bắt dòng ngang, Page-header/footer, Caption\n"
+         "• Zero-Gate (`axial_gate = 0`): bảo toàn 100% đầu ra pretrained ở bước 0", "new")
+    _box(ax, 8.2, 1.2, 7.55, 2.1, "2. RoDLA Document Perturbation Robustness",
+         "• Mô phỏng nhiễu scan/chụp thực tế: bóng đổ ánh sáng, lệch tương phản, mờ nhẹ, nhiễu cảm biến\n"
+         "• Không làm biến dạng tọa độ GT; hỗ trợ `--eval-perturbed` đo độ bền kiểu DocLayNet-P", "loss")
+
+    _arrow(ax, (2.4, 5.08), (2.8, 5.08))
+    _arrow(ax, (5.25, 5.08), (5.65, 5.08))
+    _arrow(ax, (9.5, 5.08), (9.9, 5.08))
+    _arrow(ax, (12.7, 5.08), (13.1, 5.08))
+    _arrow(ax, (4.05, 3.3), (7.2, 4.4), color="#2563eb", ls="--")
+
+    _legend(ax, [
+        ("input", "Đầu vào"),
+        ("base", "DINO+M2Doc Pretrained"),
+        ("new", "Axial Strip Branches"),
+        ("accent", "Zero-Gated Neck Enhancer"),
+        ("loss", "RoDLA Perturbation"),
+        ("output", "Đầu ra 11 lớp (Thô)"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
 DRAWERS = {
     "method15": draw_method15_arch,
     "method16": draw_method16_arch,
     "method17": draw_method17_arch,
     "method18": draw_method18_arch,
     "method19": draw_method19_arch,
+    "method20": draw_method20_arch,
+    "method21": draw_method21_arch,
+    "method22": draw_method22_arch,
+    "method23": draw_method23_arch,
+    "method24": draw_method24_arch,
+    "method25": draw_method25_arch,
 }
 
 

@@ -51,10 +51,13 @@ class SinglePageDocLayNetDataset(Dataset):
         hf_dataset_id: str = "docling-project/DocLayNet-v1.2",
         augment: bool = False,
         ocr_fallback: bool = False,
+        book_context_mode: Optional[str] = None,
     ) -> None:
         super().__init__()
         setup_dino_env()
         self.ocr_fallback = ocr_fallback
+        self.book_context_mode = book_context_mode
+        self.book_store = None
 
         self.split_info = resolve_split(split)
         self.source = source
@@ -145,6 +148,16 @@ class SinglePageDocLayNetDataset(Dataset):
             if not self.pdf_cells:
                 raise RuntimeError(f"pdf_cells cache {cache_file} has no entry for {self.split_info.name} pages")
             print(f"[DocLayNet/{self.split_info.name}] pdf_cells text for {len(self.pdf_cells)}/{len(self.samples)} pages.")
+
+        if self.book_context_mode is not None:
+            from methods.dino_common.book_context import BookContextStore
+
+            self.book_store = BookContextStore(
+                split_name=self.split_info.name,
+                images_meta=coco.get("images", []),
+                mode=self.book_context_mode,
+                pdf_cells=self.pdf_cells if self.book_context_mode == "book_typo" else None,
+            )
 
     def _init_hf(self, hf_dataset_id: str, max_samples: Optional[int]) -> None:
         from datasets import load_dataset
@@ -263,7 +276,9 @@ class SinglePageDocLayNetDataset(Dataset):
         resized = cv2.resize(img_bgr, (tgt_w, tgt_h)) if (orig_h, orig_w) != (tgt_h, tgt_w) else img_bgr
 
         # Simple horizontal flip augmentation for training (updates boxes & OCR boxes consistently)
+        flipped = False
         if self.augment and np.random.rand() < 0.5:
+            flipped = True
             resized = np.ascontiguousarray(resized[:, ::-1, :])
             gt_boxes = [[tgt_w - b[2], b[1], tgt_w - b[0], b[3]] for b in gt_boxes]
             ocr_boxes = [[tgt_w - b[2], b[1], tgt_w - b[0], b[3]] for b in ocr_boxes]
@@ -307,6 +322,29 @@ class SinglePageDocLayNetDataset(Dataset):
             data_sample.ocr_proposals = cluster_ocr_cells_to_proposals(
                 ocr_boxes, img_size=(tgt_h, tgt_w), max_proposals=self.max_ocr_proposals
             )
+
+        if self.book_store is not None:
+            mode = self.book_context_mode
+            if mode == "book_map":
+                data_sample.book_heatmap = self.book_store.get_loo_book_heatmap(img_id, flipped=flipped)
+            elif mode == "book_proto":
+                data_sample.book_proto = self.book_store.get_loo_class_prototypes(img_id, flipped=flipped)
+            elif mode == "book_feat":
+                f4, f5 = self.book_store.get_loo_book_feat(img_id)
+                data_sample.book_feat_p4 = f4
+                data_sample.book_feat_p5 = f5
+            elif mode == "book_anchor":
+                ab, af = self.book_store.get_loo_anchor_boxes(img_id, max_anchors=48, flipped=flipped)
+                data_sample.book_anchor_boxes = ab
+                data_sample.book_anchor_feats = af
+            elif mode == "book_typo":
+                data_sample.book_typo_grid = self.book_store.get_book_typo_grid(
+                    img_id, ocr_boxes, ocr_texts, img_size=(tgt_h, tgt_w), grid_size=self.typo_grid_size
+                )
+            elif mode == "book_neighbor":
+                nf, nhm = self.book_store.get_neighbor_context(img_id, window=2, max_tokens=64, flipped=flipped)
+                data_sample.neighbor_feats = nf
+                data_sample.neighbor_heatmap = nhm
 
         return {"input": img_tensor, "data_sample": data_sample}
 
