@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 15:16
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.2)  5 DEC 2026 16:03
  restricted system commands enabled.
 **tex/dacn_vi/main.tex
 (./tex/dacn_vi/main.tex
@@ -8,10 +8,10 @@ Lua module: luaotfload 2023-08-31 3.26 Lua based OpenType font support
 Lua module: lualibs 2023-07-13 2.76 ConTeXt Lua standard libraries.
 Lua module: lualibs-extended 2023-07-13 2.76 ConTeXt Lua libraries -- extended c
 ollection.
-luaotfload | conf : Root cache directory is "C:/Users/thien/AppData/Local/MiKTeX
+luaotfload | conf : Root cache directory is "C:/Users/Admin/AppData/Local/MiKTeX
 /luatex-cache/generic/names".
 luaotfload | init : Loading fontloader "fontloader-2023-08-19.lua" from kpse-res
-olved path "C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/luatex/luaotfload/f
+olved path "C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/luatex/luaotfload/f
 ontloader-2023-08-19.lua".
 Lua-only attribute luaotfload@noligature = 1
 luaotfload | init : Context OpenType loader version 3.133
@@ -20,7 +20,7 @@ Inserting `luaotfload.node_processor' in `hpack_filter'.
 Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
 Inserting `luaotfload.define_font' in `define_font'.
 Lua-only attribute luaotfload_color_attribute = 2
-luaotfload | conf : Root cache directory is "C:/Users/thien/AppData/Local/MiKTeX
+luaotfload | conf : Root cache directory is "C:/Users/Admin/AppData/Local/MiKTeX
 /luatex-cache/generic/names".
 Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
 Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
@@ -48,23 +48,23 @@ Feel free to use it if you would like. If you think it looks ugly, then f your
 damn opinion. Email: hatuongnguyen0107@gmail.com | Github: https://github.com/n
 guyenpanda 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/kvoptions/kvoptions.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/keyval.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics/keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/ltxcmds/ltxcmds.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/kvsetkeys/kvsetkeys.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 )) *** PRODUCTION MODE: Font loading will follow defaultfont option ***
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/report.cls
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/report.cls
 Document Class: report 2023/05/17 v1.4n Standard LaTeX document class
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/size10.clo
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/size10.clo
 File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
-luaotfload | db : Font names database loaded from C:/Users/thien/AppData/Local/M
+luaotfload | db : Font names database loaded from C:/Users/Admin/AppData/Local/M
 iKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
 \c@part=\count185
 \c@chapter=\count186
@@ -79,13 +79,13 @@ iKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
 \belowcaptionskip=\skip49
 \bibindent=\dimen139
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty
 Package: iftex 2022/02/03 v1.0f TeX engine tests
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty
 Package: babel 2024/01/07 v24.1 The Babel package
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
 \bbl@readstream=\read2
 \l@afrikaans=\language2
 Package babel Info: Non-standard hyphenation setup on input line 118.
@@ -172,17 +172,17 @@ Package babel Info: Non-standard hyphenation setup on input line 118.
 \U@D=\dimen140
 \l@unhyphenated=\language79
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
 \bbl@attr@locale=\attribute4
 )
 *************************************
 * Local config file bblopts.cfg used
 *
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/arabi/bblopts.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/arabi/bblopts.cfg
 File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
  babel
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/babel-vietnamese/vietna
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/babel-vietnamese/vietna
 mese.ldf
 Language: vietnamese 
 
@@ -199,7 +199,7 @@ Package babel Info: Hyphen rules for 'vietnam' set to \l@english
 (babel)             (\language0). Reported on input line 38.
 Package babel Info: Making " an active character on input line 147.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/babel-english/english.l
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/babel-english/english.l
 df
 Language: english 2017/06/06 v3.3r English support from the babel system
 Package babel Info: Hyphen rules for 'canadian' set to \l@english
@@ -209,20 +209,20 @@ Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
 Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
 (babel)             (\language74). Reported on input line 108.
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/en/babel
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/en/babel
 -english.tex
 Package babel Info: Importing font and identification data for english
 (babel)             from babel-en.ini. Reported on input line 11.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/vi/babel
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/vi/babel
 -vietnamese.tex
 Package babel Info: Importing font and identification data for vietnamese
 (babel)             from babel-vi.ini. Reported on input line 11.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.sty
 Package: geometry 2020/01/02 v5.9 Page Geometry
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
 \Gm@cnth=\count195
@@ -238,13 +238,13 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 \Gm@layoutvoffset=\dimen148
 \Gm@dimlist=\toks18
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.cfg)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/setspace/setspace.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.cfg)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/indentfirst.sty
 Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/placeins/placeins.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/placeins/placeins.sty
 Package: placeins 2005/04/18  v 2.2
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/enumitem/enumitem.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
 \labelindent=\skip50
 \enit@outerparindent=\dimen149
@@ -253,30 +253,30 @@ Package: enumitem 2025/02/06 v3.11 Customized lists
 \enit@count@id=\count198
 \enitdp@description=\count199
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype.sty
-Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype.sty
+Package: microtype 2025/07/09 v3.2b Micro-typographical refinements (RS)
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count266
 )
 \MT@toks=\toks20
 \MT@tempbox=\box52
 \MT@count=\count267
-LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
-LaTeX Info: Redefining \leftprotrusion on input line 1085.
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1087.
+LaTeX Info: Redefining \leftprotrusion on input line 1088.
 \MT@prot@toks=\toks21
-LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \rightprotrusion on input line 1107.
 LaTeX Info: Redefining \textls on input line 1449.
 \MT@outer@kern=\dimen150
 LaTeX Info: Redefining \microtypecontext on input line 2053.
 LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
 \MT@listname@count=\count268
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype-lua
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype-lua
 tex.def
-File: microtype-luatex.def 2026/03/01 v3.2d Definitions specific to luatex (RS)
+File: microtype-luatex.def 2025/07/09 v3.2b Definitions specific to luatex (RS)
 
-Lua module: microtype 2026/03/01 3.2d microtype module.
+Lua module: microtype 2025/07/09 3.2b microtype module.
 Module microtype Info: overwriting function `keepligature' on input line 63
 LaTeX Info: Redefining \lsstyle on input line 779.
 LaTeX Info: Redefining \lslig on input line 779.
@@ -284,34 +284,34 @@ LaTeX Info: Redefining \lslig on input line 779.
 )
 Package microtype Info: Loading configuration file microtype.cfg.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype.cfg
-File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2025/07/09 v3.2b microtype main configuration file (RS)
 )
 LaTeX Info: Redefining \microtypesetup on input line 3065.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/chngcntr/chngcntr.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/chngcntr/chngcntr.sty
 Package: chngcntr 2026/10/19 v1.1b change counter resetting
 Package chngcntr Info: \counterwithout already defined.
 (chngcntr)             Quitting chngcntr on input line 21.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsmath.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2023/05/13 v2.17o AMS math features
 \@mathmargin=\skip52
 
 For additional information on amsmath, use the `?' option.
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amstext.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amstext.sty
 Package: amstext 2021/08/26 v2.01 AMS text
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks22
 \ex@=\dimen151
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen152
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count269
@@ -362,17 +362,17 @@ LaTeX Info: Redefining \Relbar on input line 971.
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amscls/amsthm.sty
+)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks27
 \thm@bodyfont=\toks28
@@ -389,63 +389,63 @@ Package: amsthm 2020/05/29 v2.20.6
 \c@definition=\count283
 \c@remark=\count284
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphicx.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphicx.sty
 Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphics.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphics.sty
 Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/graphics.c
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/graphics.c
 fg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: luatex.def on input line 107.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-def/luatex.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics-def/luatex.def
 File: luatex.def 2022/09/22 v1.2d Graphics/color driver for luatex
 ))
 \Gin@req@height=\dimen160
 \Gin@req@width=\dimen161
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
 sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
 y
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
 -common.tex
 \pgfutil@everybye=\toks33
 \pgfutil@tempdima=\dimen162
 \pgfutil@tempdimb=\dimen163
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
 -latex.def
 \pgfutil@abb=\box55
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
 code.tex
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
 Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
 ))
 Package: pgf 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
 sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
 sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 s.code.tex
 Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
 .code.tex
 \pgfkeys@pathtoks=\toks34
 \pgfkeys@temptoks=\toks35
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
 libraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks36
 ))
@@ -470,38 +470,38 @@ libraryfiltered.code.tex
 \t@pgf@tokc=\toks39
 \pgf@sys@id@count=\count289
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
 fg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
 Driver file for pgf: pgfsys-luatex.def
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 s-luatex.def
 File: pgfsys-luatex.def 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 s-common-pdf.def
 File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 )))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 ssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfsyssoftpath@smallbuffer@items=\count290
 \pgfsyssoftpath@bigbuffer@items=\count291
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
 sprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/color.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: luatex.def on input line 274.
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx)
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
 Package xcolor Info: Model `RGB' extended on input line 1366.
@@ -512,15 +512,15 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 e.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
 .tex
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
 code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
 r.code.tex
 \pgfmath@dimen=\dimen174
 \pgfmath@count=\count292
@@ -529,33 +529,33 @@ r.code.tex
 \pgfmath@stack@operand=\toks41
 \pgfmath@stack@operation=\toks42
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.basic.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.trigonometric.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.random.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.comparison.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.base.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.round.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.misc.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
 ions.integerarithmetics.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
 code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
 .code.tex
 \c@pgfmathroundto@lastzeros=\count293
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
 tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen175
@@ -573,19 +573,19 @@ File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@zx=\dimen187
 \pgf@zy=\dimen188
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@path@lastx=\dimen189
 \pgf@path@lasty=\dimen190
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathusage.code.tex
 File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@shorten@end@additional=\dimen191
 \pgf@shorten@start@additional=\dimen192
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 escopes.code.tex
 File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box57
@@ -593,96 +593,96 @@ File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@layerbox@main=\box59
 \pgf@picture@serial@count=\count294
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 egraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgflinewidth=\dimen193
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 etransformations.code.tex
 File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@pt@x=\dimen194
 \pgf@pt@y=\dimen195
 \pgf@pt@temp=\dimen196
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 equick.code.tex
 File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eobjects.code.tex
 File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epathprocessing.code.tex
 File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 earrows.code.tex
 File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfarrowsep=\dimen197
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen198
 \pgf@sys@shading@range@num=\count295
 \pgf@shadingcount=\count296
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 eexternal.code.tex
 File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfexternal@startupbox=\box60
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 elayers.code.tex
 File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 etransparency.code.tex
 File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 epatterns.code.tex
 File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
 erdf.code.tex
 File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 shapes.code.tex
 File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfnodeparttextbox=\box61
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 plot.code.tex
 File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
 mp-version-0-65.sty
 Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
 \pgf@nodesepstart=\dimen199
 \pgf@nodesepend=\dimen256
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
 mp-version-1-18.sty
 Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
 y
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.s
 ty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
 .code.tex))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
 .tex))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
 code.tex
 Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@iter=\dimen257
@@ -690,11 +690,11 @@ Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 \pgffor@stack=\toks43
 \pgffor@toks=\toks44
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/tikz.code.tex
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
 aryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@plot@mark@count=\count297
@@ -717,7 +717,7 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikznumberofcurrentchild=\count300
 \tikz@fig@count=\count301
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
 matrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfmatrixcurrentrow=\count302
@@ -726,22 +726,22 @@ File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
 \tikz@expandcount=\count305
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcolorbox.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcolorbox.sty
 Package: tcolorbox 2024/01/10 version 6.2.0 text color boxes
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/verbatim.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/verbatim.sty
 Package: verbatim 2023-11-06 v1.5v LaTeX2e package for verbatim enhancements
 \every@verbatim=\toks45
 \verbatim@line=\toks46
 \verbatim@in@stream=\read4
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/environ/environ.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/environ/environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/trimspaces/trimspaces.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/trimspaces/trimspaces.s
 ty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
@@ -759,32 +759,34 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \tcb@temp=\box73
 \tcb@temp=\box74
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbskins.code
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbskins.code
 .tex
 Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tikzfill/tikzfill.image
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tikzfill/tikzfill.image
 .sty
-Package: tikzfill.image 2026/04/23 v1.2.0 Image filling library for TikZ
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tikzfill/tikzlibraryfil
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tikzfill/tikzfill-commo
+n.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+)
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tikzfill/tikzlibraryfil
 l.image.code.tex
-File: tikzlibraryfill.image.code.tex 2026/04/23 v1.2.0 Image filling library
-\l__tikzfill_tmpa_dim=\dimen269
-\l__tikzfill_tmpb_dim=\dimen270
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
 \l__tikzfill_img_box=\box75
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbskinsjigsa
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbskinsjigsa
 w.code.tex
 Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbbreakable.
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tcolorbox/tcbbreakable.
 code.tex
 Library (tcolorbox): 'tcbbreakable.code.tex' version '6.2.0'
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pdfcol/pdfcol.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/pdfcol/pdfcol.sty
 Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/infwarerr/infwarerr.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/infwarerr/infwarerr.s
 ty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 ))
@@ -793,19 +795,19 @@ Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
 \tcb@totalupperbox=\box77
 \tcb@totallowerbox=\box78
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifluatex.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifluatex.sty
 Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/anyfontsize/anyfontsize
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/anyfontsize/anyfontsize
 .sty
 Package: anyfontsize 2007/11/22 anyfontsize.sty by pts
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/mfirstuc/mfirstuc.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/mfirstuc/mfirstuc.sty
 Package: mfirstuc 2025/04/03 v2.09 (NLCT)
 \@glsmfirst=\toks47
 \@glsmrest=\toks48
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/lmodern.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lm/lmodern.sty
 Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
@@ -840,13 +842,13 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/xparse/xpars
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/xparse/xpars
 e.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3kernel/expl3.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/l3kernel/expl3.sty
 Package: expl3 2024-01-04 L3 programming layer (loader) 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-lua
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-lua
 tex.def
 File: l3backend-luatex.def 2024-01-04 L3 backend support: PDF output (LuaTeX)
 \l__color_backend_stack_int=\count309
@@ -857,7 +859,7 @@ Package: xparse 2023-10-10 L3 Experimental document command parser
 )
 Package: fontspec 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTeX
 Lua module: fontspec 2022/01/15 2.8a Font selection for XeLaTeX and LuaLaTeX
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec-luate
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec-luate
 x.sty
 Package: fontspec-luatex 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaT
 eX
@@ -872,14 +874,14 @@ eX
 \l__fontspec_emdef_int=\count318
 \l__fontspec_strong_int=\count319
 \l__fontspec_strongdef_int=\count320
-\l__fontspec_tmpa_dim=\dimen271
-\l__fontspec_tmpb_dim=\dimen272
-\l__fontspec_tmpc_dim=\dimen273
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
+\l__fontspec_tmpa_dim=\dimen269
+\l__fontspec_tmpb_dim=\dimen270
+\l__fontspec_tmpc_dim=\dimen271
+ (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
 Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.cfg
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.cfg
 ))) *** DEBUG: Using default fonts (Latin Modern) ***
-luaotfload | cache : Lookup cache loaded from C:/Users/thien/AppData/Local/MiKTe
+luaotfload | cache : Lookup cache loaded from C:/Users/Admin/AppData/Local/MiKTe
 X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
 luaotfload | aux : font no 23 (nil) does not define feature smcp for script latn
  with language dflt
@@ -914,8 +916,8 @@ flt;+tlig;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lipsum/lipsum.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/l3keys2e/l3k
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lipsum/lipsum.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/l3keys2e/l3k
 eys2e.sty
 Package: l3keys2e 2023-10-10 LaTeX2e option processing using LaTeX3 keys
 )
@@ -924,60 +926,60 @@ Package: lipsum 2021-09-20 v2.7 150 paragraphs of Lorem Ipsum dummy text
 \l__lipsum_a_int=\count322
 \l__lipsum_b_int=\count323
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lipsum/lipsum.ltd.tex)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/emoji/emoji.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lipsum/lipsum.ltd.tex)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/emoji/emoji.sty
 Package: emoji 2021/07/17 v0.2.2 Emoji support in (Lua)LaTeX
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/emoji/emoji-table.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/emoji/emoji-table.def
 File: emoji-table.def 2021/07/17 v0.2.2 Emojisupportin(Lua)LaTeX
-)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
+)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
 Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
-\col@sep=\dimen274
+\col@sep=\dimen272
 \ar@mcellbox=\box80
-\extrarowheight=\dimen275
+\extrarowheight=\dimen273
 \NC@list=\toks49
 \extratabsurround=\skip58
 \backup@length=\skip59
 \ar@cellbox=\box81
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen276
-\lightrulewidth=\dimen277
-\cmidrulewidth=\dimen278
-\belowrulesep=\dimen279
-\belowbottomsep=\dimen280
-\aboverulesep=\dimen281
-\abovetopsep=\dimen282
-\cmidrulesep=\dimen283
-\cmidrulekern=\dimen284
-\defaultaddspace=\dimen285
+\heavyrulewidth=\dimen274
+\lightrulewidth=\dimen275
+\cmidrulewidth=\dimen276
+\belowrulesep=\dimen277
+\belowbottomsep=\dimen278
+\aboverulesep=\dimen279
+\abovetopsep=\dimen280
+\cmidrulesep=\dimen281
+\cmidrulekern=\dimen282
+\defaultaddspace=\dimen283
 \@cmidla=\count324
 \@cmidlb=\count325
-\@aboverulesep=\dimen286
-\@belowrulesep=\dimen287
+\@aboverulesep=\dimen284
+\@belowrulesep=\dimen285
 \@thisruleclass=\count326
 \@lastruleclass=\count327
-\@thisrulewidth=\dimen288
+\@thisrulewidth=\dimen286
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption3.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/caption/caption3.sty
 Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
-\caption@tempdima=\dimen289
-\captionmargin=\dimen290
-\caption@leftmargin=\dimen291
-\caption@rightmargin=\dimen292
-\caption@width=\dimen293
-\caption@indent=\dimen294
-\caption@parindent=\dimen295
-\caption@hangindent=\dimen296
+\caption@tempdima=\dimen287
+\captionmargin=\dimen288
+\caption@leftmargin=\dimen289
+\caption@rightmargin=\dimen290
+\caption@width=\dimen291
+\caption@indent=\dimen292
+\caption@parindent=\dimen293
+\caption@hangindent=\dimen294
 Package caption Info: Standard document class detected.
 )
 \c@caption@flags=\count328
 \c@continuedfloat=\count329
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fancyhdr/fancyhdr.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/fancyhdr/fancyhdr.sty
 Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 
 \f@nch@headwidth=\skip60
@@ -996,14 +998,14 @@ Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
 \f@nch@widthR=\skip73
 \@temptokenb=\toks50
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpage.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpage.sty
 Package: lastpage 2025/08/14 v2.1h lastpage: 2.09 or 2e? (HMM)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpage2e.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpage2e.sty
 Package: lastpage2e 2025/08/14 v2.1h Decide which 2e lastpage version to use (H
 MM)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpageclassi
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lastpage/lastpageclassi
 c.sty
 Package: lastpageclassic 2025/08/14 v2.1h Refers to last page's name (HMM; JPG)
 
@@ -1015,31 +1017,31 @@ s updates at Ho Chi Minh City University of Technology. Feel free to use it if
 you would like. If you think it looks ugly, then f your damn opinion. Email: ha
 tuongnguyen0107@gmail.com | Github: https://github.com/nguyenpanda 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.sty
 \lst@mode=\count330
 \lst@gtempboxa=\box82
 \lst@token=\toks51
 \lst@length=\count331
-\lst@currlwidth=\dimen297
+\lst@currlwidth=\dimen295
 \lst@column=\count332
 \lst@pos=\count333
-\lst@lostspace=\dimen298
-\lst@width=\dimen299
+\lst@lostspace=\dimen296
+\lst@width=\dimen297
 \lst@newlines=\count334
 \lst@lineno=\count335
-\lst@maxwidth=\dimen300
+\lst@maxwidth=\dimen298
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/listings/lstmisc.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 \c@lstnumber=\count336
 \lst@skipnumbers=\count337
 \lst@framebox=\box83
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/listings/listings.cfg
 File: listings.cfg 2023/02/27 1.9 listings configuration
 ))
 Package: listings 2023/02/27 1.9 (Carsten Heinz)
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.sty
 Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
 \csq@reset=\count338
 \csq@gtype=\count339
@@ -1048,19 +1050,19 @@ Package: csquotes 2026-05-19 v5.2p context-sensitive quotations (JAW)
 \csq@maxlvl=\count342
 \csq@tshold=\count343
 \csq@ltx@everypar=\toks52
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.def
 File: csquotes.def 2026-05-19 v5.2p csquotes generic definitions (JAW)
 )
 Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
 Package csquotes Info: ... configuration file loaded successfully.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/csquotes/csquotes.cfg
 File: csquotes.cfg 
-)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.st
+)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.st
 y
 Package: biblatex 2023/03/05 v3.19 programmable bibliographies (PK/MW)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pdftexcmds/pdftexcmds
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pdftexcmds/pdftexcmds
 .sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
 )
@@ -1068,16 +1070,16 @@ Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 \pdftexcmds@toks=\toks53
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.sty
 Package: logreq 2010/08/04 v1.0 xml request logger
 \lrq@indent=\count344
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/logreq/logreq.def
 File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ifthen.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/ifthen.sty
 Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
@@ -1141,7 +1143,7 @@ Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 Package biblatex Info: Trying to load biblatex default data model...
 Package biblatex Info: ... file 'blx-dm.def' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-dm.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-dm.def
 File: blx-dm.def 2023/03/05 v3.19 biblatex localization (PK/MW)
 )
 Package biblatex Info: Trying to load biblatex style data model...
@@ -1233,18 +1235,18 @@ Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
 Package biblatex Info: Trying to load enhanced support for Unicode engines...
 Package biblatex Info: ... file 'blx-unicode.def' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-unicode.de
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-unicode.de
 f)
 Package biblatex Info: Trying to load compatibility code...
 Package biblatex Info: ... file 'blx-compat.def' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-compat.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-compat.def
 File: blx-compat.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 )
 Package biblatex Info: Trying to load BibTeX backend compatibility...
 Package biblatex Info: ... file 'blx-bibtex.def' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-bibtex.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-bibtex.def
 File: blx-bibtex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 
 Package biblatex Warning: Using fall-back bibtex backend:
@@ -1253,7 +1255,7 @@ Package biblatex Warning: Using fall-back bibtex backend:
 )
 Package biblatex Info: Trying to load generic definitions...
 Package biblatex Info: ... file 'biblatex.def' found.
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.def
+ (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.def
 File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 \c@textcitecount=\count459
 \c@textcitetotal=\count460
@@ -1272,24 +1274,24 @@ File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'ieee'...
 Package biblatex Info: ... file 'ieee.bbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.bbx
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.bbx
 File: ieee.bbx 2026-11-04 v1.4g biblatex bibliography style
 Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
 Package biblatex Info: ... file 'numeric-comp.bbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/numeric-co
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/numeric-co
 mp.bbx
 File: numeric-comp.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'numeric'...
 Package biblatex Info: ... file 'numeric.bbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/numeric.bb
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/numeric.bb
 x
 File: numeric.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load bibliography style 'standard'...
 Package biblatex Info: ... file 'standard.bbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/standard.b
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/bbx/standard.b
 bx
 File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 \c@bbx:relatedcount=\count468
@@ -1298,12 +1300,12 @@ File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
 Package biblatex Info: Trying to load citation style 'ieee'...
 Package biblatex Info: ... file 'ieee.cbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.cbx
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex-ieee/ieee.cbx
 File: ieee.cbx 2026-11-04 v1.4g biblatex citation style
 Package biblatex Info: Trying to load citation style 'numeric-verb'...
 Package biblatex Info: ... file 'numeric-verb.cbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/cbx/numeric-ve
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/cbx/numeric-ve
 rb.cbx
 File: numeric-verb.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
 Package biblatex Info: Redefining '\cite'.
@@ -1320,7 +1322,7 @@ Package biblatex Info: Redefining '\textcites'.
 Package biblatex Info: Trying to load configuration file...
 Package biblatex Info: ... file 'biblatex.cfg' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/biblatex.cfg
 File: biblatex.cfg 
 )
 Package biblatex Info: LuaTeX detected.
@@ -1331,55 +1333,55 @@ Package biblatex Info: ... and expl3
 (biblatex)             is new enough (at least 2020/04/06),
 (biblatex)             setting 'casechanger=expl3'.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-case-expl3
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/blx-case-expl3
 .sty
 Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/kvdefinekeys/kvdefine
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/kvdefinekeys/kvdefine
 keys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pdfescape/pdfescape.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pdfescape/pdfescape.s
 ty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/letltxmacro/letltxmacro
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/letltxmacro/letltxmacro
 .sty
 Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/auxhook/auxhook.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/auxhook/auxhook.sty
 Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/nameref.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/nameref.sty
 Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/refcount/refcount.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/gettitlestring/gettit
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/gettitlestring/gettit
 lestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count470
 )
-\@linkdim=\dimen301
+\@linkdim=\dimen299
 \Hy@linkcounter=\count471
 \Hy@pagecounter=\count472
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count473
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
 File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 4064.
@@ -1392,19 +1394,19 @@ Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4448.
 \c@Hy@tempcnt=\count474
 LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen302
+\XeTeXLinkMargin=\dimen300
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/bigintcalc/bigintcalc
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/bigintcalc/bigintcalc
 .sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
 \Fld@menulength=\count475
-\Field@Width=\dimen303
-\Fld@charsize=\dimen304
+\Field@Width=\dimen301
+\Fld@charsize=\dimen302
 Package hyperref Info: Hyper figures OFF on input line 6065.
 Package hyperref Info: Link nesting OFF on input line 6070.
 Package hyperref Info: Hyper index ON on input line 6073.
@@ -1413,7 +1415,7 @@ Package hyperref Info: Link coloring ON on input line 6083.
 Package hyperref Info: Link coloring with OCG OFF on input line 6090.
 Package hyperref Info: PDF/A mode OFF on input line 6095.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/atbegshi-ltx.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
@@ -1422,15 +1424,15 @@ package with kernel methods
 \c@Hfootnote=\count478
 )
 Package hyperref Info: Driver (autodetected): hluatex.
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
 File: hluatex.def 2023-11-26 v7.01g Hyperref driver for luaTeX
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
 ty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/atveryend-ltx.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/atveryend-ltx.sty
 Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
 kage
 with kernel methods
@@ -1438,11 +1440,11 @@ with kernel methods
 \Fld@listcount=\count479
 \c@bookmark@seq@number=\count480
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfil
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfil
 echeck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/uniquecounter/uniquec
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/uniquecounter/uniquec
 ounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
@@ -1451,7 +1453,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 )
 \Hy@SectionHShift=\skip96
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/cleveref/cleveref.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/cleveref/cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
 Package cleveref Info: `hyperref' support loaded on input line 2370.
 LaTeX Info: Redefining \cref on input line 2370.
@@ -1466,7 +1468,7 @@ LaTeX Info: Redefining \labelcref on input line 2370.
 LaTeX Info: Redefining \labelcpageref on input line 2370.
 Package cleveref Info: `amsthm' support loaded on input line 3026.
 Package cleveref Info: `listings' support loaded on input line 3131.
-)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/float/float.sty
+)) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count481
 \float@exts=\toks54
@@ -1474,14 +1476,14 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@float@everytoks=\toks55
 \@floatcapt=\box85
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/longtable.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/longtable.sty
 Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
 \LTleft=\skip97
 \LTright=\skip98
 \LTpre=\skip99
 \LTpost=\skip100
 \LTchunksize=\count482
-\LTcapwidth=\dimen305
+\LTcapwidth=\dimen303
 \LT@head=\box86
 \LT@firsthead=\box87
 \LT@foot=\box88
@@ -1493,36 +1495,36 @@ Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
 \c@LT@chunks=\count486
 \LT@p@ftn=\toks56
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/tabularx.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/tabularx.sty
 Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
-\TX@col@width=\dimen306
-\TX@old@table=\dimen307
-\TX@old@col=\dimen308
-\TX@target=\dimen309
-\TX@delta=\dimen310
+\TX@col@width=\dimen304
+\TX@old@table=\dimen305
+\TX@old@col=\dimen306
+\TX@target=\dimen307
+\TX@delta=\dimen308
 \TX@cols=\count487
 \TX@ftn=\toks57
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/multirow/multirow.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip101
 \multirow@cntb=\count488
 \multirow@dima=\skip102
-\bigstrutjot=\dimen311
+\bigstrutjot=\dimen309
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/makecell/makecell.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/makecell/makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
-\rotheadsize=\dimen312
+\rotheadsize=\dimen310
 \c@nlinenum=\count489
 \TeXr@lab=\toks58
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/caption/subcaption.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/caption/subcaption.sty
 Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
 Package caption Info: New subtype `subfigure' on input line 238.
 \c@subfigure=\count490
 Package caption Info: New subtype `subtable' on input line 238.
 \c@subtable=\count491
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/bm.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/tools/bm.sty
 Package: bm 2023/07/08 v1.2f Bold Symbol Support (DPC/FMi)
 \symboldoperators=\mathgroup6
 \symboldletters=\mathgroup7
@@ -1532,95 +1534,95 @@ Package bm Info: No bold for \U/msa/m/n, using \pmb.
 Package bm Info: No bold for \U/msb/m/n, using \pmb.
 LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/was/icomma.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/was/icomma.sty
 Package: icomma 2002/03/10 v2.0 (WaS)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 
 xurl: Set penalties for biblatex
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjustbox.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjustbox.sty
 Package: adjustbox 2025/02/26 v1.3c Adjusting TeX boxes (trim, clip, ...)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkeyval.tex
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkvutils.tex
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkeyval.tex
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/xkeyval/xkvutils.tex
 \XKV@toks=\toks59
 \XKV@tempa@toks=\toks60
 )
 \XKV@depth=\count492
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjcalc.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/adjcalc.sty
 Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
 -ends (calc, etex, pgfmath)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/trimclip.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/trimclip.sty
 Package: trimclip 2025/02/21 v1.2a Trim and clip general TeX material
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/collectbox/collectbox.s
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/collectbox/collectbox.s
 ty
 Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
 \collectedbox=\box91
 )
-\tc@llx=\dimen313
-\tc@lly=\dimen314
-\tc@urx=\dimen315
-\tc@ury=\dimen316
+\tc@llx=\dimen311
+\tc@lly=\dimen312
+\tc@urx=\dimen313
+\tc@ury=\dimen314
 Package trimclip Info: Using driver 'tc-luatex.def'.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-luatex.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-luatex.def
 File: tc-luatex.def 2025/02/26 v1.1 Clipping driver for luatex
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-pdftex.def
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/adjustbox/tc-pdftex.def
 File: tc-pdftex.def 2025/02/26 v2.3 Clipping driver for pdftex
 )))
-\adjbox@Width=\dimen317
-\adjbox@Height=\dimen318
-\adjbox@Depth=\dimen319
-\adjbox@Totalheight=\dimen320
-\adjbox@pwidth=\dimen321
-\adjbox@pheight=\dimen322
-\adjbox@pdepth=\dimen323
-\adjbox@ptotalheight=\dimen324
+\adjbox@Width=\dimen315
+\adjbox@Height=\dimen316
+\adjbox@Depth=\dimen317
+\adjbox@Totalheight=\dimen318
+\adjbox@pwidth=\dimen319
+\adjbox@pheight=\dimen320
+\adjbox@pdepth=\dimen321
+\adjbox@ptotalheight=\dimen322
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/ifoddpage/ifoddpage.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/ifoddpage/ifoddpage.sty
 Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
 \c@checkoddpage=\count493
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/varwidth/varwidth.sty
+) (C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/varwidth/varwidth.sty
 Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
 \@vwid@box=\box92
 \sift@deathcycles=\count494
-\@vwid@loff=\dimen325
-\@vwid@roff=\dimen326
+\@vwid@loff=\dimen323
+\@vwid@roff=\dimen324
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
 aryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowinset=\dimen327
-\pgfarrowlength=\dimen328
-\pgfarrowwidth=\dimen329
-\pgfarrowlinewidth=\dimen330
+\pgfarrowinset=\dimen325
+\pgfarrowlength=\dimen326
+\pgfarrowwidth=\dimen327
+\pgfarrowlinewidth=\dimen328
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/libraries/tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/libraries/tikzlibraryshapes.geometric.code.tex
 File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/shapes/
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/shapes/
 pgflibraryshapes.geometric.code.tex
 File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/libraries/tikzlibraryfit.code.tex
 File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
 z/libraries/tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )
@@ -1630,36 +1632,35 @@ Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'english'.
 
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.aux)
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.aux)
 \openout1 = main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 90.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 92.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 9
-0.
+2.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 90.
-LaTeX Font Info:    ... okay on input line 90.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 92.
+LaTeX Font Info:    ... okay on input line 92.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -1696,15 +1697,15 @@ LaTeX Font Info:    ... okay on input line 90.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package microtype Info: Patching varwidth to enable character protrusion.
-\MT@vwid@leftmargin=\dimen331
-\MT@vwid@rightmargin=\dimen332
-LaTeX Info: Redefining \microtypecontext on input line 90.
-Package microtype Info: Applying patch `item' on input line 90.
-Package microtype Info: Applying patch `toc' on input line 90.
-Package microtype Info: Applying patch `eqnum' on input line 90.
-Package microtype Info: Applying patch `footnote' on input line 90.
-Package microtype Info: Applying patch `verbatim' on input line 90.
-LaTeX Info: Redefining \microtypesetup on input line 90.
+\MT@vwid@leftmargin=\dimen329
+\MT@vwid@rightmargin=\dimen330
+LaTeX Info: Redefining \microtypecontext on input line 92.
+Package microtype Info: Applying patch `item' on input line 92.
+Package microtype Info: Applying patch `toc' on input line 92.
+Package microtype Info: Applying patch `eqnum' on input line 92.
+Package microtype Info: Applying patch `footnote' on input line 92.
+Package microtype Info: Applying patch `verbatim' on input line 92.
+LaTeX Info: Redefining \microtypesetup on input line 92.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1716,33 +1717,33 @@ Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of spacing.
 Package microtype Info: No adjustment of kerning.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-LatinModer
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-LatinModer
 nRoman.cfg
-File: mt-LatinModernRoman.cfg 2026/02/26 v1.2 microtype config. file: Latin Mod
+File: mt-LatinModernRoman.cfg 2021/02/21 v1.1 microtype config. file: Latin Mod
 ern Roman (RS)
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count495
-\scratchdimen=\dimen333
+\scratchdimen=\dimen331
 \scratchbox=\box94
 \nofMPsegments=\count496
 \nofMParguments=\count497
 \everyMPshowfont=\toks61
 \MPscratchCnt=\count498
-\MPscratchDim=\dimen334
+\MPscratchDim=\dimen332
 \MPnumerator=\count499
 \makeMPintoPDFobject=\count500
 \everyMPtoPDFconversion=\toks62
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
 ase.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 85.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/00miktex/epstopdf-sys.c
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/00miktex/epstopdf-sys.c
 fg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
@@ -1765,7 +1766,7 @@ Package caption Info: hyperref package is loaded.
 Package caption Info: listings package is loaded.
 Package caption Info: longtable package is loaded.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/caption/ltcaption.sty
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/caption/ltcaption.sty
 Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 )
 Package caption Info: End \AtBeginDocument code.
@@ -1773,7 +1774,7 @@ Package caption Info: End \AtBeginDocument code.
 Package biblatex Info: Trying to load language 'english'...
 Package biblatex Info: ... file 'english.lbx' found.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/lbx/english.lb
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/biblatex/lbx/english.lb
 x
 File: english.lbx 2023/03/05 v3.19 biblatex localization (PK/MW)
 )
@@ -1782,7 +1783,7 @@ Package biblatex Info: ... file 'vietnamese.lbx' not found.
 
 
 Package biblatex Warning: Language 'vietnamese' not supported.
-(biblatex)                Using dummy definitions on input line 90.
+(biblatex)                Using dummy definitions on input line 92.
 
 Package biblatex Info: LuaTeX detected.
 (biblatex)             Assuming input encoding 'utf8'.
@@ -1796,29 +1797,25 @@ Package biblatex Info: Data encoding 'utf8' specified.
 \openout4 = main-blx.bib
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.bbl)
+Package biblatex Info: Reference section=0 on input line 92.
+Package biblatex Info: Reference segment=0 on input line 92.
+Package hyperref Info: Link coloring ON on input line 92.
 
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.bbl)
-Package biblatex Info: Reference section=0 on input line 90.
-Package biblatex Info: Reference segment=0 on input line 90.
-Package hyperref Info: Link coloring ON on input line 90.
-
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.out)
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.out)
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.out)
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.out)
 \@outlinefile=\write5
 
 \openout5 = main.out
-<media/logo/hcmut.png, id=494, 291.0072pt x 293.898pt>
+<media/logo/hcmut.png, id=498, 291.0072pt x 293.898pt>
 File: media/logo/hcmut.png Graphic file (type png)
 <use media/logo/hcmut.png>
-Package luatex.def Info: media/logo/hcmut.png  used on input line 91.
-(luatex.def)             Requested size: 69.36359pt x 70.05263pt.
+Package luatex.def Info: media/logo/hcmut.png  used on input line 93.
+(luatex.def)             Requested size: 138.72273pt x 140.10077pt.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
-1.
+3.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/ot1lmr.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1826,106 +1823,105 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
-1.
+3.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omllmm.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-91.
+93.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omslmsy.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-91.
+93.
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omxlmex.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 91.
+(Font)              <10> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 91.
+(Font)              <7> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 91.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 91.
+(Font)              <5> on input line 93.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 93.
 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 91.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 93.
 
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <24.88> on input line 91.
+(Font)              <17.28> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.74> on input line 91.
+(Font)              <12> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 91.
+(Font)              <24.88> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 91.
-
-Overfull \hbox (247.99467pt too wide) in paragraph at lines 91--91
- [][] 
- []
+(Font)              <20.74> on input line 93.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <14.4> on input line 93.
 
 [1
 
-{C:/Users/thien/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./media/logo/h
-cmut.png>]
+{C:/Users/Admin/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./media/logo/h
+cmut.png>] [2
+
+
+] (./tex/dacn_vi/abstract.tex [3
+
+]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- (./tex/dacn_vi/abstract.tex [2
-
-
-]) [3
+) [4
 
 ]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.toc [4
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.toc
+[5
 
-] [5] [6] [7])
+] [6] [7] [8])
 \tf@toc=\write6
 
 \openout6 = main.toc
- [8]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.lof
+ [9]
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.lof
 Underfull \hbox (badness 1515) in paragraph at lines 17--17
  [][] [][][]\TU/LatinModernRoman(0)/m/n/10 Kiến trúc chuỗi Book-Context Zer
 o-Leakage LOO (Method 26--31) dùng chung 
  []
 
-[9
+[10
 
 ])
 \tf@lof=\write7
 
 \openout7 = main.lof
- [10]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.lot [11
+ [11]
+(D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.lot
+[12
 
 ])
 \tf@lot=\write8
 
 \openout8 = main.lot
- [12] [13] [14
+ [13] [14] [15
 
-] [15] (./tex/dacn_vi/ch1_gioithieu.tex
+] [16] (./tex/dacn_vi/ch1_gioithieu.tex
 Chương 1.
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
@@ -1940,10 +1936,10 @@ Chương 2.
 LaTeX Font Info:    Trying to load font information for U+euf on input line 166
 .
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/ueuf.fd
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/ueuf.fd
 File: ueuf.fd 2013/01/14 v3.01 Euler Fraktur
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-euf.cfg
+(C:/Users/Admin/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-euf.cfg
 File: mt-euf.cfg 2006/07/03 v1.1 microtype config. file: AMS Euler Fraktur (RS)
 
 )
@@ -1961,12 +1957,12 @@ Chương 4.
 [22
 
 ] [23] [24] [25]
-<media/figures/dq_hist.png, id=1321, 794.97pt x 274.626pt>
+<media/figures/dq_hist.png, id=1328, 794.97pt x 274.626pt>
 File: media/figures/dq_hist.png Graphic file (type png)
 <use media/figures/dq_hist.png>
 Package luatex.def Info: media/figures/dq_hist.png  used on input line 170.
 (luatex.def)             Requested size: 452.9679pt x 156.48396pt.
-<media/figures/dq_outliers.png, id=1323, 1710.39pt x 421.575pt>
+<media/figures/dq_outliers.png, id=1330, 1710.39pt x 421.575pt>
 File: media/figures/dq_outliers.png Graphic file (type png)
 <use media/figures/dq_outliers.png>
 Package luatex.def Info: media/figures/dq_outliers.png  used on input line 183.
@@ -1986,14 +1982,14 @@ Overfull \hbox (14.53278pt too wide) in paragraph at lines 155--157
  []
 
 [35] [36] [37] [38] [39]
-<media/figures/m2_cascaded.png, id=1463, 1656.1875pt x 1114.1625pt>
+<media/figures/m2_cascaded.png, id=1469, 1656.1875pt x 1114.1625pt>
 File: media/figures/m2_cascaded.png Graphic file (type png)
 <use media/figures/m2_cascaded.png>
 Package luatex.def Info: media/figures/m2_cascaded.png  used on input line 312.
 
 (luatex.def)             Requested size: 452.9679pt x 304.72107pt.
  [40<./media/figures/m2_cascaded.png>]
-<media/figures/m6_heatmap_flow.png, id=1477, 1291.10355pt x 440.1243pt>
+<media/figures/m6_heatmap_flow.png, id=1483, 1291.10355pt x 440.1243pt>
 File: media/figures/m6_heatmap_flow.png Graphic file (type png)
 <use media/figures/m6_heatmap_flow.png>
 Package luatex.def Info: media/figures/m6_heatmap_flow.png  used on input line 
@@ -2003,7 +1999,7 @@ Package luatex.def Info: media/figures/m6_heatmap_flow.png  used on input line
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 425.
  [43]
-<media/figures/arch_m15_25_evolution.png, id=1515, 939.51pt x 390.258pt>
+<media/figures/arch_m15_25_evolution.png, id=1521, 939.51pt x 390.258pt>
 File: media/figures/arch_m15_25_evolution.png Graphic file (type png)
 <use media/figures/arch_m15_25_evolution.png>
 Package luatex.def Info: media/figures/arch_m15_25_evolution.png  used on input
@@ -2016,7 +2012,7 @@ LOO trên nền
  []
 
 [45<./media/figures/arch_m15_25_evolution.png>]
-<media/figures/arch_m26_31_bookctx.png, id=1538, 939.51pt x 375.804pt>
+<media/figures/arch_m26_31_bookctx.png, id=1545, 939.51pt x 375.804pt>
 File: media/figures/arch_m26_31_bookctx.png Graphic file (type png)
 <use media/figures/arch_m26_31_bookctx.png>
 Package luatex.def Info: media/figures/arch_m26_31_bookctx.png  used on input l
@@ -2037,20 +2033,20 @@ Overfull \hbox (6.2418pt too wide) in paragraph at lines 127--142
  []
 
 [56]
-<media/figures/chart_docling.png, id=1643, 1075.01625pt x 428.5611pt>
+<media/figures/chart_docling.png, id=1649, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_docling.png Graphic file (type png)
 <use media/figures/chart_docling.png>
 Package luatex.def Info: media/figures/chart_docling.png  used on input line 18
 4.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [57]
-<media/figures/chart_m2doc.png, id=1651, 1075.01625pt x 428.5611pt>
+<media/figures/chart_m2doc.png, id=1657, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_m2doc.png Graphic file (type png)
 <use media/figures/chart_m2doc.png>
 Package luatex.def Info: media/figures/chart_m2doc.png  used on input line 192.
 
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_paddleocr_vl.png, id=1652, 1075.01625pt x 428.5611pt>
+<media/figures/chart_paddleocr_vl.png, id=1658, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_paddleocr_vl.png Graphic file (type png)
 <use media/figures/chart_paddleocr_vl.png>
 Package luatex.def Info: media/figures/chart_paddleocr_vl.png  used on input li
@@ -2058,18 +2054,18 @@ ne 199.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [58<./media/figures/chart_docling.png><./media/figures/chart_m2doc.png><./media
 /figures/chart_paddleocr_vl.png>] [59]
-<media/figures/case_merge.png, id=1669, 1037.403pt x 555.822pt>
+<media/figures/case_merge.png, id=1675, 1037.403pt x 555.822pt>
 File: media/figures/case_merge.png Graphic file (type png)
 <use media/figures/case_merge.png>
 Package luatex.def Info: media/figures/case_merge.png  used on input line 268.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
-<media/figures/case_split.png, id=1670, 1037.403pt x 555.822pt>
+<media/figures/case_split.png, id=1676, 1037.403pt x 555.822pt>
 File: media/figures/case_split.png Graphic file (type png)
 <use media/figures/case_split.png>
 Package luatex.def Info: media/figures/case_split.png  used on input line 270.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
  [60<./media/figures/case_merge.png><./media/figures/case_split.png>] [61] [62]
-<media/figures/m8_training.png, id=1686, 1293.1512pt x 938.3055pt>
+<media/figures/m8_training.png, id=1692, 1293.1512pt x 938.3055pt>
 File: media/figures/m8_training.png Graphic file (type png)
 <use media/figures/m8_training.png>
 Package luatex.def Info: media/figures/m8_training.png  used on input line 407.
@@ -2081,26 +2077,26 @@ Overfull \hbox (2.21179pt too wide) in paragraph at lines 444--459
  []
 
 [64<./media/figures/m8_training.png>] [65]
-<media/figures/m11_charts.png, id=1701, 1076.3412pt x 713.5458pt>
+<media/figures/m11_charts.png, id=1708, 1076.3412pt x 713.5458pt>
 File: media/figures/m11_charts.png Graphic file (type png)
 <use media/figures/m11_charts.png>
 Package luatex.def Info: media/figures/m11_charts.png  used on input line 497.
 (luatex.def)             Requested size: 407.66833pt x 270.25742pt.
  [66<./media/figures/m11_charts.png>]
-<media/figures/m10_contribution.png, id=1710, 1589.94pt x 1336.995pt>
+<media/figures/m10_contribution.png, id=1716, 1589.94pt x 1336.995pt>
 File: media/figures/m10_contribution.png Graphic file (type png)
 <use media/figures/m10_contribution.png>
 Package luatex.def Info: media/figures/m10_contribution.png  used on input line
  554.
 (luatex.def)             Requested size: 430.31812pt x 361.85031pt.
 [67]
-<media/figures/m10_layout_repeat.png, id=1720, 1806.75pt x 426.393pt>
+<media/figures/m10_layout_repeat.png, id=1726, 1806.75pt x 426.393pt>
 File: media/figures/m10_layout_repeat.png Graphic file (type png)
 <use media/figures/m10_layout_repeat.png>
 Package luatex.def Info: media/figures/m10_layout_repeat.png  used on input lin
 e 568.
 (luatex.def)             Requested size: 452.9679pt x 106.89726pt.
-<media/figures/m10_average_page.png, id=1721, 1734.48pt x 476.982pt>
+<media/figures/m10_average_page.png, id=1727, 1734.48pt x 476.982pt>
 File: media/figures/m10_average_page.png Graphic file (type png)
 <use media/figures/m10_average_page.png>
 Package luatex.def Info: media/figures/m10_average_page.png  used on input line
@@ -2108,13 +2104,13 @@ Package luatex.def Info: media/figures/m10_average_page.png  used on input line
 (luatex.def)             Requested size: 452.9679pt x 124.56552pt.
  [68<./media/figures/m10_contribution.png>] [69<./media/figures/m10_layout_repea
 t.png><./media/figures/m10_average_page.png>] [70]
-<media/figures/overall_max_20models.png, id=1745, 975.645pt x 549.252pt>
+<media/figures/overall_max_20models.png, id=1751, 975.645pt x 549.252pt>
 File: media/figures/overall_max_20models.png Graphic file (type png)
 <use media/figures/overall_max_20models.png>
 Package luatex.def Info: media/figures/overall_max_20models.png  used on input 
 line 693.
 (luatex.def)             Requested size: 452.9679pt x 255.00563pt.
-<media/figures/m15_25_tradeoff_ap95_merge.png, id=1746, 903.375pt x 346.896pt>
+<media/figures/m15_25_tradeoff_ap95_merge.png, id=1752, 903.375pt x 346.896pt>
 File: media/figures/m15_25_tradeoff_ap95_merge.png Graphic file (type png)
 <use media/figures/m15_25_tradeoff_ap95_merge.png>
 Package luatex.def Info: media/figures/m15_25_tradeoff_ap95_merge.png  used on 
@@ -2170,13 +2166,13 @@ Phụ lục C.
 
 ] [95]
 Phụ lục D.
-<media/figures/docling_sample1.png, id=1948, 2097.8375pt x 1068.99374pt>
+<media/figures/docling_sample1.png, id=1955, 2097.8375pt x 1068.99374pt>
 File: media/figures/docling_sample1.png Graphic file (type png)
 <use media/figures/docling_sample1.png>
 Package luatex.def Info: media/figures/docling_sample1.png  used on input line 
 175.
 (luatex.def)             Requested size: 452.9679pt x 230.80786pt.
-<media/figures/m10_page5053.png, id=1949, 1549.79pt x 819.06pt>
+<media/figures/m10_page5053.png, id=1956, 1549.79pt x 819.06pt>
 File: media/figures/m10_page5053.png Graphic file (type png)
 <use media/figures/m10_page5053.png>
 Package luatex.def Info: media/figures/m10_page5053.png  used on input line 182
@@ -2185,31 +2181,31 @@ Package luatex.def Info: media/figures/m10_page5053.png  used on input line 182
 [96
 
 <./media/figures/docling_sample1.png>]
-<media/figures/m10_charts.png, id=1955, 1076.3412pt x 713.5458pt>
+<media/figures/m10_charts.png, id=1961, 1076.3412pt x 713.5458pt>
 File: media/figures/m10_charts.png Graphic file (type png)
 <use media/figures/m10_charts.png>
 Package luatex.def Info: media/figures/m10_charts.png  used on input line 189.
 (luatex.def)             Requested size: 430.31812pt x 285.27173pt.
-<media/figures/chart_dots_mocr.png, id=1956, 1075.01625pt x 428.5611pt>
+<media/figures/chart_dots_mocr.png, id=1962, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_mocr.png Graphic file (type png)
 <use media/figures/chart_dots_mocr.png>
 Package luatex.def Info: media/figures/chart_dots_mocr.png  used on input line 
 196.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [97<./media/figures/m10_page5053.png><./media/figures/m10_charts.png>]
-<media/figures/chart_dots_ocr.png, id=1962, 1075.01625pt x 428.5611pt>
+<media/figures/chart_dots_ocr.png, id=1968, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_ocr.png Graphic file (type png)
 <use media/figures/chart_dots_ocr.png>
 Package luatex.def Info: media/figures/chart_dots_ocr.png  used on input line 2
 03.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_chandra.png, id=1963, 1075.01625pt x 428.5611pt>
+<media/figures/chart_chandra.png, id=1969, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_chandra.png Graphic file (type png)
 <use media/figures/chart_chandra.png>
 Package luatex.def Info: media/figures/chart_chandra.png  used on input line 21
 0.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/m2_minimal.png, id=1964, 1990.43625pt x 795.97375pt>
+<media/figures/m2_minimal.png, id=1970, 1990.43625pt x 795.97375pt>
 File: media/figures/m2_minimal.png Graphic file (type png)
 <use media/figures/m2_minimal.png>
 Package luatex.def Info: media/figures/m2_minimal.png  used on input line 217.
@@ -2222,9 +2218,7 @@ Phụ lục E.
 ] [101]))
 
 AED: lastpage setting LastPage
-[102]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn_vi/main.aux)
+[102] (D:/DLA/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex/dacn_vi/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -2234,7 +2228,7 @@ L3 programming layer <2024-01-04>
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: DA4F93F926B2E28DB7B737734A110664;28506.
+(rerunfilecheck)             Checksum: 2E859D1A33BD216BDA31AC91D33823C7;28617.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                main
@@ -2246,63 +2240,63 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53689 strings out of 476497
+ 53729 strings out of 476497
  596202,2373549 words of node,token memory allocated
  1511 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 3 glyph, 23
 3 attribute, 75 glue_spec, 118 attribute_list, 3 write, 28 pdf_action nodes
    avail lists: 1:7,2:8174,3:1332,4:13844,5:11587,6:380,7:14667,8:99,9:28998,10:
 51,11:1092
- 73840 multiletter control sequences out of 65536+600000
- 148 fonts using 43971119 bytes
+ 73873 multiletter control sequences out of 65536+600000
+ 156 fonts using 43223295 bytes
  99i,16n,102p,1961b,2233s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
-/lm/lmmono8-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/open
-type/public/lm/lmroman6-bold.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/f
-onts/opentype/public/lm/lmroman8-bold.otf><//?/c:/users/thien/appdata/local/prog
-rams/miktex/fonts/opentype/public/lm/lmroman8-regular.otf>{C:/Users/thien/AppDat
-a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<//?/c:/users/thien/appdata
-/local/programs/miktex/fonts/opentype/public/lm/lmroman5-regular.otf><//?/c:/use
-rs/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt10-bold.
-otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
-nc}<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lm
-mono9-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
-lm/lm-mathsy.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/l
-m/lm-mathex.enc}<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/pub
-lic/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts
-/opentype/public/lm/lmroman7-regular.otf><C:/Users/thien/AppData/Local/Programs/
-MiKTeX/fonts/opentype/public/lm/lmroman10-italic.otf><//?/c:/users/thien/appdata
-/local/programs/miktex/fonts/opentype/public/lm/lmroman9-regular.otf><C:/Users/t
-hien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-italic.otf>
-<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmon
-o10-regular.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype
-/public/lm/lmroman10-regular.otf><//?/c:/users/thien/appdata/local/programs/mikt
-ex/fonts/opentype/public/lm/lmroman10-bold.otf><C:/Users/thien/AppData/Local/Pro
-grams/MiKTeX/fonts/opentype/public/lm/lmroman12-bold.otf><C:/Users/thien/AppData
-/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Users/
-thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb>
-<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><
-C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C
-:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:
-/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/U
-sers/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Use
-rs/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users
-/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/t
-hien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/thi
-en/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/thien/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/thien/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/thien/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/thien/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Users/thien/AppData/Loc
-al/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/thien/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData/Local/
-Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pr
-ograms/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Prog
-rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (117 pages, 12588275 bytes).
+<C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
+bold.otf><//?/c:/users/admin/appdata/local/programs/miktex/fonts/opentype/public
+/lm/lmmono8-regular.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/open
+type/public/lm/lmroman6-bold.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/f
+onts/opentype/public/lm/lmroman8-bold.otf><C:/Users/Admin/AppData/Local/Programs
+/MiKTeX/fonts/opentype/public/lm/lmroman8-regular.otf>{C:/Users/Admin/AppData/Lo
+cal/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<C:/Users/Admin/AppData/Local/P
+rograms/MiKTeX/fonts/opentype/public/lm/lmroman5-regular.otf><//?/c:/users/admin
+/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf>{C:/
+Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}<//?/
+c:/users/admin/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono9-re
+gular.otf>{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ma
+thsy.enc}{C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mat
+hex.enc}<C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/l
+mroman9-bold.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/opentype/pu
+blic/lm/lmroman7-regular.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts
+/opentype/public/lm/lmroman10-italic.otf><C:/Users/Admin/AppData/Local/Programs/
+MiKTeX/fonts/opentype/public/lm/lmroman9-regular.otf><//?/c:/users/admin/appdata
+/local/programs/miktex/fonts/opentype/public/lm/lmmono10-regular.otf><C:/Users/A
+dmin/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-italic.otf>
+<//?/c:/users/admin/appdata/local/programs/miktex/fonts/opentype/public/lm/lmrom
+an10-regular.otf><//?/c:/users/admin/appdata/local/programs/miktex/fonts/opentyp
+e/public/lm/lmroman10-bold.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fon
+ts/opentype/public/lm/lmroman12-bold.otf><C:/Users/Admin/AppData/Local/Programs/
+MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Users/Admin/AppData/Lo
+cal/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><C:/Users/Admin/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/Admin/A
+ppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/Admin/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/Admin/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/Admin/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/Admin/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/Admin/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/Admin/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/Admin/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/Admin/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/Admin/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/Admin/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/Admin/AppData/Local/Programs/Mi
+KTeX/fonts/type1/public/lm/lmri9.pfb><C:/Users/Admin/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTe
+X/fonts/type1/public/lm/lmsy6.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/lm/lmsy7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fo
+nts/type1/public/lm/lmsy9.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/font
+s/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (118 pages, 12590622 bytes).
 
-PDF statistics: 2184 PDF objects out of 2487 (max. 8388607)
- 607 named destinations out of 1000 (max. 131072)
- 992 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 2191 PDF objects out of 2487 (max. 8388607)
+ 609 named destinations out of 1000 (max. 131072)
+ 1000 words of extra memory for PDF output out of 10000 (max. 100000000)
 

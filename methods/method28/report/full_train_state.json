@@ -1,0 +1,80 @@
+{
+  "method": "method28",
+  "config": {
+    "method": "method28",
+    "epochs": 1,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "train_subset": 700,
+    "train_backbone": false,
+    "lr_backbone": 1e-06,
+    "lr_transformer": 1e-05,
+    "lr_new": 0.0002,
+    "weight_decay": 0.0001,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 0.1,
+    "img_size": 1025,
+    "num_workers": 2,
+    "seed": 261,
+    "val_subset": 300,
+    "evals_per_epoch": 2,
+    "step0_eval": false,
+    "ckpt_every": 50,
+    "log_every": 50,
+    "resume": true,
+    "eval_only": false,
+    "final_splits": [
+      "test"
+    ],
+    "max_final_eval": null,
+    "output_dir": null,
+    "extra": "{}",
+    "nms_search": false,
+    "model_kwargs": {
+      "freeze_backbone": true
+    }
+  },
+  "curve": [
+    {
+      "tag": "ep1_q1",
+      "epoch": 0,
+      "pos": 350,
+      "samples_seen": 350,
+      "step": 43,
+      "metrics": {
+        "mAP": 0.87017,
+        "AP50": 0.94096,
+        "AP75": 0.92488,
+        "AP95": 0.49689,
+        "AP_small": 0.69688,
+        "AP_medium": 0.81358,
+        "AP_large": 0.80905,
+        "strict_micro_f1": 0.90553,
+        "strict_macro_f1": 0.87659,
+        "loose_micro_f1": 0.92004,
+        "cls_accuracy": 0.97821,
+        "merge_gt_rate": 0.03403,
+        "split_gt_rate": 0.00403,
+        "missed_rate": 0.0047,
+        "perfect_page_rate": 0.41667
+      },
+      "eval_s": 153.1
+    }
+  ],
+  "train_pages": {
+    "n": 700,
+    "per_doc_category": {
+      "financial_reports": 228,
+      "government_tenders": 38,
+      "laws_and_regulations": 109,
+      "manuals": 145,
+      "patents": 57,
+      "scientific_articles": 123
+    },
+    "image_ids_sha": "527435a7e179"
+  },
+  "best": {
+    "tag": "ep1_q1",
+    "subset_mAP": 0.87017
+  }
+}

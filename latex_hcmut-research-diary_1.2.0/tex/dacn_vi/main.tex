@@ -53,18 +53,20 @@
 \newcommand{\institution}{HCMUT -- Khoa Khoa học và Kỹ thuật Máy tính}
 
 \coverTitle{\docTitle}
-\coverType{ĐỒ ÁN CHUYÊN NGÀNH -- HỌC KỲ 261 (BẢN TIẾNG VIỆT ĐỂ REVIEW)}
+\coverType{\makecell{ĐỒ ÁN CHUYÊN NGÀNH -- HỌC KỲ 261\\[2pt] \large (BẢN TIẾNG VIỆT ĐỂ REVIEW)}}
 \reportPlace{TP. Hồ Chí Minh}
 \coverHeader{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
 TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
 KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 \coverImage{logo/hcmut.png}
+\coverImageHeight{0.2\textheight}% logo gấp đôi mặc định (0.1)
+\coverImageSkip{2\baselineskip}% bù khoảng trắng để trang bìa giữ nguyên bố cục
 \coverAuthor{\parbox[c]{0.85\linewidth}{\centering\normalsize
   Giảng viên hướng dẫn: TS. Trần Tuấn Anh\\[8pt]
   Sinh viên thực hiện:\\[2pt]
   Nguyễn Thiện Minh -- 2312097\\
-  Nguyễn Đặng Thế Hoàng -- \ph{MSSV}\\
-  Nguyễn Vạn Xuân -- \ph{MSSV}}}
+  Nguyễn Đặng Thế Hoàng -- 2311051\\
+  Nguyễn Vạn Xuân -- 2314019}}
 \coverEmail{}
 \reportTime{THÁNG 12/2026}
 
@@ -95,11 +97,29 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 
     \chapter*{Lời cam đoan}
     \addcontentsline{toc}{chapter}{Lời cam đoan}
-    Nhóm thực hiện cam đoan nội dung báo cáo là kết quả làm việc của nhóm trong học kỳ 261. Mọi số liệu thực
-    nghiệm được trích từ các tệp kết quả (\code{*.json}, notebook đã thực thi) trong kho mã nguồn của đề tài; mọi mô hình,
-    mã nguồn, bộ dữ liệu và tài liệu của bên thứ ba đều được trích dẫn. Những chỗ số liệu giữa các lần đo không nhất quán
-    được ghi chú rõ (mục~\ref{sec:consistency}) thay vì chọn con số có lợi. Hình ảnh trang tài liệu trong báo cáo lấy từ
-    bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}; không sử dụng hình ảnh do AI sinh ra.
+    Chúng tôi xin cam đoan đồ án chuyên ngành này do chính nhóm thực hiện, dưới sự hướng dẫn của TS.~Trần Tuấn Anh
+    tại Khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách Khoa -- Đại học Quốc gia Thành phố Hồ Chí Minh.
+
+    Chúng tôi đã cẩn trọng ghi nhận và trích dẫn đầy đủ mọi nguồn tài liệu và tài liệu tham khảo bên ngoài được sử dụng
+    trong đồ án.
+
+    Nếu phát hiện bất kỳ trường hợp đạo văn nào, chúng tôi xin hoàn toàn chịu trách nhiệm. Trường Đại học Bách Khoa --
+    Đại học Quốc gia Thành phố Hồ Chí Minh không chịu trách nhiệm đối với bất kỳ vi phạm bản quyền nào có thể xảy ra
+    trong quá trình nghiên cứu của chúng tôi.
+
+    \chapter*{Lời cảm ơn}
+    \addcontentsline{toc}{chapter}{Lời cảm ơn}
+    Chúng tôi xin bày tỏ lòng biết ơn sâu sắc đến TS.~Trần Tuấn Anh vì những chỉ dẫn vô cùng quý báu của Thầy.
+    Đề tài của chúng tôi đã được hưởng lợi rất nhiều từ kiến thức sâu rộng, những nhận xét sắc sảo và sự hỗ trợ không
+    ngừng của Thầy.
+
+    Bên cạnh đó, chúng tôi xin cảm ơn \ph{...} đã có những góp ý giá trị về khía cạnh nghiên cứu và pipeline mà nhóm
+    đề xuất, bao gồm việc chỉ ra điểm mạnh cũng như điểm yếu của các công trình trước đây về mô hình đa phương thức,
+    giúp chúng tôi phát triển ý tưởng của mình một cách hiệu quả hơn.
+
+    Ngoài ra, chúng tôi xin gửi lời tri ân đến gia đình. Niềm tin vững chắc vào khả năng của chúng tôi và sự động viên
+    không ngừng của gia đình luôn là chỗ dựa vững chắc. Niềm tin ấy là nguồn động lực và sức bền bỉ không ngừng cho
+    chúng tôi. Chúng tôi mãi biết ơn tình yêu thương và sự ủng hộ của gia đình.
 
     \input{tex/dacn_vi/abstract}
 

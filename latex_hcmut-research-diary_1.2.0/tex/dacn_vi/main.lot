@@ -3,64 +3,64 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {1.1}{\ignorespaces Mục tiêu, nhiệm vụ và tiêu chí kiểm chứng của giai đoạn ĐACN}}{3}{table.1.1}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Hệ nhãn DocLayNet và đặc điểm nhận dạng}}{7}{table.caption.13}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Hệ nhãn DocLayNet và đặc điểm nhận dạng}}{7}{table.caption.14}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3.1}{\ignorespaces So sánh các bộ dữ liệu liên quan theo nhu cầu của pipeline}}{16}{table.3.1}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces Đối chiếu các nhóm giải pháp theo nhu cầu của pipeline}}{20}{table.3.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Quy mô DocLayNet theo tập (đo trực tiếp từ tệp annotation)}}{23}{table.caption.33}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Phân bố 11 lớp (EDA trên 15.603 trang) — mất cân bằng nghiêm trọng}}{24}{table.caption.34}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Hình học hộp nhãn theo lớp trên DocLayNet test (ảnh $1025\times 1025$)}}{25}{table.caption.35}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Thống kê chất lượng ảnh của DocLayNet test (4.999 trang)}}{26}{table.caption.36}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Quy mô DocLayNet theo tập (đo trực tiếp từ tệp annotation)}}{23}{table.caption.34}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Phân bố 11 lớp (EDA trên 15.603 trang) — mất cân bằng nghiêm trọng}}{24}{table.caption.35}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Hình học hộp nhãn theo lớp trên DocLayNet test (ảnh $1025\times 1025$)}}{25}{table.caption.36}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Thống kê chất lượng ảnh của DocLayNet test (4.999 trang)}}{26}{table.caption.37}%
 \contentsline {table}{\numberline {4.5}{\ignorespaces Ánh xạ nhãn giữa hệ đích, các bộ dữ liệu và mô hình (— : không có lớp tương ứng)}}{28}{table.4.5}%
 \contentsline {table}{\numberline {4.6}{\ignorespaces Yêu cầu, căn cứ và trạng thái}}{29}{table.4.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref {chap:eval})}}{33}{table.caption.41}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces So sánh ba phương án kiến trúc (số liệu đo trên DocLayNet test, GPU 8~GB, Chương~\ref {chap:eval})}}{33}{table.caption.42}%
 \contentsline {table}{\numberline {5.2}{\ignorespaces Đặc tả và trạng thái các mô-đun}}{34}{table.5.2}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Cấu hình các mô hình có sẵn được đánh giá}}{37}{table.caption.49}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Cấu hình các mô hình có sẵn được đánh giá}}{37}{table.caption.50}%
 \contentsline {table}{\numberline {5.4}{\ignorespaces Các lỗi phát hiện trong quá trình tái hiện baseline}}{38}{table.5.4}%
-\contentsline {table}{\numberline {5.5}{\ignorespaces Ma trận so sánh các hướng cho mô-đun phát hiện (++ tốt, + khá, -- kém)}}{47}{table.caption.73}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Ma trận so sánh các hướng cho mô-đun phát hiện (++ tốt, + khá, -- kém)}}{47}{table.caption.74}%
 \contentsline {table}{\numberline {5.6}{\ignorespaces Các bước của mô-đun hậu xử lý: phương án và lựa chọn}}{48}{table.5.6}%
 \contentsline {table}{\numberline {5.7}{\ignorespaces Phân định phần kế thừa và phần nhóm tự làm}}{50}{table.5.7}%
 \contentsline {table}{\numberline {5.8}{\ignorespaces Ma trận truy vết vấn đề – mục tiêu – giải pháp – đánh giá}}{51}{table.5.8}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức đánh giá của đề tài}}{54}{table.caption.79}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Phần cứng và môi trường phần mềm}}{56}{table.caption.87}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Kết quả các mô hình có sẵn trên DocLayNet test (IoU 0,5). P/R/F1 là Strict micro.}}{56}{table.caption.88}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Strict F1 theo lớp trên 4.999 trang test (IoU 0,5)}}{57}{table.caption.90}%
-\contentsline {table}{\numberline {6.5}{\ignorespaces Phân tích lỗi hai giai đoạn trên 4.999 trang test}}{59}{table.caption.94}%
-\contentsline {table}{\numberline {6.6}{\ignorespaces Các cặp nhầm nhãn nhiều nhất của Docling (trên cặp đã định vị đúng, IoU$\ge $0,95)}}{60}{table.caption.95}%
-\contentsline {table}{\numberline {6.7}{\ignorespaces Phân tích lỗi đa ngưỡng của dots.ocr (150 trang) và theo lớp của dots.mocr (200 trang)}}{61}{table.caption.97}%
-\contentsline {table}{\numberline {6.8}{\ignorespaces Kết quả Method 1 trên 4.999 trang test}}{61}{table.caption.98}%
-\contentsline {table}{\numberline {6.9}{\ignorespaces Cascaded Layout v2 (Method 2) trên 20 ảnh validation (226 hộp nhãn), F1 theo từng tầng}}{62}{table.caption.99}%
-\contentsline {table}{\numberline {6.10}{\ignorespaces Chi phí của Cascaded v2 (không tính nạp mô hình)}}{62}{table.caption.100}%
-\contentsline {table}{\numberline {6.11}{\ignorespaces Kết quả các phiên bản đầu (trên test, so với mô hình nền trong cùng thiết lập)}}{62}{table.caption.101}%
-\contentsline {table}{\numberline {6.12}{\ignorespaces Tiến trình huấn luyện Method 8 (mAP validation nội bộ, giá trị cổng $g_3,g_4,g_5$)}}{63}{table.caption.102}%
-\contentsline {table}{\numberline {6.13}{\ignorespaces Strict F1 theo lớp của Method 8, 9 so với Docling và M2Doc (4.999 trang)}}{64}{table.caption.104}%
-\contentsline {table}{\numberline {6.14}{\ignorespaces Phân tích lỗi hai giai đoạn của Method 8, 9 so với baseline (4.999 trang)}}{65}{table.caption.105}%
-\contentsline {table}{\numberline {6.15}{\ignorespaces mAP validation (6.489 trang, COCOeval) theo epoch của Method 10 và 11. Epoch 0 là Heron gốc trước khi tinh chỉnh.}}{65}{table.caption.106}%
-\contentsline {table}{\numberline {6.16}{\ignorespaces Kết quả test (4.999 trang, COCOeval) của nhánh RT-DETRv2 và các thí nghiệm loại bỏ}}{66}{table.caption.108}%
-\contentsline {table}{\numberline {6.17}{\ignorespaces AP@0,5:0,95 theo lớp (\%, COCOeval) của họ RT-DETRv2. Cột đầu là Heron gốc trên \emph {validation} (tham khảo); các cột còn lại trên test.}}{67}{table.caption.109}%
-\contentsline {table}{\numberline {6.18}{\ignorespaces So sánh tổng hợp trên 4.999 trang test}}{69}{table.caption.115}%
-\contentsline {table}{\numberline {6.19}{\ignorespaces Ước tính thời gian xử lý 10.000 trang trên một GPU 8~GB (chỉ bước bố cục)}}{70}{table.caption.117}%
-\contentsline {table}{\numberline {6.20}{\ignorespaces Bảng đánh giá tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST (sắp giảm dần theo mAP; đơn vị: \%)}}{71}{table.caption.118}%
-\contentsline {table}{\numberline {6.21}{\ignorespaces Khung tổng hợp kết quả chuỗi Book-Context LOO trên nền DINO+M2Doc (Method~26--31, DocLayNet TEST 4.999 trang)}}{72}{table.caption.121}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức đánh giá của đề tài}}{54}{table.caption.80}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Phần cứng và môi trường phần mềm}}{56}{table.caption.88}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Kết quả các mô hình có sẵn trên DocLayNet test (IoU 0,5). P/R/F1 là Strict micro.}}{56}{table.caption.89}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Strict F1 theo lớp trên 4.999 trang test (IoU 0,5)}}{57}{table.caption.91}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Phân tích lỗi hai giai đoạn trên 4.999 trang test}}{59}{table.caption.95}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Các cặp nhầm nhãn nhiều nhất của Docling (trên cặp đã định vị đúng, IoU$\ge $0,95)}}{60}{table.caption.96}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Phân tích lỗi đa ngưỡng của dots.ocr (150 trang) và theo lớp của dots.mocr (200 trang)}}{61}{table.caption.98}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Kết quả Method 1 trên 4.999 trang test}}{61}{table.caption.99}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces Cascaded Layout v2 (Method 2) trên 20 ảnh validation (226 hộp nhãn), F1 theo từng tầng}}{62}{table.caption.100}%
+\contentsline {table}{\numberline {6.10}{\ignorespaces Chi phí của Cascaded v2 (không tính nạp mô hình)}}{62}{table.caption.101}%
+\contentsline {table}{\numberline {6.11}{\ignorespaces Kết quả các phiên bản đầu (trên test, so với mô hình nền trong cùng thiết lập)}}{62}{table.caption.102}%
+\contentsline {table}{\numberline {6.12}{\ignorespaces Tiến trình huấn luyện Method 8 (mAP validation nội bộ, giá trị cổng $g_3,g_4,g_5$)}}{63}{table.caption.103}%
+\contentsline {table}{\numberline {6.13}{\ignorespaces Strict F1 theo lớp của Method 8, 9 so với Docling và M2Doc (4.999 trang)}}{64}{table.caption.105}%
+\contentsline {table}{\numberline {6.14}{\ignorespaces Phân tích lỗi hai giai đoạn của Method 8, 9 so với baseline (4.999 trang)}}{65}{table.caption.106}%
+\contentsline {table}{\numberline {6.15}{\ignorespaces mAP validation (6.489 trang, COCOeval) theo epoch của Method 10 và 11. Epoch 0 là Heron gốc trước khi tinh chỉnh.}}{65}{table.caption.107}%
+\contentsline {table}{\numberline {6.16}{\ignorespaces Kết quả test (4.999 trang, COCOeval) của nhánh RT-DETRv2 và các thí nghiệm loại bỏ}}{66}{table.caption.109}%
+\contentsline {table}{\numberline {6.17}{\ignorespaces AP@0,5:0,95 theo lớp (\%, COCOeval) của họ RT-DETRv2. Cột đầu là Heron gốc trên \emph {validation} (tham khảo); các cột còn lại trên test.}}{67}{table.caption.110}%
+\contentsline {table}{\numberline {6.18}{\ignorespaces So sánh tổng hợp trên 4.999 trang test}}{69}{table.caption.116}%
+\contentsline {table}{\numberline {6.19}{\ignorespaces Ước tính thời gian xử lý 10.000 trang trên một GPU 8~GB (chỉ bước bố cục)}}{70}{table.caption.118}%
+\contentsline {table}{\numberline {6.20}{\ignorespaces Bảng đánh giá tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST (sắp giảm dần theo mAP; đơn vị: \%)}}{71}{table.caption.119}%
+\contentsline {table}{\numberline {6.21}{\ignorespaces Khung tổng hợp kết quả chuỗi Book-Context LOO trên nền DINO+M2Doc (Method~26--31, DocLayNet TEST 4.999 trang)}}{72}{table.caption.122}%
 \contentsline {table}{\numberline {6.22}{\ignorespaces Các điểm số liệu chưa nhất quán và cách xử lý}}{73}{table.6.22}%
 \contentsline {table}{\numberline {6.23}{\ignorespaces Thiết kế đánh giá cho các mô-đun còn lại}}{75}{table.6.23}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {7.1}{\ignorespaces Các mốc thực hiện giai đoạn ĐACN (theo lịch sử Git)}}{76}{table.7.1}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công giai đoạn ĐACN (tổng hợp từ lịch sử commit)}}{77}{table.caption.128}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công giai đoạn ĐACN (tổng hợp từ lịch sử commit)}}{77}{table.caption.129}%
 \contentsline {table}{\numberline {7.3}{\ignorespaces Gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{78}{table.7.3}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Các mốc kiểm tra và sản phẩm bàn giao}}{81}{table.caption.132}%
-\contentsline {table}{\numberline {7.5}{\ignorespaces Rủi ro chính của giai đoạn ĐATN}}{82}{table.caption.133}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Các mốc kiểm tra và sản phẩm bàn giao}}{81}{table.caption.133}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Rủi ro chính của giai đoạn ĐATN}}{82}{table.caption.134}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {B.1}{\ignorespaces Siêu tham số chính của các mô hình huấn luyện đầy đủ}}{93}{table.caption.140}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Siêu tham số chính của các mô hình huấn luyện đầy đủ}}{93}{table.caption.141}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {C.1}{\ignorespaces Bảng A — số phận của GT theo lớp (Docling, IoU$\ge $0,95, 4.999 trang). Mỗi hàng cộng lại bằng số GT.}}{94}{table.caption.141}%
-\contentsline {table}{\numberline {C.2}{\ignorespaces Thang tham chiếu độ khít biên của Docling ở IoU$\ge $0,95}}{95}{table.caption.142}%
-\contentsline {table}{\numberline {C.3}{\ignorespaces Tóm tắt Docling theo ba ngưỡng IoU}}{95}{table.caption.143}%
+\contentsline {table}{\numberline {C.1}{\ignorespaces Bảng A — số phận của GT theo lớp (Docling, IoU$\ge $0,95, 4.999 trang). Mỗi hàng cộng lại bằng số GT.}}{94}{table.caption.142}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Thang tham chiếu độ khít biên của Docling ở IoU$\ge $0,95}}{95}{table.caption.143}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Tóm tắt Docling theo ba ngưỡng IoU}}{95}{table.caption.144}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {E.1}{\ignorespaces Toàn bộ lịch sử commit của nhánh chính (cũ nhất ở cuối)}}{100}{table.E.1}%
