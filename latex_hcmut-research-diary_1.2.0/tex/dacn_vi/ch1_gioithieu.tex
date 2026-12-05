@@ -1,92 +1,70 @@
 \chapter{Giới thiệu}
 \label{chap:intro}
 
-\section{Bối cảnh}
+\section{Bối cảnh và động lực}
 
 Trong các hệ thống xử lý tài liệu thông minh (Intelligent Document Processing — IDP), đầu vào phổ biến nhất là tệp PDF
 hoặc ảnh quét của các tài liệu được trình bày cho con người đọc: báo cáo tài chính, văn bản pháp luật, hồ sơ mời thầu,
-sách hướng dẫn kỹ thuật, bằng sáng chế, bài báo khoa học. Cả PDF lẫn ảnh quét chỉ mô tả \emph{nơi} các ký tự và nét vẽ
-xuất hiện trên trang, không mô tả \emph{vai trò} của chúng. Một bộ nhận dạng ký tự (OCR) đọc trang theo từng dòng từ trên
-xuống sẽ trộn tiêu đề với đoạn văn, đọc ngang qua hai cột văn bản, và biến một bảng số liệu thành một chuỗi số không còn
-quan hệ hàng–cột.
+sách hướng dẫn kỹ thuật, bằng sáng chế và bài báo khoa học. Cả tệp PDF lẫn ảnh quét chỉ mô tả \emph{vị trí} các ký tự
+và nét vẽ xuất hiện trên trang, không mô tả \emph{vai trò ngữ nghĩa} của chúng. Nếu đưa trực tiếp cho bộ nhận dạng ký tự
+(OCR) đọc từ trên xuống dưới, hệ thống sẽ trộn tiêu đề với đoạn văn, đọc ngang qua nhiều cột văn bản và phá vỡ cấu trúc
+hàng--cột của bảng số liệu.
 
-Phân tích bố cục tài liệu (Document Layout Analysis — DLA) là bước đặt trước OCR để giải quyết vấn đề này: với đầu vào là
-ảnh một trang, DLA trả về tập các vùng chữ nhật, mỗi vùng mang một nhãn ngữ nghĩa như khối văn bản, tiêu đề, bảng, hình,
-công thức, danh sách, đầu trang, chân trang. Kết quả này quyết định các bước phía sau sẽ làm gì với từng vùng:
+Phân tích bố cục tài liệu (Document Layout Analysis — DLA) là bước đặt trước OCR nhằm giải quyết vấn đề này: từ ảnh một
+trang tài liệu, DLA trả về tập các vùng chữ nhật kèm nhãn ngữ nghĩa như khối văn bản, tiêu đề, bảng, hình ảnh, công thức,
+danh sách, đầu trang và chân trang. Kết quả DLA quyết định toàn bộ luồng xử lý phía sau:
 \begin{itemize}
-  \item vùng \textit{Table} được gửi cho bộ nhận dạng cấu trúc bảng, vùng \textit{Formula} cho bộ chuyển công thức sang
-  \LaTeX, vùng văn bản cho OCR;
-  \item đầu trang, chân trang lặp lại được loại khỏi luồng văn bản chính; các vùng được sắp theo thứ tự đọc;
-  \item khi tài liệu được chia đoạn cho tìm kiếm hoặc hỏi đáp (RAG), đề mục và bảng được giữ nguyên khối thay vì bị cắt theo
-  số ký tự.
+  \item vùng \textit{Table} được chuyển tới bộ nhận dạng cấu trúc bảng, vùng \textit{Formula} tới bộ chuyển công thức sang
+  \LaTeX, còn các vùng văn bản tới bộ OCR;
+  \item đầu trang, chân trang lặp lại được tách khỏi luồng nội dung chính và các vùng còn lại được sắp xếp theo đúng thứ tự đọc;
+  \item khi chia đoạn tài liệu cho hệ thống tìm kiếm hoặc hỏi đáp (RAG), đề mục và bảng biểu được giữ nguyên khối thay vì bị cắt rời.
 \end{itemize}
-Vì vậy sai sót ở bước DLA lan truyền xuống mọi bước sau. Bài báo giới thiệu DocLayNet~\cite{pfitzmann2022doclaynet} cho thấy
-mô hình huấn luyện trên dữ liệu bài báo khoa học (PubLayNet) giảm mạnh độ chính xác khi gặp các loại tài liệu khác như báo
-cáo tài chính hay văn bản pháp luật; tức là một bộ phát hiện bố cục “tốt trên benchmark” chưa chắc dùng được cho tài liệu
-thực tế đa dạng.
+Do đó, mọi sai sót ở bước DLA đều lan truyền xuống toàn bộ hệ thống phía sau. Thực tế nghiên cứu trên DocLayNet~\cite{pfitzmann2022doclaynet}
+cũng cho thấy mô hình huấn luyện trên một miền hẹp (như bài báo khoa học) suy giảm mạnh độ chính xác khi gặp tài liệu doanh nghiệp
+và pháp lý đa dạng, đặt ra yêu cầu xây dựng một pipeline phân tích bố cục toàn diện và có kiểm chứng định lượng.
 
-\section{Vấn đề và căn cứ}
+\section{Đặt vấn đề}
 \label{sec:problem}
 
-Đề tài được đăng ký với tên \emph{“Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu”}. Đầu ra là một
-\emph{pipeline} (chuỗi mô-đun xử lý đầu-cuối); bài toán là \emph{phân tích bố cục}; đối tượng đầu vào là \emph{ảnh tài liệu}.
-Trước khi bắt đầu, nhóm xác định các vấn đề cụ thể mà một pipeline như vậy phải giải quyết, mỗi vấn đề có căn cứ từ tài liệu
-hoặc từ phép đo của nhóm trong giai đoạn này:
+Đề tài hướng tới xây dựng một \emph{pipeline phân tích bố cục ảnh tài liệu đầu-cuối} vận hành được trên máy tính cá nhân
+có GPU phổ thông (8~GB VRAM). Để đạt được mục tiêu này, nhóm xác định năm vấn đề cốt lõi cần giải quyết:
 
 \begin{enumerate}[label=(V\arabic*)]
-  \item \textbf{Dữ liệu và hệ nhãn không thống nhất.} Mỗi bộ dữ liệu công khai dùng một hệ nhãn và định dạng riêng: PubLayNet có
-  5 lớp~\cite{zhong2019publaynet}, DocBank 12 lớp ở mức token~\cite{li2020docbank}, DocLayNet 11 lớp~\cite{pfitzmann2022doclaynet},
-  IIIT-AR-13K 5 lớp đối tượng đồ họa~\cite{mondal2020iiitar13k}; mô hình công khai cũng có hệ nhãn riêng (Docling Heron 17 lớp,
-  PP-DocLayoutV2 25 lớp). Khi chạy thử, nhóm đo được rằng cùng một mô hình PP-DocLayoutV2 có Loose F1 (chỉ xét vị trí) 0,837 nhưng
-  Strict F1 (xét cả nhãn) chỉ 0,638 trên DocLayNet, chủ yếu vì mô hình không có lớp \textit{List-item} và tách văn bản theo quy
-  ước khác (mục~\ref{sec:res-baselines}). Không chuẩn hóa nhãn thì không so sánh hay kết hợp được các mô hình.
-  \item \textbf{Chưa biết đặc điểm chất lượng ảnh của dữ liệu.} Mô tả đề tài yêu cầu tiền xử lý xoay/nghiêng và khử nhiễu, nhưng
-  áp dụng tiền xử lý không cần thiết có thể làm hỏng ảnh vốn sạch. Cần đo độ nghiêng, độ nhiễu, độ phân giải, mất cân bằng lớp
-  trước khi quyết định.
-  \item \textbf{Đánh đổi lớn giữa các họ mô hình và thiếu giao thức so sánh chung.} Ba họ mô hình đang cạnh tranh — bộ phát hiện
-  đối tượng chuyên dụng, mô hình đa phương thức ảnh–văn bản, và mô hình thị giác–ngôn ngữ (VLM) đầu-cuối — công bố kết quả trên các
-  giao thức khác nhau. Trên cùng một GPU 8~GB, nhóm đo được thời gian xử lý từ 0,02 giây/trang đến hơn 100 giây/trang
-  (chênh bốn bậc độ lớn, Bảng~\ref{tab:deploy}), trong khi chênh lệch F1 chỉ vài điểm. Chọn mô hình cho pipeline cần căn cứ đo
-  được, không thể chọn theo độ “mới” của mô hình.
-  \item \textbf{Chi tiết cài đặt làm thay đổi kết quả nhiều hơn lựa chọn mô hình.} Trong giai đoạn này nhóm gặp nhiều trường hợp
-  cấu hình sai làm kết quả lệch lớn: thiếu mã kết thúc (EOS) làm dots.ocr chỉ đạt F1 0,413 thay vì 0,857; tiền xử lý ảnh khác
-  preprocessor gốc làm mAP của Heron chỉ 57,4\% thay vì 68,6\% (mục~\ref{sec:baseline-fixes}). Pipeline cần một bộ đánh giá
-  thống nhất để phát hiện các sai lệch này.
-  \item \textbf{Đầu ra thô của bộ phát hiện chưa dùng ngay được.} Bộ phát hiện sinh hộp trùng, hộp lồng nhau, hộp bị tách hoặc
-  gộp sai và không có thứ tự đọc. Đo trên DocLayNet test, Docling gộp 5,93\% số hộp nhãn thật và Method 8 sinh 7.697 hộp trùng
-  (Bảng~\ref{tab:error-proposed}). Cần mô-đun hậu xử lý không gian.
+  \item \textbf{Dữ liệu và hệ nhãn không thống nhất.} Các bộ dữ liệu và mô hình công khai sử dụng hệ nhãn rất phân mảnh
+  (PubLayNet 5 lớp~\cite{zhong2019publaynet}, DocLayNet 11 lớp~\cite{pfitzmann2022doclaynet}, DocBank 12 lớp~\cite{li2020docbank},
+  Docling Heron 17 lớp, PP-DocLayoutV2 25 lớp). Nếu không có bảng ánh xạ và định dạng chuẩn hóa, các mô hình không thể so sánh
+  công bằng hay thay thế lẫn nhau trong cùng một pipeline.
+  \item \textbf{Thiếu căn cứ định lượng cho bước tiền xử lý.} Tiền xử lý xoay nghiêng hay khử nhiễu theo cảm tính có thể làm
+  mờ nét chữ và giảm chất lượng ảnh vốn sạch. Cần đo đạc định lượng độ nghiêng, độ nhiễu và hướng trang trên dữ liệu mục tiêu
+  trước khi thiết kế mô-đun tiền xử lý.
+  \item \textbf{Đánh đổi lớn giữa các họ mô hình trên phần cứng giới hạn.} Ba họ mô hình DLA hiện nay — bộ phát hiện chỉ dùng ảnh,
+  mô hình đa phương thức ảnh--văn bản và mô hình thị giác--ngôn ngữ (VLM) đầu-cuối — có tốc độ xử lý chênh lệch tới bốn bậc độ lớn
+  trên cùng GPU 8~GB (Chương~\ref{chap:eval}), trong khi độ chính xác trên các bài báo lại được công bố theo các giao thức khác nhau.
+  \item \textbf{Độ nhạy cao với chi tiết cài đặt và thiếu bộ đánh giá thống nhất.} Các sai lệch nhỏ về cấu hình suy luận, bộ tiền
+  xử lý hoặc mặt nạ huấn luyện có thể làm độ chính xác thay đổi hàng chục điểm phần trăm. Pipeline cần một bộ đánh giá thống nhất
+  để kiểm chứng, tái lập và phát hiện sớm các lỗi ẩn.
+  \item \textbf{Đầu ra thô của mô hình chưa sẵn sàng cho các bước sau.} Dự đoán trực tiếp từ bộ phát hiện vẫn tồn tại hộp trùng lặp,
+  lỗi tách/gộp đoạn văn, lệch biên dưới pixel trên các khối chữ mảnh và chưa có thứ tự đọc — đòi hỏi cả cải tiến mô hình lẫn
+  mô-đun hậu xử lý không gian chuyên biệt.
 \end{enumerate}
 
-Các vấn đề này chỉ ra rằng “xây dựng pipeline” không đơn thuần là ghép một mô hình phát hiện với OCR: mỗi mô-đun cần được chọn
-và kiểm chứng dựa trên dữ liệu và phép đo.
-
-\section{Loại đề tài}
-Theo cách phân loại trong hướng dẫn viết báo cáo, đây là đề tài \textbf{kết hợp}: sản phẩm cuối là một pipeline ứng dụng
-(cần đúng chức năng, chạy được trên phần cứng mục tiêu, có giao diện vào–ra rõ ràng), nhưng việc lựa chọn và cải tiến
-mô-đun phát hiện bố cục là một câu hỏi nghiên cứu cần thực nghiệm có đối chứng. Vì vậy báo cáo đánh giá đồng thời hai mặt:
-tính đúng đắn và khả thi của pipeline (\emph{verification}) và giá trị của các lựa chọn kỹ thuật so với phương án thay thế
-(\emph{evaluation}).
-
-\section{Mục đích, mục tiêu và nhiệm vụ}
+\section{Mục tiêu và câu hỏi nghiên cứu}
 \label{sec:objectives}
 
-\paragraph{Mục đích.} Khả năng chuyển ảnh trang tài liệu thành tập vùng bố cục có nhãn ngữ nghĩa và thứ tự, đủ tin cậy để
-làm đầu vào cho OCR và các hệ thống IDP.
+Đề tài kết hợp giữa hai mục tiêu song hành: xây dựng kiến trúc \emph{pipeline ứng dụng} chạy được trên GPU 8~GB với giao diện mô-đun
+rõ ràng, đồng thời thực hiện \emph{nghiên cứu có đối chứng} để lựa chọn và cải tiến mô-đun phát hiện bố cục. Ba câu hỏi nghiên cứu
+xuyên suốt đề tài gồm:
 
-\paragraph{Câu hỏi nghiên cứu.} Phần nghiên cứu của đề tài xoay quanh ba câu hỏi:
 \begin{description}
-  \item[RQ1.] Trên cùng giao thức và phần cứng phổ thông (GPU 8~GB), các họ mô hình DLA đánh đổi giữa độ chính xác, tốc độ và bộ nhớ
-  như thế nào, và họ nào phù hợp làm mô-đun phát hiện của pipeline?
-  \item[RQ2.] Lỗi còn lại của các mô hình tốt nhất nằm ở định vị hay phân loại, ở lớp nào, và lỗi nào có thể xử lý bằng hậu xử lý
-  không gian?
-  \item[RQ3.] Thông tin bố cục lặp lại giữa các trang của cùng một tài liệu (\emph{ngữ cảnh sách}) có cải thiện được bộ phát hiện
-  nhanh hay không, và cải thiện bao nhiêu khi tách riêng khỏi hiệu ứng tinh chỉnh?
+  \item[RQ1.] Trên cùng giao thức đánh giá và phần cứng GPU 8~GB, ba họ mô hình DLA đánh đổi giữa độ chính xác, tốc độ và bộ nhớ
+  như thế nào, và cấu hình nào phù hợp cho từng kịch bản triển khai của pipeline?
+  \item[RQ2.] Sai số còn lại của các mô hình chính xác nhất nằm chủ yếu ở định vị hay phân loại, ở những lớp nào, và có thể khắc phục
+  bằng cải tiến kiến trúc hay hậu xử lý không gian?
+  \item[RQ3.] Thông tin bố cục lặp lại giữa các trang của cùng một tài liệu (\emph{ngữ cảnh sách — Book-Context}) có cải thiện được
+  độ chính xác phát hiện và phân loại hay không khi tách biệt hoàn toàn khỏi hiệu ứng tinh chỉnh?
 \end{description}
-RQ3 là giả thuyết riêng của nhóm, hình thành từ quan sát rằng đầu trang, chân trang, kiểu đề mục lặp lại ở mọi trang của một báo
-cáo (mục~\ref{sec:hypotheses}).
 
-\paragraph{Mục tiêu.} Mục tiêu được phát biểu dưới dạng \emph{kết quả cần đạt}; công việc để đạt được chúng được liệt kê riêng
-ở cột nhiệm vụ.
+Các mục tiêu cụ thể, nhiệm vụ và tiêu chí kiểm chứng của giai đoạn Đồ án chuyên ngành (ĐACN) được tổng hợp trong Bảng~\ref{tab:objectives}.
 
 \begin{longtable}{C{0.9cm}L{4.6cm}L{4.4cm}L{4.4cm}}
 \caption{Mục tiêu, nhiệm vụ và tiêu chí kiểm chứng của giai đoạn ĐACN}\label{tab:objectives}\\
@@ -97,65 +75,61 @@ cáo (mục~\ref{sec:hypotheses}).
 \textbf{Mã} & \textbf{Mục tiêu (kết quả cần đạt)} & \textbf{Nhiệm vụ chính} & \textbf{Tiêu chí kiểm chứng} \\ \midrule
 \endhead
 MT1 & Hệ nhãn và định dạng dữ liệu thống nhất cho các bộ dữ liệu và mô hình trong pipeline &
-Khảo sát benchmark; xây bảng ánh xạ nhãn; chuyển đổi COCO/YOLO/VOC & Mọi mô hình xuất cùng định dạng; ánh xạ nhãn có quy tắc
-xử lý nhãn ngoài hệ; chuyển đổi định dạng không làm sai lệch hộp \\
-MT2 & Hiểu biết định lượng về dữ liệu đủ để quyết định tiền xử lý và xử lý mất cân bằng & EDA phân bố lớp, hình học; đo độ nghiêng,
-nhiễu, độ phân giải & Có số liệu cho từng đặc điểm; mỗi quyết định tiền xử lý dẫn chiếu được số liệu \\
-MT3 & Khả năng so sánh công bằng và tái lập mọi phương pháp & Xây bộ đánh giá thống nhất; quy ước train/valid/test & Một script đánh
-giá mọi phương pháp; xuất mAP@0,5, mAP@0,5:0,95, P/R/F1 theo lớp, phân tích lỗi, thời gian, VRAM \\
-MT4 & Mô-đun phát hiện bố cục được chọn có căn cứ đánh đổi & Chạy baseline POC thuộc ba họ mô hình; thử các hướng cải tiến &
-Bảng độ chính xác–tốc độ–bộ nhớ trên DocLayNet test; lập luận chọn mô hình theo kịch bản \\
-MT5 & Kiến trúc pipeline đầu-cuối với giao diện mô-đun rõ ràng và lộ trình hoàn thiện & Thiết kế sơ đồ khối, đặc tả vào–ra, trạng
-thái từng mô-đun; lập kế hoạch ĐATN & Mỗi mô-đun có đặc tả, trạng thái (đã hiện thực / nguyên mẫu / đề xuất) và phương án đánh giá;
-kế hoạch có mốc kiểm tra \\
+Khảo sát benchmark; xây bảng ánh xạ nhãn; chuẩn hóa định dạng COCO/YOLO & Mọi mô hình xuất cùng định dạng JSON; có quy tắc xử lý nhãn ngoài hệ; chuyển đổi không sai lệch tọa độ \\
+MT2 & Hiểu biết định lượng về dữ liệu làm căn cứ thiết kế tiền xử lý và xử lý mất cân bằng & Phân tích phân bố lớp, hình học; đo độ nghiêng,
+nhiễu, hướng trang trên tập test & Có số liệu thống kê cho từng đặc điểm; mọi quyết định tiền xử lý đều dẫn chiếu được số liệu \\
+MT3 & Khả năng so sánh công bằng và tái lập mọi phương pháp & Xây bộ đánh giá thống nhất; quy ước chặt tập train/valid/test & Một động cơ duy nhất
+chấm mọi mô hình (mAP, AP95, P/R/F1 theo lớp, phân tích tách/gộp, thời gian, VRAM) \\
+MT4 & Lựa chọn và cải tiến mô-đun phát hiện có căn cứ đánh đổi trên GPU 8~GB & Chạy baseline 3 họ mô hình; thiết kế và đối chứng chuỗi cải tiến
+(đơn trang và ngữ cảnh sách) & Bảng so sánh Max-Setting trên 4.999 trang DocLayNet test; lập luận chọn mô hình theo kịch bản \\
+MT5 & Kiến trúc pipeline đầu-cuối năm mô-đun và lộ trình hoàn thiện ĐATN & Thiết kế sơ đồ khối, đặc tả vào--ra, nguyên mẫu hậu xử lý; lập kế hoạch
+16 tuần & Mỗi mô-đun có đặc tả, trạng thái hiện thực rõ ràng và kế hoạch ĐATN có mốc kiểm tra \\
 \bottomrule
 \end{longtable}
 
-Các mục tiêu bám sát ba nhóm yêu cầu của đề tài đã đăng ký: MT1–MT2 tương ứng nhóm “Nghiên cứu và chuẩn hóa dữ liệu”, MT3–MT4
-tương ứng “Khảo sát và đánh giá giải pháp”, MT5 tương ứng “Định hình hướng tiếp cận và thiết kế pipeline”. Nhóm không đặt ngưỡng
-định lượng tuyệt đối cho giai đoạn ĐACN vì chưa có baseline; các ngưỡng cho ĐATN (Chương~\ref{chap:plan}) được đặt \emph{sau}
-khi đã đo baseline trong báo cáo này.
+\section{Đối tượng, phạm vi và ràng buộc}
 
-\section{Đối tượng và phạm vi}
+\paragraph{Đối tượng nghiên cứu} là cấu trúc bố cục hình học--ngữ nghĩa của trang tài liệu và các phương pháp phát hiện, phân loại,
+tinh chỉnh biên và sắp xếp thứ tự đọc vùng bố cục.
 
-\paragraph{Đối tượng nghiên cứu} là cấu trúc bố cục hình học–ngữ nghĩa của ảnh trang tài liệu và các phương pháp phát hiện,
-phân loại, hậu xử lý vùng bố cục. Người dùng cuối của pipeline (hệ thống IDP, kỹ sư dữ liệu) không phải là đối tượng nghiên cứu;
-đề tài không khảo sát người dùng.
-
-\paragraph{Phạm vi.}
+\paragraph{Phạm vi đề tài:}
 \begin{itemize}
-  \item \textbf{Nội dung lõi}: phát hiện và phân loại vùng bố cục trên ảnh trang (hộp chữ nhật + nhãn + điểm tin cậy); bộ đánh giá
-  thống nhất; dữ liệu chính là DocLayNet (11 lớp, 6 miền, gán nhãn thủ công).
-  \item \textbf{Nội dung hỗ trợ}: chuẩn hóa nhãn và định dạng; phân tích chất lượng dữ liệu; tiền xử lý ảnh; hậu xử lý không gian
-  (lọc hộp trùng, tinh chỉnh hộp, thứ tự đọc).
-  \item \textbf{Khả năng mở rộng} (ĐATN): tài liệu tiếng Việt, ảnh quét/chụp có nhiễu, nhận dạng cấu trúc bảng (Table Transformer),
-  ghép nối OCR.
-  \item \textbf{Ngoài phạm vi}: độ chính xác nội dung OCR, hiểu biểu mẫu mức thực thể (liên kết khóa–giá trị như FUNSD, CORD),
-  huấn luyện VLM mới từ đầu.
+  \item \textbf{Nội dung lõi}: phát hiện và phân loại vùng bố cục trên ảnh trang tài liệu (hộp chữ nhật, nhãn 11 lớp, điểm tin cậy);
+  bộ đánh giá thống nhất; chuỗi cải tiến mô-đun phát hiện trên bộ dữ liệu chính DocLayNet (80.863 trang, 11 lớp, 6 miền).
+  \item \textbf{Nội dung hỗ trợ}: chuẩn hóa nhãn và định dạng; phân tích chất lượng ảnh; thiết kế tiền xử lý có điều kiện; hậu xử lý
+  không gian (khử trùng IoU/IoA, co biên, thứ tự đọc DAG).
+  \item \textbf{Mở rộng ở giai đoạn ĐATN}: tổng quát hóa trên tài liệu tiếng Việt và ảnh quét/chụp có nhiễu; tích hợp bộ nhận dạng
+  cấu trúc bảng (Table Transformer) và đóng gói giao diện đầu-cuối.
+  \item \textbf{Ngoài phạm vi}: đánh giá độ chính xác nội dung OCR, trích xuất thực thể biểu mẫu (như FUNSD, CORD) và huấn luyện VLM từ đầu.
 \end{itemize}
 
-\paragraph{Ràng buộc nguồn lực.} Ba sinh viên, ba máy tính xách tay (RTX 4060 8~GB, RTX 4070 8~GB, RTX 3050 Ti 4~GB) và Kaggle;
-một học kỳ. Ràng buộc 8~GB VRAM là điều kiện thực tế của bài toán: pipeline mục tiêu phải chạy được trên máy cá nhân.
+\paragraph{Ràng buộc nguồn lực:} Nhóm gồm ba sinh viên, sử dụng ba máy tính xách tay cá nhân (RTX 4060 8~GB, RTX 4070 8~GB,
+RTX 3050 Ti 4~GB) và nền tảng Kaggle trong một học kỳ. Ràng buộc 8~GB VRAM là yêu cầu thực tế xuyên suốt: mọi cải tiến và pipeline
+đích đều phải chạy ổn định trên phần cứng phổ thông.
 
-\section{Phương pháp thực hiện tổng quát}
-Đề tài đi theo trình tự “dữ liệu $\rightarrow$ giao thức đánh giá $\rightarrow$ baseline $\rightarrow$ cải tiến $\rightarrow$ thiết
-kế pipeline”: (1) khảo sát tài liệu và bộ dữ liệu; (2) phân tích dữ liệu định lượng; (3) xây dựng bộ đánh giá trước khi chạy bất kỳ
-mô hình nào; (4) tái hiện các mô hình đại diện cho ba họ trên cùng giao thức, sửa lỗi cấu hình và phân tích lỗi; (5) thử các hướng
-cải tiến mô-đun phát hiện với thí nghiệm loại bỏ (ablation); (6) tổng hợp thành kiến trúc pipeline và lộ trình ĐATN. Mọi số liệu
-được sinh bởi chương trình và lưu thành tệp JSON để truy vết.
+\section{Phương pháp thực hiện và đóng góp chính}
 
-\section{Đóng góp dự kiến và kết quả giai đoạn ĐACN}
+Đề tài được triển khai theo quy trình khép kín \emph{dữ liệu $\rightarrow$ bộ đánh giá thống nhất $\rightarrow$ tái hiện baseline
+$\rightarrow$ phân tích lỗi $\rightarrow$ cải tiến mô hình có đối chứng $\rightarrow$ thiết kế pipeline}. Mọi số liệu đều được sinh
+tự động từ mã nguồn và lưu tệp JSON để truy vết. Các đóng góp chính của giai đoạn ĐACN gồm:
+
 \begin{enumerate}
-  \item Bảng ánh xạ nhãn và quy ước định dạng chung cho các bộ dữ liệu và mô hình DLA tiêu biểu; thống kê chất lượng ảnh của DocLayNet
-  test (độ nghiêng, nhiễu, nền) dẫn tới quyết định tiền xử lý có điều kiện.
-  \item Bộ đánh giá thống nhất với phân tích lỗi đặc thù cho tài liệu (tách/gộp hộp, quy đổi độ khít biên ra pixel).
-  \item Kết quả POC của bảy mô hình có sẵn thuộc ba họ và các biến thể do nhóm thử nghiệm, kèm danh sách lỗi cấu hình đã phát hiện.
-  \item Kiến trúc pipeline năm mô-đun, lựa chọn mô-đun phát hiện theo kịch bản, và kế hoạch ĐATN có mốc kiểm tra.
+  \item \textbf{Chuẩn hóa dữ liệu và EDA chất lượng ảnh:} xây dựng hệ nhãn hai cấp (11 lớp chuẩn và 7 nhãn rút gọn) cùng thống kê
+  chất lượng ảnh trên 4.999 trang DocLayNet test, dẫn tới thiết kế tiền xử lý có điều kiện.
+  \item \textbf{Bộ đánh giá thống nhất và phân tích lỗi đặc thù tài liệu:} hiện thực thuật toán gán số phận hai giai đoạn theo IoA
+  tách riêng lỗi tách/gộp hộp, quy đổi độ khít biên theo pixel, đồng thời phát hiện và vá các lỗi cấu hình ẩn (bao gồm lỗi mặt nạ
+  khử nhiễu RT-DETRv2 trong Transformers~4.49).
+  \item \textbf{Bảng đối chứng Max-Setting 20 mô hình và chuỗi cải tiến Zero-Init trên 8~GB VRAM:} đánh giá đồng bộ ba họ mô hình
+  cùng 11 kiến trúc mới (Method~15--25), trong đó toàn bộ 9 biến thể tinh chỉnh trên \code{DINO+M2Doc} đều vượt baseline gốc (83,35\% mAP),
+  đạt \textbf{85,13\% mAP thuần mạng} (Method~20) và \textbf{91,41\% mAP / 84,19\% AP95} khi kết hợp \code{cell-snap} (Method~17, 22).
+  \item \textbf{Kiến trúc pipeline năm mô-đun, nhánh Book-Context LOO và lộ trình ĐATN:} thiết kế pipeline đa chế độ (M0--M4), hoàn thiện
+  cài đặt 6 mô hình Book-Context Zero-Leakage LOO trên \code{DINO+M2Doc} (Method~26--31, đang thực nghiệm) và lập kế hoạch ĐATN 16 tuần chi tiết.
 \end{enumerate}
 
 \section{Cấu trúc báo cáo}
-Chương~\ref{chap:theory} trình bày cơ sở lý thuyết cần cho các chương sau. Chương~\ref{chap:related} khảo sát bộ dữ liệu, các họ
-mô hình và các pipeline hiện có, rút ra khoảng trống. Chương~\ref{chap:analysis} phân tích bài toán và dữ liệu, chuẩn hóa nhãn và
-phát biểu yêu cầu. Chương~\ref{chap:solution} trình bày kiến trúc pipeline, các phương án cho từng mô-đun và lập luận lựa chọn.
-Chương~\ref{chap:eval} trình bày phương pháp đánh giá và kết quả ban đầu. Chương~\ref{chap:plan} lập kế hoạch cho ĐATN.
-Chương~\ref{chap:conclusion} kết luận. Phụ lục chứa hướng dẫn chạy mã, siêu tham số và các bảng chi tiết.
+Chương~\ref{chap:theory} trình bày cơ sở lý thuyết về phân tích bố cục và các họ mô hình phát hiện đối tượng. Chương~\ref{chap:related}
+khảo sát các bộ dữ liệu, công trình liên quan (bao gồm các tiến bộ 2024--2026) và rút ra khoảng trống nghiên cứu. Chương~\ref{chap:analysis}
+phân tích dữ liệu DocLayNet, chuẩn hóa nhãn và phát biểu yêu cầu hệ thống. Chương~\ref{chap:solution} trình bày kiến trúc pipeline năm mô-đun,
+cơ sở toán học của các chuỗi cải tiến (Method~1--31) và lập luận lựa chọn. Chương~\ref{chap:eval} trình bày giao thức đánh giá, kết quả
+tổng thể 20 mô hình Max-Setting và thảo luận các câu hỏi nghiên cứu. Chương~\ref{chap:plan} tổng kết quá trình thực hiện và lập kế hoạch
+16 tuần cho giai đoạn ĐATN. Chương~\ref{chap:conclusion} kết luận đề tài, theo sau là Danh mục tài liệu tham khảo và các Phụ lục chi tiết.

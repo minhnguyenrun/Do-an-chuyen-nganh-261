@@ -4,42 +4,42 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng (thang log) trên các trang chủ yếu là văn bản; (b) chỉ số nhiễu $\hat \sigma $ theo miền tài liệu (không vẽ điểm ngoại lai). Nguồn: \texttt {outputs/reports/data\_quality\_test.json}.}}{26}{figure.caption.38}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Bốn trang DocLayNet test có độ nghiêng ước lượng lớn nhất. Hai trang trái: ảnh chụp toàn trang (báo động giả). Hai trang phải: trang quét xoay $90^\circ $ với văn bản chạy dọc lề phải — vấn đề hướng trang chứ không phải nghiêng nhỏ.}}{27}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng (thang log) trên các trang chủ yếu là văn bản; (b) chỉ số nhiễu $\hat \sigma $ theo miền tài liệu (không vẽ điểm ngoại lai). Nguồn: \texttt {outputs/reports/data\_quality\_test.json}.}}{26}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Bốn trang DocLayNet test có độ nghiêng ước lượng lớn nhất. Hai trang trái: ảnh chụp toàn trang (báo động giả). Hai trang phải: trang quét xoay $90^\circ $ với văn bản chạy dọc lề phải — vấn đề hướng trang chứ không phải nghiêng nhỏ.}}{27}{figure.caption.37}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Kiến trúc pipeline phân tích bố cục. Mũi tên liền: luồng xử lý; mũi tên đứt: luồng đánh giá. Mô-đun M2 nhận thêm ngữ cảnh tài liệu ở các biến thể nghiên cứu.}}{34}{figure.caption.44}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Giả mã mô-đun tiền xử lý có điều kiện.}}{35}{figure.caption.47}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces Bốn hướng giải pháp cho mô-đun phát hiện. Kết quả hướng A (baseline, lỗi đặc trưng) định hướng cho B, C, D.}}{37}{figure.caption.49}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces Kiến trúc Cascaded Layout v2.1 (Method 2): kết hợp ở mức đầu ra giữa PP-DocLayout, DocLayout-YOLO, PP-OCRv5 và MinerU2.5, có kiểm chứng bằng dòng OCR và cơ chế giữ nguyên baseline khi không đủ bằng chứng.}}{40}{figure.caption.58}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces Minh họa Method 6. Bản đồ nhiệt (giữa) trùng khít từng dòng với nhãn thật vì được vẽ từ nhãn của chính trang — rò rỉ nhãn. Con số 73,97\% mAP trong hình vì vậy \emph {không hợp lệ}.}}{42}{figure.caption.65}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces Kiến trúc Spatial Sidecar (Method 7/8, RT-DETRv2). Method 9 dùng cùng nguyên lý với YOLO26.}}{42}{figure.caption.67}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Kiến trúc mở rộng mô-đun hóa (Zero-Init) của chuỗi Method 15--19 và Method 20--25 trên nền \texttt {DINO+M2Doc}, cùng nhánh thuần thị giác tốc độ cao Method~23.}}{45}{figure.caption.72}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces Kiến trúc chuỗi Book-Context Zero-Leakage LOO (Method~26--31) dùng chung \texttt {BookContextStore} trên nền \texttt {DINO+M2Doc}.}}{46}{figure.caption.73}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Kiến trúc pipeline phân tích bố cục. Mũi tên liền: luồng xử lý; mũi tên đứt: luồng đánh giá. Mô-đun M2 nhận thêm ngữ cảnh tài liệu ở các biến thể nghiên cứu.}}{34}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Giả mã mô-đun tiền xử lý có điều kiện.}}{35}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Bốn hướng giải pháp cho mô-đun phát hiện. Kết quả hướng A (baseline, lỗi đặc trưng) định hướng cho B, C, D.}}{37}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Kiến trúc Cascaded Layout v2.1 (Method 2): kết hợp ở mức đầu ra giữa PP-DocLayout, DocLayout-YOLO, PP-OCRv5 và MinerU2.5, có kiểm chứng bằng dòng OCR và cơ chế giữ nguyên baseline khi không đủ bằng chứng.}}{40}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Minh họa Method 6. Bản đồ nhiệt (giữa) trùng khít từng dòng với nhãn thật vì được vẽ từ nhãn của chính trang — rò rỉ nhãn. Con số 73,97\% mAP trong hình vì vậy \emph {không hợp lệ}.}}{42}{figure.caption.62}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Kiến trúc Spatial Sidecar (Method 7/8, RT-DETRv2). Method 9 dùng cùng nguyên lý với YOLO26.}}{42}{figure.caption.64}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Kiến trúc mở rộng mô-đun hóa (Zero-Init) của chuỗi Method 15--19 và Method 20--25 trên nền \texttt {DINO+M2Doc}, cùng nhánh thuần thị giác tốc độ cao Method~23.}}{45}{figure.caption.69}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Kiến trúc chuỗi Book-Context Zero-Leakage LOO (Method~26--31) dùng chung \texttt {BookContextStore} trên nền \texttt {DINO+M2Doc}.}}{46}{figure.caption.70}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi trên một trang (hàm \texttt {analyze\_image}).}}{55}{figure.caption.84}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces Precision/Recall/F1 theo lớp (Strict) và so sánh Strict–Loose của Docling trên 4.999 trang test. \textit {Title} có Strict F1 = 0 nhưng Loose Recall 0,696: hộp vẫn được tìm thấy, chỉ bị đổi nhãn thành \textit {Section-header}.}}{58}{figure.caption.92}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces Biểu đồ theo lớp của M2Doc trên 4.999 trang test.}}{58}{figure.caption.93}%
-\contentsline {figure}{\numberline {6.4}{\ignorespaces Biểu đồ theo lớp của PaddleOCR-VL (PP-DocLayoutV2). \textit {List-item} bằng 0 vì mô hình không có lớp tương ứng.}}{58}{figure.caption.94}%
-\contentsline {figure}{\numberline {6.5}{\ignorespaces Hai ca lỗi điển hình của dots.mocr được công cụ \texttt {visualize\_split\_merge.py} tự động trích ra.}}{60}{figure.caption.97}%
-\contentsline {figure}{\numberline {6.6}{\ignorespaces Tiến trình huấn luyện Method 8: loss, mAP validation, AP theo lớp và giá trị các cổng qua các epoch.}}{64}{figure.caption.104}%
-\contentsline {figure}{\numberline {6.7}{\ignorespaces Đường cong huấn luyện Method 11: các thành phần loss và mAP/AP50/AP75 trên validation qua các epoch.}}{66}{figure.caption.108}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces Phần cộng thêm từ ngữ cảnh sách của Method 10 tại $P_3,P_4,P_5$ trên bốn trang cùng tài liệu. Độ tương đồng cosine giữa phần cộng thêm của các trang ở $P_5$ là 0,999–1,000: ngữ cảnh gần như là \emph {hằng số} cho mọi trang trong tài liệu.}}{68}{figure.caption.112}%
-\contentsline {figure}{\numberline {6.9}{\ignorespaces Trên: bố cục lặp lại giữa các trang của cùng tài liệu (đầu trang, chân trang, lề). Dưới: “trang trung bình” của tài liệu — thứ mà phép gộp trung bình LOO thực sự đưa vào mô hình.}}{69}{figure.caption.114}%
-\contentsline {figure}{\numberline {6.10}{\ignorespaces Đánh đổi tốc độ–độ chính xác (Strict F1 @0,5). Đỏ: VLM; cam: đa phương thức; xanh dương: detector có sẵn; xanh lá: biến thể của nhóm. Tốc độ M8/M9 đo trên RTX 4070 với AMP, các mô hình khác trên RTX 4060 — chỉ so sánh được theo bậc độ lớn. Góc trên bên phải là vùng tốt nhất.}}{70}{figure.caption.117}%
-\contentsline {figure}{\numberline {6.11}{\ignorespaces So sánh tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST theo mAP@0,5:0,95 và AP95.}}{71}{figure.caption.120}%
-\contentsline {figure}{\numberline {6.12}{\ignorespaces Phân tích định vị biên siêu chặt (AP95) và đánh đổi tỉ lệ gộp hộp (Merge GT) vs mAP trong họ mô hình DINO+M2Doc (Method~15--25).}}{72}{figure.caption.121}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi trên một trang (hàm \texttt {analyze\_image}).}}{55}{figure.caption.81}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Precision/Recall/F1 theo lớp (Strict) và so sánh Strict–Loose của Docling trên 4.999 trang test. \textit {Title} có Strict F1 = 0 nhưng Loose Recall 0,696: hộp vẫn được tìm thấy, chỉ bị đổi nhãn thành \textit {Section-header}.}}{58}{figure.caption.89}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Biểu đồ theo lớp của M2Doc trên 4.999 trang test.}}{58}{figure.caption.90}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Biểu đồ theo lớp của PaddleOCR-VL (PP-DocLayoutV2). \textit {List-item} bằng 0 vì mô hình không có lớp tương ứng.}}{58}{figure.caption.91}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Hai ca lỗi điển hình của dots.mocr được công cụ \texttt {visualize\_split\_merge.py} tự động trích ra.}}{60}{figure.caption.94}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Tiến trình huấn luyện Method 8: loss, mAP validation, AP theo lớp và giá trị các cổng qua các epoch.}}{64}{figure.caption.101}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Đường cong huấn luyện Method 11: các thành phần loss và mAP/AP50/AP75 trên validation qua các epoch.}}{66}{figure.caption.105}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Phần cộng thêm từ ngữ cảnh sách của Method 10 tại $P_3,P_4,P_5$ trên bốn trang cùng tài liệu. Độ tương đồng cosine giữa phần cộng thêm của các trang ở $P_5$ là 0,999–1,000: ngữ cảnh gần như là \emph {hằng số} cho mọi trang trong tài liệu.}}{68}{figure.caption.109}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Trên: bố cục lặp lại giữa các trang của cùng tài liệu (đầu trang, chân trang, lề). Dưới: “trang trung bình” của tài liệu — thứ mà phép gộp trung bình LOO thực sự đưa vào mô hình.}}{69}{figure.caption.111}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Đánh đổi tốc độ–độ chính xác (Strict F1 @0,5). Đỏ: VLM; cam: đa phương thức; xanh dương: detector có sẵn; xanh lá: biến thể của nhóm. Tốc độ M8/M9 đo trên RTX 4070 với AMP, các mô hình khác trên RTX 4060 — chỉ so sánh được theo bậc độ lớn. Góc trên bên phải là vùng tốt nhất.}}{70}{figure.caption.114}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces So sánh tổng thể Max-Setting 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST theo mAP@0,5:0,95 và AP95.}}{71}{figure.caption.117}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces Phân tích định vị biên siêu chặt (AP95) và đánh đổi tỉ lệ gộp hộp (Merge GT) vs mAP trong họ mô hình DINO+M2Doc (Method~15--25).}}{72}{figure.caption.118}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt giai đoạn ĐATN (16 tuần làm việc). M1–M5 là các mốc kiểm tra với giảng viên hướng dẫn.}}{80}{figure.caption.132}%
-\addvspace {10\p@ }
-\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt giai đoạn ĐATN (16 tuần làm việc). M1–M5 là các mốc kiểm tra với giảng viên hướng dẫn.}}{80}{figure.caption.129}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {D.1}{\ignorespaces Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}}{96}{figure.caption.145}%
-\contentsline {figure}{\numberline {D.2}{\ignorespaces Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}}{97}{figure.caption.146}%
-\contentsline {figure}{\numberline {D.3}{\ignorespaces Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}}{97}{figure.caption.147}%
-\contentsline {figure}{\numberline {D.4}{\ignorespaces Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}}{98}{figure.caption.148}%
-\contentsline {figure}{\numberline {D.5}{\ignorespaces Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}}{98}{figure.caption.149}%
-\contentsline {figure}{\numberline {D.6}{\ignorespaces Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}}{98}{figure.caption.150}%
-\contentsline {figure}{\numberline {D.7}{\ignorespaces Sơ đồ rút gọn kiến trúc Method 2.}}{99}{figure.caption.151}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}}{96}{figure.caption.142}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}}{97}{figure.caption.143}%
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}}{97}{figure.caption.144}%
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}}{98}{figure.caption.145}%
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}}{98}{figure.caption.146}%
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}}{98}{figure.caption.147}%
+\contentsline {figure}{\numberline {D.7}{\ignorespaces Sơ đồ rút gọn kiến trúc Method 2.}}{99}{figure.caption.148}%
 \addvspace {10\p@ }
