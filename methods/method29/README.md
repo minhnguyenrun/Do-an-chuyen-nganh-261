@@ -12,3 +12,16 @@ Lấy cảm hứng từ **Few-Shot Template Prompting / Visual In-Context Learni
 ```powershell
 python methods/dino_common/full_train.py --method method29
 ```
+
+## Trọng số đã huấn luyện
+
+- **Google Drive:** _(chưa có link — upload thư mục `outputs/weights_upload_m26_31/` lên Drive rồi điền vào đây)_ — file `method29_anchorquery_dino_best.pth` (~905 MB), đặt vào `methods/method29/weights/best.pth`.
+- **Kết quả DocLayNet TEST (4,999 trang):** mAP 85.28 (+1.93 so với DINO+M2Doc 83.35), AP95 45.86, Strict F1 89.71, Merge 3.86%, Missed 0.84% (thấp nhất nhóm M26–31).
+- Suy luận thô, không hậu xử lý; cần `base_preds_test.pt` + `test_book_meta.json` (thư mục `book_context_cache/` trên Drive) để chọn 5 trang neo và lấy box neo của mỗi sách.
+- Huấn luyện: 700 trang train, checkpoint `ep1_q1` (350 trang) chọn trên 300 trang valid.
+- Cách huấn luyện, SHA256, dữ liệu ngữ cảnh sách và bảng so sánh: xem [methods/dino_common/README.md](../dino_common/README.md#trọng-số-đã-huấn-luyện--kết-quả-doclaynet-test-method-2631) và [results_m26_31.md](../dino_common/results_m26_31.md).
+
+```bash
+python methods/dino_common/full_train.py --method method29 --eval-only --resume --train-subset 700   # chấm lại test
+```
+
