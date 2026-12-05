@@ -1,0 +1,159 @@
+% !TEX program = lualatex
+% Bản tiếng Việt (để review song song với bản tiếng Anh tex/dacn/main.pdf)
+\PassOptionsToPackage{vietnamese}{babel}
+\documentclass[11pt,defaultfont]{nguyenpandaReport}
+\AtBeginDocument{\selectlanguage{vietnamese}}
+
+\usepackage{ifthen}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{subcaption}
+\usepackage{bm}
+\usepackage{icomma}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\graphicspath{{media/}{media/figures/}}
+
+\counterwithin{section}{chapter}
+\setcounter{tocdepth}{2}
+
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=top}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{3em}
+
+\definecolor{good}{RGB}{0,110,60}
+\definecolor{bad}{RGB}{170,30,30}
+\definecolor{hl}{RGB}{230,242,255}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\ph}[1]{\textcolor{red}{[#1]}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newsavebox{\algsavebox}
+\newenvironment{algobox}{\begin{lrbox}{\algsavebox}\begin{minipage}{0.95\textwidth}\small\setstretch{1.1}}%
+  {\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\algsavebox}}}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\cmt}[1]{\hfill\textit{\color{gray}#1}}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,columns=fullflexible,
+        keepspaces=true,showstringspaces=false,backgroundcolor=\color{gray!6}}
+
+\addbibresource{refs/dacn.bib}
+
+\newcommand{\docTitle}{Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu}
+\newcommand{\docAuthor}{Nguyễn Thiện Minh và cộng sự}
+\newcommand{\docDate}{Tháng 12/2026}
+\newcommand{\institution}{HCMUT -- Khoa Khoa học và Kỹ thuật Máy tính}
+
+\coverTitle{\docTitle}
+\coverType{ĐỒ ÁN CHUYÊN NGÀNH -- HỌC KỲ 261 (BẢN TIẾNG VIỆT ĐỂ REVIEW)}
+\reportPlace{TP. Hồ Chí Minh}
+\coverHeader{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
+KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
+\coverImage{logo/hcmut.png}
+\coverAuthor{\parbox[c]{0.85\linewidth}{\centering\normalsize
+  Giảng viên hướng dẫn: TS. Trần Tuấn Anh\\[8pt]
+  Sinh viên thực hiện:\\[2pt]
+  Nguyễn Thiện Minh -- 2312097\\
+  Nguyễn Đặng Thế Hoàng -- \ph{MSSV}\\
+  Nguyễn Vạn Xuân -- \ph{MSSV}}}
+\coverEmail{}
+\reportTime{THÁNG 12/2026}
+
+\hypersetup{
+    pdftitle    ={\docTitle},
+    pdfauthor   ={\docAuthor},
+    pdfsubject  ={Đồ án chuyên ngành},
+    pdfkeywords ={Document Layout Analysis, pipeline, DocLayNet},
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Đồ án chuyên ngành HK261 (Bản tiếng Việt)}
+\rhead{\small\nouppercase{\leftmark}}
+\lfoot{\small HCMUT}
+\cfoot{\small\textit{Trang \thepage}}
+\rfoot{\small Pipeline phân tích bố cục ảnh tài liệu}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\cfoot{\small\textit{Trang \thepage}}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+
+\begin{document}
+    \coverpage
+
+    \pagenumbering{roman}
+    \setcounter{page}{2}
+
+    \chapter*{Lời cam đoan}
+    \addcontentsline{toc}{chapter}{Lời cam đoan}
+    Nhóm thực hiện cam đoan nội dung báo cáo là kết quả làm việc của nhóm trong học kỳ 261. Mọi số liệu thực
+    nghiệm được trích từ các tệp kết quả (\code{*.json}, notebook đã thực thi) trong kho mã nguồn của đề tài; mọi mô hình,
+    mã nguồn, bộ dữ liệu và tài liệu của bên thứ ba đều được trích dẫn. Những chỗ số liệu giữa các lần đo không nhất quán
+    được ghi chú rõ (mục~\ref{sec:consistency}) thay vì chọn con số có lợi. Hình ảnh trang tài liệu trong báo cáo lấy từ
+    bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}; không sử dụng hình ảnh do AI sinh ra.
+
+    \input{tex/dacn_vi/abstract}
+
+    \tableofcontents
+    \listoffigures
+    \listoftables
+
+    \chapter*{Danh mục từ viết tắt}
+    \addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
+    \begin{longtable}{L{3cm}L{12cm}}
+    \toprule
+    \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \midrule
+    AP / mAP & Average Precision / mean Average Precision (chuẩn COCO, trung bình IoU 0,50:0,95) \\
+    AP50, AP75, AP95 & AP tại các ngưỡng IoU 0,50, 0,75 và 0,95 (độ khít biên siêu chặt) \\
+    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation (D-FINE) \\
+    MAL & Matchability-Aware Loss (DEIM) \\
+    GAT & Graph Attention Network — mạng chú ý trên đồ thị \\
+    DLA & Document Layout Analysis — phân tích bố cục tài liệu \\
+    IDP & Intelligent Document Processing — xử lý tài liệu thông minh \\
+    OCR & Optical Character Recognition — nhận dạng ký tự quang học \\
+    DETR & DEtection TRansformer \\
+    RT-DETR & Real-Time DETR (bản v2 là nền của mô hình Docling Heron) \\
+    DINO & DETR with Improved deNoising anchOr boxes \\
+    VLM & Vision-Language Model — mô hình thị giác–ngôn ngữ \\
+    GT & Ground Truth — nhãn thật \\
+    IoU / IoA & Intersection over Union / Intersection over Area \\
+    NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
+    FPS & Số trang xử lý mỗi giây (trong báo cáo: trang/giây) \\
+    VFL & Varifocal Loss \\
+    GIoU & Generalized IoU \\
+    LOO & Leave-One-Out — loại trừ chính trang đang xét khi tính ngữ cảnh \\
+    E2E & End-to-end: đúng vị trí và đúng nhãn \\
+    TP / FP / FN & True Positive / False Positive / False Negative \\
+    POC & Proof of Concept — thực nghiệm kiểm chứng khả thi \\
+    ĐACN / ĐATN & Đồ án chuyên ngành / Đồ án tốt nghiệp \\
+    VRAM & Bộ nhớ GPU \\
+    \bottomrule
+    \end{longtable}
+
+    \cleardoublepage
+    \pagenumbering{arabic}
+
+    \input{tex/dacn_vi/ch1_gioithieu}
+    \input{tex/dacn_vi/ch2_cosolythuyet}
+    \input{tex/dacn_vi/ch3_lienquan}
+    \input{tex/dacn_vi/ch4_phantich}
+    \input{tex/dacn_vi/ch5_giaiphap}
+    \input{tex/dacn_vi/ch6_danhgia}
+    \input{tex/dacn_vi/ch7_kehoach}
+    \input{tex/dacn_vi/ch8_ketluan}
+
+    \printbibliography[heading=bibintoc, title={Tài liệu tham khảo}]
+
+    \appendix
+    \input{tex/dacn_vi/appendix}
+
+\end{document}

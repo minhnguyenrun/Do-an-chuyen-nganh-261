@@ -1,0 +1,16 @@
+\chapter*{Tóm tắt}
+\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Phân tích bố cục tài liệu (Document Layout Analysis — DLA) là bước đặt trước nhận dạng ký tự trong các hệ thống xử lý tài liệu thông minh: xác định vị trí và loại
+của các vùng như khối văn bản, tiêu đề, bảng, hình, công thức, danh sách, đầu trang, chân trang. Đề tài xây dựng một pipeline phân tích bố cục ảnh tài liệu chạy được
+trên máy tính cá nhân có GPU 8~GB. Giai đoạn đồ án chuyên ngành tập trung xác định bài toán, chuẩn hóa dữ liệu, đánh giá các họ mô hình và thiết kế kiến trúc.
+
+Về dữ liệu, nhóm khảo sát các bộ dữ liệu chuẩn, chọn DocLayNet (80.863 trang, 11 lớp, 6 miền, gán nhãn thủ công) làm dữ liệu chính, xây hệ nhãn hai cấp với quy tắc
+ánh xạ cho các bộ dữ liệu và mô hình khác, và đo đặc điểm chất lượng ảnh trên 4.999 trang test: 96,9\% trang văn bản nghiêng dưới $0{,}2^\circ$, nhiễu thấp, ngoại lệ đáng
+kể là trang quét xoay $90^\circ$ — dẫn tới thiết kế tiền xử lý có điều kiện. Về giải pháp, nhóm xây dựng bộ đánh giá thống nhất (mAP, P/R/F1 theo lớp, phân tích lỗi
+tách/gộp, thời gian, bộ nhớ) và chạy thực nghiệm kiểm chứng bảy mô hình thuộc ba họ: bộ phát hiện chỉ dùng ảnh, mô hình ảnh–văn bản và mô hình thị giác–ngôn ngữ
+đầu-cuối, với bảy mô hình nền thuộc ba họ cùng chuỗi cải tiến có đối chứng gồm các mô hình nhanh kết hợp ngữ cảnh sách (Method~8--12), chuỗi năm phương pháp đơn trang trên nền \code{DINO+M2Doc} (Method~15--19), sáu phương pháp thế hệ mới 2024--2026 (Method~20--25) và thiết kế sáu mô hình Book-Context Zero-Leakage LOO (Method~26--31, đang thực nghiệm). Trên bộ đánh giá tổng thể Max-Setting gồm 20 mô hình trên toàn bộ 4.999 trang DocLayNet TEST, \code{DINO+M2Doc} gốc đạt 83,35\% mAP (AP95 33,63\%, Strict F1 89,83\%); toàn bộ chín biến thể cải tiến trên nền này đều vượt baseline, trong đó \code{DFINE-DINO} (Method~20) dẫn đầu thuần mạng với 85,13\% mAP (Macro F1 88,34\%), \code{HiRes5S-DINO} (Method~18) đạt Strict F1 cao nhất 89,97\% (AP95 45,04\%), còn \code{TypoOCR-DINO} (Method~17) và \code{Synergy-DINO} (Method~22) kết hợp \code{cell-snap} đạt đột phá \textbf{91,41\% mAP} và \textbf{84,19\% AP95} (+50,56 điểm). Ở nhóm tốc độ cao chỉ dùng ảnh, các bộ phát hiện tinh chỉnh đạt 24--51 trang/giây (mAP 71,9--79,4\%), trong khi mô hình thị giác--ngôn ngữ không hơn về bố cục nhưng chậm hơn hàng chục đến hàng trăm lần.
+
+Từ các kết quả này, nhóm đề xuất kiến trúc pipeline năm mô-đun (nạp, tiền xử lý có điều kiện, phát hiện nhiều chế độ, hậu xử lý không gian, xuất) và kế hoạch cho đồ án tốt nghiệp gồm chín gói công việc với mốc kiểm tra rõ ràng. Báo cáo cũng công khai các điểm số liệu chưa nhất quán giai đoạn đầu, cách chuẩn hóa bằng bộ đánh giá tổng thể và một lỗi thư viện ảnh hưởng đến huấn luyện RT-DETRv2.
+
+\noindent\textbf{Từ khóa:} Document Layout Analysis, pipeline, DocLayNet, chuẩn hóa nhãn, tiền xử lý ảnh tài liệu, RT-DETR, YOLO, M2Doc, hậu xử lý không gian.
