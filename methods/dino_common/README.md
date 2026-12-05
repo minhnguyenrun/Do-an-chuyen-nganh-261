@@ -126,7 +126,9 @@ Thư mục upload gồm checkpoint `best.pth` của từng method (đổi tên n
 ```bash
 cp <drive>/method26_bookmap_dino_best.pth    methods/method26/weights/best.pth
 cp <drive>/method27_bookproto_dino_best.pth  methods/method27/weights/best.pth
+cp <drive>/method29_anchorquery_dino_best.pth methods/method29/weights/best.pth
 cp <drive>/method30_booktypo_dino_best.pth   methods/method30/weights/best.pth
+cp <drive>/method31_bookconsist_dino_best.pth methods/method31/weights/best.pth
 mkdir -p methods/dino_common/cache
 cp <drive>/book_context_cache/base_preds_*.pt methods/dino_common/cache/
 cp <drive>/book_context_cache/test_book_meta.json datasets/doclaynet_test/processed/annotations/
@@ -138,23 +140,27 @@ python methods/dino_common/full_train.py --method method26 --eval-only --resume 
 | DINO+M2Doc (gốc) | `dino_m2doc_r50.pth` | 83.35 | 33.63 | 65.16 | 89.83 | 4.05% | — |
 | Method 26 BookMap-DINO | `method26_bookmap_dino_best.pth` | 85.52 | 46.75 | 67.51 | 89.71 | 3.80% | — |
 | Method 27 BookProto-DINO | `method27_bookproto_dino_best.pth` | 85.19 | 45.36 | 67.68 | 89.76 | 3.86% | — |
+| Method 29 AnchorQuery-DINO | `method29_anchorquery_dino_best.pth` | 85.28 | 45.86 | 67.66 | 89.71 | 3.86% | — |
 | Method 30 BookTypo-DINO | `method30_booktypo_dino_best.pth` | **91.45** | **84.31** | **79.72** | 89.73 | 3.84% | cell-snap theo ô text PDF |
+| Method 31 BookConsist-DINO | `method31_bookconsist_dino_best.pth` | 85.43 | 46.00 | 67.74 | 89.80 | 3.86% | — |
 
-Method 28, 29, 31: đang huấn luyện, sẽ bổ sung. Bảng đầy đủ (16 metric, AP/F1 theo lớp): [results_m26_31.md](results_m26_31.md).
+Method 28: đang huấn luyện, sẽ bổ sung. Bảng đầy đủ (16 metric, AP/F1 theo lớp): [results_m26_31.md](results_m26_31.md).
 
 SHA256 (kiểm tra bằng `sha256sum <file>`):
 
 ```text
 69b0b6eb9443457bb2667e940d8c08801b7296137ab1bf908fa983b52a32dd2f  method26_bookmap_dino_best.pth
 46763d4bac0299e71464892cf058093bd5d51ea4a111395527619ed017cf2049  method27_bookproto_dino_best.pth
+7934ff9138af61c04aeebbdf8ec5fed241062c88f5c614590d10d3175ffb95c2  method29_anchorquery_dino_best.pth
 f434a2e9120e88c013b433e1fcddd2f29f524857762eb4a8faef7011c500963e  method30_booktypo_dino_best.pth
+c12c054a661ea48443676b6e41c123a69a24c0e86a74929745709f251508b9d5  method31_bookconsist_dino_best.pth
 0ba26b6631f37b9415f3417437289fb9689ec9fc42fbff0e700df4511ddda521  book_context_cache/base_preds_test.pt
 eb2fa9a031eb6bc85fe70f1aa8efa306bfcf75ca5aa8a6f6210b1b8d7a210444  book_context_cache/base_preds_train.pt
 b5a46b57197660449b7efb795d290a919fc9cf5af8b314567cf2ab20e3f9dfae  book_context_cache/base_preds_val.pt
 b66bd96504f1201f342b6716dadcf9998d1ef36ee416edf6c282411530e815b2  book_context_cache/test_book_meta.json
 ```
 
-**Cách huấn luyện** (`full_train.py`, 05/12/2026, RTX 4060 8 GB): khởi tạo từ `dino_m2doc_r50.pth`, 1 lượt qua **700 trang train** lấy mẫu phân tầng theo `doc_category` (seed 261), backbone đóng băng, lr transformer/new = 1e-5/2e-4, batch 1×8, bf16. Chọn checkpoint và tùy chọn suy luận chỉ trên 300 trang valid; cả 3 method đều chọn `ep1_q1` (sau 350 trang). Giảm từ 1,400 xuống 700 trang vì ở cả 11 lần chạy DINO trước (M15–M25), checkpoint được chọn luôn đạt được trong 700 trang đầu.
+**Cách huấn luyện** (`full_train.py`, 05/12/2026, RTX 4060 8 GB): khởi tạo từ `dino_m2doc_r50.pth`, 1 lượt qua **700 trang train** lấy mẫu phân tầng theo `doc_category` (seed 261), backbone đóng băng, lr transformer/new = 1e-5/2e-4, batch 1×8, bf16. Chọn checkpoint và tùy chọn suy luận chỉ trên 300 trang valid; mọi method đều chọn `ep1_q1` (sau 350 trang). Giảm từ 1,400 xuống 700 trang vì ở cả 11 lần chạy DINO trước (M15–M25), checkpoint được chọn luôn đạt được trong 700 trang đầu.
 
 **Dữ liệu ngữ cảnh sách (bắt buộc, không có sẵn trong repo):**
 - `methods/dino_common/build_base_preds.py` — dự đoán thô từng trang (DINO+M2Doc gốc, score ≥ 0.30): test lấy từ file dự đoán đã xuất của `dino_m2doc`; train/valid chỉ chạy các trang cần (trang mục tiêu, láng giềng t±1/t±2, 5 trang neo, ≤6 trang khác của mỗi sách).
