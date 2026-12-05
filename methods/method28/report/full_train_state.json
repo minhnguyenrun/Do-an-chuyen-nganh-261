@@ -59,6 +59,31 @@
         "perfect_page_rate": 0.41667
       },
       "eval_s": 153.1
+    },
+    {
+      "tag": "ep1_q2",
+      "epoch": 0,
+      "pos": 700,
+      "samples_seen": 700,
+      "step": 88,
+      "metrics": {
+        "mAP": 0.87563,
+        "AP50": 0.94319,
+        "AP75": 0.92829,
+        "AP95": 0.52295,
+        "AP_small": 0.70246,
+        "AP_medium": 0.83025,
+        "AP_large": 0.81016,
+        "strict_micro_f1": 0.91098,
+        "strict_macro_f1": 0.88118,
+        "loose_micro_f1": 0.92494,
+        "cls_accuracy": 0.97747,
+        "merge_gt_rate": 0.0385,
+        "split_gt_rate": 0.00358,
+        "missed_rate": 0.00336,
+        "perfect_page_rate": 0.42333
+      },
+      "eval_s": 141.6
     }
   ],
   "train_pages": {
@@ -74,7 +99,9 @@
     "image_ids_sha": "527435a7e179"
   },
   "best": {
-    "tag": "ep1_q1",
-    "subset_mAP": 0.87017
-  }
+    "tag": "ep1_q2",
+    "subset_mAP": 0.87563
+  },
+  "train_done": true,
+  "train_minutes": 15.4
 }

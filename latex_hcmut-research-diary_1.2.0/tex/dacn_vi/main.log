@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.2)  5 DEC 2026 16:03
+=======
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 15:20
+>>>>>>> 42483fc417019436f4c3fa8fcc5324a3402e39b7
  restricted system commands enabled.
 **tex/dacn_vi/main.tex
 (./tex/dacn_vi/main.tex
@@ -1871,9 +1875,13 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <24.88> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
+<<<<<<< HEAD
 (Font)              <20.74> on input line 93.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <14.4> on input line 93.
+=======
+(Font)              <14.4> on input line 91.
+>>>>>>> 42483fc417019436f4c3fa8fcc5324a3402e39b7
 
 [1
 
@@ -2250,6 +2258,7 @@ Here is how much of LuaTeX's memory you used:
  73873 multiletter control sequences out of 65536+600000
  156 fonts using 43223295 bytes
  99i,16n,102p,1961b,2233s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<<<<<<< HEAD
 <C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
 bold.otf><//?/c:/users/admin/appdata/local/programs/miktex/fonts/opentype/public
 /lm/lmmono8-regular.otf><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fonts/open
@@ -2295,6 +2304,53 @@ fonts/type1/public/lm/lmsy7.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/fo
 nts/type1/public/lm/lmsy9.pfb><C:/Users/Admin/AppData/Local/Programs/MiKTeX/font
 s/type1/public/amsfonts/symbols/msbm10.pfb>
 Output written on main.pdf (118 pages, 12590622 bytes).
+=======
+<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
+bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
+/lm/lmmono8-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/open
+type/public/lm/lmroman6-bold.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/f
+onts/opentype/public/lm/lmroman8-bold.otf><//?/c:/users/thien/appdata/local/prog
+rams/miktex/fonts/opentype/public/lm/lmroman8-regular.otf>{C:/Users/thien/AppDat
+a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<//?/c:/users/thien/appdata
+/local/programs/miktex/fonts/opentype/public/lm/lmroman5-regular.otf><//?/c:/use
+rs/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt10-bold.
+otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
+nc}<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lm
+mono9-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
+lm/lm-mathsy.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/l
+m/lm-mathex.enc}<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/pub
+lic/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts
+/opentype/public/lm/lmroman7-regular.otf><C:/Users/thien/AppData/Local/Programs/
+MiKTeX/fonts/opentype/public/lm/lmroman10-italic.otf><//?/c:/users/thien/appdata
+/local/programs/miktex/fonts/opentype/public/lm/lmroman9-regular.otf><C:/Users/t
+hien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-italic.otf>
+<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmon
+o10-regular.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype
+/public/lm/lmroman10-regular.otf><//?/c:/users/thien/appdata/local/programs/mikt
+ex/fonts/opentype/public/lm/lmroman10-bold.otf><C:/Users/thien/AppData/Local/Pro
+grams/MiKTeX/fonts/opentype/public/lm/lmroman12-bold.otf><C:/Users/thien/AppData
+/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Users/
+thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb>
+<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><
+C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C
+:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:
+/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/U
+sers/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Use
+rs/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users
+/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/t
+hien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/thi
+en/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/thien/
+AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/thien/App
+Data/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/thien/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/thien/AppData/L
+ocal/Programs/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Users/thien/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/thien/AppData/Loca
+l/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (117 pages, 12586430 bytes).
+>>>>>>> 42483fc417019436f4c3fa8fcc5324a3402e39b7
 
 PDF statistics: 2191 PDF objects out of 2487 (max. 8388607)
  609 named destinations out of 1000 (max. 131072)
