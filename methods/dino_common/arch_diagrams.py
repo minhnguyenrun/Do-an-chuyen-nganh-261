@@ -686,6 +686,159 @@ def draw_method25_arch():
     return fig
 
 
+def _draw_bookctx_template(
+    title: str,
+    subtitle: str,
+    ctx_title: str,
+    ctx_sub: str,
+    mod_title: str,
+    mod_sub: str,
+    inject_where: str,
+    out_metrics: str,
+    detail_left_title: str,
+    detail_left_body: str,
+    detail_right_title: str,
+    detail_right_body: str,
+    right_style: str = "loss",
+):
+    fig, ax = _init_canvas(title, subtitle)
+    _box(ax, 0.3, 4.4, 2.5, 1.35, "Đầu vào + LOO Store", "Ảnh 1025×1025\n+ pdf_cells\n+ B(i)\\{i} (Zero-Leak)", "input")
+    _box(ax, 3.15, 4.4, 2.75, 1.35, ctx_title, ctx_sub, "new")
+    _box(ax, 6.25, 4.4, 3.25, 1.35, mod_title, mod_sub, "accent")
+    _box(ax, 9.85, 4.4, 2.85, 1.35, "DINO+M2Doc Core", inject_where, "base")
+    _box(ax, 13.05, 4.4, 2.7, 1.35, "Đầu ra 11 lớp", out_metrics, "output")
+
+    _box(ax, 0.3, 1.2, 7.5, 2.1, detail_left_title, detail_left_body, "new")
+    _box(ax, 8.2, 1.2, 7.55, 2.1, detail_right_title, detail_right_body, right_style)
+
+    _arrow(ax, (2.8, 5.08), (3.15, 5.08))
+    _arrow(ax, (5.9, 5.08), (6.25, 5.08))
+    _arrow(ax, (9.5, 5.08), (9.85, 5.08))
+    _arrow(ax, (12.7, 5.08), (13.05, 5.08))
+    _arrow(ax, (4.05, 3.3), (7.8, 4.4), color="#2563eb", ls="--")
+
+    _legend(ax, [
+        ("input", "Đầu vào & BookContextStore LOO"),
+        ("new", "Biểu diễn Book-Context"),
+        ("accent", "Mô-đun Zero-Init Neutral"),
+        ("base", "DINO+M2Doc Pretrained"),
+        (right_style, "Cơ chế an toàn / Hậu xử lý"),
+        ("output", "Kết quả TEST (4,999 trang)"),
+    ])
+    plt.tight_layout()
+    return fig
+
+
+def draw_method26_arch():
+    return _draw_bookctx_template(
+        "Method 26 — BookMap-DINO (22-ch LOO Book Layout Prior Sidecar)",
+        "Cấu trúc thực tế: methods/method26/models/book_map_dino.py  |  #1 Thuần Mạng (0 Cell-Snap): mAP 85.52%, AP95 46.75%",
+        "LOO Prior Heatmap", "22-ch [22, 80, 80]\n11 Mean + 11 Sharp\n(Loại trừ trang i)",
+        "BookHeatmapSidecarCNN", "Stem 22→64→256\n4 Level Convs\n+ book_map_gates = 0",
+        "4-Scale Neck Fusion\n6L Enc + 6L Dec\n900 Queries (Thô)",
+        "mAP 85.52% (+2.17)\nAP95 46.75% (+13.12)\nMerge 3.80% (-0.25)",
+        "1. Bản đồ Prior LOO 22 kênh (Zero-Leakage)",
+        "• Tổng hợp từ base_preds các trang khác trong cùng cuốn sách B(i)\\{i}\n"
+        "• 11 kênh phân bố trung bình + 11 kênh nhất quán sắc nét (lật ngang đồng bộ)\n"
+        "• Khôi phục vị trí lặp của Page-header, Page-footer, Section-header, Footnote",
+        "2. Zero-Gated Multi-Scale Neck Residual",
+        "• Hòa trộn: feat_l + book_map_gates[l] · delta_l (khởi tạo 0 → step-0 diff = 0.0)\n"
+        "• Vượt mọi mô hình thuần mạng trước đó (M20: 85.13% → M26: 85.52% mAP)",
+        right_style="loss",
+    )
+
+
+def draw_method27_arch():
+    return _draw_bookctx_template(
+        "Method 27 — BookProto-DINO (11-Class LOO Book Style Prototypes Cross-Attention)",
+        "Cấu trúc thực tế: methods/method27/models/book_proto_dino.py  |  Chỉ ~11 KB/book, mAP 85.19%, AP95 45.36%",
+        "11 Class Prototypes", "Tensor [B, 11, 16]\nTọa độ, kích thước,\nnhất quán & parity",
+        "BookPrototypeCrossAttn", "MLP 16→256 + ClsEmb\n8-Head Cross-Attn\n+ book_proto_gate = 0",
+        "DINO Final Decoder\nhidden[-1] += gate·Attn\n(Không nhòe 2D)",
+        "mAP 85.19% (+1.84)\nAP95 45.36% (+11.73)\nAP_small 67.68%",
+        "1. Nén Phong Cách Sách Thành 11 Nguyên Mẫu",
+        "• Thay vì trung bình feature 2D (dễ nhòe khi bố cục các trang khác nhau)\n"
+        "• Tóm tắt mỗi lớp thành vector 16D đặc trưng cho phong cách riêng của sách\n"
+        "• Mask an toàn các lớp vắng mặt (empty-book safe, ~11 KB/book)",
+        "2. Late Zero-Gated Prototype Cross-Attention",
+        "• Chèn ngay trước bbox_head tại tầng cuối Decoder (overhead gần 0)\n"
+        "• Vượt toàn bộ Single-Page DINO (M15–M20) về mAP thuần mạng (85.19%)",
+        right_style="loss",
+    )
+
+
+def draw_method28_arch():
+    return _draw_bookctx_template(
+        "Method 28 — BookFeat-DINO (LOO Visual Memmap Residual-Concat + Context Dropout)",
+        "Cấu trúc thực tế: methods/method28/models/book_feat_dino.py  |  #1 AP_small Thuần Mạng: 68.27% (+3.11)",
+        "LOO Visual Memmap", "P4 [256, 40, 40]\nP5 [256, 20, 20]\n(float16 memmap)",
+        "ResidualConcatFusion", "Context Dropout 0.1\nConcat 512→256\nZero-Init Conv1×1",
+        "4-Scale Neck Fusion\n6L Enc + 6L Dec\n900 Queries (Thô)",
+        "mAP 85.13% (+1.78)\nAP95 45.70% (+12.07)\nAP_small 68.27% ★",
+        "1. Hợp Nhất Đặc Trưng Thị Giác LOO Từ Memmap",
+        "• Đọc trực tiếp đặc trưng visual P4/P5 toàn sách (Method 10 cache, 0 ms tính lại)\n"
+        "• Residual-Concat 512→256 với Conv 1×1 cuối khởi tạo bằng 0 (step-0 = 0.0)",
+        "2. Context Dropout (p = 0.10) & Tín Hiệu Vật Thể Nhỏ",
+        "• Rơi ngẫu nhiên toàn bộ nhánh book_feat lúc train chống phụ thuộc quá mức\n"
+        "• Đạt AP_small thuần mạng cao nhất toàn bảng 26 mô hình: 68.27% (+3.11 pp)",
+        right_style="loss",
+    )
+
+
+def draw_method29_arch():
+    return _draw_bookctx_template(
+        "Method 29 — AnchorQuery-DINO (Few-Shot LOO Book Anchor-Page Query Injection)",
+        "Cấu trúc thực tế: methods/method29/models/anchor_query_dino.py  |  mAP 85.28%, AP95 45.86%, Missed 0.84%",
+        "3–5 Trang Neo LOO", "Top K≤48 Anchor\nBoxes [K,4] + 16D\nƯu tiên lớp template",
+        "BookAnchorModule", "Pre-Dec Tail Blend\ng = tanh(box_gate)\n+ Late Cross-Attn",
+        "Pre-Decoder + Dec[-1]\nBảo toàn nhóm CDN\n900 Queries (Thô)",
+        "mAP 85.28% (+1.93)\nAP95 45.86% (+12.23)\nMissed 0.84% (-0.07)",
+        "1. Tiêm Query Từ 3–5 Trang Neo (Pre-Decoder)",
+        "• Pha mềm đuôi 48 query yếu nhất về tọa độ anchor lặp của sách: g = tanh(gate)\n"
+        "• Bảo toàn nguyên vẹn nhóm Denoising (CDN) đứng đầu khi huấn luyện",
+        "2. Late Anchor Cross-Attention (Tầng Cuối Decoder)",
+        "• Toàn bộ 900 query tầng cuối chú ý tới tập anchor 16D của sách\n"
+        "• Giảm tỷ lệ bỏ sót (Missed 0.84%) và đẩy mAP thuần mạng lên 85.28%",
+        right_style="loss",
+    )
+
+
+def draw_method30_arch():
+    return _draw_bookctx_template(
+        "Method 30 — BookTypo-DINO (12-ch Book-Normalized Typography & Page-Parity + Cell-Snap)",
+        "Cấu trúc thực tế: methods/method30/models/book_typo_dino.py  |  #1 TOÀN BẢNG 26 MÔ HÌNH: mAP 91.45%, AP95 84.31%, AP_small 79.72%",
+        "Book Typo + Parity", "12-ch [12, 128, 128]\nh/book_med, P90,\nlề & page_no % 2",
+        "BookTypoSidecarCNN", "Stem 12→64→128→256\n4 Level Convs\n+ book_typo_gates = 0",
+        "4-Scale Neck Fusion\n6L Enc + 6L Dec\n+ Cell-Snap PDF",
+        "mAP 91.45% (+8.10) ★\nAP95 84.31% (+50.68) ★\nAP_small 79.72% ★",
+        "1. Chuẩn Hóa Typography Toàn Sách (0% Nhãn Trước)",
+        "• Chỉ dùng tọa độ pdf_cells không nhãn + page_no (tuyệt đối Zero-Leakage)\n"
+        "• Chữ được chuẩn hóa theo median & P90 cả cuốn sách + độ gần header/footer/lề + chẵn/lẻ",
+        "2. Kỷ Lục Mới Toàn Đồ Án Khi Kết Hợp Cell-Snap",
+        "• Vượt cả Method 17 & Method 22 (91.41% → 91.45% mAP, AP95 84.31%)\n"
+        "• Đặc biệt AP_small bứt phá lên 79.72% (+2.24 pp vs M17) và giảm Merge còn 3.84%",
+        right_style="post",
+    )
+
+
+def draw_method31_arch():
+    return _draw_bookctx_template(
+        "Method 31 — BookConsist-DINO (D-FINE + Neighbor Window t±1,2 + Consistency Loss)",
+        "Cấu trúc thực tế: methods/method31/models/book_consist_dino.py  |  Flagship Thuần Mạng: mAP 85.43%, AP95 46.00%, Macro F1 88.24%",
+        "Neighbor Window t±1,2", "Tokens [K, 18] (parity)\n+ Prior Map [11,80,80]\n(LOO láng giềng)",
+        "NeighborAttn + D-FINE", "Neighbor Cross-Attn\n+ FDR 17-bin 4 cạnh\n+ GO-LSD + ConsistLoss",
+        "DFINE-DINO (4-Scale)\nDec[-1] Neighbor Attn\n0 ms Loss Overhead",
+        "mAP 85.43% (+2.08)\nAP95 46.00% (+12.37)\nStrict F1 89.80%",
+        "1. Chú Ý Cửa Sổ Láng Giềng t±1, t±2 Có Cờ Chẵn/Lẻ",
+        "• Nắm bắt cấu trúc chương cục bộ và đối xứng trang chẵn/lẻ (same_parity)\n"
+        "• Không làm nhòe giữa các chương khác nhau như trung bình toàn sách",
+        "2. Cross-Page Consistency Loss + D-FINE (0 ms Overhead)",
+        "• Ràng buộc BCE mềm cho 5 lớp template khi prior láng giềng ≥ 0.70 (0 ms inference)\n"
+        "• Kết hợp D-FINE FDR cho mAP 85.43% (#2 thuần mạng) & Cls-Acc 96.62%",
+        right_style="loss",
+    )
+
+
 DRAWERS = {
     "method15": draw_method15_arch,
     "method16": draw_method16_arch,
@@ -698,6 +851,12 @@ DRAWERS = {
     "method23": draw_method23_arch,
     "method24": draw_method24_arch,
     "method25": draw_method25_arch,
+    "method26": draw_method26_arch,
+    "method27": draw_method27_arch,
+    "method28": draw_method28_arch,
+    "method29": draw_method29_arch,
+    "method30": draw_method30_arch,
+    "method31": draw_method31_arch,
 }
 
 

@@ -180,8 +180,7 @@ dọc — bộ ước lượng nghiêng nhỏ không phát hiện được trư�
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{dq_outliers.png}
-\caption{Bốn trang DocLayNet test có độ nghiêng ước lượng lớn nhất. Hai trang trái: ảnh chụp toàn trang (báo động giả). Hai trang phải: trang
-quét xoay $90^\circ$ với văn bản chạy dọc lề phải — vấn đề hướng trang chứ không phải nghiêng nhỏ.}
+\caption{Minh họa bốn trang đại diện của DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) trang bằng sáng chế quét xám có nhiễu cao hơn ($\hat\sigma=6{,}24$), và (d) trang nền tối/nhiều mực gây báo động giả cho bộ ước lượng độ nghiêng.}
 \label{fig:dq-outliers}
 \end{figure}
 
@@ -200,62 +199,6 @@ quét xoay $90^\circ$ với văn bản chạy dọc lề phải — vấn đề 
 Bằng chứng gián tiếp rằng “tiền xử lý đúng” quan trọng hơn “tiền xử lý nhiều”: chỉ riêng việc dùng đúng preprocessor (kích thước, chuẩn hóa) của
 mô hình Heron đã nâng mAP từ 57,4\% lên 68,6\% (Bảng~\ref{tab:early-bookctx}).
 
-\section{Chuẩn hóa hệ nhãn và định dạng}
-\label{sec:label-norm}
-
-\subsection{Hệ nhãn đích hai cấp}
-Mô tả đề tài nêu sáu nhãn mục tiêu (Text Block, Title, Table, Figure, List, Formula), trong khi dữ liệu chính có 11 lớp. Nhóm dùng hệ nhãn
-\textbf{hai cấp}: cấp chi tiết là 11 lớp DocLayNet (dùng để huấn luyện và đánh giá, vì đây là nhãn thủ công có sẵn), cấp rút gọn là sáu nhãn của
-đề tài cộng một nhãn \emph{Phụ trợ trang} cho đầu/chân trang. Nhãn phụ trợ cần giữ lại vì pipeline OCR phải \emph{loại} chúng khỏi luồng văn bản
-chính, nên không thể gộp vào Text Block. Ánh xạ từ cấp chi tiết sang cấp rút gọn là xác định (Bảng~\ref{tab:label-map}), nên mọi kết quả đánh giá
-11 lớp đều quy đổi được.
-
-\begin{longtable}{L{2.0cm}L{2.2cm}L{1.9cm}L{2.0cm}L{1.8cm}L{3.2cm}}
-\caption{Ánh xạ nhãn giữa hệ đích, các bộ dữ liệu và mô hình (— : không có lớp tương ứng)}\label{tab:label-map}\\
-\toprule
-\textbf{Nhãn rút gọn} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Mô hình (ví dụ)} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Nhãn rút gọn} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Mô hình (ví dụ)} \\ \midrule
-\endhead
-Text Block & Text, Caption, Footnote & Text & — & Caption & Heron: text, caption, footnote; dots.ocr: Text, Caption, Footnote \\
-Title & Title, Section-header & Title & — & — & Heron: title, section\_header \\
-List & List-item & List (cả khối) & — & — & Heron: list\_item; PP-DocLayoutV2: \emph{không có} \\
-Table & Table & Table & table & Table & Heron: table; Docling đôi khi: form, key\_value\_region \\
-Figure & Picture & Figure & figure, natural image, logo & Figure & Heron: picture; PP: image, chart \\
-Formula & Formula & — & — & Formula & Heron: formula \\
-Phụ trợ trang & Page-header, Page-footer & — & — & — & PP: header, footer, number (theo vị trí) \\
-\textit{Ngoài hệ} & — & — & signature & — & Heron: code, checkbox, form, document\_index \\
-\bottomrule
-\end{longtable}
-
-Ba quy tắc xử lý khi ánh xạ, áp dụng thống nhất cho mọi mô hình:
-\begin{enumerate}
-  \item \textbf{Chỉ ánh xạ khi có tương ứng ngữ nghĩa rõ}; quyết định không hiển nhiên được chọn trên tập validation rồi mới xác nhận trên test.
-  Ví dụ với PP-DocLayoutV2: \textit{vision\_footnote} $\rightarrow$ \textit{Caption}; \textit{number} $\rightarrow$ \textit{Page-header} hoặc
-  \textit{Page-footer} tùy vị trí dọc trên trang (chọn trên 400 trang validation).
-  \item \textbf{Nhãn ngoài hệ không bị bỏ} mà được tính là dự đoán sai (FP) ở chế độ Strict, để không “làm đẹp” kết quả.
-  \item \textbf{Khác biệt đơn vị nhãn được ghi chú}, không ép: PubLayNet gán nhãn \emph{cả khối} danh sách, DocLayNet gán \emph{từng mục}; đánh
-  giá chéo giữa hai bộ ở lớp List vì vậy cần quy tắc gộp hộp, và kết quả phản ánh cả khác biệt quy ước.
-\end{enumerate}
-
-Quy đổi số hộp của DocLayNet test sang hệ rút gọn: Text Block 31.870, Title 8.885, List 10.522, Table 2.394, Figure 3.534, Formula 1.966, Phụ trợ
-trang 7.360 (tổng 66.531). Lớp Title rút gọn gồm phần lớn là \textit{Section-header}; vì vậy cặp nhầm lẫn \textit{Title}$\leftrightarrow$
-\textit{Section-header} — một lỗi đáng kể ở hệ 11 lớp — biến mất ở hệ rút gọn. Đây là ví dụ về việc lựa chọn hệ nhãn ảnh hưởng trực tiếp tới con
-số báo cáo, nên báo cáo luôn ghi rõ hệ nhãn được dùng.
-
-\subsection{Định dạng trao đổi trong pipeline}
-\begin{itemize}
-  \item \textbf{Nhãn thật}: COCO JSON (định dạng gốc của DocLayNet), \code{category\_id} 1–11.
-  \item \textbf{Dự đoán}: mỗi trang một tệp JSON trong \code{outputs/predictions/<method>/<dataset>/}, gồm danh sách
-  \code{\{bbox:[x,y,w,h], category\_id, score\}} theo hệ 11 lớp và siêu dữ liệu \code{inference\_time\_s}, phiên bản mô hình, phiên bản ánh xạ
-  nhãn. Siêu dữ liệu cho phép tự động chạy lại các dự đoán cũ khi ánh xạ thay đổi.
-  \item \textbf{Huấn luyện YOLO}: chuyển COCO sang YOLO TXT theo công thức~\eqref{eq:coco2yolo} (script chuyển đổi của Method 1,
-  \code{prepare\_doclaynet\_yolo.py}); chỉ số lớp dịch về 0.
-  \item \textbf{Pascal VOC}: chưa hiện thực; cần cho IIIT-AR-13K ở ĐATN. Bộ chuyển đổi sẽ được kiểm thử “khứ hồi” COCO $\rightarrow$ X $\rightarrow$
-  COCO, yêu cầu sai lệch tọa độ không quá 0,5 px.
-\end{itemize}
-
 \section{Phát biểu yêu cầu của đề tài}
 \label{sec:requirements}
 
@@ -272,7 +215,7 @@ Bảng~\ref{tab:requirements} phát biểu chín yêu cầu cụ thể kèm tiê
 \endhead
 \multicolumn{4}{l}{\textit{Nhóm 1: Nghiên cứu \& Chuẩn hóa dữ liệu (Data Research)}} \\
 YC1 & \textbf{Khảo sát bộ dữ liệu chuẩn}: phân tích và so sánh các bộ dữ liệu DLA công khai (PubLayNet, DocBank, DocLayNet, IIIT-AR-13K, FUNSD, CORD và bộ tài liệu tiếng Việt UIT-DODV) để chọn bộ dữ liệu chính. & MT1 & Đạt — Chương~\ref{chap:related}, mục~\ref{sec:data} \\
-YC2 & \textbf{Phân tích nhãn \& chuẩn hóa định dạng}: đánh giá 6 nhãn mục tiêu (Text Block, Title, Table, Figure, List, Formula), ánh xạ với hệ 11 lớp DocLayNet và chuẩn hóa định dạng trao đổi (COCO JSON, YOLO; lộ trình Pascal VOC). & MT1 & Đạt — mục~\ref{sec:label-norm} (VOC cho ĐATN) \\
+YC2 & \textbf{Phân tích nhãn \& chuẩn hóa định dạng}: đánh giá 6 nhãn mục tiêu (Text Block, Title, Table, Figure, List, Formula), ánh xạ với hệ 11 lớp DocLayNet và chuẩn hóa định dạng trao đổi (COCO JSON, YOLO; lộ trình Pascal VOC). & MT1 & Đạt — mục~\ref{sec:th-formats} (VOC cho ĐATN) \\
 YC3 & \textbf{Đánh giá chất lượng ảnh \& nhiễu}: thống kê độ phân giải, mất cân bằng lớp, hiện tượng xoay/nghiêng và nhiễu quét để đề xuất phương án tiền xử lý OpenCV phù hợp. & MT2 & Đạt trên 4.999 trang test — mục~\ref{sec:data-quality} \\
 \midrule
 \multicolumn{4}{l}{\textit{Nhóm 2: Khảo sát \& Đánh giá giải pháp (Solution Exploration)}} \\

@@ -33,34 +33,32 @@ gồm 11 lớp, được dùng làm hệ nhãn đánh giá chính của đề t�
 
 \begin{table}[H]
 \centering
-\caption{Hệ nhãn DocLayNet và đặc điểm nhận dạng}
+\caption{Định nghĩa hệ nhãn bố cục 11 lớp của DocLayNet}
 \label{tab:doclaynet-classes}
 \small
 \begin{tabularx}{\textwidth}{L{2.8cm}Y}
 \toprule
-\textbf{Lớp} & \textbf{Định nghĩa tóm tắt và dấu hiệu nhận dạng} \\ \midrule
-Text & Đoạn văn bản thường; một đoạn là một hộp, đoạn trải qua hai cột là hai hộp \\
-Title & Tiêu đề của cả tài liệu (thường ở trang bìa hoặc trang đầu) \\
-Section-header & Tiêu đề mục/chương bên trong tài liệu \\
-List-item & Một mục của danh sách (mỗi mục một hộp), có hoặc không có ký hiệu đầu dòng \\
-Table & Bảng, gồm cả đường kẻ và tiêu đề cột \\
-Picture & Hình ảnh, biểu đồ, sơ đồ, logo \\
-Caption & Chú thích của hình hoặc bảng \\
-Formula & Công thức toán học đứng riêng dòng \\
-Footnote & Chú thích cuối trang \\
-Page-header & Nội dung lặp lại ở lề trên (tên chương, tên tài liệu) \\
-Page-footer & Nội dung lặp lại ở lề dưới (số trang, tên công ty) \\
+\textbf{Lớp} & \textbf{Định nghĩa tổng quát} \\ \midrule
+Text & Khối văn bản nội dung chính ở mức đoạn trong tài liệu \\
+Title & Tiêu đề chính đại diện cho toàn bộ tài liệu \\
+Section-header & Tiêu đề phân cấp của các chương, mục hoặc tiểu mục bên trong tài liệu \\
+List-item & Một phần tử độc lập thuộc cấu trúc liệt kê hoặc danh sách \\
+Table & Vùng dữ liệu có cấu trúc dạng hàng và cột \\
+Picture & Vùng nội dung đồ họa hoặc trực quan phi văn bản \\
+Caption & Đoạn văn bản ngắn mô tả, chú giải đi kèm một vùng đồ họa hoặc bảng \\
+Formula & Biểu thức toán học hoặc khoa học trình bày thành khối riêng biệt \\
+Footnote & Ghi chú bổ sung đặt ở phần cuối trang để giải thích cho nội dung chính \\
+Page-header & Thành phần định danh lặp lại cố định ở vùng lề trên của trang \\
+Page-footer & Thành phần định danh lặp lại cố định ở vùng lề dưới của trang \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Hai đặc điểm của hệ nhãn ảnh hưởng trực tiếp đến thiết kế: (i) một số lớp phân biệt bằng \emph{ngữ cảnh} chứ không bằng hình thức
-(\textit{Title} và \textit{Section-header} có thể giống hệt nhau; \textit{Page-header} chỉ là \textit{Page-header} vì nó lặp lại ở
-các trang khác); (ii) ranh giới phụ thuộc \emph{quy ước} (danh sách 5 mục là 5 hộp), nên lỗi tách/gộp hộp là loại lỗi đặc trưng
-của DLA.
+Hai đặc điểm của hệ nhãn ảnh hưởng trực tiếp đến thiết kế: (i) một số lớp được phân biệt chủ yếu dựa trên \emph{vai trò ngữ cảnh}
+và vị trí trên trang thay vì hình thức hiển thị đơn lẻ; (ii) ranh giới hộp phụ thuộc vào \emph{quy ước phân vùng}, nên lỗi tách/gộp
+hộp là hiện tượng đặc trưng của bài toán DLA.
 
-\paragraph{Sử dụng trong đề tài.} Hệ nhãn 11 lớp là chuẩn đánh giá (Chương~\ref{chap:eval}); hệ nhãn rút gọn 6 lớp theo mô tả đề tài
-được ánh xạ từ đây (mục~\ref{sec:label-norm}).
+\paragraph{Sử dụng trong đề tài.} Hệ nhãn 11 lớp của DocLayNet là chuẩn huấn luyện và đánh giá thống nhất trong toàn bộ đồ án (Chương~\ref{chap:eval}).
 
 \section{Biểu diễn vùng và các định dạng nhãn}
 \label{sec:th-formats}

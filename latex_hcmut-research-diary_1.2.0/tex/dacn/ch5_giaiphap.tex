@@ -46,7 +46,7 @@ Primary risk & Compute cost, decoding config & Hidden postprocessing behavior & 
 \begin{enumerate}
   \item \textbf{Evaluate first, build second}: establish the unified evaluation suite before developing models; ground every module choice in empirical metrics.
   \item \textbf{Data-driven interventions}: add preprocessing only when image defects are empirically measured (Section~\ref{sec:data-quality}); target postprocessing at observed error modes (splits, merges, duplicates).
-  \item \textbf{Standardized inter-module interface}: JSON conforming to the 11-class taxonomy in original image coordinates (Section~\ref{sec:label-norm}).
+  \item \textbf{Standardized inter-module interface}: JSON conforming to the 11-class taxonomy in original image coordinates (Section~\ref{sec:th-formats}).
   \item \textbf{Safe extensibility}: any added module must not degrade baseline performance in the absence of signal (zero-initialized residual gates and thresholded acceptance gates).
 \end{enumerate}
 
@@ -492,7 +492,7 @@ G. Book-Context DINO (M26--M31) & \textit{Measuring} & -- & + (1 h/model) & low 
 \paragraph{Status.} Stages 4–5 are prototyped in Method~2 v3 (\code{method2/src/cascaded/}, with unit tests); Stage~1 is implemented in the PaddleOCR-VL wrapper; Stages 2–3 and refactoring into a detector-agnostic shared module are scheduled for the Graduation Thesis.
 
 \section{Module M4 and I/O Interface}
-M4 applies the inverse geometric transform $T_i^{-1}$ to map boxes back into original image coordinates, writes the final JSON conforming to the shared schema (Section~\ref{sec:label-norm}) enriched with reading-order ranks and coarse labels, and crops region images for downstream OCR or table recognition (e.g., Table Transformer in future extensions). The entire pipeline is invoked through a single CLI accepting a detection mode flag (default / high-accuracy); every run logs configuration, model version, and per-module timing for full traceability.
+M4 applies the inverse geometric transform $T_i^{-1}$ to map boxes back into original image coordinates, writes the final JSON conforming to the shared schema (Section~\ref{sec:th-formats}) enriched with reading-order ranks and coarse labels, and crops region images for downstream OCR or table recognition (e.g., Table Transformer in future extensions). The entire pipeline is invoked through a single CLI accepting a detection mode flag (default / high-accuracy); every run logs configuration, model version, and per-module timing for full traceability.
 
 \section{Reused Components vs.\ Original Contributions}
 \label{sec:own-work}

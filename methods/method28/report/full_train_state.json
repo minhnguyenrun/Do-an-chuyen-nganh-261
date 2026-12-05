@@ -103,5 +103,26 @@
     "subset_mAP": 0.87563
   },
   "train_done": true,
-  "train_minutes": 15.4
+  "train_minutes": 15.4,
+  "final_test": {
+    "mAP": 0.85126,
+    "AP50": 0.93636,
+    "AP75": 0.9178,
+    "AP95": 0.45702,
+    "AP_small": 0.68274,
+    "AP_medium": 0.79194,
+    "AP_large": 0.86845,
+    "strict_micro_f1": 0.8971,
+    "strict_macro_f1": 0.87995,
+    "loose_micro_f1": 0.91964,
+    "cls_accuracy": 0.9657,
+    "merge_gt_rate": 0.03923,
+    "split_gt_rate": 0.00394,
+    "missed_rate": 0.00923,
+    "perfect_page_rate": 0.42749,
+    "cell_snap": false,
+    "post_nms": null,
+    "num_images": 4999
+  },
+  "total_minutes": 57.4
 }

@@ -60,30 +60,33 @@ annotations for Vietnamese administrative documents or invoices; hence, our Grad
 in-house set (Section~\ref{sec:next-plan}). This observation reflects our search scope and does not claim that no such dataset
 exists.
 
-\begin{longtable}{L{2.3cm}C{1.6cm}C{1.1cm}L{2.4cm}L{2.6cm}L{3.6cm}}
-\caption{Comparison of related datasets against pipeline requirements}\label{tab:datasets}\\
+\begin{table}[H]
+\centering
+\caption{Comparison of benchmark datasets for Document Layout Analysis}
+\label{tab:datasets}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{2.4cm}rC{1.5cm}L{2.5cm}L{3.0cm}L{3.0cm}}
 \toprule
-\textbf{Dataset} & \textbf{Scale} & \textbf{Classes} & \textbf{Annotation} & \textbf{Domain / Image Source} & \textbf{Role in Project} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Dataset} & \textbf{Scale} & \textbf{Classes} & \textbf{Annotation} & \textbf{Domain / Image Source} & \textbf{Role in Project} \\ \midrule
-\endhead
-PubLayNet & $\approx$360k pages & 5 & Auto (XML--PDF) & Biomedical papers; digital & Downloaded; cross-eval in Thesis \\
-DocBank & 500k pages & 12 & Weak, token-level & arXiv papers; digital & Downloaded; reference \\
-DocLayNet & 80,863 pages & 11 & Manual & 6 domains; mostly digital, some scans & \textbf{Primary dataset} \\
-IIIT-AR-13K & $\approx$13k pages & 5 & Manual & Annual reports & Table/figure eval (Thesis) \\
-PubTables-1M & $\approx$1M tables & -- & Auto + canonicalized & Biomedical papers & Table module (extension) \\
-FUNSD & 199 forms & 4 entities & Manual & Noisy scanned forms & Preprocessing robustness test \\
-CORD & $\approx$1k receipts & Hierarchical & Manual & Photographed receipts & Out of scope (post-DLA) \\
-M6Doc / D4LA & 9k / 11k & 74 / 27 & Manual & Multi-format; real-world & Fine-grained taxonomy reference \\
-UIT-DODV & A few k images & 4 & Manual & Vietnamese papers; PDF + camera & Vietnamese eval (Thesis) \\
-OmniDocBench & 981 pages & Hierarchical & Manual & 9 document types & VLM published-score reference \\
+\textbf{Dataset} & \textbf{Scale} & \textbf{Classes} & \textbf{Annotation} & \textbf{Domain / Source} & \textbf{Role in Project} \\ \midrule
+DocLayNet~\cite{pfitzmann2022doclaynet} & 80,863 pages & 11 & Manual (region) & 6 domains; digital \& scans & \textbf{Primary dataset} \\
+PubLayNet~\cite{zhong2019publaynet} & 360,000 pages & 5 & Auto (XML--PDF) & Biomedical papers (digital) & Cross-eval (Thesis) \\
+DocBank~\cite{li2020docbank} & 500,000 pages & 12 & Weak (token) & arXiv papers (digital) & Multimodal reference \\
+IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13,000 pages & 5 & Manual (graphic) & Annual reports & Graphic-class eval (Thesis) \\
+PubTables-1M~\cite{smock2022pubtables} & 1,000,000 tables & 3 tasks & Auto canonicalized & Biomedical papers (digital) & Table module (extension) \\
+M6Doc~\cite{cheng2023m6doc} & 9,080 pages & 74 & Manual (region) & Multi-format (scan/camera) & Fine-grained reference \\
+D4LA~\cite{da2023vgt} & 11,092 images & 27 & Manual (region) & Noisy real-world docs & Robustness reference \\
+UIT-DODV~\cite{dieu2021uitdodv} & 2,394 images & 4 & Manual (region) & Vietnamese papers (PDF/cam) & Vietnamese eval (Thesis) \\
+FUNSD~\cite{jaume2019funsd} & 199 pages & 4 entities & Manual (entity) & Noisy scanned forms & Preprocessing stress test \\
+CORD~\cite{park2019cord} & 1,000 images & 30 fields & Manual (entity) & Photographed receipts & Out of scope (post-DLA) \\
+OmniDocBench~\cite{ouyang2025omnidocbench} & 981 pages & Multi-tier & Manual (full) & 9 diverse doc types & VLM published benchmark \\
 \bottomrule
-\end{longtable}
+\end{tabular}
+\end{adjustbox}
+\end{table}
 
 \paragraph{Takeaway.} Only DocLayNet combines large scale, multi-domain diversity, and manual region-level annotations, making it
-our primary dataset. Because other datasets differ in both taxonomies and annotation units (regions, tokens, entities), integrating
-them into a single pipeline requires a target schema and mapping tables (Section~\ref{sec:label-norm}).
+our primary dataset for all training and evaluation stages.
 
 \section{Area 2: Vision-Only Layout Detection}
 \label{sec:rel-detectors}

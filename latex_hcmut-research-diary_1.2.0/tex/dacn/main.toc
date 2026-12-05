@@ -1,7 +1,7 @@
 \babel@toc {english}{}\relax 
 \contentsline {chapter}{Declaration of Authorship}{ii}{chapter*.1}%
 \contentsline {chapter}{Abstract}{iii}{chapter*.2}%
-\contentsline {chapter}{List of Abbreviations}{xv}{chapter*.6}%
+\contentsline {chapter}{List of Abbreviations}{xiv}{chapter*.6}%
 \contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Background and Motivation}{1}{section.1.1}%
 \contentsline {section}{\numberline {1.2}Problem Statement}{2}{section.1.2}%
@@ -26,22 +26,22 @@
 \contentsline {subsection}{\numberline {2.3.3}Noise Estimation and Denoising}{9}{subsection.2.3.3}%
 \contentsline {subsection}{\numberline {2.3.4}Size Normalization}{9}{subsection.2.3.4}%
 \contentsline {paragraph}{Use in this project.}{9}{section*.13}%
-\contentsline {section}{\numberline {2.4}Object Detection}{10}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Problem Formulation}{10}{subsection.2.4.1}%
+\contentsline {section}{\numberline {2.4}Object Detection}{9}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Problem Formulation}{9}{subsection.2.4.1}%
 \contentsline {subsection}{\numberline {2.4.2}Two-Stage Detectors}{10}{subsection.2.4.2}%
 \contentsline {subsection}{\numberline {2.4.3}One-Stage Detectors}{10}{subsection.2.4.3}%
 \contentsline {subsection}{\numberline {2.4.4}Transformer-Based Detectors (DETR)}{10}{subsection.2.4.4}%
-\contentsline {subsection}{\numberline {2.4.5}Box and Classification Losses}{11}{subsection.2.4.5}%
+\contentsline {subsection}{\numberline {2.4.5}Box and Classification Losses}{10}{subsection.2.4.5}%
 \contentsline {subsection}{\numberline {2.4.6}Duplicate Suppression and Box Fusion}{11}{subsection.2.4.6}%
 \contentsline {subsection}{\numberline {2.4.7}Injecting Conditioning Information into Pretrained Networks}{11}{subsection.2.4.7}%
 \contentsline {paragraph}{Use in this project.}{11}{section*.14}%
-\contentsline {section}{\numberline {2.5}Multimodal Models for Documents}{12}{section.2.5}%
+\contentsline {section}{\numberline {2.5}Multimodal Models for Documents}{11}{section.2.5}%
 \contentsline {paragraph}{Use in this project.}{12}{section*.15}%
 \contentsline {section}{\numberline {2.6}Evaluation Metrics}{12}{section.2.6}%
 \contentsline {paragraph}{IoU.}{12}{section*.16}%
 \contentsline {paragraph}{Precision, Recall, and F1.}{12}{section*.17}%
 \contentsline {paragraph}{AP and mAP.}{12}{section*.18}%
-\contentsline {paragraph}{Performance Metrics.}{13}{section*.19}%
+\contentsline {paragraph}{Performance Metrics.}{12}{section*.19}%
 \contentsline {paragraph}{Use in this project.}{13}{section*.20}%
 \contentsline {section}{\numberline {2.7}Reading Order}{13}{section.2.7}%
 \contentsline {paragraph}{Use in this project.}{13}{section*.21}%
@@ -50,17 +50,17 @@
 \contentsline {subsection}{\numberline {3.1.1}Page Layout Datasets}{14}{subsection.3.1.1}%
 \contentsline {subsection}{\numberline {3.1.2}Form and Receipt Understanding Datasets}{15}{subsection.3.1.2}%
 \contentsline {subsection}{\numberline {3.1.3}Vietnamese Document Datasets}{15}{subsection.3.1.3}%
-\contentsline {paragraph}{Takeaway.}{16}{section*.22}%
+\contentsline {paragraph}{Takeaway.}{16}{section*.23}%
 \contentsline {section}{\numberline {3.2}Area 2: Vision-Only Layout Detection}{16}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Rule-Based Methods}{16}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}R-CNN Family}{17}{subsection.3.2.2}%
 \contentsline {subsection}{\numberline {3.2.3}DETR Family}{17}{subsection.3.2.3}%
 \contentsline {subsection}{\numberline {3.2.4}YOLO Family}{17}{subsection.3.2.4}%
-\contentsline {paragraph}{Takeaway.}{17}{section*.23}%
+\contentsline {paragraph}{Takeaway.}{17}{section*.24}%
 \contentsline {section}{\numberline {3.3}Area 3: Multimodal and Table-Specialized Models}{17}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Image--Text--Layout Models}{17}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}Table-Specialized Models}{18}{subsection.3.3.2}%
-\contentsline {paragraph}{Takeaway.}{18}{section*.24}%
+\contentsline {paragraph}{Takeaway.}{18}{section*.25}%
 \contentsline {section}{\numberline {3.4}Area 4: End-to-End VLMs and Complete Pipelines}{18}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}Document-Parsing VLMs}{18}{subsection.3.4.1}%
 \contentsline {subsection}{\numberline {3.4.2}Pipelines and Toolkits}{19}{subsection.3.4.2}%
@@ -69,128 +69,125 @@
 \contentsline {section}{\numberline {3.5}Synthesis and Research Gaps}{20}{section.3.5}%
 \contentsline {chapter}{\numberline {4}Problem, Data, and Requirements Analysis}{22}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Formal Problem Statement}{22}{section.4.1}%
-\contentsline {paragraph}{Input.}{22}{section*.25}%
-\contentsline {paragraph}{Output.}{22}{section*.26}%
-\contentsline {paragraph}{Pipeline structure.}{22}{section*.27}%
-\contentsline {paragraph}{Constraints.}{23}{section*.28}%
-\contentsline {paragraph}{Evaluation criteria.}{23}{section*.29}%
+\contentsline {paragraph}{Input.}{22}{section*.26}%
+\contentsline {paragraph}{Output.}{22}{section*.27}%
+\contentsline {paragraph}{Pipeline structure.}{22}{section*.28}%
+\contentsline {paragraph}{Constraints.}{23}{section*.29}%
+\contentsline {paragraph}{Evaluation criteria.}{23}{section*.30}%
 \contentsline {section}{\numberline {4.2}Primary Dataset: DocLayNet}{23}{section.4.2}%
 \contentsline {subsection}{\numberline {4.2.1}Scale and Splits}{23}{subsection.4.2.1}%
 \contentsline {subsection}{\numberline {4.2.2}Class Distribution}{23}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Geometry of Annotated Regions}{24}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Image Quality and Preprocessing Decisions}{25}{section.4.3}%
-\contentsline {paragraph}{Outlier inspection.}{26}{section*.35}%
-\contentsline {paragraph}{Implications for preprocessing design.}{27}{section*.37}%
-\contentsline {section}{\numberline {4.4}Label Taxonomy and Format Normalization}{27}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Two-Tier Target Taxonomy}{27}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Pipeline Interchange Formats}{29}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}Project Requirements Specification}{29}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Proposed Solution}{32}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Solution Concept}{32}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Three Architectural Options}{32}{subsection.5.1.1}%
-\contentsline {paragraph}{Selected option: P3, selectively reusing components from P1 and P2.}{33}{section*.39}%
-\contentsline {subsection}{\numberline {5.1.2}Design Principles}{33}{subsection.5.1.2}%
-\contentsline {section}{\numberline {5.2}Overall Architecture}{34}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Module M1: Preprocessing}{35}{section.5.3}%
-\contentsline {paragraph}{Alternatives.}{35}{section*.41}%
-\contentsline {paragraph}{Rationale.}{35}{section*.42}%
-\contentsline {paragraph}{Status.}{36}{section*.44}%
-\contentsline {section}{\numberline {5.4}Module M2: Layout Detection}{36}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Observed Error Modes and Hypotheses}{36}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Direction A: Reproducing and Benchmarking Pretrained Models}{37}{subsection.5.4.2}%
-\contentsline {paragraph}{Configuration bugs uncovered and fixed.}{38}{section*.47}%
-\contentsline {subsection}{\numberline {5.4.3}Direction B: Class-Agnostic Detection and Multimodal Box Classification (Method 1)}{39}{subsection.5.4.3}%
-\contentsline {paragraph}{Idea.}{39}{section*.48}%
-\contentsline {paragraph}{Localization stage.}{39}{section*.49}%
-\contentsline {paragraph}{Classification stage.}{39}{section*.50}%
-\contentsline {paragraph}{Trade-offs.}{40}{section*.51}%
-\contentsline {subsection}{\numberline {5.4.4}Direction C: Verified Multi-Model Pipeline (Method 2)}{40}{subsection.5.4.4}%
-\contentsline {paragraph}{Dual-Skip v4.}{40}{section*.52}%
-\contentsline {paragraph}{Cascaded Layout v1 $\to $ v3.}{40}{section*.53}%
-\contentsline {paragraph}{Trade-offs.}{41}{section*.55}%
-\contentsline {subsection}{\numberline {5.4.5}Direction D: Exploiting Book-Level Context}{41}{subsection.5.4.5}%
-\contentsline {paragraph}{Formulation and zero-leakage principles.}{41}{section*.56}%
-\contentsline {paragraph}{Method 3 — Docling pre-scan + DINO-M2Doc.}{42}{section*.57}%
-\contentsline {paragraph}{Method 4 — Decoder query cross-attention.}{42}{section*.58}%
-\contentsline {paragraph}{Method 5 — 64-page encoder with early and late fusion.}{42}{section*.59}%
-\contentsline {paragraph}{Method 6 — Layout heatmaps and Spatial Sidecar; label leakage discovery.}{42}{section*.60}%
-\contentsline {paragraph}{Method 7 and Method 8 — Leak-free Spatial Sidecar on RT-DETRv2.}{43}{section*.62}%
-\contentsline {paragraph}{Method 9 — Sidecar on YOLO26.}{43}{section*.64}%
-\contentsline {paragraph}{Method 10 and Method 11 — Backbone-feature context.}{43}{section*.65}%
-\contentsline {paragraph}{Method 12 — DINO+M2Doc anchor context (ongoing).}{44}{section*.66}%
-\contentsline {paragraph}{Common overhead of Direction D.}{44}{section*.67}%
-\contentsline {subsection}{\numberline {5.4.6}Direction E: Single-Page Improvements on DINO+M2Doc (Methods 15--19)}{44}{subsection.5.4.6}%
-\contentsline {subsection}{\numberline {5.4.7}Direction F: Next-Generation 2024--2026 Architectures (Methods 20--25)}{45}{subsection.5.4.7}%
-\contentsline {subsection}{\numberline {5.4.8}Direction G: Zero-Leakage LOO Book-Context on DINO+M2Doc (Methods 26--31, Ongoing)}{46}{subsection.5.4.8}%
-\contentsline {subsection}{\numberline {5.4.9}Comparison of Directions and Selection for M2}{48}{subsection.5.4.9}%
-\contentsline {paragraph}{Selection rationale.}{48}{section*.71}%
-\contentsline {section}{\numberline {5.5}Module M3: Spatial Postprocessing}{49}{section.5.5}%
-\contentsline {paragraph}{Motivation.}{49}{section*.72}%
-\contentsline {paragraph}{Stages and design choices.}{49}{section*.73}%
-\contentsline {paragraph}{Verification protocol.}{50}{section*.74}%
-\contentsline {paragraph}{Status.}{50}{section*.75}%
-\contentsline {section}{\numberline {5.6}Module M4 and I/O Interface}{51}{section.5.6}%
-\contentsline {section}{\numberline {5.7}Reused Components vs.\ Original Contributions}{51}{section.5.7}%
-\contentsline {section}{\numberline {5.8}Traceability Matrix}{52}{section.5.8}%
-\contentsline {chapter}{\numberline {6}Evaluation Methodology and Preliminary Results}{54}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Evaluation Protocol}{55}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Unified Evaluation Suite}{55}{section.6.2}%
-\contentsline {paragraph}{Split conventions.}{55}{section*.77}%
-\contentsline {paragraph}{Prediction-to-ground-truth matching.}{55}{section*.78}%
-\contentsline {paragraph}{Two-stage error analysis.}{56}{section*.79}%
-\contentsline {paragraph}{Boundary tightness reference scale.}{56}{section*.81}%
-\contentsline {paragraph}{Performance profiling.}{56}{section*.82}%
-\contentsline {paragraph}{Verification of the evaluation suite.}{56}{section*.83}%
-\contentsline {section}{\numberline {6.3}Experimental Environment}{57}{section.6.3}%
-\contentsline {section}{\numberline {6.4}Off-the-Shelf Baseline Results}{58}{section.6.4}%
-\contentsline {paragraph}{Key observations.}{58}{section*.86}%
-\contentsline {section}{\numberline {6.5}Error Analysis}{61}{section.6.5}%
-\contentsline {section}{\numberline {6.6}Results for Directions B and C}{63}{section.6.6}%
-\contentsline {section}{\numberline {6.7}Book-Context Direction Results}{64}{section.6.7}%
-\contentsline {subsection}{\numberline {6.7.1}Early Iterations}{64}{subsection.6.7.1}%
-\contentsline {subsection}{\numberline {6.7.2}Method 8 and Method 9}{65}{subsection.6.7.2}%
-\contentsline {subsection}{\numberline {6.7.3}Method 10, Method 11, and Ablation Study}{68}{subsection.6.7.3}%
-\contentsline {paragraph}{True contribution of context.}{70}{section*.107}%
-\contentsline {paragraph}{Why is the context contribution small?}{71}{section*.109}%
-\contentsline {paragraph}{Method 12 --- Stage 01.}{72}{section*.111}%
-\contentsline {section}{\numberline {6.8}Overall Comparison and Trade-Offs}{72}{section.6.8}%
-\contentsline {section}{\numberline {6.9}Unified Max-Setting Evaluation of 20 Models (Including Methods 15--25)}{73}{section.6.9}%
-\contentsline {paragraph}{Key quantitative findings from Table~\ref {tab:overall-max20} and Figure~\ref {fig:m15-25-tradeoff}:}{75}{section*.118}%
-\contentsline {section}{\numberline {6.10}Evaluation Framework for Book-Context on DINO+M2Doc (Methods 26--31)}{76}{section.6.10}%
-\contentsline {section}{\numberline {6.11}Answers to Research Questions at the Specialized Project Level}{77}{section.6.11}%
-\contentsline {paragraph}{RQ1 --- Trade-offs across model families.}{77}{section*.120}%
-\contentsline {paragraph}{RQ2 --- Nature of remaining errors.}{77}{section*.121}%
-\contentsline {paragraph}{RQ3 --- Book-level context.}{77}{section*.122}%
-\contentsline {section}{\numberline {6.12}Metric Consistency and Threats to Validity}{77}{section.6.12}%
-\contentsline {subsection}{\numberline {6.12.1}Metric Inconsistencies}{77}{subsection.6.12.1}%
-\contentsline {subsection}{\numberline {6.12.2}RT-DETRv2 Denoising Mask Bug in Transformers 4.49}{79}{subsection.6.12.2}%
-\contentsline {subsection}{\numberline {6.12.3}Threats to Validity}{79}{subsection.6.12.3}%
-\contentsline {paragraph}{Internal validity.}{79}{section*.123}%
-\contentsline {paragraph}{External validity.}{79}{section*.124}%
-\contentsline {paragraph}{Conclusion validity.}{79}{section*.125}%
-\contentsline {section}{\numberline {6.13}Evaluation Plan for the Graduation Thesis Phase}{79}{section.6.13}%
-\contentsline {chapter}{\numberline {7}Implementation Progress and Graduation Thesis Plan}{81}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Specialized Project Implementation Progress}{81}{section.7.1}%
-\contentsline {paragraph}{Comparison against objectives.}{83}{section*.127}%
-\contentsline {section}{\numberline {7.2}Graduation Thesis Plan}{83}{section.7.2}%
-\contentsline {subsection}{\numberline {7.2.1}Objectives}{83}{subsection.7.2.1}%
-\contentsline {subsection}{\numberline {7.2.2}Work Packages}{83}{subsection.7.2.2}%
-\contentsline {paragraph}{Dependencies.}{85}{section*.128}%
-\contentsline {subsection}{\numberline {7.2.3}Schedule}{86}{subsection.7.2.3}%
-\contentsline {subsection}{\numberline {7.2.4}Staffing and Resources}{86}{subsection.7.2.4}%
-\contentsline {subsection}{\numberline {7.2.5}Risks and Mitigation Plan}{87}{subsection.7.2.5}%
-\contentsline {chapter}{\numberline {8}Conclusion}{88}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Key Achievements of the Specialized Project Phase}{88}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Limitations}{89}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Remaining Work for the Graduation Thesis}{89}{section.8.3}%
-\contentsline {chapter}{References}{90}{chapter*.132}%
-\contentsline {chapter}{\numberline {A}Repository Structure and Execution Guide}{95}{appendix.A}%
-\contentsline {paragraph}{Downloading datasets.}{95}{lstlisting.A.-2}%
-\contentsline {paragraph}{Image quality statistics (Section~\ref {sec:data-quality}).}{95}{lstlisting.A.-3}%
-\contentsline {paragraph}{Running inference and evaluating a method.}{96}{lstlisting.A.-4}%
-\contentsline {paragraph}{Headless notebook execution.}{96}{section*.136}%
-\contentsline {paragraph}{Context-free fine-tuned baseline.}{96}{lstlisting.A.-6}%
-\contentsline {chapter}{\numberline {B}Training Hyperparameters}{97}{appendix.B}%
-\contentsline {chapter}{\numberline {C}Detailed Error Analysis of Docling}{98}{appendix.C}%
-\contentsline {chapter}{\numberline {D}Additional Visualizations}{100}{appendix.D}%
-\contentsline {chapter}{\numberline {E}Commit History}{104}{appendix.E}%
+\contentsline {paragraph}{Outlier inspection.}{26}{section*.36}%
+\contentsline {paragraph}{Implications for preprocessing design.}{27}{section*.38}%
+\contentsline {section}{\numberline {4.4}Project Requirements Specification}{27}{section.4.4}%
+\contentsline {chapter}{\numberline {5}Proposed Solution}{30}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Solution Concept}{30}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Three Architectural Options}{30}{subsection.5.1.1}%
+\contentsline {paragraph}{Selected option: P3, selectively reusing components from P1 and P2.}{31}{section*.40}%
+\contentsline {subsection}{\numberline {5.1.2}Design Principles}{31}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Overall Architecture}{32}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Module M1: Preprocessing}{33}{section.5.3}%
+\contentsline {paragraph}{Alternatives.}{33}{section*.42}%
+\contentsline {paragraph}{Rationale.}{33}{section*.43}%
+\contentsline {paragraph}{Status.}{34}{section*.45}%
+\contentsline {section}{\numberline {5.4}Module M2: Layout Detection}{34}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Observed Error Modes and Hypotheses}{34}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Direction A: Reproducing and Benchmarking Pretrained Models}{35}{subsection.5.4.2}%
+\contentsline {paragraph}{Configuration bugs uncovered and fixed.}{36}{section*.48}%
+\contentsline {subsection}{\numberline {5.4.3}Direction B: Class-Agnostic Detection and Multimodal Box Classification (Method 1)}{37}{subsection.5.4.3}%
+\contentsline {paragraph}{Idea.}{37}{section*.49}%
+\contentsline {paragraph}{Localization stage.}{37}{section*.50}%
+\contentsline {paragraph}{Classification stage.}{37}{section*.51}%
+\contentsline {paragraph}{Trade-offs.}{38}{section*.52}%
+\contentsline {subsection}{\numberline {5.4.4}Direction C: Verified Multi-Model Pipeline (Method 2)}{38}{subsection.5.4.4}%
+\contentsline {paragraph}{Dual-Skip v4.}{38}{section*.53}%
+\contentsline {paragraph}{Cascaded Layout v1 $\to $ v3.}{38}{section*.54}%
+\contentsline {paragraph}{Trade-offs.}{39}{section*.56}%
+\contentsline {subsection}{\numberline {5.4.5}Direction D: Exploiting Book-Level Context}{39}{subsection.5.4.5}%
+\contentsline {paragraph}{Formulation and zero-leakage principles.}{39}{section*.57}%
+\contentsline {paragraph}{Method 3 — Docling pre-scan + DINO-M2Doc.}{40}{section*.58}%
+\contentsline {paragraph}{Method 4 — Decoder query cross-attention.}{40}{section*.59}%
+\contentsline {paragraph}{Method 5 — 64-page encoder with early and late fusion.}{40}{section*.60}%
+\contentsline {paragraph}{Method 6 — Layout heatmaps and Spatial Sidecar; label leakage discovery.}{40}{section*.61}%
+\contentsline {paragraph}{Method 7 and Method 8 — Leak-free Spatial Sidecar on RT-DETRv2.}{41}{section*.63}%
+\contentsline {paragraph}{Method 9 — Sidecar on YOLO26.}{41}{section*.65}%
+\contentsline {paragraph}{Method 10 and Method 11 — Backbone-feature context.}{41}{section*.66}%
+\contentsline {paragraph}{Method 12 — DINO+M2Doc anchor context (ongoing).}{42}{section*.67}%
+\contentsline {paragraph}{Common overhead of Direction D.}{42}{section*.68}%
+\contentsline {subsection}{\numberline {5.4.6}Direction E: Single-Page Improvements on DINO+M2Doc (Methods 15--19)}{42}{subsection.5.4.6}%
+\contentsline {subsection}{\numberline {5.4.7}Direction F: Next-Generation 2024--2026 Architectures (Methods 20--25)}{43}{subsection.5.4.7}%
+\contentsline {subsection}{\numberline {5.4.8}Direction G: Zero-Leakage LOO Book-Context on DINO+M2Doc (Methods 26--31, Ongoing)}{44}{subsection.5.4.8}%
+\contentsline {subsection}{\numberline {5.4.9}Comparison of Directions and Selection for M2}{46}{subsection.5.4.9}%
+\contentsline {paragraph}{Selection rationale.}{46}{section*.72}%
+\contentsline {section}{\numberline {5.5}Module M3: Spatial Postprocessing}{47}{section.5.5}%
+\contentsline {paragraph}{Motivation.}{47}{section*.73}%
+\contentsline {paragraph}{Stages and design choices.}{47}{section*.74}%
+\contentsline {paragraph}{Verification protocol.}{48}{section*.75}%
+\contentsline {paragraph}{Status.}{48}{section*.76}%
+\contentsline {section}{\numberline {5.6}Module M4 and I/O Interface}{49}{section.5.6}%
+\contentsline {section}{\numberline {5.7}Reused Components vs.\ Original Contributions}{49}{section.5.7}%
+\contentsline {section}{\numberline {5.8}Traceability Matrix}{50}{section.5.8}%
+\contentsline {chapter}{\numberline {6}Evaluation Methodology and Preliminary Results}{52}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Evaluation Protocol}{53}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Unified Evaluation Suite}{53}{section.6.2}%
+\contentsline {paragraph}{Split conventions.}{53}{section*.78}%
+\contentsline {paragraph}{Prediction-to-ground-truth matching.}{53}{section*.79}%
+\contentsline {paragraph}{Two-stage error analysis.}{54}{section*.80}%
+\contentsline {paragraph}{Boundary tightness reference scale.}{54}{section*.82}%
+\contentsline {paragraph}{Performance profiling.}{54}{section*.83}%
+\contentsline {paragraph}{Verification of the evaluation suite.}{54}{section*.84}%
+\contentsline {section}{\numberline {6.3}Experimental Environment}{55}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Off-the-Shelf Baseline Results}{56}{section.6.4}%
+\contentsline {paragraph}{Key observations.}{56}{section*.87}%
+\contentsline {section}{\numberline {6.5}Error Analysis}{59}{section.6.5}%
+\contentsline {section}{\numberline {6.6}Results for Directions B and C}{61}{section.6.6}%
+\contentsline {section}{\numberline {6.7}Book-Context Direction Results}{62}{section.6.7}%
+\contentsline {subsection}{\numberline {6.7.1}Early Iterations}{62}{subsection.6.7.1}%
+\contentsline {subsection}{\numberline {6.7.2}Method 8 and Method 9}{63}{subsection.6.7.2}%
+\contentsline {subsection}{\numberline {6.7.3}Method 10, Method 11, and Ablation Study}{66}{subsection.6.7.3}%
+\contentsline {paragraph}{True contribution of context.}{68}{section*.108}%
+\contentsline {paragraph}{Why is the context contribution small?}{69}{section*.110}%
+\contentsline {paragraph}{Method 12 --- Stage 01.}{70}{section*.112}%
+\contentsline {section}{\numberline {6.8}Overall Comparison and Trade-Offs}{70}{section.6.8}%
+\contentsline {section}{\numberline {6.9}Unified Max-Setting Evaluation of 20 Models (Including Methods 15--25)}{71}{section.6.9}%
+\contentsline {paragraph}{Key quantitative findings from Table~\ref {tab:overall-max20} and Figure~\ref {fig:m15-25-tradeoff}:}{73}{section*.119}%
+\contentsline {section}{\numberline {6.10}Evaluation Framework for Book-Context on DINO+M2Doc (Methods 26--31)}{74}{section.6.10}%
+\contentsline {section}{\numberline {6.11}Answers to Research Questions at the Specialized Project Level}{75}{section.6.11}%
+\contentsline {paragraph}{RQ1 --- Trade-offs across model families.}{75}{section*.121}%
+\contentsline {paragraph}{RQ2 --- Nature of remaining errors.}{75}{section*.122}%
+\contentsline {paragraph}{RQ3 --- Book-level context.}{75}{section*.123}%
+\contentsline {section}{\numberline {6.12}Metric Consistency and Threats to Validity}{75}{section.6.12}%
+\contentsline {subsection}{\numberline {6.12.1}Metric Inconsistencies}{75}{subsection.6.12.1}%
+\contentsline {subsection}{\numberline {6.12.2}RT-DETRv2 Denoising Mask Bug in Transformers 4.49}{77}{subsection.6.12.2}%
+\contentsline {subsection}{\numberline {6.12.3}Threats to Validity}{77}{subsection.6.12.3}%
+\contentsline {paragraph}{Internal validity.}{77}{section*.124}%
+\contentsline {paragraph}{External validity.}{77}{section*.125}%
+\contentsline {paragraph}{Conclusion validity.}{77}{section*.126}%
+\contentsline {section}{\numberline {6.13}Evaluation Plan for the Graduation Thesis Phase}{77}{section.6.13}%
+\contentsline {chapter}{\numberline {7}Implementation Progress and Graduation Thesis Plan}{79}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Specialized Project Implementation Progress}{79}{section.7.1}%
+\contentsline {paragraph}{Comparison against objectives.}{81}{section*.128}%
+\contentsline {section}{\numberline {7.2}Graduation Thesis Plan}{81}{section.7.2}%
+\contentsline {subsection}{\numberline {7.2.1}Objectives}{81}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {7.2.2}Work Packages}{81}{subsection.7.2.2}%
+\contentsline {paragraph}{Dependencies.}{83}{section*.129}%
+\contentsline {subsection}{\numberline {7.2.3}Schedule}{84}{subsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.2.4}Staffing and Resources}{84}{subsection.7.2.4}%
+\contentsline {subsection}{\numberline {7.2.5}Risks and Mitigation Plan}{85}{subsection.7.2.5}%
+\contentsline {chapter}{\numberline {8}Conclusion}{86}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Key Achievements of the Specialized Project Phase}{86}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Limitations}{87}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Remaining Work for the Graduation Thesis}{87}{section.8.3}%
+\contentsline {chapter}{References}{88}{chapter*.133}%
+\contentsline {chapter}{\numberline {A}Repository Structure and Execution Guide}{93}{appendix.A}%
+\contentsline {paragraph}{Downloading datasets.}{93}{lstlisting.A.-2}%
+\contentsline {paragraph}{Image quality statistics (Section~\ref {sec:data-quality}).}{93}{lstlisting.A.-3}%
+\contentsline {paragraph}{Running inference and evaluating a method.}{94}{lstlisting.A.-4}%
+\contentsline {paragraph}{Headless notebook execution.}{94}{section*.137}%
+\contentsline {paragraph}{Context-free fine-tuned baseline.}{94}{lstlisting.A.-6}%
+\contentsline {chapter}{\numberline {B}Training Hyperparameters}{95}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Detailed Error Analysis of Docling}{96}{appendix.C}%
+\contentsline {chapter}{\numberline {D}Additional Visualizations}{98}{appendix.D}%
+\contentsline {chapter}{\numberline {E}Commit History}{102}{appendix.E}%

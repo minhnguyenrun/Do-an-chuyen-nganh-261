@@ -114,12 +114,62 @@ METHOD_META: dict[str, dict[str, Any]] = {
         "drive_file": "method25_axial_rodla_dino_best.pth",
         "infer_note": "Suy luận thô, không hậu xử lý",
     },
+    "method26": {
+        "short": "M26 BookMap",
+        "label": "Method 26 — BookMap-DINO",
+        "arch": "22-ch LOO Book Layout Prior Heatmap Sidecar CNN (Zero-Gate, 4-Scale Neck)",
+        "color": "#0369a1",
+        "drive_file": "method26_book_map_dino_best.pth",
+        "infer_note": "Zero-Leakage LOO BookMap 22-ch, suy luận thô (không cell-snap)",
+    },
+    "method27": {
+        "short": "M27 BookProto",
+        "label": "Method 27 — BookProto-DINO",
+        "arch": "11-Class LOO Book Style Prototypes [11,16] + Zero-Gated Decoder Cross-Attn",
+        "color": "#4f46e5",
+        "drive_file": "method27_book_proto_dino_best.pth",
+        "infer_note": "Zero-Leakage LOO Prototypes (~11 KB/book), suy luận thô",
+    },
+    "method28": {
+        "short": "M28 BookFeat",
+        "label": "Method 28 — BookFeat-DINO",
+        "arch": "LOO Frozen-Backbone P4/P5 Residual-Concat + Context Dropout (0.1)",
+        "color": "#0f766e",
+        "drive_file": "method28_book_feat_dino_best.pth",
+        "infer_note": "Zero-Leakage LOO memmap P4/P5, suy luận thô",
+    },
+    "method29": {
+        "short": "M29 AnchorQuery",
+        "label": "Method 29 — AnchorQuery-DINO",
+        "arch": "Few-Shot 3–5 LOO Anchor Pages → Pre-Decoder Query Injection + Cross-Attn",
+        "color": "#b45309",
+        "drive_file": "method29_anchor_query_dino_best.pth",
+        "infer_note": "Zero-Leakage LOO Anchor Queries (K≤48), suy luận thô",
+    },
+    "method30": {
+        "short": "M30 BookTypo",
+        "label": "Method 30 — BookTypo-DINO",
+        "arch": "12-ch Book-Normalized Typography & Page-Parity Sidecar + Cell-Snap (0% Prior Labels)",
+        "color": "#15803d",
+        "drive_file": "method30_book_typo_dino_best.pth",
+        "infer_note": "Book-Normalized Typography + Parity + Cell-Snap (0% nhãn trước)",
+    },
+    "method31": {
+        "short": "M31 BookConsist",
+        "label": "Method 31 — BookConsist-DINO",
+        "arch": "D-FINE (FDR+GO-LSD) + Neighbor Window (t±1,2) Cross-Attn + Consistency Loss",
+        "color": "#be123c",
+        "drive_file": "method31_book_consist_dino_best.pth",
+        "infer_note": "Flagship LOO Neighbor Window + D-FINE, suy luận thô",
+    },
 }
 
 ALL_METHODS = ["dino_m2doc", "method15", "method16", "method17", "method18", "method19"]
 METHODS_15_19 = ["method15", "method16", "method17", "method18", "method19"]
 METHODS_20_25 = ["method20", "method21", "method22", "method23", "method24", "method25"]
+METHODS_26_31 = ["method26", "method27", "method28", "method29", "method30", "method31"]
 ALL_METHODS_15_25 = ["dino_m2doc", *METHODS_15_19, *METHODS_20_25]
+ALL_METHODS_15_31 = ["dino_m2doc", *METHODS_15_19, *METHODS_20_25, *METHODS_26_31]
 DOCLAYNET_CLASSES = [
     "Text", "List-item", "Section-header", "Page-footer", "Picture",
     "Page-header", "Table", "Formula", "Caption", "Footnote", "Title",

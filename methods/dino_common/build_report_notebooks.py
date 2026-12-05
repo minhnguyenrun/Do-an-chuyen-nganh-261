@@ -283,6 +283,106 @@ METHOD_SPECS: dict[str, dict[str, str]] = {
    - **`Caption F1` đạt 84.39%** (cao nhất trong các mô hình suy luận thô!), `Title AP` tăng **+4.50 pp** (86.24%), `Page-header AP` **+3.47 pp** (84.50%), `Section-header AP` **+2.80 pp** (85.53%), `List-item AP` **+2.18 pp** (90.43%).
 3. **Tổng kết**: `AxialStripAttentionBlock` là module plug-and-play cực nhẹ, dễ tích hợp và cho tỷ lệ hiệu quả / chi phí tính toán (efficiency-to-gain ratio) rất cao.""",
     },
+    "method26": {
+        "title": "Method 26 — BookMap-DINO (22-ch LOO Book Layout Prior Heatmap Sidecar)",
+        "overview": """- **Nền tảng**: Chuyển giao Sidecar 22 kênh Book-Context từ Method 8/9 lên nền chuẩn `DINO_w_M2Doc` (`dino_m2doc_r50.pth`) với cơ chế **Zero-Leakage Leave-One-Out (LOO)**.
+- **Cải tiến cốt lõi**: `BookHeatmapSidecarCNN` mã hóa bản đồ prior bố cục LOO 22 kênh `[B, 22, 80, 80]` (11 kênh trung bình + 11 kênh nhất quán sắc nét từ các trang khác trong sách) hòa trộn vào 4 tầng Neck bằng cổng **Zero-Gate** (`book_map_gates = 0`).
+- **Suy luận**: Suy luận thô, **không dùng cell-snap**, không dùng NMS.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 26 (`BookMap-DINO`)
+1. **Động lực (RQ3 trên nền mạnh nhất)**: Ở Method 8/9, ngữ cảnh sách được gắn lên detector nhẹ (Heron/YOLO26) và bị giới hạn bởi năng lực mô hình nền. `BookMap-DINO` đưa bản đồ phân bố không gian 22 kênh LOO trực tiếp vào 4 tầng Neck của `DINO+M2Doc`.
+2. **Đảm bảo toán học Zero-Leakage LOO & Zero-Init**:
+   - Với trang $i$ thuộc tài liệu $\\mathcal{B}(i)$, bản đồ 22 kênh chỉ tổng hợp từ `base_preds` trên $\\mathcal{B}(i)\\setminus\\{i\\}$ (tuyệt đối không chạm trang $i$ hay GT), tự động lật ngang đồng bộ khi augmentation.
+   - `feat_l + book_map_gates[l] * level_conv_l(resize(stem(book_heatmap)))` với `book_map_gates = 0` → bước 0 khớp 100% pretrained.""",
+        "insights": """### Nhận xét chuyên sâu — Method 26 (`BookMap-DINO`) — #1 THUẦN MẠNG TOÀN ĐỒ ÁN
+1. **Thiết lập kỷ lục mới cho mô hình THUẦN MẠNG (không `cell-snap`)**:
+   - Đạt **`mAP = 85.52%`** (**+2.17 pp** so với `DINO+M2Doc` gốc 83.35%), vượt qua toàn bộ 11 mô hình đơn trang trước đó (kể cả #1 cũ là Method 20 `DFINE-DINO` 85.13% tới **+0.39 pp**!).
+   - **`AP95 = 46.75%`** (**+13.12 pp** so với baseline 33.63%) — cao nhất trong tất cả các mô hình không dùng `cell-snap` hay GAT!
+2. **Giảm đồng thời cả lỗi gộp lẫn bỏ sót**:
+   - `Merge GT rate` giảm xuống **3.80%** (thấp nhất trong nhóm 1-to-1 DINO chuẩn, so với 4.05% ở baseline), `Missed rate` giảm xuống **0.86%**, `AP_small` nhảy lên **67.51%** (+2.35 pp).
+3. **Ý nghĩa cho RQ3**: Chứng minh rõ ràng rằng khi mô hình nền đủ mạnh và không bị lỗi DN-mask, **ngữ cảnh không gian LOO toàn sách mang lại cải thiện thực chất và vượt trội hơn mọi kỹ thuật đơn trang thuần mạng**.""",
+    },
+    "method27": {
+        "title": "Method 27 — BookProto-DINO (11-Class LOO Book Style Prototypes Cross-Attention)",
+        "overview": """- **Nền tảng**: Lấy cảm hứng từ **Comp-HRDoc** (*CVPR 2024*) & Prototype Memory Banks trên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: Nén phong cách từng lớp của cả cuốn sách thành **11 nguyên mẫu LOO `[B, 11, 16]`** (~11 KB/sách) + lớp `BookPrototypeCrossAttention` (Zero-Gate) gắn ngay tầng cuối Decoder.
+- **Suy luận**: Suy luận thô, không `cell-snap`, overhead cực nhẹ.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 27 (`BookProto-DINO`)
+1. **Điểm nghẽn của trung bình 2D**: Khi các trang trong cùng tài liệu có bố cục khác nhau (trang 1 cột xen trang 2 cột), việc cộng trung bình bản đồ 2D có thể gây nhòe tín hiệu.
+2. **Ý tưởng cốt lõi**:
+   - Trích xuất 11 vector nguyên mẫu phong cách 16 chiều (tọa độ trung bình, phương sai, tỷ lệ khung, tần suất vùng header/footer, tỷ lệ chẵn/lẻ) theo cơ chế LOO.
+   - Kết hợp với 11 `class_embeds` học được thành `[B, 11, 256]`, cho 900 query ở tầng cuối Decoder thực hiện Cross-Attention qua cổng `book_proto_gate = 0` (có mask an toàn cho lớp vắng mặt / sách 1 trang).""",
+        "insights": """### Nhận xét chuyên sâu — Method 27 (`BookProto-DINO`)
+1. **Hiệu quả ấn tượng với dung lượng ngữ cảnh siêu nhỏ (~11 KB/sách)**:
+   - Đạt **`mAP = 85.19%`** (+1.84 pp so với baseline 83.35%), vượt cả `M20 DFINE-DINO` (85.13%) và `M18 HiRes5S` (85.01%) dù chỉ lưu 11 vector 16 chiều/sách!
+   - **`AP95 = 45.36%`** (+11.73 pp), **`AP_small = 67.68%`** (+2.52 pp), **`Merge = 3.86%`** (-0.19 pp), **`Perfect-Page = 43.07%`**.
+2. **Ưu điểm triển khai**: Không cần lưu memmap hàng GB hay bản đồ 2D, cực kỳ dễ đóng gói vào hệ thống IDP xử lý tài liệu lớn.""",
+    },
+    "method28": {
+        "title": "Method 28 — BookFeat-DINO (LOO Visual Memmap Residual-Concat + Context Dropout)",
+        "overview": """- **Nền tảng**: Nâng cấp kỹ thuật Residual-Concat Book-Context của Method 10/11 lên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: Nạp đặc trưng thị giác LOO đa tỉ lệ `P4 [256,40,40]` & `P5 [256,20,20]` từ memmap float16, hợp nhất vào 4 tầng Neck qua `ResidualConcatBookFeatFusion` (Zero-Init Conv 1×1) kèm **Context Dropout (`p = 0.1`)**.
+- **Suy luận**: Suy luận thô, không `cell-snap`.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 28 (`BookFeat-DINO`)
+1. **Ý tưởng cốt lõi**: Kết hợp đặc trưng thị giác tổng quát của toàn cuốn sách (từ backbone đóng băng) với đặc trưng trang hiện tại ở cả 4 tầng Neck bằng phép nối `Concat(512) → Conv3×3 → GroupNorm → SiLU → Zero-Init Conv1×1(256)`.
+2. **Context Dropout (`p = 0.1`)**: Xóa ngẫu nhiên toàn bộ nhánh ngữ cảnh sách ở 10% mẫu huấn luyện để mạng không lệ thuộc quá mức vào sách và giữ hiệu năng cao ngay cả trên tài liệu 1 trang.""",
+        "insights": """### Nhận xét chuyên sâu — Method 28 (`BookFeat-DINO`) — #1 `AP_small` THUẦN MẠNG
+1. **Dẫn đầu tuyệt đối về vật thể nhỏ (`AP_small`) trong toàn bộ các mô hình không dùng `cell-snap`**:
+   - **`AP_small = 68.27%`** (**+3.11 pp** so với `DINO+M2Doc` gốc 65.16%, vượt cả M16 `67.78%` và M21 `67.41%`!).
+   - **`mAP = 85.13%`** (+1.78 pp, ngang bằng #1 đơn trang cũ M20), **`AP95 = 45.70%`** (+12.07 pp), **`Merge = 3.92%`**.
+2. **Nhận xét**: Tín hiệu thị giác LOO đặc biệt hữu ích để nhận diện các khối nhỏ/mảnh nằm ở vùng quen thuộc của cuốn sách.""",
+    },
+    "method29": {
+        "title": "Method 29 — AnchorQuery-DINO (Few-Shot LOO Anchor-Page Query Injection & Cross-Attention)",
+        "overview": """- **Nền tảng**: Lấy cảm hứng từ **Few-Shot Template Prompting / Visual In-Context Learning** trên nền `DINO_w_M2Doc`.
+- **Cải tiến cốt lõi**: Chọn 3–5 trang neo phân bố đều trong sách (LOO), trích xuất tối đa `K = 48` hộp neo ưu tiên lớp template, pha mềm vào đuôi 900 query ở `pre_decoder` (`g = tanh(box_gate)`) kết hợp **Late Anchor Cross-Attention** ở tầng cuối Decoder.
+- **Suy luận**: Suy luận thô, không `cell-snap`.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 29 (`AnchorQuery-DINO`)
+1. **Ý tưởng cốt lõi**: Thay vì tổng hợp toàn bộ sách (tốn chi phí), chỉ cần đọc 3–5 trang neo đại diện (LOO) để lấy các hộp lặp lại (`Page-header`, `Page-footer`, `Footnote`, `Title`, `Section-header`).
+2. **Cơ chế chèn 2 tầng Zero-Init**:
+   - **Pre-Decoder**: pha mềm đuôi 48 query yếu nhất về tọa độ anchor theo `g = tanh(book_anchor_box_gate)` (bảo toàn 100% nhóm CDN đứng đầu).
+   - **Final Decoder**: toàn bộ 900 query cross-attend tới tập descriptor 16D của các hộp neo qua `book_anchor_attn_gate = 0`.""",
+        "insights": """### Nhận xét chuyên sâu — Method 29 (`AnchorQuery-DINO`)
+1. **Đạt mAP thuần mạng cao thứ 3 toàn bảng (`85.28%`) và tỉ lệ bỏ sót thấp nhất nhóm 1-to-1 chuẩn**:
+   - **`mAP = 85.28%`** (+1.93 pp so với baseline 83.35%), **`AP95 = 45.86%`** (+12.23 pp), **`AP_small = 67.66%`**.
+   - **`Missed rate = 0.84%`** (giảm rõ so với 0.91% ở baseline và thấp hơn cả M15/M18/M19/M20/M25), **`Merge = 3.86%`**.
+2. **Giá trị thực tế**: Chỉ cần xử lý 3–5 trang neo (thay vì chạy toàn bộ hàng trăm trang của sách ở lượt 1) → giảm mạnh chi phí suy luận hai lượt của Book-Context!""",
+    },
+    "method30": {
+        "title": "Method 30 — BookTypo-DINO (12-ch Book-Normalized Typography & Page-Parity + Cell-Snap)",
+        "overview": """- **Nền tảng**: Nâng cấp Method 17 (`TypoOCR-DINO`) lên cấp tài liệu với **0% dự đoán hay nhãn cần trước** (chỉ dùng tọa độ `pdf_cells` không nhãn + `page_no`).
+- **Cải tiến cốt lõi**: Lưới **12 kênh Book-Normalized Typography & Page-Parity** (`h / book_median_h`, `P90`, độ gần Gauss tới `header_y`/`footer_y`/`left_margin` của cả sách, và cờ trang chẵn/lẻ `page_no % 2`) + `BookTypographySidecarCNN` (Zero-Gate) + **`cell-snap`**.
+- **Suy luận**: Bật `--cell-snap` (chọn trên tập `valid` 300 trang).""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 30 (`BookTypo-DINO`)
+1. **Khắc phục nhược điểm đơn trang của Method 17**: Ở Method 17, chiều cao chữ chuẩn hóa theo *median của chính trang đó* — dễ sai lệch trên trang ít chữ hoặc trang toàn bảng. `BookTypo-DINO` chuẩn hóa theo **median & P90 của cả cuốn sách** (tính hoàn toàn từ `pdf_cells` không nhãn).
+2. **Bổ sung cấu trúc sách & tính chẵn/lẻ**:
+   - Kênh 8–10: độ gần Gauss tới vị trí `header_y`, `footer_y`, `left_margin` lặp lại của sách.
+   - Kênh 11: cờ chẵn/lẻ `page_no % 2` giúp phân biệt lề đối xứng trang trái/phải.
+   - Hoàn toàn **1 lượt suy luận duy nhất** (không cần chạy detector lượt 1 như M26–M29!).""",
+        "insights": """### Nhận xét chuyên sâu — Method 30 (`BookTypo-DINO`) — #1 TOÀN BẢNG 26 MÔ HÌNH
+1. **Phá kỷ lục toàn bộ đồ án trên mọi chỉ số định vị chính**:
+   - **`mAP = 91.45%`** (**+8.10 pp** so với baseline 83.35%, vượt cả Method 17 & Method 22 `91.41%`!).
+   - **`AP95 = 84.31%`** (**+50.68 pp**, kỷ lục mới toàn bảng!).
+   - **`AP_small = 79.72%`** (**+14.56 pp** so với baseline và vượt M17 `77.48%` tới **+2.24 pp**!).
+   - **`Merge GT rate = 3.84%`** (tốt hơn cả M17 `3.99%` và M22 `3.95%`), **`Perfect-Page = 42.99%`**.
+2. **Ưu thế vượt trội khi triển khai thực tế**: Chỉ tốn **1 lượt suy luận duy nhất** (không cần cache `base_preds` lượt 1), 100% Zero-Leakage, là ứng viên **#1 cho chế độ Chính xác cực đại trên PDF số hóa**.""",
+    },
+    "method31": {
+        "title": "Method 31 — BookConsist-DINO (D-FINE + Neighbor Window t±1,2 + Cross-Page Consistency Loss)",
+        "overview": """- **Nền tảng**: Kiến trúc **Flagship Book-Context** kết hợp Method 20 (`DFINE-DINO` 4-scale) + cửa sổ trang láng giềng `t±1, t±2` + hàm mất mát nhất quán liên trang.
+- **Cải tiến cốt lõi**: `FDRDistributionHead` (17-bin 4 cạnh + GO-LSD) + `NeighborWindowCrossAttention` (token 18D gồm độ lệch trang & cờ `same_parity`) + `loss_book_consist` (BCE mềm trên 5 lớp template lặp lại khi prior láng giềng ≥ 0.70, **0 ms overhead**).
+- **Suy luận**: Suy luận thô, không `cell-snap`.""",
+        "design": """### Ý tưởng thiết kế cụ thể — Method 31 (`BookConsist-DINO`)
+1. **Khắc phục nhược điểm trung bình toàn sách**: Sách dài thường thay đổi bố cục theo từng chương; chỉ nhìn cửa sổ láng giềng **`t±1, t±2`** (kèm cờ cùng chẵn/lẻ `same_parity`) giúp nắm bắt đúng ngữ cảnh cục bộ mà không bị nhiễu bởi các chương xa.
+2. **Ba trụ cột cộng hưởng**:
+   - **D-FINE (FDR + GO-LSD)**: tinh chỉnh biên 4 cạnh mức sub-pixel.
+   - **Zero-Gated Neighbor Window Cross-Attention**: tầng cuối Decoder chú ý tới tối đa 64 token láng giềng 18D.
+   - **Cross-Page Consistency Loss (`loss_book_consist`)**: lấy mẫu prior láng giềng tại tâm box dự đoán bằng `F.grid_sample` và ràng buộc nhất quán nhãn cho `Page-header`, `Page-footer`, `Footnote`, `Title`, `Section-header` (0 ms overhead suy luận).""",
+        "insights": """### Nhận xét chuyên sâu — Method 31 (`BookConsist-DINO`) — #2 THUẦN MẠNG & CÂN BẰNG NHẤT NHÓM BOOK-CONTEXT
+1. **Đạt cân bằng xuất sắc giữa mAP, AP95, F1 và độ chính xác phân loại**:
+   - **`mAP = 85.43%`** (+2.08 pp so với baseline 83.35%, đứng **#2 thuần mạng toàn bảng** chỉ sau M26 `85.52%`, vượt M20 `DFINE-DINO` đơn trang tới **+0.30 pp**!).
+   - **`AP95 = 46.00%`** (+12.37 pp), **`Strict F1 = 89.80%`** (cao nhất nhóm M26–M31!), **`Macro F1 = 88.24%`** (cao nhất nhóm M26–M31!), **`Cls-Acc = 96.62%`** (cao nhất nhóm M26–M31!), **`Perfect-Page = 43.07%`**.
+2. **Khẳng định giá trị của Neighbor Consistency**: Việc bổ sung cửa sổ láng giềng `t±1, t±2` + `loss_book_consist` giúp bảo toàn và nâng cao độ chính xác phân loại (`Cls-Acc 96.62%`, `Macro F1 88.24%`) trong khi vẫn đẩy `mAP` và `AP95` vượt xa bản đơn trang M20.""",
+    },
 }
 
 
