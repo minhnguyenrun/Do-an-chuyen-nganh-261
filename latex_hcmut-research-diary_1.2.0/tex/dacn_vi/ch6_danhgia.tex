@@ -682,12 +682,67 @@ Method 31 -- BookConsist-DINO & 85,43 & 93,74 & 91,82 & 46,00 & 67,74 & 89,80 & 
 
 Năm biến thể đã hoàn tất đánh giá trên tập test đều vượt mô hình nền \code{DINO+M2Doc} ở mAP tổng thể lẫn AP95. Trong nhóm không dùng \code{cell-snap}, Method 26 (BookMap-DINO) đạt \textbf{85,52\% mAP} (+2,17 điểm) và giảm tỉ lệ gộp xuống thấp nhất nhóm (3,80\%), còn Method 31 (BookConsist-DINO) đạt \textbf{85,43\% mAP} cùng Macro F1 cao nhất nhóm (88,24\%). Với \code{cell-snap}, Method 30 (BookTypo-DINO) đạt \textbf{91,45\% mAP}, \textbf{84,31\% AP95} và \textbf{79,72\% AP\textsubscript{S}} — tăng +14,56 điểm AP\textsubscript{S} so với \code{DINO+M2Doc} gốc và vượt 2,24 điểm AP\textsubscript{S} so với phiên bản đơn trang Method 17 (TypoOCR-DINO, 77,48\%), cho thấy chuẩn hóa cỡ chữ theo toàn tài liệu giúp định vị tốt hơn các vùng chữ nhỏ. Strict F1 của năm biến thể nằm trong khoảng 89,71--89,80\%, gần mức 89,83\% của \code{DINO+M2Doc} gốc; thời gian suy luận duy trì quanh 0,43--0,44 giây/trang.
 
+\section{Kết quả nhánh kiến trúc đa tầng độc lập (\code{GraphCascade-DINO})}
+\label{sec:res-method-uni}
+
+Mục này tổng hợp kết quả thực nghiệm của nhánh phát triển độc lập ở mục~\ref{sec:method-uni}, từ hai giai đoạn tiền nhiệm (\code{DualSkip-Layout}, \code{Cascaded-Layout}) đến kiến trúc hai tầng \code{GraphCascade-DINO}.
+
+\subsection{Kết quả hai giai đoạn tiền nhiệm}
+\begin{itemize}
+  \item \textbf{\code{DualSkip-Layout}:} Chạy thực tế trên 20 trang mẫu DocLayNet ghi nhận thời gian xử lý trung bình \textbf{52,31 giây/trang} (trung vị 37,01 giây/trang; dao động từ 3,92 đến 270,59 giây/trang) với trung bình 10,5 lượt gọi \code{GLM-OCR} mỗi trang. Thử nghiệm xác nhận nút thắt độ trễ của việc gọi VLM cục bộ cho từng vùng và đặt ra yêu cầu thu gọn vòng VLM.
+  \item \textbf{\code{Cascaded-Layout}:} Đánh giá trên 20 trang tập xác thực DocLayNet (226 hộp nhãn thật) cho thấy Strict F1@0,50 tăng từ \textbf{56,06\%} (\code{paddle}) lên \textbf{59,12\%} (\code{ensemble} kết hợp \code{DocLayout-YOLO}) và \textbf{59,36\%} sau bước \code{recovery}, rồi đạt \textbf{59,23\%} ở đầu ra \code{final} sau \code{MinerU2.5}; Loose F1 tăng tương ứng từ \textbf{71,26\%} lên \textbf{75,17\%}, còn COCO mAP tăng từ \textbf{27,03\%} lên \textbf{28,10\%} ở \code{ensemble} (AP50 từ 36,90\% lên 38,28\%). Đầu phân loại ngữ nghĩa (\code{potion-base-8M} 256D ghép 14 đặc trưng hình học--từ vựng; huấn luyện trên 1.478 trang, hiệu chuẩn nhiệt độ trên 522 trang) đạt độ chính xác \textbf{87,13\%} và giảm ECE từ 0,0430 xuống 0,0195. Kết quả khẳng định việc bổ sung detector nhỏ và khôi phục vùng có hiệu quả, nhưng nhánh crop \code{MinerU2.5} không nâng thêm Strict F1 trong khi hệ nhãn \emph{zero-shot} 10/25 lớp kéo trần độ chính xác xuống thấp.
+\end{itemize}
+
+\subsection{Kết quả \code{GraphCascade-DINO}}
+Để khắc phục đồng thời vấn đề lệch hệ nhãn và độ trễ ba tiến trình con, phiên bản đa miền của \code{GraphCascade-DINO} được huấn luyện trên 15.000 trang phân tầng đủ 6 miền và 11 lớp DocLayNet (500 trang xác thực, 12 epoch trên GPU NVIDIA L4) và đánh giá trên \textbf{600 ảnh test phân tầng} đủ 6 nhóm tài liệu bằng đúng động cơ \code{benchmarks/overall\_max\_eval/eval\_engine.py} (với ngưỡng \code{tau\_keep\_coco=0,05}). Vì đánh giá trên tập con 600 trang và ngưỡng 0,05 thay vì toàn bộ 4.999 trang ở ngưỡng 0,001, kết quả được trình bày riêng ở Bảng~\ref{tab:uni-ablation} và Bảng~\ref{tab:uni-v1-v2} để đảm bảo tính nhất quán so sánh.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả đánh giá 3 mốc của \code{GraphCascade-DINO} (bản đa miền) trên 600 ảnh DocLayNet TEST phân tầng (\code{tau\_keep\_coco}=0,05; đơn vị: \%)}
+\label{tab:uni-ablation}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+\textbf{Mốc / Cấu hình} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{Spl$\downarrow$} & \textbf{ClsAcc} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
+Mốc 1: Nhánh A (\code{DocLayout-YOLO}) & \best{72,54} & 85,31 & 77,08 & \best{39,60} & \best{51,44} & 87,87 & 84,88 & 3,05 & 0,32 & \best{95,63} & 37,17 & \best{0,055} \\
+Mốc 2: \code{Class-Aware WBF} & 72,17 & \best{87,40} & 78,75 & 29,01 & 47,81 & 79,47 & 79,10 & \best{1,33} & 0,31 & 95,11 & 25,17 & 0,156 \\
+Mốc 3: \code{GraphCascade-DINO} (\code{thr}=0,30) & 69,55 & 85,64 & \best{79,47} & 17,72 & 49,80 & 89,21 & 85,32 & 5,24 & \best{0,30} & 95,34 & 47,00 & 0,189 \\
+Mốc 3: \code{GraphCascade-DINO} (\code{tau\_keep}=0,55) & 66,90 & 82,18 & 76,40 & 17,44 & 44,65 & \best{89,34} & \best{85,35} & 4,93 & 0,31 & 95,28 & \best{47,67} & 0,189 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{So sánh tiến bộ giữa hai phiên bản huấn luyện của \code{GraphCascade-DINO} trên cùng 600 ảnh test phân tầng}
+\label{tab:uni-v1-v2}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Chỉ số} & \textbf{Bản đơn miền ($m_i=0$)} & \textbf{Bản đa miền (+ \code{pdf\_cells})} & \textbf{Chênh lệch} \\ \midrule
+mAP@0,5:0,95 & 63,02\% & \best{69,55\%} & +6,53 \\
+AP50 & 75,14\% & \best{85,64\%} & +10,50 \\
+Formula AP & 0,00\% & \best{80,05\%} & +80,05 \\
+Strict F1@0,5 & 84,71\% (\code{tau\_keep}=0,50) & \best{89,34\%} (\code{tau\_keep}=0,55) & +4,63 \\
+Thời gian suy luận & 0,254 s/trang & \best{0,189 s/trang} ($\approx 5{,}3$ FPS) & Nhanh hơn 25,6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Các số liệu cho thấy hai đặc trưng rõ nét của \code{GraphCascade-DINO} (bản đa miền):
+\begin{enumerate}
+  \item \textbf{Cải thiện mạnh F1 và tỉ lệ trang hoàn hảo ở tốc độ cao:} Tầng 2 (bộ tái xếp hạng đồ thị đa phương thức) nâng Strict Micro-F1 lên \textbf{89,34\%} và Macro-F1 lên \textbf{85,35\%}, vượt trội cả Nhánh A (87,87\% / 84,88\%) lẫn WBF (79,47\% / 79,10\%); vượt Strict F1 của WBF trên \textbf{10/11 lớp} (nổi bật ở \textit{Page-footer} +15,04\%, \textit{Text} +13,64\%, \textit{Picture} +12,70\% và \textit{Page-header} +6,86\%). Tỉ lệ trang hoàn hảo đạt \textbf{47,67\%} (gần gấp đôi WBF 25,17\%) và \textbf{AP75} đạt cao nhất cả ba mốc (79,47\%), trong khi tốc độ \textbf{0,189 giây/trang} nhanh gấp khoảng 2,3 lần các biến thể \code{DINO+M2Doc} ($\approx 0{,}43$ giây/trang). So với bản đơn miền, bản đa miền khắc phục triệt để lỗi mất lớp \textit{Formula} (0,00\% $\to$ 80,05\% AP).
+  \item \textbf{Điểm nghẽn cần xử lý ở phiên bản kế tiếp:} Tuy dẫn đầu về F1 và AP75, chỉ số \textbf{AP95} tụt xuống 17,72\% (khiến mAP tổng thể giảm còn 69,55\% so với 72,54\% của Nhánh A) do đầu hồi quy hộp LFT trên đặc trưng RoI $7\times 7$ làm lệch cạnh khoảng 1--3~px và bộ giải mã chưa căn khít biên theo \code{pdf\_cells} cho các lớp chữ hoặc giữ nguyên hộp Tầng 1 cho lớp \textit{Picture} ($-18{,}80\%$ AP so với WBF) và \textit{Table} ($-5{,}63\%$ AP). Ngoài ra, tỉ lệ gộp hộp (4,93--5,24\%) còn cao hơn WBF (1,33\%) và phép đo cần mở rộng lên đủ 4.999 trang với \code{tau\_keep\_coco}=0,001 để đối chiếu trực tiếp với Bảng~\ref{tab:overall-max20}.
+\end{enumerate}
+
 \section{Trả lời các câu hỏi nghiên cứu ở mức ĐACN}
 \label{sec:answers}
 
 \paragraph{RQ1 — đánh đổi giữa các họ.} Khoảng cách chi phí giữa nhóm nhanh nhất và chậm nhất là bốn bậc độ lớn, trong khi chênh lệch F1 bố cục chỉ vài điểm. Đa phương thức
 (DINO+M2Doc và các biến thể Method 15--31) chính xác nhất nhưng cần văn bản và chậm khoảng 20--25 lần so với detector nhanh; VLM không hơn detector về bố cục mà đắt hơn hàng trăm lần. Detector chỉ dùng ảnh tinh
-chỉnh trên DocLayNet (Method 9, 11, 23) nằm trên biên Pareto ở vùng tốc độ cao trong phép so sánh này. Kết quả giúp xác định các ứng viên cần đánh giá tiếp (mục~\ref{sec:choice}).
+chỉnh trên DocLayNet (Method 9, 11, 23) nằm trên biên Pareto ở vùng tốc độ cao trong phép so sánh này. Nhánh kiến trúc đa tầng độc lập \code{GraphCascade-DINO} mở ra một điểm cân bằng trung gian đáng chú ý (Strict F1 89,34\% trên 600 ảnh phân tầng ở tốc độ 0,189 giây/trang với $\approx 1{,}69$~GB VRAM), thu hẹp khoảng cách giữa detector thuần thị giác nhanh và nhóm \code{DINO+M2Doc}. Kết quả giúp xác định các ứng viên cần đánh giá tiếp (mục~\ref{sec:choice}).
 
 \paragraph{RQ2 — lỗi còn lại.} Lỗi nằm ở \emph{định vị} (khít dưới pixel ở hộp dẹt; tách/gộp theo quy ước) chứ không ở phân loại (Cls-Acc 96,6--98\%). Một phần lỗi — hộp trùng,
 hộp gộp đoạn văn liền nhau — có thể xử lý bằng hậu xử lý không gian hoặc các hàm phạt gộp/tách (Method 16, 21); phần lệch dưới pixel ở các vùng chữ có thể được thu hẹp mạnh nhờ \code{cell-snap} (đưa AP95 từ 33,6\% lên trên 84\% ở Method 17, 22, 30) hoặc cải thiện thuần mạng lên 44--47\% (Method 18, 20, 26, 31).

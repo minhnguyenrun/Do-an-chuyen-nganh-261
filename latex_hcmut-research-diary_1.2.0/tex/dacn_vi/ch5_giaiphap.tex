@@ -21,7 +21,7 @@ trọng số ở độ chính xác bfloat16 vượt dung lượng bộ nhớ GPU
 Chi phí xử lý còn phụ thuộc vào độ phân giải ảnh và độ dài đầu ra. Giới hạn số điểm ảnh trong cấu hình ban đầu của dots.mocr làm ảnh trang bị
 thu nhỏ trước khi đưa vào mô hình. Nhóm khôi phục thiết lập độ phân giải của bộ xử lý ảnh để giữ chi tiết ở các vùng nhỏ. Với dots.ocr, giới hạn
 768 token làm danh sách vùng bị cắt cụt ở các trang có nhiều vùng. Sau khi tăng giới hạn lên 2.048 token và điều chỉnh mã kết thúc, cùng các sửa đổi
-đầu vào, Strict F1 tăng từ 0,413 lên 0,857 trên 150 trang kiểm thử (Bảng~\ref{tab:fixes}). Việc giữ đủ chi tiết ảnh và đủ dung lượng đầu ra làm giảm
+đầu vào, Strict F1 tăng từ 0,413 lên 0,857 trên 150 trang kiểm thử. Việc giữ đủ chi tiết ảnh và đủ dung lượng đầu ra làm giảm
 dư địa tiết kiệm tài nguyên bằng cách thu nhỏ ảnh hoặc rút ngắn quá trình sinh.
 
 Môi trường chạy cũng ảnh hưởng đến cách cấu hình suy luận. Trên máy Windows dùng trong thực nghiệm, nhóm chuyển sang SDPA của PyTorch vì
@@ -33,81 +33,19 @@ một lượt chạy trên toàn bộ 4.999 trang kiểm thử ước tính mấ
 Vì chi phí này, nhóm giới hạn thử nghiệm VLM ở 50--200 trang cho mỗi mô hình và tập trung các vòng tinh chỉnh, đánh giá trên toàn tập vào
 nhóm bộ phát hiện bố cục (mục~\ref{sec:res-baselines}).
 
-\subsection{Sai số cần cải thiện}
+\subsection{Khảo sát các mô hình nền và định hướng tìm giải pháp mới}
 \label{sec:hypotheses}
 \label{sec:mod-preproc}
 
-DINO+M2Doc là đối chứng chính cho các biến thể dùng cùng nền mô hình. Trong phép đánh giá Max-Setting trên DocLayNet, mô hình gốc đạt
-83,35\% mAP và 93,62\% AP50, trong khi AP95 chỉ đạt 33,63\% (Bảng~\ref{tab:overall-max20}). Khoảng cách giữa AP50 và AP95 cho thấy
-độ khít của hộp là một vấn đề đáng khảo sát, nhất là đối với các vùng mảnh. Phân tích lỗi ở mục~\ref{sec:res-error} cũng cho thấy
-cần phân biệt sai lệch tọa độ với lỗi tách hoặc gộp các vùng. Từ đó, nhóm lần lượt thử quan hệ hình học, hàm mất mát cho định vị,
-đặc trưng ở độ phân giải cao và thông tin từ lớp văn bản PDF. Khảo sát chất lượng ảnh ở mục~\ref{sec:data-quality} cung cấp thêm căn cứ
-cho các thử nghiệm với ảnh quét hoặc ảnh có nhiễu.
+Để lựa chọn và xây dựng kiến trúc nền phù hợp cho bài toán phân tích bố cục, nhóm khảo sát các mô hình tiêu biểu thuộc ba họ ở Chương~\ref{chap:related} — gồm bộ phát hiện thuần thị giác (Docling/Heron, PP-DocLayoutV2), bộ phát hiện đa phương thức (M2Doc, DINO+M2Doc) và VLM toàn trang (dots.ocr, dots.mocr, Chandra) — nhằm nhận diện các giới hạn còn tồn tại thay vì chấp nhận nguyên trạng một công cụ có sẵn (kết quả đo đối chứng ở mục~\ref{sec:res-baselines} và Bảng~\ref{tab:overall-max20}).
 
-\subsection{Các mô hình đối chứng}
-\label{sec:baselines}
+Phân tích lỗi ở mục~\ref{sec:res-error} cùng khảo sát chất lượng ảnh ở mục~\ref{sec:data-quality} chỉ ra hai điểm nghẽn chính: (i) ngay cả mô hình đa phương thức chính xác nhất là \code{DINO+M2Doc} (83,35\% mAP, 93,62\% AP50) cũng chỉ đạt 33,63\% AP95 ở các vùng mảnh, vẫn còn lỗi gộp/tách và tốc độ chậm ($\approx 0{,}43$--$0{,}51$ giây/trang, phụ thuộc mBERT toàn trang); (ii) các bộ phát hiện thuần thị giác tốc độ cao dễ lệch hệ nhãn 11 lớp DocLayNet (ví dụ thiếu lớp \textit{List-item} hoặc gộp \textit{Title} vào \textit{Section-header}) và thiếu tín hiệu văn bản/ngữ cảnh để phân biệt các lớp gần nghĩa.
 
-Nhóm chọn bảy mô hình đại diện cho ba họ ở Chương~\ref{chap:related} (Bảng~\ref{tab:baselines-config}). Đây vừa là baseline cho các hướng khác,
-vừa cung cấp các ứng viên cho bước phát hiện bố cục.
-
-Nhóm dùng bước phân tích bố cục của Docling (Heron) làm đối chứng cho các bộ phát hiện. Cấu hình thực nghiệm xử lý ảnh từng trang với OCR và nhận dạng
-cấu trúc bảng được tắt. Kết quả của cấu hình này được trình bày ở mục~\ref{sec:res-baselines}. Phép đánh giá Heron-101 chạy trực tiếp được trình bày
-riêng ở mục~\ref{sec:res-maxeval}.
-
-\begin{table}[H]
-\centering
-\caption{Cấu hình các mô hình có sẵn được đánh giá}
-\label{tab:baselines-config}
-\small
-\begin{tabularx}{\textwidth}{L{2.4cm}L{3.2cm}L{3.0cm}Y}
-\toprule
-\textbf{Mô hình} & \textbf{Trọng số} & \textbf{Đầu vào} & \textbf{Ghi chú cấu hình} \\ \midrule
-Docling & \code{docling-layout-heron} (RT-DETRv2) & Ảnh & Chỉ chạy bố cục và hậu xử lý bố cục. Tắt OCR và nhận dạng cấu trúc bảng. \\
-PaddleOCR-VL & PP-DocLayoutV2 (tầng bố cục) & Ảnh & Pipeline \code{PaddleOCR-VL.yaml}: ngưỡng theo lớp, NMS, lọc chồng lấn \\
-M2Doc & Cascade Mask R-CNN R50 + mBERT & Ảnh + \code{pdf\_cells} & MMDetection, lớp thay thế PyTorch cho toán tử C++ \\
-DINO+M2Doc & DINO-4scale R50 + mBERT & Ảnh + \code{pdf\_cells} & Trọng số 12 epoch (89,3\% mAP theo công bố) \\
-dots.ocr & VLM $\approx$1,7B & Ảnh & bf16, batch 1, \code{max\_new\_tokens}=2048 \\
-dots.mocr & VLM $\approx$3B & Ảnh & Như dots.ocr; SDPA thay flash-attn \\
-Chandra & \code{chandra-ocr-2} & Ảnh & 4-bit, \code{max\_new\_tokens}=4096; transformers$\ge$5.2 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\paragraph{Các lỗi cấu hình đã phát hiện và sửa.}
-\label{sec:baseline-fixes}
-Tái hiện không đơn giản là chạy mã mẫu. Nhóm phát hiện nhiều lỗi khiến kết quả ban đầu thấp hơn thực tế rất nhiều; nếu không sửa, việc chọn mô hình
-để đưa vào pipeline có thể bị sai lệch (Bảng~\ref{tab:fixes}).
-
-\begin{longtable}{L{2.3cm}L{5.6cm}L{6.1cm}}
-\caption{Các lỗi phát hiện trong quá trình tái hiện baseline}\label{tab:fixes}\\
-\toprule
-\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Mô hình} & \textbf{Triệu chứng và nguyên nhân} & \textbf{Cách sửa và tác động} \\ \midrule
-\endhead
-dots.ocr & Strict F1 chỉ 0,413. Giới hạn 768 token cắt cụt danh sách vùng; danh sách mã kết thúc (EOS) thiếu id 151672. & Dùng tham số mặc định của
-processor (\code{max\_pixels} 11.289.600), đủ bốn EOS, 2048 token, batch 1. F1 tăng lên \textbf{0,857} (150 trang). \\
-dots.mocr & Ảnh bị thu nhỏ (\code{max\_pixels}=802.816), thiếu EOS; \code{flash\_attn} không cài được trên Windows. & Như trên; vá mã thị giác dùng
-SDPA. F1 0,863 (200 trang), $\approx$11 giây/trang. \\
-Chandra & 150–250 giây/trang, hộp bị lặp. \code{generation\_config.json} chỉ có EOS \code{<|endoftext|>} trong khi lượt hội thoại kết thúc bằng
-\code{<|im\_end|>}, nên mô hình sinh lặp lại bố cục tới khi hết token. & Truyền cả hai EOS vào \code{generate}; còn $\approx$100 giây/trang, số hộp
-khớp với nhãn thật. \\
-PaddleOCR-VL & Mã ban đầu dùng \code{PP-DocLayout\_plus-L}, \emph{không phải} mô hình bố cục của PaddleOCR-VL. & Chuyển sang pipeline chính thức với
-PP-DocLayoutV2, ngưỡng từng lớp, NMS; dự đoán ghi \code{layout\_model} để tự chạy lại dự đoán cũ. \\
-M2Doc & 1.336/4.999 trang có dự đoán rỗng vì thiếu dữ liệu \code{pdf\_cells} nên đặc trưng văn bản rỗng. & Tự tải dữ liệu \code{pdf\_cells} của tập
-test và validation; $\approx$0,3–0,5 giây/trang. \\
-M2Doc/DINO & MMDetection cần toán tử C++/CUDA. & Viết \code{mmcv\_shim.py} thay bằng \code{torchvision.ops} và \code{grid\_sample} thuần PyTorch. \\
-Docling & Lớp \textit{Title} luôn F1 = 0. & Không phải lỗi của nhóm: hậu xử lý của Docling ánh xạ \textit{Title}$\to$\textit{Section-header}; giữ
-nguyên để phản ánh hành vi thật của công cụ. \\
-Mọi mô hình & \code{cv2.imread} không đọc được đường dẫn tiếng Việt trên Windows; Docling thỉnh thoảng dừng đột ngột sau $\approx$1000 ảnh. &
-Dùng \code{cv2.imdecode(np.fromfile(...))}; script suy luận hỗ trợ \code{--skip-existing} để chạy tiếp. \\
-\bottomrule
-\end{longtable}
-
-Kinh nghiệm khi tái lập các mô hình: với VLM, \emph{cấu hình sinh} (EOS, giới hạn token, độ phân giải) quan trọng ngang bản thân mô hình; với detector,
-\emph{preprocessor} và \emph{ánh xạ nhãn} là hai nguồn sai lệch chính. Vì vậy cần ghi lại cấu hình này trong siêu dữ liệu
-của từng dự đoán.
+Từ các phát hiện này, nhóm triển khai hai hướng phát triển song song trong phần còn lại của chương:
+\begin{enumerate}
+  \item \textbf{Hướng 1 — Cải tiến trực tiếp trên nền \code{DINO+M2Doc} (mục~\ref{sec:mod-detect} và mục~\ref{sec:bookctx}):} giữ nguyên bộ phát hiện nền đa phương thức và bổ sung có kiểm soát quan hệ hình học, hàm mất mát định vị, đặc trưng độ phân giải cao, thông tin ô chữ PDF cùng ngữ cảnh liên trang (chuỗi Method 15--31) để khảo sát giới hạn độ chính xác.
+  \item \textbf{Hướng 2 — Xây dựng kiến trúc nền đa tầng mới (mục~\ref{sec:method-uni}):} phát triển một pipeline độc lập hoàn toàn với \code{DINO+M2Doc}, tiến hóa từ \code{DualSkip-Layout}, qua \code{Cascaded-Layout} đến \code{GraphCascade-DINO}, hướng tới cân bằng tốc độ, tài nguyên GPU phổ thông và độ chính xác trên đúng hệ nhãn 11 lớp.
+\end{enumerate}
 
 \section{Cải tiến phát hiện bố cục trên từng trang}
 \label{sec:mod-detect}
@@ -159,6 +97,36 @@ Nhóm tiếp tục thử khai thác bố cục lặp lại giữa các trang c�
 
 Năm biến thể sử dụng ngữ cảnh tài liệu (Method 26, 27, 29, 30, 31) đã hoàn tất đánh giá trên toàn bộ 4.999 trang kiểm thử DocLayNet TEST. Với \code{cell-snap}, Method 30 (BookTypo-DINO) đạt \textbf{91,45\% mAP}, \textbf{84,31\% AP95} và \textbf{79,72\% AP\textsubscript{S}} (mức cao nhất trong toàn bộ đề tài). Trong nhóm không dùng \code{cell-snap}, Method 26 (BookMap-DINO) dẫn đầu với \textbf{85,52\% mAP} (+2,17 điểm so với \code{DINO+M2Doc} gốc), theo sau là Method 31 (BookConsist-DINO) với \textbf{85,43\% mAP} và Macro F1 88,24\%. Method 28 (BookFeat-DINO) đã hoàn tất huấn luyện 700 trang và đạt 87,56\% mAP trên tập xác thực 300 trang, đang chờ đánh giá trên tập test (mục~\ref{sec:res-bookctx-dino}).
 
+\section{Hướng phát triển kiến trúc đa tầng độc lập}
+\label{sec:method-uni}
+
+Song song với hướng tinh chỉnh trên nền \code{DINO+M2Doc}, nhóm phát triển một nhánh kiến trúc nền mới nhẹ hơn và không phụ thuộc vào trọng số \code{DINO+M2Doc}. Mục tiêu của nhánh này là kết hợp ưu thế của các bộ phát hiện nhanh với thông tin văn bản để nâng cao độ chính xác theo đúng hệ nhãn 11 lớp, mà không phải trả chi phí quá lớn như khi dùng mô hình thị giác--ngôn ngữ cho toàn trang. Kiến trúc tiến hóa qua ba giai đoạn nối tiếp, mỗi giai đoạn ra đời để tháo gỡ trực tiếp nút thắt đo được ở giai đoạn trước.
+
+\subsection{Giai đoạn 1: DualSkip-Layout}
+Ở các quy trình phân tích tài liệu hai bước truyền thống, mô hình phát hiện bố cục chạy trước rồi cắt ảnh từng vùng đưa sang bộ nhận dạng; vì vậy mọi lỗi gộp khối, tách mảnh hay gán nhầm nhãn ở bước đầu đều truyền thẳng sang bước sau mà không thể sửa. Để khắc phục mà chưa cần huấn luyện lại mô hình, nhóm thiết kế kiến trúc \code{DualSkip-Layout} dựa trên hai luồng thông tin song song: luồng không gian thô từ \code{PP-DocLayoutV3} (cung cấp hộp vùng, nhãn sơ bộ và thứ tự đọc) và luồng không gian tinh từ \code{PP-OCRv5} (cung cấp ranh giới chi tiết của từng dòng chữ).
+
+Từ hai nguồn này, hệ thống đối chiếu phần văn bản chưa được bao phủ để tìm các vùng bị bỏ sót, đồng thời chỉ cắt những vùng nghi ngờ hoặc thiếu chắc chắn đưa qua \code{GLM-OCR} đọc nội dung. Bằng chứng ngữ nghĩa thu được (chẳng hạn văn bản có tiền tố chú thích, ký hiệu công thức hay cấu trúc cột bảng) được đối chiếu lại với ranh giới dòng chữ và bố cục lân cận để quyết định giữ nguyên, gộp lại, tách ra hay đổi nhãn, kèm cơ chế hoàn tác khi bằng chứng chưa đủ rõ. Tuy chứng minh được tính khả thi của vòng phản hồi ngữ nghĩa, thực nghiệm trên 20 trang mẫu cho thấy việc gọi mô hình thị giác--ngôn ngữ cục bộ nhiều lần khiến độ trễ trung bình lên tới 52,31 giây/trang (trung vị 37,01 giây/trang); ngoài ra các quy tắc chấm điểm thủ công khó tổng quát hóa và bộ phát hiện gốc thiếu lớp \textit{List-item}.
+
+\subsection{Giai đoạn 2: Cascaded-Layout}
+Để giảm tải số lượt gọi mô hình lớn, giữ mức bộ nhớ phù hợp GPU 4~GB và cải thiện độ phủ ở các vùng kích thước nhỏ, nhóm chuyển sang kiến trúc \code{Cascaded-Layout} gồm ba pha nối tiếp:
+\begin{itemize}
+  \item \textbf{Pha 1 (Nền bố cục và dòng chữ):} dùng \code{PP-DocLayout} làm khung phát hiện chính kết hợp \code{PP-OCRv5} trích xuất tọa độ và nội dung các dòng chữ trên trang.
+  \item \textbf{Pha 2 (Bổ sung vùng nhỏ và khôi phục vùng sót):} kết hợp thêm \code{DocLayout-YOLO} chuyên bắt các khối nhỏ dễ bị bỏ qua (như chú thích, đầu trang, chân trang), khôi phục các đề xuất có điểm tin cậy thấp nhưng được dòng chữ hỗ trợ và mở rộng biên vùng khi có dòng chữ liền kề bị cắt thiếu.
+  \item \textbf{Pha 3 (Trọng tài ngữ nghĩa có chọn lọc):} chỉ xử lý các vùng có xung đột nhãn giữa hai bộ phát hiện hoặc các cụm dòng chữ chưa thuộc vùng nào. Hệ thống dùng một bộ phân loại ngữ nghĩa gọn nhẹ (học từ biểu diễn văn bản \code{potion-base-8M} kết hợp đặc trưng hình học) để tự phân xử các ca rõ ràng, chỉ chuyển những ca thật sự khó sang \code{MinerU2.5} dưới dạng ảnh cắt rồi kiểm tra lại với ranh giới dòng chữ trước khi chấp nhận.
+\end{itemize}
+
+Quá trình đánh giá làm lộ ra ba nút thắt cấu trúc cản trở việc nâng cao cả tốc độ lẫn độ chính xác: (i) các bộ phát hiện dùng sẵn có hệ nhãn lệch với 11 lớp DocLayNet (khuyết \textit{List-item} hoặc chỉ có 10 lớp); (ii) việc cắt mảnh nhỏ gửi sang \code{MinerU2.5} làm mô hình mất ngữ cảnh toàn trang nên phần lớn đề xuất trả về bị bộ kiểm tra hình học loại bỏ dù vẫn tiêu tốn thời gian suy luận; (iii) cơ chế chạy ba pha tách rời cùng OCR toàn trang khiến tốc độ khó xuống dưới ngưỡng 1 giây/trang.
+
+\subsection{Giai đoạn 3: GraphCascade-DINO}
+Để giải quyết triệt để các giới hạn trên, nhóm thiết kế lại toàn bộ hệ thống thành \code{GraphCascade-DINO} — kiến trúc \textbf{hai tầng hợp nhất trong một tiến trình duy nhất} (chiếm dưới 2~GB VRAM) và chuẩn hóa chặt chẽ về đúng 11 lớp DocLayNet, loại bỏ hoàn toàn bước cắt vùng gửi VLM:
+\begin{itemize}
+  \item \textbf{Tầng 1 — Kết hợp hai họ bộ phát hiện bổ trợ:} chạy song song một bộ phát hiện họ CNN (\code{DocLayout-YOLO} phiên bản 11 lớp DocLayNet, không giới hạn kích thước hộp) và một bộ phát hiện họ Transformer (\code{DEIM-D-FINE-L}, khởi tạo từ \code{docling-layout-egret-large}) nhằm kết hợp khả năng bắt chi tiết cục bộ với ngữ cảnh toàn trang. Các hộp ứng viên được hợp nhất theo trọng số từng lớp nhưng vẫn bảo toàn mức độ đồng thuận và bất đồng giữa hai nhánh, đồng thời tái sử dụng trực tiếp bản đồ đặc trưng đa tỉ lệ của nhánh Transformer cho Tầng 2 mà không cần chạy lại mạng trích đặc trưng.
+  \item \textbf{Khai thác văn bản theo chính sách lai:} đối với tài liệu PDF số, lớp chữ sẵn có được đọc trực tiếp với chi phí gần như bằng không; đối với ảnh thuần hoặc ảnh quét, hệ thống chỉ dò khung dòng chữ và áp dụng nhận dạng chọn lọc trên tối đa 10 vùng bất định nhất thay vì chạy OCR toàn trang. Nội dung chữ sau đó được mã hóa bằng mô hình nhúng nhẹ \code{potion-base-8M} kết hợp với các dấu hiệu kiểu chữ như cỡ chữ tương đối, định dạng đậm/nghiêng, cấu trúc danh sách và ký hiệu toán học.
+  \item \textbf{Tầng 2 — Bộ tái xếp hạng đồ thị đa phương thức:} trên tập vùng ứng viên từ Tầng 1, hệ thống dựng một đồ thị không gian mô tả quan hệ lân cận bốn hướng, mức độ chồng lấn và thứ tự đọc. Đặc trưng ảnh cắt từ bản đồ đặc trưng Tầng 1 được hòa trộn với đặc trưng văn bản qua cơ chế cổng có mặt nạ (theo hướng \code{LAVT} của M2Doc) để xử lý tự nhiên các vùng không có chữ như hình ảnh hoặc vùng chưa chạy OCR. Các nút vùng trao đổi ngữ cảnh qua mạng đồ thị chú ý theo cạnh kết hợp tinh chỉnh tọa độ lặp và huấn luyện tăng cường với mẫu nhiễu đối lập. Ở bước giải mã cuối, hệ thống lần lượt loại bỏ hộp nhiễu, sửa nhãn, tinh chỉnh biên, gộp các mảnh bị tách vụn, tách các khối bị dính theo khe trống giữa các dòng chữ và xử lý chồng lấn để xuất kết quả hoàn chỉnh.
+\end{itemize}
+
+Kết quả đo từng giai đoạn và phân tích đánh đổi của nhánh kiến trúc độc lập này được trình bày tại mục~\ref{sec:res-method-uni}.
+
 \section{Đối chiếu kết quả và phạm vi đã kiểm chứng}
 \label{sec:choice}
 \label{sec:mod-post}
@@ -166,11 +134,8 @@ Năm biến thể sử dụng ngữ cảnh tài liệu (Method 26, 27, 29, 30, 3
 Các biến thể có thể đối chiếu theo mục tiêu của từng phép thử: dùng đầu ra trực tiếp của mạng để đánh giá cải tiến bộ phát hiện,
 dùng đầu ra sau \code{cell-snap} để đánh giá lợi ích của thông tin ô chữ, và đo tốc độ riêng theo cấu hình suy luận. Kết quả trên các cấu hình
 có \code{cell-snap} phản ánh cả dự đoán của mô hình lẫn bước hiệu chỉnh biên. Tương tự, kết quả của các biến thể ngữ cảnh cần được đọc cùng
-cấu hình đánh giá để xác định đóng góp của từng thành phần.
+cấu hình đánh giá để xác định đóng góp của từng thành phần. Đối với nhánh kiến trúc độc lập (\code{GraphCascade-DINO}), phép thử hiện tại đánh giá trên tập con 600 ảnh phân tầng ở ngưỡng \code{tau\_keep\_coco=0,05}, cần mở rộng lên đủ 4.999 trang trước khi xếp hạng chung với bảng Max-Setting.
 
 \paragraph{Phần kế thừa và phần nhóm phát triển.}
 \label{sec:own-work}
-Các biến thể trên nền DINO+M2Doc sử dụng trọng số của mô hình đã huấn luyện. Tùy phương pháp, nhóm vận dụng các kỹ thuật như FDR, DEIM
-hoặc chú ý theo trục. Phần do nhóm phát triển gồm mã tích hợp các thay đổi, cách biểu diễn ngữ cảnh tài liệu trong các biến thể liên trang,
-cấu hình huấn luyện và chương trình đánh giá trên hệ nhãn chung. Các kết quả đã ghi nhận là căn cứ để chọn cấu hình cho đánh giá đầu-cuối
-ở giai đoạn ĐATN.
+Các biến thể trên nền \code{DINO+M2Doc} sử dụng trọng số của mô hình đã huấn luyện; tùy phương pháp, nhóm vận dụng các kỹ thuật như FDR, DEIM hoặc chú ý theo trục. Đối với nhánh kiến trúc độc lập, tầng 1 tái sử dụng trọng số công khai của \code{DocLayout-YOLO} và \code{docling-layout-egret-large}/\code{DEIM-D-FINE-L} cùng bộ nhúng \code{potion-base-8M}. Phần do nhóm tự thiết kế và phát triển gồm mã tích hợp chuỗi Method 15--31, các biểu diễn ngữ cảnh tài liệu liên trang, các kiến trúc \code{DualSkip-Layout}, \code{Cascaded-Layout} và \code{GraphCascade-DINO}, cùng cấu hình huấn luyện và chương trình đánh giá thống nhất trên hệ nhãn 11 lớp. Các kết quả đã ghi nhận là căn cứ để chọn cấu hình cho đánh giá đầu-cuối ở giai đoạn ĐATN.
