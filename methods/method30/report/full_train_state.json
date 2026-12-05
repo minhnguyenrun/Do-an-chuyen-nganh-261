@@ -1,0 +1,154 @@
+{
+  "method": "method30",
+  "config": {
+    "method": "method30",
+    "epochs": 1,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "train_subset": 700,
+    "train_backbone": false,
+    "lr_backbone": 1e-06,
+    "lr_transformer": 1e-05,
+    "lr_new": 0.0002,
+    "weight_decay": 0.0001,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 0.1,
+    "img_size": 1025,
+    "num_workers": 2,
+    "seed": 261,
+    "val_subset": 300,
+    "evals_per_epoch": 2,
+    "step0_eval": false,
+    "ckpt_every": 50,
+    "log_every": 50,
+    "resume": true,
+    "eval_only": false,
+    "final_splits": [
+      "test"
+    ],
+    "max_final_eval": null,
+    "output_dir": null,
+    "extra": "{}",
+    "nms_search": false,
+    "model_kwargs": {
+      "freeze_backbone": true
+    }
+  },
+  "curve": [
+    {
+      "tag": "ep1_q1",
+      "epoch": 0,
+      "pos": 350,
+      "samples_seen": 350,
+      "step": 43,
+      "metrics": {
+        "mAP": 0.87381,
+        "AP50": 0.9419,
+        "AP75": 0.92855,
+        "AP95": 0.51649,
+        "AP_small": 0.69124,
+        "AP_medium": 0.82066,
+        "AP_large": 0.81204,
+        "strict_micro_f1": 0.90972,
+        "strict_macro_f1": 0.88985,
+        "loose_micro_f1": 0.92339,
+        "cls_accuracy": 0.9785,
+        "merge_gt_rate": 0.0291,
+        "split_gt_rate": 0.00358,
+        "missed_rate": 0.00515,
+        "perfect_page_rate": 0.42
+      },
+      "eval_s": 151.0
+    },
+    {
+      "tag": "ep1_q2",
+      "epoch": 0,
+      "pos": 700,
+      "samples_seen": 700,
+      "step": 88,
+      "metrics": {
+        "mAP": 0.87045,
+        "AP50": 0.94158,
+        "AP75": 0.92785,
+        "AP95": 0.49859,
+        "AP_small": 0.69197,
+        "AP_medium": 0.82497,
+        "AP_large": 0.81131,
+        "strict_micro_f1": 0.90945,
+        "strict_macro_f1": 0.88457,
+        "loose_micro_f1": 0.92358,
+        "cls_accuracy": 0.97846,
+        "merge_gt_rate": 0.03134,
+        "split_gt_rate": 0.00358,
+        "missed_rate": 0.00493,
+        "perfect_page_rate": 0.43333
+      },
+      "eval_s": 137.4
+    },
+    {
+      "tag": "best+cellsnap",
+      "epoch": -1,
+      "pos": -1,
+      "samples_seen": -1,
+      "step": -1,
+      "metrics": {
+        "mAP": 0.92205,
+        "AP50": 0.94226,
+        "AP75": 0.92884,
+        "AP95": 0.86729,
+        "AP_small": 0.82223,
+        "AP_medium": 0.88114,
+        "AP_large": 0.81879,
+        "strict_micro_f1": 0.90972,
+        "strict_macro_f1": 0.88985,
+        "loose_micro_f1": 0.92339,
+        "cls_accuracy": 0.9785,
+        "merge_gt_rate": 0.0291,
+        "split_gt_rate": 0.00336,
+        "missed_rate": 0.00515,
+        "perfect_page_rate": 0.42
+      },
+      "eval_s": 139.1
+    }
+  ],
+  "train_pages": {
+    "n": 700,
+    "per_doc_category": {
+      "financial_reports": 228,
+      "government_tenders": 38,
+      "laws_and_regulations": 109,
+      "manuals": 145,
+      "patents": 57,
+      "scientific_articles": 123
+    },
+    "image_ids_sha": "527435a7e179"
+  },
+  "best": {
+    "tag": "ep1_q1",
+    "subset_mAP": 0.87381
+  },
+  "train_done": true,
+  "train_minutes": 15.7,
+  "cell_snap_choice": true,
+  "final_test": {
+    "mAP": 0.91452,
+    "AP50": 0.93761,
+    "AP75": 0.92142,
+    "AP95": 0.84309,
+    "AP_small": 0.79722,
+    "AP_medium": 0.85952,
+    "AP_large": 0.87972,
+    "strict_micro_f1": 0.8973,
+    "strict_macro_f1": 0.87996,
+    "loose_micro_f1": 0.91976,
+    "cls_accuracy": 0.9655,
+    "merge_gt_rate": 0.03845,
+    "split_gt_rate": 0.00386,
+    "missed_rate": 0.00914,
+    "perfect_page_rate": 0.42989,
+    "cell_snap": true,
+    "post_nms": null,
+    "num_images": 4999
+  },
+  "total_minutes": 58.6
+}

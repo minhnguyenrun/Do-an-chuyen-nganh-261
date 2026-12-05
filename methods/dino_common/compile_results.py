@@ -33,6 +33,15 @@ GROUPS = {
         ("method23", "M23 DEIM-DFINE-DocLayout (pure vision)"),
         ("method25", "M25 Axial-RoDLA-DINO"),
     ]),
+    "m26_31": ("DINO+M2Doc and Book-Context Methods 26-31", [
+        ("dino_m2doc", "DINO+M2Doc (baseline)"),
+        ("method26", "M26 BookMap-DINO"),
+        ("method27", "M27 BookProto-DINO"),
+        ("method28", "M28 BookFeat-DINO"),
+        ("method29", "M29 AnchorQuery-DINO"),
+        ("method30", "M30 BookTypo-DINO"),
+        ("method31", "M31 BookConsist-DINO"),
+    ]),
 }
 KEYS = [
     ("mAP", "mAP@[.5:.95]", False), ("AP50", "AP50", False), ("AP75", "AP75", False), ("AP95", "AP95", False),
@@ -65,11 +74,16 @@ def main() -> None:
 
     md = [f"# DocLayNet TEST (4,999 pages) — {title}", ""]
     md.append("Metrics: project's `src/common/metrics.py` (COCO mAP with score ≥ 0.001; F1 / error analysis at "
-              "score ≥ 0.30, IoU 0.5). All methods: warm start from DINO+M2Doc, 1 pass over the same 1,400 "
+              "score ≥ 0.30, IoU 0.5). All methods: warm start from DINO+M2Doc, 1 pass over the same " + ("700" if group == "m26_31" else "1,400") + " "
               "stratified train pages, backbone frozen; checkpoint and inference options chosen on a 300-page "
               "valid subset only. Best value per row in **bold**."
               + (" Exception: M23 is pure vision (no mBERT / PDF text), fine-tuned from D-FINE-L COCO weights at "
-                 "640x640 on a larger stratified train subset (see its options below)." if group == "m20_25" else ""))
+                 "640x640 on a larger stratified train subset (see its options below)." if group == "m20_25" else "")
+              + (" Methods 26-31 use 700 train pages instead of 1,400 (in all 11 earlier DINO runs the selected "
+                 "checkpoint was reached by 700 pages). Book context is Leave-One-Out over other pages of the same "
+                 "document: coarse per-page predictions from the pretrained DINO+M2Doc (score >= 0.30, "
+                 "`methods/dino_common/build_base_preds.py`), test book/page info from the raw DocLayNet parquet "
+                 "(`test_book_meta.json`)." if group == "m26_31" else ""))
     md.append("")
     md.append("| Metric | " + " | ".join(n for _, n, *_ in rows) + " |")
     md.append("|---|" + "---:|" * len(rows))

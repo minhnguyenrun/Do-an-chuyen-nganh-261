@@ -108,6 +108,7 @@ class BookContextStore:
 
     def _load_base_preds(self) -> None:
         candidates = [
+            ROOT_DIR / "methods" / "dino_common" / "cache" / f"base_preds_{self.split_tag}.pt",  # build_base_preds.py
             Path(f"C:/doclaynet_cache/method8/base_preds_{self.split_tag}.pt"),
             ROOT_DIR / "methods" / "method9" / "cache" / f"base_preds_{self.split_tag}.pt",
         ]

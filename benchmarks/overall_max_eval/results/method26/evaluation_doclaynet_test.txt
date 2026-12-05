@@ -1,0 +1,176 @@
+TAP DANH GIA: TEST (doclaynet_test) - bao cao ket qua cuoi cung
+[note] Tap TEST chi de bao cao cuoi cung; chon nguong / cach map nhan tren tap valid.
+Evaluation: method26 on doclaynet_test/test | 4999 images | GT=66,531 boxes | Predictions=70,557 boxes | IoU >= 0.5
+
+=== Strict (location and class) ===
+Micro: Precision=0.872  Recall=0.924  F1=0.897  TP=61491 FP=9066 FN=5040  mean IoU=0.957
+Macro (mean across 11 ground-truth classes): Precision=0.857  Recall=0.907  F1=0.881
+Class                   GT    Pred     TP     FP     FN     Prec   Recall       F1
+Text                 29940   31276  27833   3443   2107    0.890    0.930    0.909
+List-item            10522   11220   9781   1439    741    0.872    0.930    0.900
+Section-header        8550    9196   7856   1340    694    0.854    0.919    0.885
+Page-footer           3994    4213   3834    379    160    0.910    0.960    0.934
+Picture               3534    3955   3028    927    506    0.766    0.857    0.809
+Page-header           3366    3718   3197    521    169    0.860    0.950    0.903
+Table                 2394    2522   2123    399    271    0.842    0.887    0.864
+Formula               1966    2075   1884    191     82    0.908    0.958    0.932
+Caption               1543    1662   1335    327    208    0.803    0.865    0.833
+Footnote               387     364    329     35     58    0.904    0.850    0.876
+Title                  335     356    291     65     44    0.817    0.869    0.842
+
+=== Localization-only (class ignored) ===
+Micro: Precision=0.893  Recall=0.947  F1=0.919  TP=63005 FP=7552 FN=3526  mean IoU=0.956
+Macro (mean across 11 ground-truth classes): Precision=0.881  Recall=0.944  F1=0.912
+Class                   GT    Pred     TP     FP     FN     Prec   Recall       F1
+Text                 29940   31276  28466   2854   1474    0.909    0.951    0.929
+List-item            10522   11220  10069   1170    453    0.896    0.957    0.925
+Section-header        8550    9196   8080   1040    470    0.886    0.945    0.915
+Page-footer           3994    4213   3851    351    143    0.916    0.964    0.940
+Picture               3534    3955   3064    852    470    0.782    0.867    0.823
+Page-header           3366    3718   3295    437     71    0.883    0.979    0.928
+Table                 2394    2522   2170    361    224    0.857    0.906    0.881
+Formula               1966    2075   1904    174     62    0.916    0.968    0.942
+Caption               1543    1662   1405    233    138    0.858    0.911    0.883
+Footnote               387     364    379     33      8    0.920    0.979    0.949
+Title                  335     356    322     47     13    0.873    0.961    0.915
+
+====================================================================================================
+ PHÂN TÍCH LỖI 2 GIAI ĐOẠN: DETECTION → CLASSIFICATION, TÁCH / GỘP BOX
+ IoU >= 0.95 | IoA tách/gộp >= 0.8 | IoU background < 0.1 | phủ tối thiểu khi tách >= 0.5
+ GT=66,531 box | Pred=70,557 box | Pred/GT=1.061
+====================================================================================================
+
+[Giai đoạn 1 – Detection (bỏ qua nhãn, khớp 1-1)]
+  Det-TP=45,606  Det-FP=24,951  Det-FN=20,925  |  Det-P= 64.64%  Det-R= 68.55%  Det-F1=0.6654
+  IoU các cặp khớp: mean=0.979  median=0.982  P10=0.960  ≥0.75: 100.00%  ≥0.95: 100.00%
+
+[Giai đoạn 2 – Classification (trên các box Det-TP)]
+  Gán nhãn đúng=44,304  Gán nhãn sai=1,302  Cls-Accuracy= 97.15%
+
+[End-to-end (đúng vị trí và đúng nhãn)]
+  E2E-P= 62.79%  E2E-R= 66.59%  E2E-F1=0.6464  (E2E-R = Det-R × Cls-Acc = 0.6855 × 0.9715)
+
+[Tách / Gộp]
+  Tách : 1,574 GT bị tách thành 3,988 mảnh (TB 2.53 mảnh/GT) | Split rate=  2.37%
+  Gộp  : 1,055 box gộp chứa 3,058 GT (TB 2.90 GT/box) | Merge rate=  4.60% | cùng lớp=500  khác lớp=555
+  Phức tạp (m GT – n pred): 165 nhóm, 682 GT, 412 pred
+  Các tổ hợp lớp bị gộp nhiều nhất:
+    Text                                             279
+    Section-header + Text                            206
+    Page-footer                                       60
+    List-item + Text                                  60
+    Caption + Picture                                 54
+    Section-header + Table + Text                     48
+    List-item                                         46
+    Picture + Text                                    37
+
+[Bảng A – Số phận GT theo lớp (mỗi hàng cộng lại = #GT)]
+Lớp GT                 #GT      Đúng   SaiNhãn      Lệch  Lệch+Sai    BịTách     BịGộp   PhứcTạp     BỏSót    Mảnh    Det-R  Cls-Acc    E2E-R
+Text                29,940    24,041       480     2,804       210       558     1,466       276       105   1,350    0.819    0.980    0.803
+List-item           10,522     7,308       283     2,139       117       187       338        84        66     382    0.721    0.963    0.695
+Section-header       8,550     4,490       230     2,993        74       203       423        91        46     423    0.552    0.951    0.525
+Page-footer          3,994       210        19     3,372         2       162       176        12        41     414    0.057    0.917    0.053
+Picture              3,534     2,178        19       582        21       203       264        77       190     644    0.622    0.991    0.616
+Page-header          3,366     1,607       116     1,461        30        81        58         6         7     179    0.512    0.933    0.477
+Table                2,394     1,855        21       148        20        82       187        67        14     377    0.784    0.989    0.775
+Formula              1,966     1,442        11       403        12        42        37        11         8      97    0.739    0.992    0.733
+Caption              1,543       781        62       469        31        29        96        57        18      62    0.546    0.926    0.506
+Footnote               387       156        35       151        18        18         6         0         3      38    0.494    0.817    0.403
+Title                  335       236        26        47         6         9         7         1         3      22    0.782    0.901    0.704
+TỔNG                66,531    44,304     1,302    14,569       541     1,574     3,058       682       501   3,988    0.685    0.971    0.666
+  (Mảnh = tổng số pred mà các GT bị tách của lớp đó bị chia thành)
+
+[Bảng B – Nguồn gốc Pred theo lớp dự đoán (mỗi hàng cộng lại = #Pred)]
+Lớp Pred             #Pred      Đúng   SaiNhãn      Lệch  Lệch+Sai     Trùng  MảnhTách    BoxGộp   PhứcTạp      Thừa   GTgộp    Det-P    E2E-P
+Text                31,276    24,041       493     2,804       184     1,474     1,439       456       152       233   1,328    0.784    0.769
+List-item           11,220     7,308       264     2,139       101       676       596        83        28        25     178    0.675    0.651
+Section-header       9,196     4,490       262     2,993       131       644       593        41        14        28      89    0.517    0.488
+Page-footer          4,213       210         1     3,372        26       103       414        74        12         1     162    0.050    0.050
+Picture              3,955     2,178        30       582        32       252       393       193       124       171     673    0.558    0.551
+Page-header          3,718     1,607       104     1,461        18       310       146        57         4        11     115    0.460    0.432
+Table                2,522     1,855        30       148        10       182       139       106        52         0     418    0.747    0.736
+Formula              2,075     1,442         9       403         5        86        97        14        13         6      33    0.699    0.695
+Caption              1,662       781        78       469        31       129       131        23        11         9      46    0.517    0.470
+Footnote               364       156         8       151         3        17        26         3         0         0       6    0.451    0.429
+Title                  356       236        23        47         0        27        14         5         2         2      10    0.728    0.663
+TỔNG                70,557    44,304     1,302    14,569       541     3,900     3,988     1,055       412       486   3,058    0.646    0.628
+  (GTgộp = số GT bị nuốt vào các box gộp mang nhãn này)
+
+[Bảng C – Confusion matrix (hàng = nhãn GT, cột = nhãn pred; chỉ trên cặp Det-TP;
+  cột BG = GT bị bỏ sót, hàng BG = pred thừa; các fate khác không nằm trong bảng)]
+  0=Caption  1=Footnote  2=Formula  3=List-item  4=Page-footer  5=Page-header  6=Picture  7=Section-header  8=Table  9=Text  10=Title
+GT \ Pred                  0       1       2       3       4       5       6       7       8       9      10      BG
+0 Caption                781       0       0       0       0       0       0      10       0      52       0      18
+1 Footnote                 0     156       0      13       0       0       0       0       0      22       0       3
+2 Formula                  0       0   1,442       0       1       0       3       0       1       6       0       8
+3 List-item                0       1       0   7,308       0       0       0      34       0     248       0      66
+4 Page-footer              1       0       0       0     210       1       0       1       0      16       0      41
+5 Page-header              4       1       0       0       0   1,607       0      90       0      20       1       7
+6 Picture                  0       0       0       0       0       0   2,178       0      18       1       0     190
+7 Section-header          18       0       0      20       0      66       0   4,490       0     110      16      46
+8 Table                    0       0       0       0       0       1      14       0   1,855       6       0      14
+9 Text                    55       6       9     231       0      36      13     113      11  24,041       6     105
+10 Title                   0       0       0       0       0       0       0      14       0      12     236       3
+BG background              9       0       6      25       1      11     171      28       0     233       2       -
+  Các cặp nhầm nhãn nhiều nhất (GT → Pred):
+    List-item          → Text                  248
+    Text               → List-item             231
+    Text               → Section-header        113
+    Section-header     → Text                  110
+    Page-header        → Section-header         90
+    Section-header     → Page-header            66
+    Text               → Caption                55
+    Caption            → Text                   52
+    Text               → Page-header            36
+    List-item          → Section-header         34
+
+[Theo trang]
+  Trang hoàn hảo (mọi GT và pred đều 'Đúng'): 194/4,999 =   3.88%
+  TB mỗi trang: 4.45 GT không đúng, 5.25 pred không đúng
+
+[Thang đo tham chiếu độ khít box ở IoU ≥ 0.95]
+  Dung sai   = số px mỗi cạnh được lệch mà IoU vẫn ≥ ngưỡng (trung vị trên các GT của lớp)
+  Lệch biên  = sai lệch trung bình 4 cạnh giữa pred và GT (px), trên các box đã tìm thấy (IoU ≥ 0.5)
+  Đạt        = trong các box đã tìm thấy, tỉ lệ đạt IoU ≥ 0.95 (chỉ đo độ khít, không tính gộp/tách/sót)
+  Trần ±k    = tỉ lệ đạt IoU ≥ 0.95 nếu lấy chính GT rồi lệch ngẫu nhiên mỗi cạnh trong ±k px
+  Tương đương = model khít ngang với GT bị lệch ±k px mỗi cạnh (càng nhỏ càng tốt)
+Lớp GT                #Cặp  Dung sai  Lệch biên     P90    ≤1px    ≤2px     Đạt   Trần±1   Trần±2   Trần±3   Trần±5  Tương đương
+Text                27,487     1.07px     0.59px   0.9px   95.6%   99.4%   89.2%    76.8%    54.7%    39.0%    20.6%        0.6px
+List-item            9,832     0.51px     0.59px   0.8px   97.3%   99.6%   77.2%    55.3%    25.7%    13.6%     4.6%        0.7px
+Section-header       7,764     0.34px     0.48px   0.7px   98.7%   99.9%   60.8%    29.7%     8.8%     3.4%     0.9%        0.7px
+Page-footer          3,581     0.26px     0.61px   0.9px   96.3%  100.0%    6.4%    11.3%     2.1%     0.7%     0.1%        1.3px
+Picture              2,769     2.51px     1.27px   3.3px   34.1%   77.0%   79.3%    96.2%    87.3%    75.1%    52.6%        2.7px
+Page-header          3,207     0.28px     0.44px   0.7px   99.8%   99.9%   53.7%    27.1%     7.4%     2.6%     0.5%        0.6px
+Table                2,032     3.34px     1.12px   3.0px   42.3%   80.7%   92.3%    99.0%    94.1%    86.5%    66.6%        2.2px
+Formula              1,855     0.92px     0.65px   1.0px   90.2%   97.0%   78.3%    82.7%    47.6%    28.7%    11.7%        1.1px
+Caption              1,336     0.37px     0.52px   0.8px   99.1%   99.9%   63.1%    43.8%    23.7%    14.1%     6.1%        0.7px
+Footnote               360     0.42px     0.70px   0.9px   94.4%   99.7%   53.1%    45.5%    18.6%     9.6%     3.4%        0.9px
+Title                  311     0.45px     0.55px   0.8px   98.4%  100.0%   84.2%    52.8%    25.1%    14.3%     6.0%        0.6px
+TỔNG                60,534     0.69px     0.59px   0.9px   91.9%   97.9%   75.3%    61.8%    40.5%    28.7%    15.9%        0.7px
+
+[Tóm tắt theo ngưỡng IoU]
+IoU        Det-P    Det-R   Det-F1  Cls-Acc    E2E-P    E2E-R   E2E-F1    Lệch  BịTách   BịGộp   BỏSót    Thừa  Hoàn hảo
+≥0.50      0.886    0.940    0.912    0.966    0.856    0.908    0.881     225     269   2,531     570     497    42.67%
+≥0.75      0.879    0.932    0.904    0.966    0.849    0.901    0.874     527     478   2,544     518     492    41.55%
+≥0.95      0.646    0.685    0.665    0.971    0.628    0.666    0.646  15,110   1,574   3,058     501     486     3.88%
+[eval] Evaluation chart saved to: D:\DLA\DO-AN-261\outputs\reports\method26_doclaynet_test\metrics_chart.png
+
+=== COCO-style mAP (maxDets=100) ===
+mAP@[.5:.95]=0.808  mAP@.5=0.885  mAP@.75=0.868
+mAP small/medium/large=0.586/0.739/0.804  AR@1/10/100=0.412/0.813/0.851  AR small/medium/large=0.638/0.785/0.837
+Category                 AP     AP50
+Formula               0.890    0.945
+Text                  0.889    0.914
+List-item             0.874    0.912
+Table                 0.831    0.865
+Section-header        0.824    0.893
+Page-header           0.815    0.929
+Title                 0.797    0.837
+Caption               0.779    0.839
+Picture               0.739    0.808
+Footnote              0.727    0.843
+Page-footer           0.726    0.947
+
+=== Runtime ===
+Time/page (4999 pages): mean=0.427s  median=0.400s  p95=0.609s
+Peak RAM/VRAM: n/a (no runtime summary in outputs/runtime/).

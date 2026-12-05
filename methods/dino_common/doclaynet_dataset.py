@@ -152,9 +152,19 @@ class SinglePageDocLayNetDataset(Dataset):
         if self.book_context_mode is not None:
             from methods.dino_common.book_context import BookContextStore
 
+            images_meta = coco.get("images", [])
+            book_meta_file = ann_file.with_name(f"{self.split_info.annotation}_book_meta.json")
+            if images_meta and "original_filename" not in images_meta[0] and book_meta_file.exists():
+                # Local test.json has no book fields; methods/dino_common/build_base_preds.py writes them from the
+                # raw parquet. Without this the whole split would be treated as ONE book.
+                bm = json.loads(book_meta_file.read_text(encoding="utf-8"))
+                images_meta = [dict(im, **bm.get(str(im["id"]), {})) for im in images_meta]
+            elif images_meta and "original_filename" not in images_meta[0]:
+                print(f"[DocLayNet/{self.split_info.name}] Warning: no book info ({book_meta_file.name} missing); "
+                      f"all pages share one book.")
             self.book_store = BookContextStore(
                 split_name=self.split_info.name,
-                images_meta=coco.get("images", []),
+                images_meta=images_meta,
                 mode=self.book_context_mode,
                 pdf_cells=self.pdf_cells if self.book_context_mode == "book_typo" else None,
             )
