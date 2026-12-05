@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 16:18
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 16:44
  restricted system commands enabled.
 **tex/dacn/main.tex
 (./tex/dacn/main.tex
@@ -1778,7 +1778,7 @@ Package hyperref Info: Link coloring ON on input line 96.
 \@outlinefile=\write5
 
 \openout5 = main.out
-<media/logo/hcmut.png, id=494, 291.0072pt x 293.898pt>
+<media/logo/hcmut.png, id=474, 291.0072pt x 293.898pt>
 File: media/logo/hcmut.png Graphic file (type png)
 <use media/logo/hcmut.png>
 Package luatex.def Info: media/logo/hcmut.png  used on input line 97.
@@ -1861,11 +1861,11 @@ Package microtype Info: Loading generic protrusion settings for font family
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
 /dacn/main.toc [5
 
-] [6] [7] [8])
+] [6] [7])
 \tf@toc=\write6
 
 \openout6 = main.toc
- [9]
+ [8]
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
 /dacn/main.lof
 Overfull \hbox (18.0225pt too wide) in paragraph at lines 6--6
@@ -1878,7 +1878,7 @@ Underfull \hbox (badness 5316) in paragraph at lines 16--16
 tec-ture suite (Meth-ods 26--31) shar-ing 
  []
 
-[10
+[9
 
 ]
 Overfull \hbox (33.91673pt too wide) in paragraph at lines 22--22
@@ -1891,17 +1891,17 @@ rge.py\TU/LatinModernRoman(0)/m/n/10 .[][] [][]
 \tf@lof=\write7
 
 \openout7 = main.lof
- [11]
+ [10]
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.lot [12
+/dacn/main.lot [11
 
-] [13])
+] [12])
 \tf@lot=\write8
 
 \openout8 = main.lot
- [14] [15
+ [13] [14
 
-] [16] (./tex/dacn/ch1_gioithieu.tex
+] [15] (./tex/dacn/ch1_gioithieu.tex
 Chapter 1.
 
 warning  (pdf backend): ignoring duplicate destination with the name 'page.1'
@@ -1913,7 +1913,7 @@ Chapter 2.
 [6
 
 ] [7] [8] [9]
-LaTeX Font Info:    Trying to load font information for U+euf on input line 174
+LaTeX Font Info:    Trying to load font information for U+euf on input line 172
 .
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/ueuf.fd
@@ -1927,17 +1927,7 @@ File: mt-euf.cfg 2006/07/03 v1.1 microtype config. file: AMS Euler Fraktur (RS)
 Chapter 3.
 [14
 
-]
-Overfull \hbox (3.96217pt too wide) in paragraph at lines 66--66
- []|\TU/LatinModernRoman(0)/b/n/10 Classes| 
- []
-
-
-Overfull \hbox (3.96217pt too wide) in paragraph at lines 69--69
- []|\TU/LatinModernRoman(0)/b/n/10 Classes| 
- []
-
-[15] [16] [17] [18] [19] [20]) (./tex/dacn/ch4_phantich.tex [21]
+] [15] [16] [17] [18] [19] [20]) (./tex/dacn/ch4_phantich.tex [21]
 Chapter 4.
 
 Underfull \hbox (badness 1571) in paragraph at lines 9--11
@@ -1964,21 +1954,21 @@ Underfull \hbox (badness 1215) in paragraph at lines 119--121
  []
 
 [25]
-<media/figures/dq_hist.png, id=1325, 794.97pt x 274.626pt>
+<media/figures/dq_hist.png, id=1296, 794.97pt x 274.626pt>
 File: media/figures/dq_hist.png Graphic file (type png)
 <use media/figures/dq_hist.png>
 Package luatex.def Info: media/figures/dq_hist.png  used on input line 147.
 (luatex.def)             Requested size: 452.9679pt x 156.48396pt.
-<media/figures/dq_outliers.png, id=1327, 1710.39pt x 421.575pt>
+<media/figures/dq_outliers.png, id=1298, 982.872pt x 296.00587pt>
 File: media/figures/dq_outliers.png Graphic file (type png)
 <use media/figures/dq_outliers.png>
 Package luatex.def Info: media/figures/dq_outliers.png  used on input line 156.
 
-(luatex.def)             Requested size: 452.9679pt x 111.64607pt.
+(luatex.def)             Requested size: 452.9679pt x 136.41728pt.
  [26<./media/figures/dq_hist.png>] [27<./media/figures/dq_outliers.png>]
-[28] [29] [30] [31]) (./tex/dacn/ch5_giaiphap.tex [32]
+[28]) (./tex/dacn/ch5_giaiphap.tex [29]
 Chapter 5.
-[33
+[30
 
 ]
 Overfull \hbox (9.3165pt too wide) in paragraph at lines 40--41
@@ -1987,32 +1977,32 @@ Overfull \hbox (9.3165pt too wide) in paragraph at lines 40--41
 TU/lmtt/m/n/10 LayoutPostprocessor
  []
 
-[34] [35] [36] [37] [38] [39] [40] [41]
-<media/figures/m2_cascaded.png, id=1487, 1656.1875pt x 1114.1625pt>
+[31] [32] [33] [34] [35] [36] [37] [38]
+<media/figures/m2_cascaded.png, id=1441, 1656.1875pt x 1114.1625pt>
 File: media/figures/m2_cascaded.png Graphic file (type png)
 <use media/figures/m2_cascaded.png>
 Package luatex.def Info: media/figures/m2_cascaded.png  used on input line 258.
 
 (luatex.def)             Requested size: 452.9679pt x 304.72107pt.
- [42<./media/figures/m2_cascaded.png>]
-<media/figures/m6_heatmap_flow.png, id=1500, 1291.10355pt x 440.1243pt>
+ [39<./media/figures/m2_cascaded.png>]
+<media/figures/m6_heatmap_flow.png, id=1453, 1291.10355pt x 440.1243pt>
 File: media/figures/m6_heatmap_flow.png Graphic file (type png)
 <use media/figures/m6_heatmap_flow.png>
 Package luatex.def Info: media/figures/m6_heatmap_flow.png  used on input line 
 284.
 (luatex.def)             Requested size: 452.9679pt x 154.40845pt.
 
-[43<./media/figures/m6_heatmap_flow.png>] [44]
+[40<./media/figures/m6_heatmap_flow.png>] [41]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 344.
- [45]
-<media/figures/arch_m15_25_evolution.png, id=1542, 939.51pt x 390.258pt>
+ [42]
+<media/figures/arch_m15_25_evolution.png, id=1491, 939.51pt x 390.258pt>
 File: media/figures/arch_m15_25_evolution.png Graphic file (type png)
 <use media/figures/arch_m15_25_evolution.png>
 Package luatex.def Info: media/figures/arch_m15_25_evolution.png  used on input
  line 378.
 (luatex.def)             Requested size: 452.9679pt x 188.15538pt.
- [46<./media/figures/arch_m15_25_evolution.png>]
+ [43<./media/figures/arch_m15_25_evolution.png>]
 Underfull \hbox (badness 2617) in paragraph at lines 408--410
 \TU/LatinModernRoman(0)/m/n/10 but was con-founded by a denoising-mask bug (Sec-
 tion [][]6.12.2[][]) and weaker base ac-cu-racy.
@@ -2024,185 +2014,185 @@ Underfull \hbox (badness 1281) in paragraph at lines 408--410
 -bone, we built a shared \TU/lmtt/m/n/10 BookContextStore
  []
 
-[47]
-<media/figures/arch_m26_31_bookctx.png, id=1567, 939.51pt x 375.804pt>
+[44]
+<media/figures/arch_m26_31_bookctx.png, id=1515, 939.51pt x 375.804pt>
 File: media/figures/arch_m26_31_bookctx.png Graphic file (type png)
 <use media/figures/arch_m26_31_bookctx.png>
 Package luatex.def Info: media/figures/arch_m26_31_bookctx.png  used on input l
 ine 426.
 (luatex.def)             Requested size: 452.9679pt x 181.18668pt.
- [48<./media/figures/arch_m26_31_bookctx.png>] [49] [50] [51] [52] [53])
-(./tex/dacn/ch6_danhgia.tex [54]
+ [45<./media/figures/arch_m26_31_bookctx.png>] [46] [47] [48] [49] [50])
+(./tex/dacn/ch6_danhgia.tex [51]
 Chapter 6.
-[55
+[52
 
-] [56] [57]
+] [53] [54]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 118.
- [58] [59]
-<media/figures/chart_docling.png, id=1686, 1075.01625pt x 428.5611pt>
+ [55] [56]
+<media/figures/chart_docling.png, id=1629, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_docling.png Graphic file (type png)
 <use media/figures/chart_docling.png>
 Package luatex.def Info: media/figures/chart_docling.png  used on input line 16
 1.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_m2doc.png, id=1687, 1075.01625pt x 428.5611pt>
+<media/figures/chart_m2doc.png, id=1630, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_m2doc.png Graphic file (type png)
 <use media/figures/chart_m2doc.png>
 Package luatex.def Info: media/figures/chart_m2doc.png  used on input line 168.
 
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
- [60<./media/figures/chart_docling.png>]
-<media/figures/chart_paddleocr_vl.png, id=1694, 1075.01625pt x 428.5611pt>
+ [57<./media/figures/chart_docling.png>]
+<media/figures/chart_paddleocr_vl.png, id=1636, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_paddleocr_vl.png Graphic file (type png)
 <use media/figures/chart_paddleocr_vl.png>
 Package luatex.def Info: media/figures/chart_paddleocr_vl.png  used on input li
 ne 175.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
- [61<./media/figures/chart_m2doc.png><./media/figures/chart_paddleocr_vl.png>] 
-[62]
-<media/figures/case_merge.png, id=1713, 1037.403pt x 555.822pt>
+ [58<./media/figures/chart_m2doc.png><./media/figures/chart_paddleocr_vl.png>] 
+[59]
+<media/figures/case_merge.png, id=1652, 1037.403pt x 555.822pt>
 File: media/figures/case_merge.png Graphic file (type png)
 <use media/figures/case_merge.png>
 Package luatex.def Info: media/figures/case_merge.png  used on input line 241.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
-<media/figures/case_split.png, id=1714, 1037.403pt x 555.822pt>
+<media/figures/case_split.png, id=1653, 1037.403pt x 555.822pt>
 File: media/figures/case_split.png Graphic file (type png)
 <use media/figures/case_split.png>
 Package luatex.def Info: media/figures/case_split.png  used on input line 243.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
- [63<./media/figures/case_merge.png><./media/figures/case_split.png>] [64] [65]
-<media/figures/m8_training.png, id=1733, 1293.1512pt x 938.3055pt>
+ [60<./media/figures/case_merge.png><./media/figures/case_split.png>] [61] [62]
+<media/figures/m8_training.png, id=1669, 1293.1512pt x 938.3055pt>
 File: media/figures/m8_training.png Graphic file (type png)
 <use media/figures/m8_training.png>
 Package luatex.def Info: media/figures/m8_training.png  used on input line 383.
 
 (luatex.def)             Requested size: 430.31812pt x 312.23322pt.
- [66]
+ [63]
 Underfull \hbox (badness 1577) in paragraph at lines 388--389
 \TU/LatinModernRoman(0)/m/n/10 or 69.7% (\TU/lmtt/m/n/10 conf$\OMS/lmsy/m/n/10 
 $\TU/LatinModernRoman(0)/m/n/10 0.25), 50.8 pages/s with AMP, and 1,857 MB VRAM
 . Learned gates are
  []
 
-[67<./media/figures/m8_training.png>] [68]
-<media/figures/m11_charts.png, id=1749, 1076.3412pt x 713.5458pt>
+[64<./media/figures/m8_training.png>] [65]
+<media/figures/m11_charts.png, id=1684, 1076.3412pt x 713.5458pt>
 File: media/figures/m11_charts.png Graphic file (type png)
 <use media/figures/m11_charts.png>
 Package luatex.def Info: media/figures/m11_charts.png  used on input line 473.
 (luatex.def)             Requested size: 407.66833pt x 270.25742pt.
- [69] [70<./media/figures/m11_charts.png>]
-<media/figures/m10_contribution.png, id=1763, 1589.94pt x 1336.995pt>
+ [66] [67<./media/figures/m11_charts.png>]
+<media/figures/m10_contribution.png, id=1697, 1589.94pt x 1336.995pt>
 File: media/figures/m10_contribution.png Graphic file (type png)
 <use media/figures/m10_contribution.png>
 Package luatex.def Info: media/figures/m10_contribution.png  used on input line
  530.
 (luatex.def)             Requested size: 430.31812pt x 361.85031pt.
- [71]
-<media/figures/m10_layout_repeat.png, id=1773, 1806.75pt x 426.393pt>
+ [68]
+<media/figures/m10_layout_repeat.png, id=1707, 1806.75pt x 426.393pt>
 File: media/figures/m10_layout_repeat.png Graphic file (type png)
 <use media/figures/m10_layout_repeat.png>
 Package luatex.def Info: media/figures/m10_layout_repeat.png  used on input lin
 e 539.
 (luatex.def)             Requested size: 452.9679pt x 106.89726pt.
-<media/figures/m10_average_page.png, id=1774, 1734.48pt x 476.982pt>
+<media/figures/m10_average_page.png, id=1708, 1734.48pt x 476.982pt>
 File: media/figures/m10_average_page.png Graphic file (type png)
 <use media/figures/m10_average_page.png>
 Package luatex.def Info: media/figures/m10_average_page.png  used on input line
  540.
 (luatex.def)             Requested size: 452.9679pt x 124.56552pt.
- [72<./media/figures/m10_contribution.png>] [73<./media/figures/m10_layout_repea
-t.png><./media/figures/m10_average_page.png>] [74]
-<media/figures/overall_max_20models.png, id=1802, 975.645pt x 549.252pt>
+ [69<./media/figures/m10_contribution.png>] [70<./media/figures/m10_layout_repea
+t.png><./media/figures/m10_average_page.png>] [71]
+<media/figures/overall_max_20models.png, id=1732, 975.645pt x 549.252pt>
 File: media/figures/overall_max_20models.png Graphic file (type png)
 <use media/figures/overall_max_20models.png>
 Package luatex.def Info: media/figures/overall_max_20models.png  used on input 
 line 667.
 (luatex.def)             Requested size: 452.9679pt x 255.00563pt.
- [75]
-<media/figures/m15_25_tradeoff_ap95_merge.png, id=1809, 903.375pt x 346.896pt>
+ [72]
+<media/figures/m15_25_tradeoff_ap95_merge.png, id=1738, 903.375pt x 346.896pt>
 File: media/figures/m15_25_tradeoff_ap95_merge.png Graphic file (type png)
 <use media/figures/m15_25_tradeoff_ap95_merge.png>
 Package luatex.def Info: media/figures/m15_25_tradeoff_ap95_merge.png  used on 
 input line 674.
 (luatex.def)             Requested size: 452.9679pt x 173.94513pt.
- [76<./media/figures/overall_max_20models.png><./media/figures/m15_25_tradeoff_a
-p95_merge.png>] [77] [78] [79] [80]) (./tex/dacn/ch7_kehoach.tex [81]
+ [73<./media/figures/overall_max_20models.png><./media/figures/m15_25_tradeoff_a
+p95_merge.png>] [74] [75] [76] [77]) (./tex/dacn/ch7_kehoach.tex [78]
 Chapter 7.
-[82
+[79
 
-] [83] [84] [85] [86] [87]) (./tex/dacn/ch8_ketluan.tex [88]
+] [80] [81] [82] [83] [84]) (./tex/dacn/ch8_ketluan.tex [85]
 Chapter 8.
-[89
+[86
 
-]) [90] [91
+]) [87] [88
 
-] [92] [93] [94] (./tex/dacn/appendix.tex [95]
+] [89] [90] [91] (./tex/dacn/appendix.tex [92]
 Appendix A.
-[96
+[93
 
-] [97]
+] [94]
 Appendix B.
-[98
+[95
 
 ]
 Appendix C.
-[99
+[96
 
-] [100]
+] [97]
 Appendix D.
-<media/figures/docling_sample1.png, id=2032, 2097.8375pt x 1068.99374pt>
+<media/figures/docling_sample1.png, id=1952, 2097.8375pt x 1068.99374pt>
 File: media/figures/docling_sample1.png Graphic file (type png)
 <use media/figures/docling_sample1.png>
 Package luatex.def Info: media/figures/docling_sample1.png  used on input line 
 177.
 (luatex.def)             Requested size: 452.9679pt x 230.80786pt.
-<media/figures/m10_page5053.png, id=2033, 1549.79pt x 819.06pt>
+<media/figures/m10_page5053.png, id=1953, 1549.79pt x 819.06pt>
 File: media/figures/m10_page5053.png Graphic file (type png)
 <use media/figures/m10_page5053.png>
 Package luatex.def Info: media/figures/m10_page5053.png  used on input line 184
 .
 (luatex.def)             Requested size: 452.9679pt x 239.38348pt.
-[101
+[98
 
 <./media/figures/docling_sample1.png>]
-<media/figures/m10_charts.png, id=2039, 1076.3412pt x 713.5458pt>
+<media/figures/m10_charts.png, id=1958, 1076.3412pt x 713.5458pt>
 File: media/figures/m10_charts.png Graphic file (type png)
 <use media/figures/m10_charts.png>
 Package luatex.def Info: media/figures/m10_charts.png  used on input line 191.
 (luatex.def)             Requested size: 430.31812pt x 285.27173pt.
-<media/figures/chart_dots_mocr.png, id=2040, 1075.01625pt x 428.5611pt>
+<media/figures/chart_dots_mocr.png, id=1959, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_mocr.png Graphic file (type png)
 <use media/figures/chart_dots_mocr.png>
 Package luatex.def Info: media/figures/chart_dots_mocr.png  used on input line 
 198.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
- [102<./media/figures/m10_page5053.png><./media/figures/m10_charts.png>]
-<media/figures/chart_dots_ocr.png, id=2048, 1075.01625pt x 428.5611pt>
+ [99<./media/figures/m10_page5053.png><./media/figures/m10_charts.png>]
+<media/figures/chart_dots_ocr.png, id=1965, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_ocr.png Graphic file (type png)
 <use media/figures/chart_dots_ocr.png>
 Package luatex.def Info: media/figures/chart_dots_ocr.png  used on input line 2
 05.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_chandra.png, id=2049, 1075.01625pt x 428.5611pt>
+<media/figures/chart_chandra.png, id=1966, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_chandra.png Graphic file (type png)
 <use media/figures/chart_chandra.png>
 Package luatex.def Info: media/figures/chart_chandra.png  used on input line 21
 2.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/m2_minimal.png, id=2050, 1990.43625pt x 795.97375pt>
+<media/figures/m2_minimal.png, id=1967, 1990.43625pt x 795.97375pt>
 File: media/figures/m2_minimal.png Graphic file (type png)
 <use media/figures/m2_minimal.png>
 Package luatex.def Info: media/figures/m2_minimal.png  used on input line 219.
 (luatex.def)             Requested size: 452.9679pt x 181.13896pt.
- [103<./media/figures/chart_dots_mocr.png><./media/figures/chart_dots_ocr.png><.
-/media/figures/chart_chandra.png>] [104<./media/figures/m2_minimal.png>]
+ [100<./media/figures/chart_dots_mocr.png><./media/figures/chart_dots_ocr.png><.
+/media/figures/chart_chandra.png>] [101<./media/figures/m2_minimal.png>]
 Appendix E.
-(./tex/dacn/commits_table.tex [105
+(./tex/dacn/commits_table.tex [102
 
-] [106])) 
+] [103])) 
 AED: lastpage setting LastPage
-[107]
+[104]
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
 /dacn/main.aux)
  ***********
@@ -2213,17 +2203,8 @@ L3 programming layer <2024-01-04>
 
 LaTeX Warning: There were undefined references.
 
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
-
-Package rerunfilecheck Warning: File `main.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `main.out':
-(rerunfilecheck)             Before: 81C8680C0B0361B5335D8AB1BB56555A;26222
-(rerunfilecheck)             After:  8AF8785F5A3079F0D18DE8CA6F2C197F;25870.
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 4043608C4F604596DE5DDE663F5E969E;25277.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                main
@@ -2235,114 +2216,16 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53600 strings out of 476497
- 596202,2373549 words of node,token memory allocated
- 1577 words of node memory still in use:
+ 53529 strings out of 476497
+ 596199,2373549 words of node,token memory allocated
+ 1565 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 3 glyph, 24
-7 attribute, 75 glue_spec, 125 attribute_list, 3 write, 32 pdf_action nodes
-   avail lists: 1:7,2:8042,3:2249,4:13580,5:11357,6:380,7:14825,8:98,9:28448,10:
+5 attribute, 75 glue_spec, 124 attribute_list, 3 write, 31 pdf_action nodes
+   avail lists: 1:8,2:8042,3:2248,4:13580,5:11357,6:380,7:14825,8:99,9:28448,10:
 49,11:1096
- 73710 multiletter control sequences out of 65536+600000
+ 73699 multiletter control sequences out of 65536+600000
  148 fonts using 43971119 bytes
- 99i,17n,102p,1913b,2322s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-warning  (pdf backend): unreferenced destination with name 'section*.68'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.144'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.143'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.142'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.134'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.133'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.129'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.122'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.118'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.117'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.109'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.108'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.104'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.100'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.90'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.88'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.79'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.73'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.49'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.41'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.36'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.35'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.34'
-
-warning  (pdf backend): unreferenced destination with name 'table.caption.13'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.151'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.150'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.149'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.132'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.120'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.119'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.111'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.107'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.103'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.96'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.92'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.91'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.83'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.72'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.71'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.66'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.64'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.57'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.48'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.46'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.39'
-
-warning  (pdf backend): unreferenced destination with name 'figure.caption.37'
-
-warning  (pdf backend): unreferenced destination with name 'chapter*.135'
-
-warning  (pdf backend): unreferenced destination with name 'section.1.8'
-
-warning  (pdf backend): unreferenced destination with name 'section.1.7'
+ 99i,17n,102p,1913b,2292s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
 bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
 /lm/lmmono8-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/open
@@ -2387,9 +2270,9 @@ l/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData/Local/
 Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (123 pages, 12591303 bytes).
+Output written on main.pdf (119 pages, 13874236 bytes).
 
-PDF statistics: 2273 PDF objects out of 2487 (max. 8388607)
- 665 named destinations out of 1000 (max. 131072)
- 992 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 2187 PDF objects out of 2487 (max. 8388607)
+ 605 named destinations out of 1000 (max. 131072)
+ 952 words of extra memory for PDF output out of 10000 (max. 100000000)
 

@@ -56,30 +56,33 @@ và miền tài liệu hẹp (bài báo khoa học). Nhóm chưa tìm thấy b�
 đơn tiếng Việt; đây là lý do kế hoạch ĐATN có gói công việc tự gán nhãn một tập nhỏ (mục~\ref{sec:next-plan}). Nhận định “chưa tìm thấy”
 chỉ phản ánh phạm vi tìm kiếm của nhóm, không khẳng định bộ dữ liệu như vậy không tồn tại.
 
-\begin{longtable}{L{2.3cm}C{1.6cm}C{1.1cm}L{2.4cm}L{2.6cm}L{3.6cm}}
-\caption{So sánh các bộ dữ liệu liên quan theo nhu cầu của pipeline}\label{tab:datasets}\\
+\begin{table}[H]
+\centering
+\caption{So sánh các bộ dữ liệu phân tích bố cục tài liệu tiêu biểu}
+\label{tab:datasets}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{2.4cm}rC{1.4cm}L{2.5cm}L{3.0cm}L{3.1cm}}
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Lớp} & \textbf{Gán nhãn} & \textbf{Miền / nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
-\endhead
-PubLayNet & $\approx$360k trang & 5 & Tự động (XML–PDF) & Bài báo y sinh; số & Đã tải; đánh giá chéo ở ĐATN \\
-DocBank & 500k trang & 12 & Giám sát yếu, mức token & Bài báo arXiv; số & Đã tải; tham khảo \\
-DocLayNet & 80.863 trang & 11 & Thủ công & 6 miền; chủ yếu số, một phần quét & \textbf{Dữ liệu chính} \\
-IIIT-AR-13K & $\approx$13k trang & 5 & Thủ công & Báo cáo thường niên & Đánh giá lớp bảng/hình (ĐATN) \\
-PubTables-1M & $\approx$1M bảng & -- & Tự động + chuẩn hóa & Bài báo y sinh & Mô-đun bảng (mở rộng) \\
-FUNSD & 199 biểu mẫu & 4 thực thể & Thủ công & Biểu mẫu quét nhiễu & Kiểm tra độ bền tiền xử lý \\
-CORD & $\approx$1k hóa đơn & nhiều cấp & Thủ công & Hóa đơn chụp & Ngoài phạm vi (sau DLA) \\
-M6Doc / D4LA & 9k / 11k & 74 / 27 & Thủ công & Đa định dạng; ảnh thực tế & Tham khảo hệ nhãn chi tiết \\
-UIT-DODV & vài nghìn ảnh & 4 & Thủ công & Bài báo tiếng Việt; PDF + chụp & Đánh giá tiếng Việt (ĐATN) \\
-OmniDocBench & 981 trang & nhiều cấp & Thủ công & 9 loại tài liệu & Đối chiếu số liệu công bố của VLM \\
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền / Nguồn ảnh} & \textbf{Vai trò trong đề tài} \\ \midrule
+DocLayNet~\cite{pfitzmann2022doclaynet} & 80.863 trang & 11 & Thủ công (vùng) & 6 miền; PDF số \& quét & \textbf{Dữ liệu chính} \\
+PubLayNet~\cite{zhong2019publaynet} & 360.000 trang & 5 & Tự động (XML--PDF) & Bài báo y sinh (số) & Đánh giá chéo (ĐATN) \\
+DocBank~\cite{li2020docbank} & 500.000 trang & 12 & Giám sát yếu (token) & Bài báo arXiv (số) & Tham khảo đa phương thức \\
+IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13.000 trang & 5 & Thủ công (đồ họa) & Báo cáo thường niên & Đánh giá lớp đồ họa (ĐATN) \\
+PubTables-1M~\cite{smock2022pubtables} & 1.000.000 bảng & 3 tác vụ & Tự động chuẩn hóa & Bài báo y sinh (số) & Mô-đun bảng (mở rộng) \\
+M6Doc~\cite{cheng2023m6doc} & 9.080 trang & 74 & Thủ công (vùng) & Đa định dạng (quét/chụp) & Tham khảo hệ nhãn chi tiết \\
+D4LA~\cite{da2023vgt} & 11.092 ảnh & 27 & Thủ công (vùng) & Tài liệu thực tế nhiều nhiễu & Tham khảo ảnh nhiễu \\
+UIT-DODV~\cite{dieu2021uitdodv} & 2.394 ảnh & 4 & Thủ công (vùng) & Bài báo tiếng Việt (PDF/chụp) & Đánh giá tiếng Việt (ĐATN) \\
+FUNSD~\cite{jaume2019funsd} & 199 trang & 4 thực thể & Thủ công (thực thể) & Biểu mẫu quét nhiễu & Kiểm tra độ bền tiền xử lý \\
+CORD~\cite{park2019cord} & 1.000 ảnh & 30 trường & Thủ công (thực thể) & Hóa đơn chụp thực tế & Ngoài phạm vi (sau DLA) \\
+OmniDocBench~\cite{ouyang2025omnidocbench} & 981 trang & Đa cấp & Thủ công (toàn diện) & 9 loại tài liệu đa dạng & Đối chiếu điểm VLM \\
 \bottomrule
-\end{longtable}
+\end{tabular}
+\end{adjustbox}
+\end{table}
 
 \paragraph{Nhận xét.} Không có bộ dữ liệu nào vừa lớn, vừa đa miền, vừa gán nhãn thủ công ở mức vùng ngoài DocLayNet; vì vậy DocLayNet
-được chọn làm dữ liệu chính. Các bộ còn lại khác nhau cả về hệ nhãn lẫn đơn vị nhãn (vùng, token, thực thể), nên muốn dùng chung trong
-một pipeline cần một hệ nhãn đích và bảng ánh xạ (mục~\ref{sec:label-norm}).
+được chọn làm dữ liệu chính cho toàn bộ quá trình huấn luyện và đánh giá.
 
 \section{Vấn đề 2: Phát hiện bố cục chỉ dùng ảnh}
 \label{sec:rel-detectors}

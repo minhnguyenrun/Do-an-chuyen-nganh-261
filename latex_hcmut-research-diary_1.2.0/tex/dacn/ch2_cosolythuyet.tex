@@ -35,34 +35,32 @@ taxonomy~\cite{pfitzmann2022doclaynet} defines 11 classes and serves as the prim
 
 \begin{table}[H]
 \centering
-\caption{DocLayNet label taxonomy and defining characteristics}
+\caption{General definitions of the 11-class DocLayNet layout taxonomy}
 \label{tab:doclaynet-classes}
 \small
 \begin{tabularx}{\textwidth}{L{2.8cm}Y}
 \toprule
-\textbf{Class} & \textbf{Summary Definition and Visual Cues} \\ \midrule
-Text & Regular body paragraph; one paragraph forms one box, and a paragraph spanning two columns forms two boxes \\
-Title & Document-level title (typically on the cover or first page) \\
-Section-header & Internal section or chapter heading within the document \\
-List-item & Single item in a list (one box per item), with or without a bullet or numbering marker \\
-Table & Tabular structure including ruling lines and column headers \\
-Picture & Photographs, charts, diagrams, and logos \\
-Caption & Descriptive text attached to a figure or table \\
-Formula & Standalone display mathematical equation \\
-Footnote & Explanatory note at the bottom of a page \\
-Page-header & Repeating top-margin content (chapter title, document title) \\
-Page-footer & Repeating bottom-margin content (page number, company name) \\
+\textbf{Class} & \textbf{General Definition} \\ \midrule
+Text & Primary body-text block at the paragraph level \\
+Title & Main title representing the entire document \\
+Section-header & Hierarchical heading denoting an internal chapter, section, or subsection \\
+List-item & Individual entry belonging to an enumerated or bulleted list structure \\
+Table & Structured region organized into rows and columns \\
+Picture & Non-textual graphical or visual content region \\
+Caption & Short explanatory text associated with a graphical region or table \\
+Formula & Mathematical or scientific expression displayed as a standalone block \\
+Footnote & Supplementary explanatory note placed at the bottom of a page \\
+Page-header & Repeating metadata region located in the top page margin \\
+Page-footer & Repeating metadata region located in the bottom page margin \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Two properties of this taxonomy directly affect system design: (i) several classes are distinguished by \emph{context} rather than
-appearance alone (\textit{Title} and \textit{Section-header} can look identical; a \textit{Page-header} is identifiable as such
-because it repeats across pages); and (ii) box boundaries depend on \emph{annotation conventions} (a five-item list comprises five
-separate boxes), making split and merge errors characteristic of DLA.
+Two properties of this taxonomy directly affect system design: (i) several classes are distinguished primarily by \emph{contextual role}
+and page position rather than visual appearance alone; and (ii) box boundaries depend on \emph{segmentation conventions}, making split
+and merge errors characteristic of DLA.
 
-\paragraph{Use in this project.} The 11-class schema is the evaluation standard (Chapter~\ref{chap:eval}); the reduced 6-class
-schema from the project specification is derived from it via label mapping (Section~\ref{sec:label-norm}).
+\paragraph{Use in this project.} The 11-class DocLayNet taxonomy serves as the unified training and evaluation standard throughout this project (Chapter~\ref{chap:eval}).
 
 \section{Region Representations and Annotation Formats}
 \label{sec:th-formats}

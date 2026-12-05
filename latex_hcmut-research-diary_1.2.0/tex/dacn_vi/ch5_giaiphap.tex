@@ -54,7 +54,7 @@ Rủi ro chính & Chi phí, cấu hình sinh & Hành vi ẩn trong hậu xử l�
   \item \textbf{Đánh giá trước, xây dựng sau}: bộ đánh giá thống nhất được xây đầu tiên; mọi lựa chọn mô-đun dựa trên số liệu của nó.
   \item \textbf{Quyết định dựa trên dữ liệu}: tiền xử lý chỉ thêm khi đo được vấn đề (mục~\ref{sec:data-quality}); hậu xử lý nhắm vào loại lỗi đo
   được (tách/gộp, trùng).
-  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:label-norm}).
+  \item \textbf{Giao diện chuẩn giữa các mô-đun}: JSON theo hệ nhãn 11 lớp và tọa độ ảnh gốc (mục~\ref{sec:th-formats}).
   \item \textbf{An toàn khi thêm thành phần}: mô-đun mới không được làm kết quả kém hơn khi không có tín hiệu (khởi tạo đóng góp bằng 0, cổng
   chấp nhận thay đổi có ngưỡng).
 \end{enumerate}
@@ -531,8 +531,8 @@ G. Book-Context DINO (M26--M31) & \textit{Đang đo} & -- & + (1 giờ/mô hình
 
 \paragraph{Lập luận lựa chọn.} Mô-đun M2 được thiết kế \emph{nhiều chế độ}, mỗi chế độ một mô hình, vì không có mô hình nào trội ở mọi tiêu chí:
 \begin{enumerate}
-  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26 hoặc RT-DETRv2: Method 9 hoặc Method 11). Đáp ứng
-  YC17 ($\ge$20 trang/giây), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
+  \item \textbf{Chế độ mặc định — bộ phát hiện nhanh chỉ dùng ảnh, tinh chỉnh trên DocLayNet} (họ YOLO26, RT-DETRv2 hoặc nhánh mới Method~23). Đáp ứng
+  nhu cầu tốc độ cao ($\ge$20 trang/giây, YC5), không cần lớp văn bản nên chạy được với ảnh quét, đạt F1 ngang M2Doc (0,871). Đây là chế độ phù hợp nhất với mục tiêu số hóa
   quy mô lớn. Việc chốt giữa hai ứng viên được hoãn tới khi số liệu của chúng được tái lập bằng cùng một script (một số số liệu của Method 9 chưa
   nhất quán, mục~\ref{sec:consistency}); nếu không tái lập được, YOLO26-DocLayNet gốc hoặc Heron tinh chỉnh không ngữ cảnh là phương án dự phòng.
   \item \textbf{Chế độ chính xác cực đại — \code{TypoOCR-DINO} (Method~17) / \code{Synergy-DINO} (Method~22) kết hợp \code{cell-snap}, hoặc \code{DFINE-DINO} (Method~20) thuần mạng}: khi có lớp văn bản PDF và chấp nhận khoảng 2 trang/giây, Method~17 và Method~22 đẩy mAP từ 83,35\% lên \textbf{91,41\%} và AP95 từ 33,63\% lên \textbf{84,19\%} (+50,56 điểm); nếu không dùng heuristic hậu xử lý, Method~20 dẫn đầu thuần mạng với \textbf{85,13\% mAP} và Macro F1 cao nhất (\textbf{88,34\%}). Method~21 (\code{DEIM-Align-DINO}) đạt AP50 cao nhất (\textbf{93,87\%}) và giảm lỗi gộp xuống 3,53\% mà không cần NMS.
@@ -584,7 +584,7 @@ DocLayNet; ĐATN sẽ đánh giá trên một tập nhỏ tự gán nhãn thứ 
 bước 2–3 và việc tách thành mô-đun chung dùng được với mọi mô hình phát hiện là công việc của ĐATN.
 
 \section{Mô-đun M4 và giao diện vào–ra}
-M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:label-norm}) có thêm trường thứ hạng đọc và
+M4 áp phép biến đổi ngược $T_i^{-1}$ để đưa hộp về tọa độ ảnh gốc, ghi JSON cuối theo lược đồ chung (mục~\ref{sec:th-formats}) có thêm trường thứ hạng đọc và
 nhãn rút gọn, và cắt ảnh từng vùng cho OCR hoặc bộ nhận dạng bảng (Table Transformer ở phần mở rộng). Toàn bộ pipeline được gọi qua một giao diện dòng lệnh duy
 nhất với tham số chọn chế độ phát hiện (mặc định / chính xác); mỗi lần chạy ghi lại cấu hình, phiên bản mô hình và thời gian của từng mô-đun để truy vết.
 

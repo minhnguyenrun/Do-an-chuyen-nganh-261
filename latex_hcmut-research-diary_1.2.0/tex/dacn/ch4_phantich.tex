@@ -154,7 +154,7 @@ Connected components $\le4$ px & median 270/page, 95th percentile 1,532/page \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{dq_outliers.png}
-\caption{Four DocLayNet test pages with the largest estimated skew angles. Left two: full-page photographs (false alarms). Right two: scanned pages rotated by $90^\circ$ with text running vertically along the right margin—a page-orientation issue rather than minor skew.}
+\caption{Four representative DocLayNet test pages: (a) clean digital financial report, (b) two-column scientific article, (c) grayscale scanned patent with elevated noise ($\hat\sigma=6.24$), and (d) dark-background/high-ink outlier triggering false alarms in skew estimators.}
 \label{fig:dq-outliers}
 \end{figure}
 
@@ -167,90 +167,34 @@ Connected components $\le4$ px & median 270/page, 95th percentile 1,532/page \\
 \end{enumerate}
 Indirect evidence that ``correct preprocessing'' matters more than ``heavy preprocessing'': simply using the exact image preprocessor (resizing and normalization) expected by Heron raised its mAP from 57.4\% to 68.6\% (Table~\ref{tab:early-bookctx}).
 
-\section{Label Taxonomy and Format Normalization}
-\label{sec:label-norm}
-
-\subsection{Two-Tier Target Taxonomy}
-The project specification defines six target classes (Text Block, Title, Table, Figure, List, Formula), whereas the primary dataset has 11 classes. We adopt a \textbf{two-tier taxonomy}: the fine-grained tier comprises the 11 DocLayNet classes (used for training and evaluation because ground-truth annotations are available at this granularity), and the coarse tier comprises the six specification classes plus an \emph{Auxiliary Page Element} class for headers and footers. Retaining this auxiliary class is essential because downstream OCR pipelines must \emph{exclude} headers and footers from the main reading stream rather than merging them into Text Block. The mapping from the fine-grained tier to the coarse tier is deterministic (Table~\ref{tab:label-map}), so every 11-class evaluation result can be directly projected.
-
-\begin{longtable}{L{2.0cm}L{2.2cm}L{1.9cm}L{2.0cm}L{1.8cm}L{3.2cm}}
-\caption{Label mapping across the target taxonomy, datasets, and models (— : no corresponding class)}\label{tab:label-map}\\
-\toprule
-\textbf{Coarse Label} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Model Outputs (examples)} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Coarse Label} & \textbf{DocLayNet (11)} & \textbf{PubLayNet (5)} & \textbf{IIIT-AR-13K} & \textbf{UIT-DODV} & \textbf{Model Outputs (examples)} \\ \midrule
-\endhead
-Text Block & Text, Caption, Footnote & Text & — & Caption & Heron: text, caption, footnote; dots.ocr: Text, Caption, Footnote \\
-Title & Title, Section-header & Title & — & — & Heron: title, section\_header \\
-List & List-item & List (whole block) & — & — & Heron: list\_item; PP-DocLayoutV2: \emph{absent} \\
-Table & Table & Table & table & Table & Heron: table; Docling occasionally: form, key\_value\_region \\
-Figure & Picture & Figure & figure, natural image, logo & Figure & Heron: picture; PP: image, chart \\
-Formula & Formula & — & — & Formula & Heron: formula \\
-Page Auxiliary & Page-header, Page-footer & — & — & — & PP: header, footer, number (position-based) \\
-\textit{Out-of-taxonomy} & — & — & signature & — & Heron: code, checkbox, form, document\_index \\
-\bottomrule
-\end{longtable}
-
-Three mapping rules are enforced uniformly across all models:
-\begin{enumerate}
-  \item \textbf{Map only under clear semantic correspondence}; non-obvious mappings are selected on the validation split and then fixed for testing. For example, in PP-DocLayoutV2: \textit{vision\_footnote} $\rightarrow$ \textit{Caption}, and \textit{number} $\rightarrow$ \textit{Page-header} or \textit{Page-footer} based on vertical page position (selected on 400 validation pages).
-  \item \textbf{Out-of-taxonomy labels are never dropped}; they are counted as false positives (FP) in Strict evaluation mode to prevent artificially inflating scores.
-  \item \textbf{Granularity mismatches are explicitly noted rather than forced}: PubLayNet annotates \emph{entire list blocks}, whereas DocLayNet annotates \emph{individual list items}; cross-dataset evaluation on the List class therefore requires box-merging rules, and reported scores reflect convention differences as well as model quality.
-\end{enumerate}
-
-Projecting DocLayNet test boxes to the coarse taxonomy yields: Text Block 31,870, Title 8,885, List 10,522, Table 2,394, Figure 3,534, Formula 1,966, and Page Auxiliary 7,360 (total 66,531). Because the coarse Title class is dominated by \textit{Section-header}, the \textit{Title}$\leftrightarrow$\textit{Section-header} confusion—a major error mode in the 11-class setting—disappears under the coarse taxonomy. This illustrates how taxonomy choices directly affect headline metrics; accordingly, this report always specifies the active taxonomy.
-
-\subsection{Pipeline Interchange Formats}
-\begin{itemize}
-  \item \textbf{Ground truth}: COCO JSON (native DocLayNet format), with \code{category\_id} 1–11.
-  \item \textbf{Predictions}: one JSON file per page under \code{outputs/predictions/<method>/<dataset>/}, containing a list of \code{\{bbox:[x,y,w,h], category\_id, score\}} entries in the 11-class taxonomy along with metadata (\code{inference\_time\_s}, model version, and label-mapping version). Storing metadata enables automated re-inference of stale predictions whenever mappings change.
-  \item \textbf{YOLO training}: COCO-to-YOLO TXT conversion via~\eqref{eq:coco2yolo} (implemented in Method~1's \code{prepare\_doclaynet\_yolo.py}), with 0-indexed class IDs.
-  \item \textbf{Pascal VOC}: not yet implemented; required for IIIT-AR-13K in the Graduation Thesis phase. Converters will be verified via round-trip tests (COCO $\rightarrow$ X $\rightarrow$ COCO) with a maximum coordinate discrepancy of 0.5 px.
-\end{itemize}
-
-\section{Pipeline Requirements}
+\section{Project Requirements Specification}
 \label{sec:requirements}
 
-Based on the preceding analysis, Table~\ref{tab:requirements} specifies testable requirements. The ``Rationale'' column traces each requirement to its motivating problem or analysis, while ``Status / Evidence'' records the actual state at the end of the Specialized Project phase. Requirements specify \emph{what} the system must achieve without prescribing specific technologies.
+Aligned directly with the three official requirement groups registered for the Specialized Project phase (establishing the theoretical and empirical foundation), Table~\ref{tab:requirements} specifies nine concrete, verifiable requirements alongside their current completion status.
 
-\begin{longtable}{C{1.0cm}L{6.4cm}C{1.3cm}L{5.2cm}}
-\caption{Pipeline requirements, rationale, and current status}\label{tab:requirements}\\
+\begin{longtable}{C{1.0cm}L{6.8cm}C{1.4cm}L{4.7cm}}
+\caption{Official Specialized Project requirements and fulfillment status}\label{tab:requirements}\\
 \toprule
-\textbf{ID} & \textbf{Requirement and Acceptance Criteria} & \textbf{Rationale} & \textbf{Status / Evidence} \\ \midrule
+\textbf{ID} & \textbf{Requirement and Verification Criteria} & \textbf{Objective} & \textbf{Status / Evidence} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{ID} & \textbf{Requirement and Acceptance Criteria} & \textbf{Rationale} & \textbf{Status / Evidence} \\ \midrule
+\textbf{ID} & \textbf{Requirement and Verification Criteria} & \textbf{Objective} & \textbf{Status / Evidence} \\ \midrule
 \endhead
-\multicolumn{4}{l}{\textit{Data}} \\
-YC1 & Automated download of DocLayNet (per split), PubLayNet, and DocBank with configurable storage caps. & V1 & Met — \code{scripts/download\_datasets/} \\
-YC2 & Strict three-split protocol: train for fitting, validation for hyperparameter tuning, test for reporting only; evaluation scripts reject mixed splits. & V4 & Met — \code{src/common/splits.py} \\
-YC3 & Class distribution, box geometry, resolution, skew, and noise statistics for every dataset entering the pipeline. & V2 & Met for DocLayNet (Sections~\ref{sec:data}, \ref{sec:data-quality}) \\
-YC4 & Two-tier label mapping with out-of-taxonomy handling; COCO/YOLO/VOC converters passing round-trip tests. & V1 & Partial — mapping and COCO$\rightarrow$YOLO met; VOC and round-trip tests pending \\
+\multicolumn{4}{l}{\textit{Group 1: Data Research \& Standardization}} \\
+R1 & \textbf{Benchmark dataset survey}: analyze and compare public DLA datasets (PubLayNet, DocBank, DocLayNet, IIIT-AR-13K, FUNSD, CORD, and Vietnamese UIT-DODV) to select the primary dataset. & O1 & Met — Chapter~\ref{chap:related}, Section~\ref{sec:data} \\
+R2 & \textbf{Label taxonomy \& format standardization}: evaluate the 6 target labels (Text Block, Title, Table, Figure, List, Formula), map to DocLayNet's 11 classes, and standardize exchange formats (COCO JSON, YOLO; Pascal VOC planned). & O1 & Met — Section~\ref{sec:th-formats} (VOC in Thesis) \\
+R3 & \textbf{Image quality \& noise profiling}: quantify resolution, class imbalance, skew, and scan noise to specify appropriate OpenCV preprocessing. & O2 & Met across 4,999 test pages — Section~\ref{sec:data-quality} \\
 \midrule
-\multicolumn{4}{l}{\textit{Evaluation}} \\
-YC5 & Strict/Loose P/R/F1 at IoU 0.5 (per-class, micro, macro); COCO mAP@0.5:0.95, AP50, AP75. & V3 & Met — \code{src/common/metrics.py} \\
-YC6 & Error analysis: detection vs.\ classification decomposition; split/merge rates; per-GT box fate; pixel-scale boundary tightness. & V5 & Met — \code{error\_analysis} \\
-YC7 & Per-page latency (mean, median, p95, excluding model load), peak RAM, and peak VRAM. & V3 & Met — \code{src/common/profiling.py} \\
-YC8 & Side-by-side ground-truth and prediction visualization; automatic extraction of split/merge cases. & V5 & Met — \code{visualization/scripts/} \\
+\multicolumn{4}{l}{\textit{Group 2: Solution Exploration \& Evaluation}} \\
+R4 & \textbf{Survey of main model families}: study Vision-only detectors (YOLO, Faster R-CNN, Deformable DETR/RT-DETR), Multimodal/Layout-VLMs (LayoutLMv3, DocFormer, M2Doc, DINO+M2Doc, VLMs), and table specialists (Table-Transformer, Cascade R-CNN). & O4 & Met — Chapters~\ref{chap:theory} and~\ref{chap:related} \\
+R5 & \textbf{Trade-off evaluation}: quantitatively compare accuracy (mAP), speed (FPS), compute resources (RAM/VRAM on an 8~GB GPU), and pipeline scalability. & O4 & Met — Chapter~\ref{chap:eval} \\
+R6 & \textbf{Baseline POC experiments}: minimum requirement of evaluating 1--2 baseline models on a small subset to establish initial benchmarks. & O4 & \textbf{Exceeded} — unified 20-model Max-Setting benchmark across all 4,999 test pages (Methods~1--25) plus Methods~26--31 \\
 \midrule
-\multicolumn{4}{l}{\textit{Pipeline Functionality}} \\
-YC9 & Conditional preprocessing: orientation detection, thresholded deskewing and denoising; returns inverse-mappable transform. & V2 & Not yet implemented — designed in Section~\ref{sec:mod-preproc}; measurement implemented \\
-YC10 & Pluggable detection module: uniform input (image) and output (normalized JSON) interface across models; resumable on interruption. & V3 & Met — 7 pretrained baselines and proposed variants \\
-YC11 & Postprocessing: class-aware duplicate suppression (IoU/IoA), box refinement, reading-order sorting. & V5 & Partial prototype — in Method~2 (OCR-line refinement, DAG reading order); not yet factored into a shared module \\
-YC12 & Final output: reading-ordered JSON and cropped region images for downstream OCR. & -- & Proposed (Graduation Thesis) \\
-\midrule
-\multicolumn{4}{l}{\textit{Research Requirements (RQ3)}} \\
-YC13 & Zero label leakage: context features derived solely from images or model predictions, never from target-page ground truth. & RQ3 & Met from Method~7 onward (Method~6 violated this and was discarded) \\
-YC14 & Zero-initialized contribution for added modules so pretrained backbones/detectors are not disrupted at step 0. & RQ3 & Met — Methods 8–11 \\
-YC15 & Ablation experiments isolating the new module's contribution from fine-tuning effects. & RQ3 & Partial — gate = 0 ablation and \code{heron\_ft} baseline on 6.1k pages \\
-\midrule
-\multicolumn{4}{l}{\textit{Non-Functional}} \\
-YC16 & Runs on Windows with an 8~GB GPU and Vietnamese Unicode paths; Kaggle fallback for heavy models. & Constraint & Met \\
-YC17 & Default detector achieves $\ge$20 pages/s on an 8~GB GPU (processing a 10,000-page corpus in under 10 minutes). & V3 & Met by Methods 8–11 and YOLO (24–51 pages/s) \\
-YC18 & Every reported figure is traceable to program-generated output files. & V4 & Mostly met; remaining discrepancies are cataloged in Section~\ref{sec:consistency} \\
-YC19 & Git version control with per-member feature branches merged via Pull Requests. & -- & Met — 46 commits, 3 PRs \\
+\multicolumn{4}{l}{\textit{Group 3: Approach Formulation \& Pipeline Design}} \\
+R7 & \textbf{End-to-end pipeline architecture}: detailed block diagram comprising \emph{Image Preprocessing (Deskew/Denoise)} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing (box refinement, reading order)} with standardized JSON interfaces. & O5 & Met — Chapter~\ref{chap:solution} (M3 prototype in Method~2) \\
+R8 & \textbf{Evaluation metrics suite}: unify mAP@0.5, mAP@0.5:0.95, IoU, Precision, and Recall per layout class (extended with AP95 and IoA split/merge diagnostics). & O3 & Met — \code{src/common/metrics.py}, Section~\ref{sec:eval-framework} \\
+R9 & \textbf{Implementation roadmap}: define scope boundaries, technical risks, and a detailed plan (work packages, Gantt schedule, staffing, milestones) for the Graduation Thesis. & O5 & Met — Chapter~\ref{chap:plan} (16 weeks, WP1--WP9, M1--M5) \\
 \bottomrule
 \end{longtable}
 
-Of the 19 requirements, 13 are met, 4 are partially met or at prototype stage, and 2 remain at the design stage (YC9, YC12). All are feasible within the Graduation Thesis scope as they rely exclusively on public datasets, public pretrained weights, and hardware owned by the team. The 20 pages/s throughput target in YC17 was set \emph{after} profiling the baselines: Docling runs at $\approx$6 pages/s and M2Doc at $\approx$3.6 pages/s on the same machine, so a default detector is practically compelling only if it is substantially faster without sacrificing accuracy.
+All 9/9 official Specialized Project requirements have been fulfilled—with R6 substantially exceeding the minimum 1--2 baseline POC scope through a unified 20-model Max-Setting evaluation on all 4,999 DocLayNet test pages—providing a solid foundation for the Graduation Thesis phase.
