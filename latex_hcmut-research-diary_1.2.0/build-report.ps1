@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 $source = 'tex/dacn_vi/main.tex'
 $output = 'build/dacn_vi/compiled'
 $pdf = Join-Path $PSScriptRoot "$output/main.pdf"
+$targetPdf = Join-Path $PSScriptRoot 'tex/dacn_vi/main.pdf'
 $tinyTeXBin = Join-Path $env:LOCALAPPDATA 'TinyTeX\bin\windows'
 $originalPath = $env:Path
 
@@ -46,14 +47,16 @@ try {
     subst.exe $drive /d
 }
 
+Copy-Item -LiteralPath $pdf -Destination $targetPdf -Force
+
 if ($Open) {
     # Windows PDF viewers can keep the opened file locked during later builds.
     $previewDirectory = Join-Path $PSScriptRoot 'build/dacn_vi/previews'
     New-Item -ItemType Directory -Force -Path $previewDirectory | Out-Null
     $preview = Join-Path $previewDirectory ('bao-cao-{0:yyyyMMdd-HHmmssfff}.pdf' -f (Get-Date))
-    Copy-Item -LiteralPath $pdf -Destination $preview
+    Copy-Item -LiteralPath $targetPdf -Destination $preview
     Invoke-Item -LiteralPath $preview
     Write-Output $preview
 } else {
-    Write-Output $pdf
+    Write-Output $targetPdf
 }
