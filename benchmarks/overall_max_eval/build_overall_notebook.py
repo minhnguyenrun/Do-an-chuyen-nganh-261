@@ -47,6 +47,8 @@ Notebook tổng hợp kết quả đánh giá chuẩn hóa ở **cấu hình t�
 - **Nhóm Baseline công nghiệp / học thuật**: `M2Doc` (Cascade Mask R-CNN R50), `DINO+M2Doc`, `Docling` (Flagship Heron-101), `PaddleOCR-VL` (PP-DocLayoutV2).
 - **Nhóm Phương pháp 2-Stage & Book-Context (Methods 1, 8, 9, 10, 11, 12 Stage 02)**: `Method 1` (YOLOv8n + Multimodal Transformer), `Method 8` (RT-DETRv2 + 22ch Sidecar), `Method 9` (YOLO26 + 22ch Sidecar), `Method 10` (RT-DETRv2 + Frozen Book-Context), `Method 11` (RT-DETRv2 + Residual-Concat Book-Context), `Method 12 s02` (YOLO26 + Early 19ch + Late Anchor).
 - **Nhóm Single-Page DINO (Methods 15–19)**: `M15 Relation-DINO`, `M16 Align-DINO (+NMS)`, `M17 TypoOCR-DINO (+Cell-Snap)`, `M18 HiRes5S-DINO (P2-Dec)`, `M19 StructRel-DINO`.
+- **Nhóm Thế hệ mới 2024–2026 (Methods 20–25)**: `M20 DFINE-DINO`, `M21 DEIM-Align-DINO`, `M22 Synergy-DINO (+Cell-Snap)`, `M23 PureVision D-FINE`, `M24 CellGraph GAT`, `M25 Axial-RoDLA-DINO`.
+- **Nhóm Book-Context Zero-Leakage LOO trên DINO+M2Doc (Methods 26–31)**: `M26 BookMap-DINO`, `M27 BookProto-DINO`, `M28 BookFeat-DINO`, `M29 AnchorQuery-DINO`, `M30 BookTypo-DINO (+Cell-Snap)`, `M31 BookConsist-DINO`.
 
 ### Giao thức đánh giá thống nhất (100% đồng nhất với Methods 15–19)
 - **COCO mAP đầy đủ (`score ≥ 0.001`, `maxDets=100`)**: `mAP@[.5:.95]`, `AP50`, `AP75`, `AP95`, `AP_small/medium/large`, Per-class `AP`/`AP50`.
@@ -100,6 +102,12 @@ MODEL_ORDER = [
     ("method23",     "M23 PureVision D-FINE",   "NextGen M20–25", "#0d9488"),
     ("method24",     "M24 CellGraph GAT",       "NextGen M20–25", "#9333ea"),
     ("method25",     "M25 Axial-RoDLA-DINO",    "NextGen M20–25", "#e11d48"),
+    ("method26",     "M26 BookMap-DINO (LOO)",  "BookCtx M26–31", "#0369a1"),
+    ("method27",     "M27 BookProto-DINO",      "BookCtx M26–31", "#4f46e5"),
+    ("method28",     "M28 BookFeat-DINO",       "BookCtx M26–31", "#0f766e"),
+    ("method29",     "M29 AnchorQuery-DINO",    "BookCtx M26–31", "#b45309"),
+    ("method30",     "M30 BookTypo (+Snap)",    "BookCtx M26–31", "#15803d"),
+    ("method31",     "M31 BookConsist-DINO",    "BookCtx M26–31", "#be123c"),
 ]
 
 plt.rcParams.update({
