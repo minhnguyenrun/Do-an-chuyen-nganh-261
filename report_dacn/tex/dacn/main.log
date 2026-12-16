@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 16:44
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  16 DEC 2026 12:56
  restricted system commands enabled.
 **tex/dacn/main.tex
 (./tex/dacn/main.tex
@@ -1605,36 +1605,35 @@ Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'english'.
 
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.aux)
+(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.aux)
 \openout1 = main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 96.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 99.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 9
-6.
+9.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 96.
-LaTeX Font Info:    ... okay on input line 96.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 99.
+LaTeX Font Info:    ... okay on input line 99.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -1673,13 +1672,13 @@ LaTeX Font Info:    ... okay on input line 96.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen331
 \MT@vwid@rightmargin=\dimen332
-LaTeX Info: Redefining \microtypecontext on input line 96.
-Package microtype Info: Applying patch `item' on input line 96.
-Package microtype Info: Applying patch `toc' on input line 96.
-Package microtype Info: Applying patch `eqnum' on input line 96.
-Package microtype Info: Applying patch `footnote' on input line 96.
-Package microtype Info: Applying patch `verbatim' on input line 96.
-LaTeX Info: Redefining \microtypesetup on input line 96.
+LaTeX Info: Redefining \microtypecontext on input line 99.
+Package microtype Info: Applying patch `item' on input line 99.
+Package microtype Info: Applying patch `toc' on input line 99.
+Package microtype Info: Applying patch `eqnum' on input line 99.
+Package microtype Info: Applying patch `footnote' on input line 99.
+Package microtype Info: Applying patch `verbatim' on input line 99.
+LaTeX Info: Redefining \microtypesetup on input line 99.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1764,27 +1763,23 @@ Package biblatex Info: Data encoding 'utf8' specified.
 \openout4 = main-blx.bib
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
+ (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.bbl)
+Package biblatex Info: Reference section=0 on input line 99.
+Package biblatex Info: Reference segment=0 on input line 99.
+Package hyperref Info: Link coloring ON on input line 99.
 
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.bbl)
-Package biblatex Info: Reference section=0 on input line 96.
-Package biblatex Info: Reference segment=0 on input line 96.
-Package hyperref Info: Link coloring ON on input line 96.
-
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.out)
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.out)
+(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.out)
+(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.out)
 \@outlinefile=\write5
 
 \openout5 = main.out
 <media/logo/hcmut.png, id=474, 291.0072pt x 293.898pt>
 File: media/logo/hcmut.png Graphic file (type png)
 <use media/logo/hcmut.png>
-Package luatex.def Info: media/logo/hcmut.png  used on input line 97.
-(luatex.def)             Requested size: 69.36359pt x 70.05263pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
-7.
+Package luatex.def Info: media/logo/hcmut.png  used on input line 100.
+(luatex.def)             Requested size: 86.70337pt x 87.56465pt.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
+00.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1793,32 +1788,32 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmr' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
-7.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
+00.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-97.
+100.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-97.
+100.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 97.
+(Font)              <10> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 97.
+(Font)              <7> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 97.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 97.
-
+(Font)              <5> on input line 100.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 100
+.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -1826,8 +1821,8 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 97.
-
+LaTeX Font Info:    Trying to load font information for U+msb on input line 100
+.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -1836,13 +1831,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <24.88> on input line 97.
+(Font)              <24.88> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.74> on input line 97.
+(Font)              <20.74> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 97.
+(Font)              <17.28> on input line 100.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 97.
+(Font)              <14.4> on input line 100.
 
 [1
 
@@ -1857,43 +1852,48 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 ] [3
 
-]) [4]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.toc [5
+])
+
+LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
+(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 11
+1.
+
+[4] (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.toc
+[5
 
 ] [6] [7])
 \tf@toc=\write6
 
 \openout6 = main.toc
  [8]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.lof
+(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.lof
 Overfull \hbox (18.0225pt too wide) in paragraph at lines 6--6
- []$ \TU/LatinModernRoman(0)/m/n/10 by doc-u-ment do-main (out-liers omit-ted). Source: \TU/lmtt/m/n/10 outputs/reports/data_quality_test.json\TU/LatinModernRoman(0)/m/n/10 .[][] [][]  
+ []$ \TU/LatinModernRoman(0)/m/sc/10 by doc-u-ment do-main (out-liers omit-ted).
+ Source: \TU/lmtt/m/n/10 outputs/reports/data_quality_test.json\TU/LatinModernR
+oman(0)/m/sc/10 .[][] [][]  
  []
 
 
 Underfull \hbox (badness 5316) in paragraph at lines 16--16
- [][] [][][]\TU/LatinModernRoman(0)/m/n/10 Zero-Leakage LOO Book-Context ar-chi-
-tec-ture suite (Meth-ods 26--31) shar-ing 
+ [][] [][][]\TU/LatinModernRoman(0)/m/sc/10 Zero-Leakage LOO Book-Context ar-chi
+-tec-ture suite (Meth-ods 26--31) shar-ing 
  []
 
 [9
 
 ]
 Overfull \hbox (33.91673pt too wide) in paragraph at lines 22--22
- [][] [][][]\TU/LatinModernRoman(0)/m/n/10 Two rep-re-sen-ta-tive fail-ure cases
- of dots.mocr au-to-mat-i-cally ex-tracted by \TU/lmtt/m/n/10 visualize_split_me
-rge.py\TU/LatinModernRoman(0)/m/n/10 .[][] [][]  
+ [][] [][][]\TU/LatinModernRoman(0)/m/sc/10 Two rep-re-sen-ta-tive fail-ure case
+s of dots.mocr au-to-mat-i-cally ex-tracted by \TU/lmtt/m/n/10 visualize_split_m
+erge.py\TU/LatinModernRoman(0)/m/sc/10 .[][] [][]  
  []
 
 )
 \tf@lof=\write7
 
 \openout7 = main.lof
- [10]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.lot [11
+ [10] (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.lot 
+[11
 
 ] [12])
 \tf@lot=\write8
@@ -1931,35 +1931,32 @@ Chapter 3.
 Chapter 4.
 
 Underfull \hbox (badness 1571) in paragraph at lines 9--11
-[]\TU/LatinModernRoman(0)/b/n/10 In-put.[] \TU/LatinModernRoman(0)/m/n/10 A doc-
-u-ment $\OML/lmm/m/it/10 D$ \TU/LatinModernRoman(0)/m/n/10 con-sists of pages $
-\OMS/lmsy/m/n/10 f\OML/lmm/m/it/10 p[]; [] ; p[]\OMS/lmsy/m/n/10 g$\TU/LatinMod
-ernRoman(0)/m/n/10 ; each page is a raster im-age $\OML/lmm/m/it/10 I[] \OMS/lm
-sy/m/n/10 2
+[]\TU/LatinModernRoman(0)/b/n/10 In-put.[] \TU/LatinModernRoman(0)/m/sc/10 A doc
+-u-ment $\OML/lmm/m/it/10 D$ \TU/LatinModernRoman(0)/m/sc/10 con-sists of pages $\OMS/lmsy/m/n/10 f\OML/lmm/m/it/10 p[]; [] ; p[]\OMS/lmsy/m/n/10 g$\TU/LatinModernRoman(0)/m/sc/10 ; each page is a raster im-age $\OML/lmm/m/it/10 I[] \OMS/lmsy/m/n/10 2
  []
 
 [22
 
 ] [23]
 Overfull \hbox (24.15373pt too wide) in paragraph at lines 86--87
-\TU/LatinModernRoman(0)/m/n/10 om-e-try across all 4,999 test pages (Ta-ble [][
-]4.3[][]); re-sults are stored in \TU/lmtt/m/n/10 outputs/reports/data_quality_t
-est.json\TU/LatinModernRoman(0)/m/n/10 . 
+\TU/LatinModernRoman(0)/m/sc/10 om-e-try across all 4,999 test pages (Ta-ble []
+[]4.3[][]); re-sults are stored in \TU/lmtt/m/n/10 outputs/reports/data_quality_
+test.json\TU/LatinModernRoman(0)/m/sc/10 . 
  []
 
 [24]
 Underfull \hbox (badness 1215) in paragraph at lines 119--121
-[]\TU/LatinModernRoman(0)/m/n/10 The project spec-i-fi-ca-tion re-quires mea-sur
--ing im-age res-o-lu-tion, skew, and noise to in-form
+[]\TU/LatinModernRoman(0)/m/sc/10 The project spec-i-fi-ca-tion re-quires mea-su
+r-ing im-age res-o-lu-tion, skew, and noise to in-form
  []
 
 [25]
-<media/figures/dq_hist.png, id=1296, 794.97pt x 274.626pt>
+<media/figures/dq_hist.png, id=1340, 794.97pt x 274.626pt>
 File: media/figures/dq_hist.png Graphic file (type png)
 <use media/figures/dq_hist.png>
 Package luatex.def Info: media/figures/dq_hist.png  used on input line 147.
 (luatex.def)             Requested size: 452.9679pt x 156.48396pt.
-<media/figures/dq_outliers.png, id=1298, 982.872pt x 296.00587pt>
+<media/figures/dq_outliers.png, id=1342, 982.872pt x 296.00587pt>
 File: media/figures/dq_outliers.png Graphic file (type png)
 <use media/figures/dq_outliers.png>
 Package luatex.def Info: media/figures/dq_outliers.png  used on input line 156.
@@ -1972,20 +1969,20 @@ Chapter 5.
 
 ]
 Overfull \hbox (9.3165pt too wide) in paragraph at lines 40--41
-[]\TU/LatinModernRoman(0)/b/n/10 Con-trol-la-bil-ity\TU/LatinModernRoman(0)/m/n
-/10 : P2 ex-hibits opaque in-ter-nal be-hav-ior—for in-stance, Do-cling’s \
-TU/lmtt/m/n/10 LayoutPostprocessor
+[]\TU/LatinModernRoman(0)/b/n/10 Con-trol-la-bil-ity\TU/LatinModernRoman(0)/m/s
+c/10 : P2 ex-hibits opaque in-ter-nal be-hav-ior—for in-stance, Do-cling’s 
+\TU/lmtt/m/n/10 LayoutPostprocessor
  []
 
 [31] [32] [33] [34] [35] [36] [37] [38]
-<media/figures/m2_cascaded.png, id=1441, 1656.1875pt x 1114.1625pt>
+<media/figures/m2_cascaded.png, id=1501, 1656.1875pt x 1114.1625pt>
 File: media/figures/m2_cascaded.png Graphic file (type png)
 <use media/figures/m2_cascaded.png>
 Package luatex.def Info: media/figures/m2_cascaded.png  used on input line 258.
 
 (luatex.def)             Requested size: 452.9679pt x 304.72107pt.
  [39<./media/figures/m2_cascaded.png>]
-<media/figures/m6_heatmap_flow.png, id=1453, 1291.10355pt x 440.1243pt>
+<media/figures/m6_heatmap_flow.png, id=1514, 1291.10355pt x 440.1243pt>
 File: media/figures/m6_heatmap_flow.png Graphic file (type png)
 <use media/figures/m6_heatmap_flow.png>
 Package luatex.def Info: media/figures/m6_heatmap_flow.png  used on input line 
@@ -1996,7 +1993,7 @@ Package luatex.def Info: media/figures/m6_heatmap_flow.png  used on input line
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 344.
  [42]
-<media/figures/arch_m15_25_evolution.png, id=1491, 939.51pt x 390.258pt>
+<media/figures/arch_m15_25_evolution.png, id=1556, 939.51pt x 390.258pt>
 File: media/figures/arch_m15_25_evolution.png Graphic file (type png)
 <use media/figures/arch_m15_25_evolution.png>
 Package luatex.def Info: media/figures/arch_m15_25_evolution.png  used on input
@@ -2004,18 +2001,18 @@ Package luatex.def Info: media/figures/arch_m15_25_evolution.png  used on input
 (luatex.def)             Requested size: 452.9679pt x 188.15538pt.
  [43<./media/figures/arch_m15_25_evolution.png>]
 Underfull \hbox (badness 2617) in paragraph at lines 408--410
-\TU/LatinModernRoman(0)/m/n/10 but was con-founded by a denoising-mask bug (Sec-
-tion [][]6.12.2[][]) and weaker base ac-cu-racy.
+\TU/LatinModernRoman(0)/m/sc/10 but was con-founded by a denoising-mask bug (Sec
+-tion [][]6.12.2[][]) and weaker base ac-cu-racy.
  []
 
 
 Underfull \hbox (badness 1281) in paragraph at lines 408--410
-\TU/LatinModernRoman(0)/m/n/10 To an-swer RQ3 de-ci-sively on our strongest back
--bone, we built a shared \TU/lmtt/m/n/10 BookContextStore
+\TU/LatinModernRoman(0)/m/sc/10 To an-swer RQ3 de-ci-sively on our strongest bac
+k-bone, we built a shared \TU/lmtt/m/n/10 BookContextStore
  []
 
 [44]
-<media/figures/arch_m26_31_bookctx.png, id=1515, 939.51pt x 375.804pt>
+<media/figures/arch_m26_31_bookctx.png, id=1582, 939.51pt x 375.804pt>
 File: media/figures/arch_m26_31_bookctx.png Graphic file (type png)
 <use media/figures/arch_m26_31_bookctx.png>
 Package luatex.def Info: media/figures/arch_m26_31_bookctx.png  used on input l
@@ -2030,20 +2027,20 @@ Chapter 6.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 118.
  [55] [56]
-<media/figures/chart_docling.png, id=1629, 1075.01625pt x 428.5611pt>
+<media/figures/chart_docling.png, id=1712, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_docling.png Graphic file (type png)
 <use media/figures/chart_docling.png>
 Package luatex.def Info: media/figures/chart_docling.png  used on input line 16
 1.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_m2doc.png, id=1630, 1075.01625pt x 428.5611pt>
+<media/figures/chart_m2doc.png, id=1713, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_m2doc.png Graphic file (type png)
 <use media/figures/chart_m2doc.png>
 Package luatex.def Info: media/figures/chart_m2doc.png  used on input line 168.
 
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [57<./media/figures/chart_docling.png>]
-<media/figures/chart_paddleocr_vl.png, id=1636, 1075.01625pt x 428.5611pt>
+<media/figures/chart_paddleocr_vl.png, id=1721, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_paddleocr_vl.png Graphic file (type png)
 <use media/figures/chart_paddleocr_vl.png>
 Package luatex.def Info: media/figures/chart_paddleocr_vl.png  used on input li
@@ -2051,18 +2048,18 @@ ne 175.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [58<./media/figures/chart_m2doc.png><./media/figures/chart_paddleocr_vl.png>] 
 [59]
-<media/figures/case_merge.png, id=1652, 1037.403pt x 555.822pt>
+<media/figures/case_merge.png, id=1740, 1037.403pt x 555.822pt>
 File: media/figures/case_merge.png Graphic file (type png)
 <use media/figures/case_merge.png>
 Package luatex.def Info: media/figures/case_merge.png  used on input line 241.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
-<media/figures/case_split.png, id=1653, 1037.403pt x 555.822pt>
+<media/figures/case_split.png, id=1741, 1037.403pt x 555.822pt>
 File: media/figures/case_split.png Graphic file (type png)
 <use media/figures/case_split.png>
 Package luatex.def Info: media/figures/case_split.png  used on input line 243.
 (luatex.def)             Requested size: 221.95676pt x 118.9142pt.
  [60<./media/figures/case_merge.png><./media/figures/case_split.png>] [61] [62]
-<media/figures/m8_training.png, id=1669, 1293.1512pt x 938.3055pt>
+<media/figures/m8_training.png, id=1763, 1293.1512pt x 938.3055pt>
 File: media/figures/m8_training.png Graphic file (type png)
 <use media/figures/m8_training.png>
 Package luatex.def Info: media/figures/m8_training.png  used on input line 383.
@@ -2070,32 +2067,32 @@ Package luatex.def Info: media/figures/m8_training.png  used on input line 383.
 (luatex.def)             Requested size: 430.31812pt x 312.23322pt.
  [63]
 Underfull \hbox (badness 1577) in paragraph at lines 388--389
-\TU/LatinModernRoman(0)/m/n/10 or 69.7% (\TU/lmtt/m/n/10 conf$\OMS/lmsy/m/n/10 
-$\TU/LatinModernRoman(0)/m/n/10 0.25), 50.8 pages/s with AMP, and 1,857 MB VRAM
-. Learned gates are
+\TU/LatinModernRoman(0)/m/sc/10 or 69.7% (\TU/lmtt/m/n/10 conf$\OMS/lmsy/m/n/10
+ $\TU/LatinModernRoman(0)/m/sc/10 0.25), 50.8 pages/s with AMP, and 1,857 MB VR
+AM. Learned gates are
  []
 
 [64<./media/figures/m8_training.png>] [65]
-<media/figures/m11_charts.png, id=1684, 1076.3412pt x 713.5458pt>
+<media/figures/m11_charts.png, id=1784, 1076.3412pt x 713.5458pt>
 File: media/figures/m11_charts.png Graphic file (type png)
 <use media/figures/m11_charts.png>
 Package luatex.def Info: media/figures/m11_charts.png  used on input line 473.
 (luatex.def)             Requested size: 407.66833pt x 270.25742pt.
  [66] [67<./media/figures/m11_charts.png>]
-<media/figures/m10_contribution.png, id=1697, 1589.94pt x 1336.995pt>
+<media/figures/m10_contribution.png, id=1800, 1589.94pt x 1336.995pt>
 File: media/figures/m10_contribution.png Graphic file (type png)
 <use media/figures/m10_contribution.png>
 Package luatex.def Info: media/figures/m10_contribution.png  used on input line
  530.
 (luatex.def)             Requested size: 430.31812pt x 361.85031pt.
  [68]
-<media/figures/m10_layout_repeat.png, id=1707, 1806.75pt x 426.393pt>
+<media/figures/m10_layout_repeat.png, id=1812, 1806.75pt x 426.393pt>
 File: media/figures/m10_layout_repeat.png Graphic file (type png)
 <use media/figures/m10_layout_repeat.png>
 Package luatex.def Info: media/figures/m10_layout_repeat.png  used on input lin
 e 539.
 (luatex.def)             Requested size: 452.9679pt x 106.89726pt.
-<media/figures/m10_average_page.png, id=1708, 1734.48pt x 476.982pt>
+<media/figures/m10_average_page.png, id=1813, 1734.48pt x 476.982pt>
 File: media/figures/m10_average_page.png Graphic file (type png)
 <use media/figures/m10_average_page.png>
 Package luatex.def Info: media/figures/m10_average_page.png  used on input line
@@ -2103,14 +2100,14 @@ Package luatex.def Info: media/figures/m10_average_page.png  used on input line
 (luatex.def)             Requested size: 452.9679pt x 124.56552pt.
  [69<./media/figures/m10_contribution.png>] [70<./media/figures/m10_layout_repea
 t.png><./media/figures/m10_average_page.png>] [71]
-<media/figures/overall_max_20models.png, id=1732, 975.645pt x 549.252pt>
+<media/figures/overall_max_20models.png, id=1841, 975.645pt x 549.252pt>
 File: media/figures/overall_max_20models.png Graphic file (type png)
 <use media/figures/overall_max_20models.png>
 Package luatex.def Info: media/figures/overall_max_20models.png  used on input 
 line 667.
 (luatex.def)             Requested size: 452.9679pt x 255.00563pt.
  [72]
-<media/figures/m15_25_tradeoff_ap95_merge.png, id=1738, 903.375pt x 346.896pt>
+<media/figures/m15_25_tradeoff_ap95_merge.png, id=1848, 903.375pt x 346.896pt>
 File: media/figures/m15_25_tradeoff_ap95_merge.png Graphic file (type png)
 <use media/figures/m15_25_tradeoff_ap95_merge.png>
 Package luatex.def Info: media/figures/m15_25_tradeoff_ap95_merge.png  used on 
@@ -2141,13 +2138,13 @@ Appendix C.
 
 ] [97]
 Appendix D.
-<media/figures/docling_sample1.png, id=1952, 2097.8375pt x 1068.99374pt>
+<media/figures/docling_sample1.png, id=2098, 2097.8375pt x 1068.99374pt>
 File: media/figures/docling_sample1.png Graphic file (type png)
 <use media/figures/docling_sample1.png>
 Package luatex.def Info: media/figures/docling_sample1.png  used on input line 
 177.
 (luatex.def)             Requested size: 452.9679pt x 230.80786pt.
-<media/figures/m10_page5053.png, id=1953, 1549.79pt x 819.06pt>
+<media/figures/m10_page5053.png, id=2099, 1549.79pt x 819.06pt>
 File: media/figures/m10_page5053.png Graphic file (type png)
 <use media/figures/m10_page5053.png>
 Package luatex.def Info: media/figures/m10_page5053.png  used on input line 184
@@ -2156,31 +2153,31 @@ Package luatex.def Info: media/figures/m10_page5053.png  used on input line 184
 [98
 
 <./media/figures/docling_sample1.png>]
-<media/figures/m10_charts.png, id=1958, 1076.3412pt x 713.5458pt>
+<media/figures/m10_charts.png, id=2106, 1076.3412pt x 713.5458pt>
 File: media/figures/m10_charts.png Graphic file (type png)
 <use media/figures/m10_charts.png>
 Package luatex.def Info: media/figures/m10_charts.png  used on input line 191.
 (luatex.def)             Requested size: 430.31812pt x 285.27173pt.
-<media/figures/chart_dots_mocr.png, id=1959, 1075.01625pt x 428.5611pt>
+<media/figures/chart_dots_mocr.png, id=2107, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_mocr.png Graphic file (type png)
 <use media/figures/chart_dots_mocr.png>
 Package luatex.def Info: media/figures/chart_dots_mocr.png  used on input line 
 198.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
  [99<./media/figures/m10_page5053.png><./media/figures/m10_charts.png>]
-<media/figures/chart_dots_ocr.png, id=1965, 1075.01625pt x 428.5611pt>
+<media/figures/chart_dots_ocr.png, id=2115, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_dots_ocr.png Graphic file (type png)
 <use media/figures/chart_dots_ocr.png>
 Package luatex.def Info: media/figures/chart_dots_ocr.png  used on input line 2
 05.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/chart_chandra.png, id=1966, 1075.01625pt x 428.5611pt>
+<media/figures/chart_chandra.png, id=2116, 1075.01625pt x 428.5611pt>
 File: media/figures/chart_chandra.png Graphic file (type png)
 <use media/figures/chart_chandra.png>
 Package luatex.def Info: media/figures/chart_chandra.png  used on input line 21
 2.
 (luatex.def)             Requested size: 452.9679pt x 180.57643pt.
-<media/figures/m2_minimal.png, id=1967, 1990.43625pt x 795.97375pt>
+<media/figures/m2_minimal.png, id=2117, 1990.43625pt x 795.97375pt>
 File: media/figures/m2_minimal.png Graphic file (type png)
 <use media/figures/m2_minimal.png>
 Package luatex.def Info: media/figures/m2_minimal.png  used on input line 219.
@@ -2192,13 +2189,13 @@ Appendix E.
 
 ] [103])) 
 AED: lastpage setting LastPage
-[104]
-(D:/Semester_261/DoAnChuyenNganh/DO-AN-261/latex_hcmut-research-diary_1.2.0/tex
-/dacn/main.aux)
+[104] (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 
 LaTeX Warning: There were undefined references.
@@ -2216,16 +2213,16 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53529 strings out of 476497
- 596199,2373549 words of node,token memory allocated
+ 53528 strings out of 476497
+ 596197,2373549 words of node,token memory allocated
  1565 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 3 glyph, 24
 5 attribute, 75 glue_spec, 124 attribute_list, 3 write, 31 pdf_action nodes
-   avail lists: 1:8,2:8042,3:2248,4:13580,5:11357,6:380,7:14825,8:99,9:28448,10:
+   avail lists: 1:5,2:8051,3:2250,4:13584,5:11355,6:380,7:14825,8:99,9:28450,10:
 49,11:1096
- 73699 multiletter control sequences out of 65536+600000
- 148 fonts using 43971119 bytes
- 99i,17n,102p,1913b,2292s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73698 multiletter control sequences out of 65536+600000
+ 148 fonts using 43971439 bytes
+ 99i,17n,102p,1913b,2219s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
 bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
 /lm/lmmono8-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/open
@@ -2236,15 +2233,15 @@ a/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<//?/c:/users/thien/appdata
 /local/programs/miktex/fonts/opentype/public/lm/lmroman5-regular.otf><//?/c:/use
 rs/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt10-bold.
 otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
-nc}<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lm
-mono9-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/
-lm/lm-mathsy.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/l
-m/lm-mathex.enc}<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/pub
-lic/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts
-/opentype/public/lm/lmroman7-regular.otf><C:/Users/thien/AppData/Local/Programs/
-MiKTeX/fonts/opentype/public/lm/lmroman10-italic.otf><//?/c:/users/thien/appdata
-/local/programs/miktex/fonts/opentype/public/lm/lmroman9-regular.otf><C:/Users/t
-hien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-italic.otf>
+nc}<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroma
+n9-italic.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/p
+ublic/lm/lmmono9-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts
+/enc/dvips/lm/lm-mathsy.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/
+enc/dvips/lm/lm-mathex.enc}<//?/c:/users/thien/appdata/local/programs/miktex/fon
+ts/opentype/public/lm/lmroman9-regular.otf><C:/Users/thien/AppData/Local/Program
+s/MiKTeX/fonts/opentype/public/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/
+local/programs/miktex/fonts/opentype/public/lm/lmroman7-regular.otf><C:/Users/th
+ien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman10-italic.otf>
 <//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmon
 o10-regular.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype
 /public/lm/lmroman10-regular.otf><//?/c:/users/thien/appdata/local/programs/mikt
@@ -2270,9 +2267,9 @@ l/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData/Local/
 Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (119 pages, 13874236 bytes).
+Output written on main.pdf (119 pages, 13899833 bytes).
 
-PDF statistics: 2187 PDF objects out of 2487 (max. 8388607)
+PDF statistics: 2346 PDF objects out of 2487 (max. 8388607)
  605 named destinations out of 1000 (max. 131072)
  952 words of extra memory for PDF output out of 10000 (max. 100000000)
 

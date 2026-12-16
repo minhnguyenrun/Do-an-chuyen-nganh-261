@@ -287,10 +287,6 @@
 
 \newcommand{\@ocoverImage}{logo/nguyenpanda.png}
 \newcommand{\coverImage}[1]{\renewcommand{\@ocoverImage}{#1}}
-\newcommand{\@ocoverImageHeight}{0.1\textheight}
-\newcommand{\coverImageHeight}[1]{\renewcommand{\@ocoverImageHeight}{#1}}
-\newcommand{\@ocoverImageSkip}{5\baselineskip}
-\newcommand{\coverImageSkip}[1]{\renewcommand{\@ocoverImageSkip}{#1}}
 
 % ------------------------------------------------------------------
 % Cover Page Template
@@ -306,9 +302,9 @@
     \vspace*{-3\baselineskip}
     \begin{center}
         {\Large \worksans \@ocoverHeader} 
-        \\[\@ocoverImageSkip]
-        \includegraphics[width=0.9\textwidth, height=\@ocoverImageHeight, keepaspectratio]{\@ocoverImage} 
-        \\[\@ocoverImageSkip]
+        \\[4\baselineskip]
+        \includegraphics[width=0.9\textwidth, height=0.125\textheight, keepaspectratio]{\@ocoverImage} 
+        \\[4\baselineskip]
         
         \begin{tabular}{c}
             \textbf{\LARGE \worksans \@ocoverType} \\

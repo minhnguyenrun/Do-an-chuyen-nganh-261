@@ -50,17 +50,16 @@
 \newcommand{\docTitle}{Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu}
 \newcommand{\docAuthor}{Nguyễn Thiện Minh và cộng sự}
 \newcommand{\docDate}{Tháng 12/2026}
-\newcommand{\institution}{HCMUT -- Khoa Khoa học và Kỹ thuật Máy tính}
+\newcommand{\userName}{\docAuthor}
+\newcommand{\institution}{HCMUT}
 
-\coverTitle{\docTitle}
+\coverTitle{\LARGE Xây dựng pipeline cho bài toán\\phân tích bố cục ảnh tài liệu}
 \coverType{ĐỒ ÁN CHUYÊN NGÀNH -- HỌC KỲ 261}
 \reportPlace{TP. Hồ Chí Minh}
 \coverHeader{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\\
 TRƯỜNG ĐẠI HỌC BÁCH KHOA\\
 KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 \coverImage{logo/hcmut.png}
-\coverImageHeight{0.2\textheight}% logo gấp đôi mặc định (0.1)
-\coverImageSkip{2\baselineskip}% bù khoảng trắng để trang bìa giữ nguyên bố cục
 \coverAuthor{\parbox[c]{0.85\linewidth}{\centering\normalsize
   Giảng viên hướng dẫn: TS. Trần Tuấn Anh\\[8pt]
   Sinh viên thực hiện:\\[2pt]
@@ -75,19 +74,23 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     pdfauthor   ={\docAuthor},
     pdfsubject  ={Đồ án chuyên ngành},
     pdfkeywords ={Document Layout Analysis, pipeline, DocLayNet},
+    pdfcreator  ={\docAuthor},
 }
 
+%%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Đồ án chuyên ngành HK261}
-\rhead{\small\nouppercase{\leftmark}}
-\lfoot{\small HCMUT}
-\cfoot{\small\textit{Trang \thepage}}
-\rfoot{\small Pipeline phân tích bố cục ảnh tài liệu}
+\lhead{\textsc{\userName}}
+\chead{\textsc{Đồ án chuyên ngành HK261}}
+\rhead{\textsc{\docDate}}
+\lfoot{\textsc{\institution}}
+\cfoot{\textit{Trang \thepage\ / \pageref{LastPage}}}
+\rfoot{\textit{Cập nhật: \today}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{\small\textit{Trang \thepage}}%
+\fancypagestyle{plain}{\fancyhf{}\cfoot{\textit{Trang \thepage\ / \pageref{LastPage}}}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
     \coverpage
@@ -113,7 +116,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     Đề tài của chúng tôi đã được hưởng lợi rất nhiều từ kiến thức sâu rộng, những nhận xét sắc sảo và sự hỗ trợ không
     ngừng của Thầy.
 
-    Bên cạnh đó, chúng tôi xin cảm ơn \ph{...} đã có những góp ý giá trị về khía cạnh nghiên cứu và pipeline mà nhóm
+    Bên cạnh đó, chúng tôi xin cảm ơn quý thầy cô và các bạn trong Khoa đã có những góp ý giá trị về khía cạnh nghiên cứu và pipeline mà nhóm
     đề xuất, bao gồm việc chỉ ra điểm mạnh cũng như điểm yếu của các công trình trước đây về mô hình đa phương thức,
     giúp chúng tôi phát triển ý tưởng của mình một cách hiệu quả hơn.
 
@@ -124,8 +127,11 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
     \input{tex/dacn_vi/abstract}
 
     \tableofcontents
+    \newpage
     \listoffigures
+    \newpage
     \listoftables
+    \newpage
 
     \chapter*{Danh mục từ viết tắt}
     \addcontentsline{toc}{chapter}{Danh mục từ viết tắt}

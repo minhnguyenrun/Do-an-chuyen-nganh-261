@@ -53,7 +53,8 @@
 \newcommand{\docTitle}{Building a Pipeline for Document Layout Analysis}
 \newcommand{\docAuthor}{Nguyen Thien Minh et al.}
 \newcommand{\docDate}{December 2026}
-\newcommand{\institution}{HCMUT -- Faculty of Computer Science and Engineering}
+\newcommand{\userName}{\docAuthor}
+\newcommand{\institution}{HCMUT}
 
 % ---------------- Cover Page ----------------
 \coverTitle{\docTitle}
@@ -67,8 +68,8 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
   Supervisor: Dr. Tran Tuan Anh\\[8pt]
   Students:\\[2pt]
   Nguyen Thien Minh -- 2312097\\
-  Nguyen Dang The Hoang -- \ph{Student ID}\\
-  Nguyen Van Xuan -- \ph{Student ID}}}
+  Nguyen Dang The Hoang -- 2311051\\
+  Nguyen Van Xuan -- 2314019}}
 \coverEmail{}
 \reportTime{DECEMBER 2026}
 
@@ -77,19 +78,21 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
     pdfauthor   ={\docAuthor},
     pdfsubject  ={Specialized Project},
     pdfkeywords ={Document Layout Analysis, Pipeline, DocLayNet, DINO, M2Doc},
+    pdfcreator  ={\docAuthor},
 }
 
 %%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Specialized Project -- Semester 261}
-\rhead{\small\nouppercase{\leftmark}}
-\lfoot{\small HCMUT}
-\cfoot{\small\textit{Page \thepage}}
-\rfoot{\small Document Layout Analysis Pipeline}
+\lhead{\textsc{\userName}}
+\chead{\textsc{Specialized Project -- HK261}}
+\rhead{\textsc{\docDate}}
+\lfoot{\textsc{\institution}}
+\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}
+\rfoot{\textit{Last modified: \today}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{\small\textit{Page \thepage}}%
+\fancypagestyle{plain}{\fancyhf{}\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -106,8 +109,11 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
     \input{tex/dacn/abstract}
 
     \tableofcontents
+    \newpage
     \listoffigures
+    \newpage
     \listoftables
+    \newpage
 
     \chapter*{List of Abbreviations}
     \addcontentsline{toc}{chapter}{List of Abbreviations}
