@@ -18,11 +18,11 @@ Phụ lục~\ref{app:commits}). Bảng~\ref{tab:timeline} tóm tắt các mốc 
 Nguyễn Thiện Minh \\
 13–14/10 & Notebook báo cáo Docling và PaddleOCR-VL; tổ chức lại \code{metrics.py}; nạp MMDetection cho M2Doc; pipeline dots.ocr. & Nguyễn Thiện Minh,
 Nguyễn Đặng Thế Hoàng \\
-18–22/10 & Đo hiệu năng (\code{profiling.py}); tải dữ liệu theo từng tập; cấu hình Kaggle; trọng số dots.mocr và Chandra. & Nguyễn Đặng Thế Hoàng, Nguyễn Vạn Xuân \\
+18–22/10 & Đo hiệu năng (\code{profiling.py}); tải dữ liệu theo từng tập; trọng số dots.mocr và Chandra. & Nguyễn Đặng Thế Hoàng, Nguyễn Vạn Xuân \\
 23–24/10 & Bộ cung cấp văn bản và suy luận M2Doc; dots.ocr/dots.mocr; Method 1. & Nguyễn Thiện Minh \\
 27–28/10 & Rà soát và sửa baseline: EOS và giới hạn token của dots.*, EOS của Chandra, mô hình bố cục của PaddleOCR-VL, dữ liệu \code{pdf\_cells} của
 M2Doc. & Nguyễn Thiện Minh \\
-31/10 & Đánh giá OCR; cập nhật suy luận trên Kaggle; tái cấu trúc mã. & Nguyễn Đặng Thế Hoàng \\
+31/10 & Đánh giá OCR; cập nhật suy luận VLM; tái cấu trúc mã. & Nguyễn Đặng Thế Hoàng \\
 01–07/11 & Phát triển Method 3–9, đánh giá DINO+M2Doc và thực hiện notebook EDA. & Nguyễn Thiện Minh \\
 08–18/11 & Huấn luyện Method 10 trên toàn bộ dữ liệu. & Nguyễn Thiện Minh \\
 19–21/11 & Method 11 và 12; baseline \code{heron\_ft}; phát hiện lỗi mặt nạ khử nhiễu. & Nguyễn Thiện Minh \\
@@ -40,7 +40,7 @@ M2Doc. & Nguyễn Thiện Minh \\
 \toprule
 \textbf{Thành viên} & \textbf{Số commit} & \textbf{Phạm vi phụ trách} \\ \midrule
 Nguyễn Thiện Minh & 21+ & Baseline Docling, PaddleOCR-VL, M2Doc, dots.*; Method 1, 3--12; DINO+M2Doc; lên ý tưởng kiến trúc, cài đặt và viết báo cáo cho các biến thể phát hiện trên từng trang và các mô hình dùng ngữ cảnh tài liệu; EDA; quản lý nhánh chính. \\
-Nguyễn Đặng Thế Hoàng & 17+ & Khung dự án và dữ liệu (script tải, quy ước tập); độ đo và đánh giá; đo hiệu năng; hạ tầng Kaggle; đánh giá OCR; phụ trách huấn luyện và chạy đánh giá các biến thể phát hiện trên từng trang và các mô hình dùng ngữ cảnh tài liệu. \\
+Nguyễn Đặng Thế Hoàng & 17+ & Khung dự án và dữ liệu (script tải, quy ước tập); độ đo và đánh giá; đo hiệu năng; đánh giá OCR; phụ trách huấn luyện và chạy đánh giá các biến thể phát hiện trên từng trang và các mô hình dùng ngữ cảnh tài liệu. \\
 Nguyễn Vạn Xuân & 10+ & Thực nghiệm Chandra, tùy chọn tải dữ liệu, quản lý Pull Request, tích hợp mã và chuẩn bị slide. \\
 \bottomrule
 \end{tabularx}
@@ -155,11 +155,10 @@ M5 & 16 & Báo cáo ĐATN, slide, mã nguồn gắn nhãn phát hành. \\
 
 \subsection{Nhân sự và nguồn lực}
 \begin{itemize}
-  \item \textbf{Nguyễn Thiện Minh} — thiết kế kiến trúc mô-đun phát hiện, chuỗi cải tiến DINO/Book-Context và báo cáo (WP2, WP6); khoảng 15 giờ/tuần; máy RTX 4070.
-  \item \textbf{Nguyễn Đặng Thế Hoàng} — dữ liệu, huấn luyện quy mô lớn, đánh giá tổng thể, tiền xử lý (WP1, WP2, WP3, WP7); khoảng 12 giờ/tuần; máy RTX 4060.
-  \item \textbf{Nguyễn Vạn Xuân} — hậu xử lý, thứ tự đọc, tích hợp pipeline và demo (WP4, WP5, WP8); khoảng 12 giờ/tuần; máy RTX 3050 Ti và Kaggle.
-  \item \textbf{Tính toán}: ước tính WP2 và WP6 cần khoảng 200–250 giờ GPU (một epoch RT-DETRv2 trên toàn bộ train khoảng 1,2 giờ). Nhóm phân bổ
-  các lượt chạy song song trong 10 tuần và sử dụng Kaggle cho suy luận VLM khi cần.
+  \item \textbf{Nguyễn Thiện Minh} — thiết kế kiến trúc mô-đun phát hiện, chuỗi cải tiến DINO/Book-Context và báo cáo (WP2, WP6); khoảng 15 giờ/tuần.
+  \item \textbf{Nguyễn Đặng Thế Hoàng} — dữ liệu, huấn luyện quy mô lớn, đánh giá tổng thể, tiền xử lý (WP1, WP2, WP3, WP7); khoảng 12 giờ/tuần.
+  \item \textbf{Nguyễn Vạn Xuân} — hậu xử lý, thứ tự đọc, tích hợp pipeline và demo (WP4, WP5, WP8); khoảng 12 giờ/tuần.
+  \item \textbf{Tính toán}: ước tính WP2 và WP6 cần khoảng 200–250 giờ GPU (một epoch RT-DETRv2 trên toàn bộ train khoảng 1,2 giờ); nhóm phân bổ các lượt chạy song song trong 10 tuần.
   \item \textbf{Dữ liệu}: kiểm tra giấy phép sử dụng của từng bộ dữ liệu trước khi đưa vào đánh giá; tài liệu tiếng Việt tự thu thập chỉ dùng tài liệu công khai, không
   chứa thông tin cá nhân.
   \item \textbf{Quy trình}: họp nhóm hằng tuần; mỗi gói công việc có nhánh Git và Pull Request được một thành viên khác xem xét; kiểm thử tự động cho \code{metrics.py}

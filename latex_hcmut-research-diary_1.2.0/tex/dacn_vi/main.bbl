@@ -156,45 +156,6 @@
     \field{year}{2020}
   \endentry
 
-  \entry{mondal2020iiitar13k}{inproceedings}{}
-    \name{author}{3}{}{%
-      {{hash=MA}{%
-         family={Mondal},
-         familyi={M\bibinitperiod},
-         given={Ajoy},
-         giveni={A\bibinitperiod},
-      }}%
-      {{hash=LP}{%
-         family={Lipps},
-         familyi={L\bibinitperiod},
-         given={Peter},
-         giveni={P\bibinitperiod},
-      }}%
-      {{hash=JCV}{%
-         family={Jawahar},
-         familyi={J\bibinitperiod},
-         given={C.\bibnamedelima V.},
-         giveni={C\bibinitperiod\bibinitdelim V\bibinitperiod},
-      }}%
-    }
-    \list{publisher}{1}{%
-      {Springer}%
-    }
-    \strng{namehash}{MA+1}
-    \strng{fullhash}{MALPJCV1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Document Analysis Systems (DAS 2020)}
-    \verb{doi}
-    \verb 10.1007/978-3-030-57058-3_16
-    \endverb
-    \field{series}{Lecture Notes in Computer Science}
-    \field{title}{{IIIT-AR-13K}: A New Dataset for Graphical Object Detection
-  in Documents}
-    \field{volume}{12116}
-    \field{year}{2020}
-  \endentry
-
   \entry{lin2014coco}{inproceedings}{}
     \name{author}{8}{}{%
       {{hash=LTY}{%
@@ -1411,6 +1372,45 @@
     \field{year}{2025}
   \endentry
 
+  \entry{mondal2020iiitar13k}{inproceedings}{}
+    \name{author}{3}{}{%
+      {{hash=MA}{%
+         family={Mondal},
+         familyi={M\bibinitperiod},
+         given={Ajoy},
+         giveni={A\bibinitperiod},
+      }}%
+      {{hash=LP}{%
+         family={Lipps},
+         familyi={L\bibinitperiod},
+         given={Peter},
+         giveni={P\bibinitperiod},
+      }}%
+      {{hash=JCV}{%
+         family={Jawahar},
+         familyi={J\bibinitperiod},
+         given={C.\bibnamedelima V.},
+         giveni={C\bibinitperiod\bibinitdelim V\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Springer}%
+    }
+    \strng{namehash}{MA+1}
+    \strng{fullhash}{MALPJCV1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{booktitle}{Document Analysis Systems (DAS 2020)}
+    \verb{doi}
+    \verb 10.1007/978-3-030-57058-3_16
+    \endverb
+    \field{series}{Lecture Notes in Computer Science}
+    \field{title}{{IIIT-AR-13K}: A New Dataset for Graphical Object Detection
+  in Documents}
+    \field{volume}{12116}
+    \field{year}{2020}
+  \endentry
+
   \entry{smock2022pubtables}{inproceedings}{}
     \name{author}{3}{}{%
       {{hash=SB}{%
@@ -2467,68 +2467,6 @@
     \field{year}{2024}
   \endentry
 
-  \entry{ke2017lightgbm}{inproceedings}{}
-    \name{author}{8}{}{%
-      {{hash=KG}{%
-         family={Ke},
-         familyi={K\bibinitperiod},
-         given={Guolin},
-         giveni={G\bibinitperiod},
-      }}%
-      {{hash=MQ}{%
-         family={Meng},
-         familyi={M\bibinitperiod},
-         given={Qi},
-         giveni={Q\bibinitperiod},
-      }}%
-      {{hash=FT}{%
-         family={Finley},
-         familyi={F\bibinitperiod},
-         given={Thomas},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=WT}{%
-         family={Wang},
-         familyi={W\bibinitperiod},
-         given={Taifeng},
-         giveni={T\bibinitperiod},
-      }}%
-      {{hash=CW}{%
-         family={Chen},
-         familyi={C\bibinitperiod},
-         given={Wei},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=MW}{%
-         family={Ma},
-         familyi={M\bibinitperiod},
-         given={Weidong},
-         giveni={W\bibinitperiod},
-      }}%
-      {{hash=YQ}{%
-         family={Ye},
-         familyi={Y\bibinitperiod},
-         given={Qiwei},
-         giveni={Q\bibinitperiod},
-      }}%
-      {{hash=LTY}{%
-         family={Liu},
-         familyi={L\bibinitperiod},
-         given={Tie-Yan},
-         giveni={T\bibinithyphendelim Y\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{KG+1}
-    \strng{fullhash}{KGMQFTWTCWMWYQLTY1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Advances in Neural Information Processing Systems
-  (NeurIPS)}
-    \field{title}{{LightGBM}: A Highly Efficient Gradient Boosting Decision
-  Tree}
-    \field{year}{2017}
-  \endentry
-
   \entry{bolya2020tide}{inproceedings}{}
     \name{author}{4}{}{%
       {{hash=BD}{%
@@ -2563,27 +2501,6 @@
     \field{booktitle}{Proc. European Conf. Computer Vision (ECCV)}
     \field{title}{{TIDE}: A General Toolbox for Identifying Object Detection
   Errors}
-    \field{year}{2020}
-  \endentry
-
-  \entry{wolf2020transformers}{inproceedings}{}
-    \true{moreauthor}
-    \true{morelabelname}
-    \name{author}{1}{}{%
-      {{hash=WT}{%
-         family={Wolf},
-         familyi={W\bibinitperiod},
-         given={Thomas},
-         giveni={T\bibinitperiod},
-      }}%
-    }
-    \strng{namehash}{WT+1}
-    \strng{fullhash}{WT+1}
-    \field{labelnamesource}{author}
-    \field{labeltitlesource}{title}
-    \field{booktitle}{Proc. EMNLP: System Demonstrations}
-    \field{pages}{38\bibrangedash 45}
-    \field{title}{Transformers: State-of-the-Art Natural Language Processing}
     \field{year}{2020}
   \endentry
 \enddatalist

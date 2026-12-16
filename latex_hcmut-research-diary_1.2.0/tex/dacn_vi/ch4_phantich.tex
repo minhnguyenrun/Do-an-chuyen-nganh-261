@@ -49,9 +49,7 @@ Test & 4.999 & 196 & 66.531 & Chỉ dùng để báo cáo \\
 \end{tabular}
 \end{table}
 
-Ba tập không trùng tài liệu nào (kiểm tra bằng tên tệp PDF gốc). Một lưu ý thực tế: trên máy~1, tệp annotation test/validation không có
-trường \code{original\_filename}, nên hàm xác định tài liệu trả về chuỗi rỗng và toàn bộ tập bị coi là một tài liệu. Các thí nghiệm dùng
-thông tin tài liệu phải dùng bản test đã bổ sung trường này; tác động của việc dùng nhầm được đo ở mục~\ref{sec:res-bookctx}.
+Ba tập không trùng tài liệu nào (kiểm tra bằng tên tệp PDF gốc). Một lưu ý thực tế: cần đảm bảo tệp annotation test/validation có đầy đủ trường \code{original\_filename} để phân nhóm đúng theo từng tài liệu; nếu thiếu trường này, toàn bộ tập sẽ bị gom nhầm thành một tài liệu duy nhất, làm sai lệch hoàn toàn các phương pháp khai thác ngữ cảnh tài liệu ở mục~\ref{sec:bookctx}.
 
 \subsection{Phân bố lớp}
 Phân tích khám phá (EDA) được thực hiện trên 10.604 trang train tải về ban đầu và 4.999 trang test, tổng 198.817 hộp
@@ -127,7 +125,7 @@ Ba hệ quả: (i) \textit{Page-footer} và \textit{Page-header} là lớp \emph
 “small” của COCO); khi ảnh được thu từ 1025 xuống 640 px cho bộ phát hiện, chiều cao trung vị của \textit{Page-footer} chỉ còn khoảng 8 px, nên độ phân
 giải đầu vào của bộ phát hiện là siêu tham số quan trọng; (ii) các lớp văn bản là hộp \emph{rất dẹt} (tỉ lệ $w/h$ trung vị 10–28) với chiều
 cao chỉ 13–20 px: với hộp cao 14 px, chỉ dịch 1 px theo chiều dọc là IoU còn $13/15\approx0{,}87$, nên mAP@0,5:0,95 của các lớp này bị giới hạn bởi độ chính xác dưới
-pixel (mục~\ref{sec:res-error}); (iii) \textit{Table} và \textit{Picture} là vùng lớn, ít bị ảnh hưởng bởi thu phóng.
+pixel (Chương~\ref{chap:eval}); (iii) \textit{Table} và \textit{Picture} là vùng lớn, ít bị ảnh hưởng bởi thu phóng.
 
 \section{Chất lượng ảnh và quyết định tiền xử lý}
 \label{sec:data-quality}
@@ -197,7 +195,7 @@ dọc — bộ ước lượng nghiêng nhỏ không phát hiện được trư�
   có tiền xử lý.
 \end{enumerate}
 Bằng chứng gián tiếp rằng “tiền xử lý đúng” quan trọng hơn “tiền xử lý nhiều”: chỉ riêng việc dùng đúng preprocessor (kích thước, chuẩn hóa) của
-mô hình Heron đã nâng mAP từ 57,4\% lên 68,6\% (Bảng~\ref{tab:early-bookctx}).
+mô hình Heron đã nâng mAP từ 57,4\% lên 68,6\% trên tập kiểm thử.
 
 \section{Phát biểu yêu cầu của đề tài}
 \label{sec:requirements}

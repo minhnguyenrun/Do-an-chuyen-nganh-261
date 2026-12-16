@@ -115,9 +115,7 @@ tự động từ mã nguồn và lưu tệp JSON để truy vết. Các đóng 
   \item \textbf{Bộ đánh giá thống nhất và phân tích lỗi đặc thù tài liệu:} hiện thực thuật toán gán số phận hai giai đoạn theo IoA
   tách riêng lỗi tách/gộp hộp, quy đổi độ khít biên theo pixel, đồng thời phát hiện và vá các lỗi cấu hình ẩn (bao gồm lỗi mặt nạ
   khử nhiễu RT-DETRv2 trong Transformers~4.49).
-  \item \textbf{Bảng đối chứng Max-Setting 20 mô hình và chuỗi cải tiến Zero-Init:} đánh giá đồng bộ ba họ mô hình
-  cùng 11 biến thể mới. Chín biến thể tinh chỉnh từ DINO+M2Doc đều vượt mức 83,35\% mAP của mô hình nền. DFINE-DINO đạt
-  \textbf{85,13\% mAP} với đầu ra trực tiếp. Khi dùng \code{cell-snap}, TypoOCR-DINO và Synergy-DINO đều đạt 91,41\% mAP sau khi làm tròn.
+  \item \textbf{Bảng đối chứng toàn diện chuỗi Method 15--31 và nguyên lý khởi tạo Zero-Init:} đánh giá đồng bộ 17 biến thể mới cùng mô hình nền \code{DINO+M2Doc} trên trọn vẹn 4.999 trang test. Toàn bộ 15 biến thể giữ nền đa phương thức đều vượt mức 83,35\% mAP của mô hình gốc: \code{BookMap-DINO} (Method 26) đạt \textbf{85,52\% mAP} bằng đầu ra thuần mạng, \code{BookConsist-DINO} (Method 31) đạt \textbf{85,43\% mAP}, còn với \code{cell-snap}, \code{BookTypo-DINO} (Method 30) đạt \textbf{91,45\% mAP} và \textbf{79,72\% AP\textsubscript{S}}.
   \item \textbf{Phát triển sáu biến thể dùng ngữ cảnh tài liệu:} triển khai các biến thể trên nền DINO+M2Doc, thử các cách biểu diễn
   và tích hợp ngữ cảnh liên trang. Năm biến thể đã có kết quả trên toàn bộ tập kiểm thử DocLayNet, còn BookFeat-DINO có kết quả xác thực.
 \end{enumerate}

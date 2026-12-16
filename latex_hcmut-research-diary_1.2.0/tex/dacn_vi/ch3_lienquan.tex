@@ -128,7 +128,7 @@ token văn bản 2D. Các mô hình này mạnh ở hiểu tài liệu (phân lo
 đa ngôn ngữ thành bản đồ \emph{chargrid} 2D; \emph{Early Fusion} trộn bản đồ này với đặc trưng ảnh ở các tầng FPN qua cổng; \emph{Late
 Fusion} trộn ở mức hộp. Gắn vào Cascade Mask R-CNN và DINO, M2Doc báo cáo lần lượt 87,2\% và 89,3\% mAP trên DocLayNet — mức cao nhất nhóm
 biết tại thời điểm thực hiện. Hạn chế: cần lớp văn bản chính xác (\code{pdf\_cells} hoặc OCR) và mô hình ngôn ngữ, nên chậm hơn; mã nguồn
-dựa trên MMDetection với toán tử C++/CUDA khó cài đặt trên Windows.
+dựa trên MMDetection với toán tử C++/CUDA phụ thuộc cấu hình biên dịch đặc thù.
 
 \subsection{Mô hình chuyên cho bảng}
 \label{sec:rel-table}
