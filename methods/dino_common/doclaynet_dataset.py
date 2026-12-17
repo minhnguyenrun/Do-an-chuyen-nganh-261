@@ -29,6 +29,73 @@ if str(ROOT_DIR) not in sys.path:
 from src.common.splits import resolve as resolve_split
 
 
+class LazyPdfCells:
+    """Read-only {image_id: (boxes, texts)} backed by `<cache>.store.bin` + `<cache>.store.idx.npy`.
+
+    The train pickle is ~2.5 GB in RAM and Windows DataLoader workers (spawn) each get their own copy,
+    so a full-train run (69,375 pages, 2 workers) would need ~7.5 GB for page text alone. Here only the
+    offset index (a few MB) is held; each page is unpickled from disk on access. Same values as the pickle.
+    Build once with `python -m methods.dino_common.doclaynet_dataset --build-store train`.
+    """
+
+    def __init__(self, bin_path: Path, idx_path: Path, keep=None) -> None:
+        idx = np.load(str(idx_path))  # int64 [N, 3] = image_id, offset, length
+        if keep is not None:
+            idx = idx[np.isin(idx[:, 0], np.fromiter(keep, dtype=np.int64))]
+        self._idx = idx
+        self._pos = {int(i): r for r, i in enumerate(idx[:, 0])}
+        self._bin = str(bin_path)
+        self._idx_path = str(idx_path)
+        self._fh = None
+
+    def restrict(self, keep) -> "LazyPdfCells":
+        return LazyPdfCells(Path(self._bin), Path(self._idx_path), keep=set(keep))
+
+    def __contains__(self, k) -> bool:
+        return k in self._pos
+
+    def __len__(self) -> int:
+        return len(self._pos)
+
+    def __getitem__(self, k):
+        import pickle
+
+        _, off, ln = self._idx[self._pos[k]]
+        if self._fh is None:
+            self._fh = open(self._bin, "rb")
+        self._fh.seek(int(off))
+        return pickle.loads(self._fh.read(int(ln)))
+
+    def __getstate__(self):
+        st = self.__dict__.copy()
+        st["_fh"] = None  # file handles don't cross process boundaries
+        return st
+
+
+def _store_paths(cache_file: Path) -> Tuple[Path, Path]:
+    return cache_file.with_name(cache_file.name + ".store.bin"), cache_file.with_name(cache_file.name + ".store.idx.npy")
+
+
+def build_pdf_cells_store(cache_file: Path) -> None:
+    import pickle
+
+    bin_path, idx_path = _store_paths(cache_file)
+    with open(cache_file, "rb") as f:
+        cache = pickle.load(f)["cache"]
+    rows = []
+    tmp = bin_path.with_suffix(".tmp")
+    with open(tmp, "wb") as out:
+        for k, v in cache.items():
+            if not isinstance(k, int):  # ~2.6k filename-keyed extras; datasets look pages up by image_id
+                continue
+            blob = pickle.dumps(v, protocol=pickle.HIGHEST_PROTOCOL)
+            rows.append((int(k), out.tell(), len(blob)))
+            out.write(blob)
+    tmp.replace(bin_path)
+    np.save(str(idx_path), np.asarray(rows, dtype=np.int64))
+    print(f"[pdf_cells store] {len(rows)} pages -> {bin_path} ({bin_path.stat().st_size / 1e9:.2f} GB)")
+
+
 class SinglePageDocLayNetDataset(Dataset):
     """Single-page DocLayNet dataset returning `(img_tensor, DetDataSample)`.
 
@@ -140,11 +207,16 @@ class SinglePageDocLayNetDataset(Dataset):
                     f"{cache_file} missing; run scripts/download_datasets/complete_doclaynet.py")
             import pickle
 
-            with open(cache_file, "rb") as f:
-                cache = pickle.load(f)["cache"]
             ids = {s["image_id"] for s in self.samples}
-            self.pdf_cells = {k: v for k, v in cache.items() if k in ids}
-            del cache
+            bin_path, idx_path = _store_paths(cache_file)
+            if (split_tag == "train" and idx_path.exists()
+                    and idx_path.stat().st_mtime >= cache_file.stat().st_mtime):
+                self.pdf_cells = LazyPdfCells(bin_path, idx_path, keep=ids)
+            else:
+                with open(cache_file, "rb") as f:
+                    cache = pickle.load(f)["cache"]
+                self.pdf_cells = {k: v for k, v in cache.items() if k in ids}
+                del cache
             if not self.pdf_cells:
                 raise RuntimeError(f"pdf_cells cache {cache_file} has no entry for {self.split_info.name} pages")
             print(f"[DocLayNet/{self.split_info.name}] pdf_cells text for {len(self.pdf_cells)}/{len(self.samples)} pages.")
@@ -192,6 +264,9 @@ class SinglePageDocLayNetDataset(Dataset):
     def restrict_pdf_cells(self, image_ids) -> None:
         """Keep only these pages' text (smaller pickles for DataLoader workers)."""
         keep = set(image_ids)
+        if isinstance(self.pdf_cells, LazyPdfCells):
+            self.pdf_cells = self.pdf_cells.restrict(keep)
+            return
         self.pdf_cells = {k: v for k, v in self.pdf_cells.items() if k in keep}
 
     def _read_local_item(self, idx: int) -> Tuple[np.ndarray, int, str, List[List[float]], List[int], List[List[float]], List[str]]:
@@ -364,3 +439,12 @@ def dino_collate_fn(batch: List[Dict[str, Any]]) -> Dict[str, Any]:
         "inputs": [b["input"] for b in batch],
         "data_samples": [b["data_sample"] for b in batch],
     }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    _ap = argparse.ArgumentParser()
+    _ap.add_argument("--build-store", choices=["train", "validation", "test"], required=True)
+    _a = _ap.parse_args()
+    build_pdf_cells_store(ROOT_DIR / "datasets" / "doclaynet" / "raw" / "data" / f".pdf_cells_cache_{_a.build_store}.pkl")

@@ -1,0 +1,4 @@
+epoch,pos,step,loss,lr_backbone,lr_transformer,lr_new,s_per_iter,peak_vram_gb,top_losses
+1,50,6,4.62034,,8.073817762399077e-08,1.6147635524798155e-06,1.238,3.75,"{""loss_fdr_dfl"": 1.3882, ""dn_loss_iou"": 0.203, ""loss_iou"": 0.2026, ""enc_loss_iou"": 0.1197, ""enc_loss_cls"": 0.0471, ""loss_cls"": 0.0295}"
+1,100,12,4.61341,,1.4994232987312573e-07,2.9988465974625146e-06,0.875,3.75,"{""loss_fdr_dfl"": 1.4164, ""dn_loss_iou"": 0.1981, ""loss_iou"": 0.1953, ""enc_loss_iou"": 0.119, ""enc_loss_cls"": 0.0541, ""loss_cls"": 0.0315}"
+1,150,18,4.67481,,2.191464821222607e-07,4.382929642445214e-06,0.853,3.75,"{""loss_fdr_dfl"": 1.4159, ""loss_iou"": 0.2088, ""dn_loss_iou"": 0.2044, ""enc_loss_iou"": 0.1224, ""enc_loss_cls"": 0.0453, ""loss_cls"": 0.0294}"

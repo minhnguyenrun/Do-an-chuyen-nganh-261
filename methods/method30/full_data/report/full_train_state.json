@@ -1,0 +1,51 @@
+{
+  "method": "method30",
+  "config": {
+    "method": "method30",
+    "epochs": 1,
+    "batch_size": 1,
+    "grad_accum": 8,
+    "train_subset": 0,
+    "train_backbone": false,
+    "lr_backbone": 1e-06,
+    "lr_transformer": 1e-05,
+    "lr_new": 0.0002,
+    "weight_decay": 0.0001,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 0.1,
+    "img_size": 1025,
+    "num_workers": 2,
+    "seed": 261,
+    "val_subset": 300,
+    "evals_per_epoch": 10,
+    "step0_eval": false,
+    "ckpt_every": 50,
+    "log_every": 50,
+    "resume": true,
+    "eval_only": false,
+    "final_splits": [
+      "test"
+    ],
+    "max_final_eval": null,
+    "output_dir": "methods/method30/full_data",
+    "run_name": "method30_full",
+    "extra": "{}",
+    "nms_search": false,
+    "model_kwargs": {
+      "freeze_backbone": true
+    }
+  },
+  "curve": [],
+  "train_pages": {
+    "n": 69375,
+    "per_doc_category": {
+      "financial_reports": 22629,
+      "government_tenders": 3753,
+      "laws_and_regulations": 10759,
+      "manuals": 14369,
+      "patents": 5635,
+      "scientific_articles": 12230
+    },
+    "image_ids_sha": "cf972c7e8e8a"
+  }
+}

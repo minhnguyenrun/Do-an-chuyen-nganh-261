@@ -251,6 +251,9 @@ def main() -> None:
     ap.add_argument("--final-splits", nargs="*", default=["test"], choices=["valid", "test"])
     ap.add_argument("--max-final-eval", type=int, default=None, help="debug only; default = full split")
     ap.add_argument("--output-dir", type=str, default=None)
+    ap.add_argument("--run-name", type=str, default=None,
+                    help="name for outputs/predictions/<run-name>/ (default: --method); use a new one so a "
+                         "full-data run does not overwrite the subset run's exports")
     ap.add_argument("--extra", type=str, default="{}", help="JSON kwargs for the model builder")
     ap.add_argument("--nms-search", action="store_true",
                     help="choose post-hoc NMS (none / class-wise / agnostic, IoU 0.5/0.7) on the VALID subset by "
@@ -528,7 +531,7 @@ def main() -> None:
         loader = DataLoader(ds_eval, batch_size=1, shuffle=False, num_workers=2, collate_fn=dino_collate_fn)
         t0 = time.perf_counter()
         dataset_name = "doclaynet_val" if split == "valid" else "doclaynet_test"
-        _, m = run_inference_and_export(model, loader, args.method, dataset_name, device, apply_cell_snap=use_snap,
+        _, m = run_inference_and_export(model, loader, args.run_name or args.method, dataset_name, device, apply_cell_snap=use_snap,
                                         save_report_path=report_dir / f"{split}_full_eval.json", post_nms=post_nms)
         print(f"[FULL {split.upper()}{' +cell-snap' if use_snap else ''}] {fmt(m)} "
               f"({(time.perf_counter() - t0) / 60:.1f} min)", flush=True)
