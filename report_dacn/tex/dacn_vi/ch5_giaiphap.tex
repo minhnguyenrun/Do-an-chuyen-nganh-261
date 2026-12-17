@@ -1,0 +1,418 @@
+\chapter{Giải pháp đề xuất}
+\label{chap:solution}
+
+Các giải pháp của đề tài hướng tới việc định vị và phân loại chính xác các vùng bố cục với thời gian xử lý thấp. Chương này trình bày
+cơ sở lựa chọn từng hướng, cách tổ chức các bước xử lý và những cải tiến đã được thử nghiệm. Chương~\ref{chap:eval} trình bày cách đánh giá
+độ chính xác và tốc độ của từng phương pháp.
+
+\section{Cơ sở lựa chọn hướng phát triển}
+\label{sec:idea}
+\label{sec:architecture}
+
+\subsection{Chi phí của mô hình xử lý toàn trang}
+\paragraph{Phân tích toàn trang bằng mô hình thị giác--ngôn ngữ.}
+Mô hình nhận ảnh của một trang và trực tiếp sinh kết quả có cấu trúc. Trong thực nghiệm, dots.ocr và dots.mocr sinh tọa độ và nhãn của từng vùng.
+Với Chandra, hai thông tin này được trích từ đầu ra HTML. Độ chính xác được đánh giá dựa trên vị trí và nhãn của các vùng dự đoán.
+
+Khi tăng số ảnh xử lý đồng thời, bộ nhớ trở thành điểm nghẽn. Trong thử nghiệm dots.mocr, xử lý bốn ảnh mỗi lượt khiến thời gian trung bình tăng từ 9,6 lên 33,9 giây mỗi trang, nên nhóm chọn xử lý từng trang cho dots.ocr và dots.mocr. Với Chandra, trọng số ở độ chính xác bfloat16 có dung lượng lớn nên nhóm dùng cấu hình lượng tử hóa 4 bit để nạp và chạy mô hình.
+
+Chi phí xử lý còn phụ thuộc vào độ phân giải ảnh và độ dài đầu ra. Giới hạn số điểm ảnh trong cấu hình ban đầu của dots.mocr làm ảnh trang bị
+thu nhỏ trước khi đưa vào mô hình. Nhóm khôi phục thiết lập độ phân giải của bộ xử lý ảnh để giữ chi tiết ở các vùng nhỏ. Với dots.ocr, giới hạn
+768 token làm danh sách vùng bị cắt cụt ở các trang có nhiều vùng. Sau khi tăng giới hạn lên 2.048 token và điều chỉnh mã kết thúc, cùng các sửa đổi
+đầu vào, Strict F1 tăng từ 0,413 lên 0,857 trên 150 trang kiểm thử. Việc giữ đủ chi tiết ảnh và đủ dung lượng đầu ra làm giảm
+dư địa tiết kiệm tài nguyên bằng cách thu nhỏ ảnh hoặc rút ngắn quá trình sinh.
+
+Sau các điều chỉnh, thời gian suy luận trung bình vẫn từ 11,1 giây/trang với dots.mocr đến 108,6 giây/trang với Chandra. Nếu giữ tốc độ đã đo,
+một lượt chạy trên toàn bộ 4.999 trang kiểm thử ước tính mất khoảng 15 giờ đến hơn sáu ngày, chưa tính các lần chạy lặp để đối chiếu cấu hình.
+Vì chi phí này, nhóm giới hạn thử nghiệm VLM ở 50--200 trang cho mỗi mô hình và tập trung các vòng tinh chỉnh, đánh giá trên toàn tập vào
+nhóm bộ phát hiện bố cục (mục~\ref{sec:res-baselines}).
+
+\subsection{Khảo sát các mô hình nền và định hướng tìm giải pháp mới}
+\label{sec:hypotheses}
+\label{sec:mod-preproc}
+
+Để lựa chọn và xây dựng kiến trúc nền phù hợp cho bài toán phân tích bố cục, nhóm khảo sát các mô hình tiêu biểu thuộc ba họ ở Chương~\ref{chap:related} — gồm bộ phát hiện thuần thị giác (Docling/Heron, PP-DocLayoutV2), bộ phát hiện đa phương thức (M2Doc, DINO+M2Doc) và VLM toàn trang (dots.ocr, dots.mocr, Chandra) — nhằm nhận diện các giới hạn còn tồn tại thay vì chấp nhận nguyên trạng một công cụ có sẵn (kết quả đo đối chứng ở mục~\ref{sec:res-baselines} và Bảng~\ref{tab:overall-max20}).
+
+Khảo sát các mô hình nền ở mục~\ref{sec:res-baselines} cùng thống kê chất lượng ảnh ở mục~\ref{sec:data-quality} chỉ ra hai điểm nghẽn chính: (i) ngay cả mô hình đa phương thức chính xác nhất là \code{DINO+M2Doc} (83,35\% mAP, 93,62\% AP50) cũng chỉ đạt 33,63\% AP95 ở các vùng mảnh, vẫn còn lỗi gộp/tách và tốc độ chậm ($\approx 0{,}43$--$0{,}51$ giây/trang, phụ thuộc mBERT toàn trang); (ii) các bộ phát hiện thuần thị giác tốc độ cao dễ lệch hệ nhãn 11 lớp DocLayNet (ví dụ thiếu lớp \textit{List-item} hoặc gộp \textit{Title} vào \textit{Section-header}) và thiếu tín hiệu văn bản/ngữ cảnh để phân biệt các lớp gần nghĩa.
+
+Từ các phát hiện này, nhóm triển khai hai hướng phát triển song song trong phần còn lại của chương:
+\begin{enumerate}
+  \item \textbf{Hướng 1 — Cải tiến trực tiếp trên nền \code{DINO+M2Doc} (mục~\ref{sec:mod-detect} và mục~\ref{sec:bookctx}):} giữ nguyên bộ phát hiện nền đa phương thức và bổ sung có kiểm soát quan hệ hình học, hàm mất mát định vị, đặc trưng độ phân giải cao, thông tin ô chữ PDF cùng ngữ cảnh liên trang (chuỗi Method 15--31) để khảo sát giới hạn độ chính xác.
+  \item \textbf{Hướng 2 — Xây dựng kiến trúc nền đa tầng mới (mục~\ref{sec:method-uni}):} phát triển một pipeline độc lập hoàn toàn với \code{DINO+M2Doc}, tiến hóa từ \code{DualSkip-Layout}, qua \code{Cascaded-Layout} đến \code{GraphCascade-DINO}, hướng tới cân bằng tốc độ, tài nguyên GPU phổ thông và độ chính xác trên đúng hệ nhãn 11 lớp.
+\end{enumerate}
+
+\section{Cải tiến phát hiện bố cục trên từng trang (Method 15--25)}
+\label{sec:mod-detect}
+
+Toàn bộ chuỗi cải tiến Method 15--25 (ngoại trừ Method 23 thuần thị giác) được khởi tạo từ trọng số \code{DINO+M2Doc} đã huấn luyện. Để không phá hủy biểu diễn tiền huấn luyện tại bước tối ưu đầu tiên ($t=0$), mọi nhánh bổ sung đều áp dụng nguyên lý \textit{khởi tạo trung hòa bằng 0} (Zero-Init): với cổng vô hướng $\alpha^{(0)}=0$ hoặc ma trận chiếu cuối $\mathbf{W}_{\text{out}}^{(0)}=\mathbf{0}$, ta luôn có $f_{\text{mới}}(\mathbf{x};\theta^{(0)}) = f_{\text{gốc}}(\mathbf{x};\theta_{\text{pre}})$ tại $t=0$. Dưới đây trình bày sơ đồ kiến trúc và chứng minh toán học thành phần bổ sung cho từng phương pháp.
+
+\subsection{Quan hệ giữa các vùng và đặc trưng của trang (Method 15--19)}
+\label{sec:dir-e}
+
+\subsubsection{Method 15 -- Relation-DINO}
+Method 15 bổ sung ma trận thiên vị quan hệ hình học 2D vào lớp tự chú ý của bộ giải mã trên toàn bộ 900 hộp tham chiếu (Hình~\ref{fig:arch-m15}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method15.png}
+  \caption{Sơ đồ kiến trúc Method 15 (Relation-DINO): chèn thiên vị hình học 2D vào tự chú ý của bộ giải mã.}
+  \label{fig:arch-m15}
+\end{figure}
+
+Với hai hộp tham chiếu $\mathbf{b}_i=(x_i,y_i,w_i,h_i)$ và $\mathbf{b}_j=(x_j,y_j,w_j,h_j)$ chuẩn hóa trên $[0,1]^4$, vector đặc trưng cặp 8 chiều $\mathbf{g}_{ij}\in\mathbb{R}^8$ được định nghĩa là:
+\begin{equation}
+  \mathbf{g}_{ij} = \Big[\tfrac{\Delta x}{w_i},\; \tfrac{\Delta y}{h_i},\; \log\!\big(\tfrac{|\Delta x|}{w_i}+\varepsilon\big),\; \log\!\big(\tfrac{|\Delta y|}{h_i}+\varepsilon\big),\; \log\!\big(\tfrac{w_j}{w_i+\varepsilon}\big),\; \log\!\big(\tfrac{h_j}{h_i+\varepsilon}\big),\; \mathrm{IoU}(\mathbf{b}_i,\mathbf{b}_j),\; \mathrm{IoA}(\mathbf{b}_i,\mathbf{b}_j)\Big],
+\end{equation}
+trong đó $\Delta x = x_j - x_i$, $\Delta y = y_j - y_i$, và $\mathrm{IoA}(\mathbf{b}_i,\mathbf{b}_j)=\frac{|\mathbf{b}_i\cap\mathbf{b}_j|}{|\mathbf{b}_i|+\varepsilon}$ đo độ bao hàm. Trọng số tự chú ý ở tầng giải mã $\ell$ và đầu chú ý $h$ được cộng thiên vị:
+\begin{equation}
+  \mathrm{Attn}^{(\ell,h)}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} + \mathbf{B}^{(\ell,h)}\right)\mathbf{V}, \qquad B_{ij}^{(\ell,h)} = \big[\phi_{\text{MLP}}^{(\ell)}(\mathbf{g}_{ij})\big]_h.
+\end{equation}
+Vì tầng tuyến tính cuối của $\phi_{\text{MLP}}^{(\ell)}$ khởi tạo $\mathbf{W}_{\text{out}}^{(0)}=\mathbf{0}, \mathbf{b}_{\text{out}}^{(0)}=\mathbf{0}$, ta có $B_{ij}^{(\ell,h)}=0$ tại $t=0$, bảo toàn chính xác phân phối chú ý của \code{DINO+M2Doc}.
+
+\subsubsection{Method 16 -- Align-DINO}
+Method 16 giữ nguyên kiến trúc suy luận của \code{DINO+M2Doc} và thay thế hàm mục tiêu huấn luyện bằng IoU-Aware Varifocal Loss, nhánh ghép một--nhiều ($k=4$) và phạt gộp/tách (Hình~\ref{fig:arch-m16}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method16.png}
+  \caption{Sơ đồ kiến trúc Method 16 (Align-DINO): huấn luyện căn chỉnh điểm tin cậy theo IoU, ghép $k=4$ và phạt gộp/tách.}
+  \label{fig:arch-m16}
+\end{figure}
+
+Đặt $p_{i,c}=\sigma(z_{i,c})$ là xác suất dự đoán và $q_i = \mathrm{IoU}(\hat{\mathbf{b}}_i, \mathbf{b}_{\sigma(i)})$ là IoU thực của mẫu dương khớp theo Hungarian. Hàm mất mát tổng là:
+\begin{equation}
+  \mathcal{L}_{\text{M16}} = \mathcal{L}_{\text{VFL}} + \mathcal{L}_{\text{box}} + \lambda_{\text{o2m}}\mathcal{L}_{\text{o2m}}^{(k=4)} + \lambda_{\text{ms}}\mathcal{L}_{\text{MS}},
+\end{equation}
+trong đó thành phần căn chỉnh chất lượng và thành phần phạt gộp/tách lần lượt là:
+\begin{align}
+  \mathcal{L}_{\text{VFL}}(p, q) &= \begin{cases} -q\big[q\log p + (1-q)\log(1-p)\big], & q>0, \\ -\alpha p^\gamma \log(1-p), & q=0, \end{cases} \\
+  \mathcal{L}_{\text{MS}} &= \frac{1}{N_{\text{neg}}}\sum_{i}\max\!\big(0,\; \mathrm{IoA}(\hat{\mathbf{b}}_i, \mathbf{b}_j) - \tau_{\text{ms}}\big)\cdot \mathbb{I}[\text{gộp hoặc tách}],
+\end{align}
+với $\tau_{\text{ms}}=0{,}35$. Nhờ hạng tử $q$ trong $\mathcal{L}_{\text{VFL}}$, điểm phân loại $p_{i,c}$ hội tụ về chính chất lượng định vị IoU; nhánh một--nhiều ($k=4$) làm tăng mật độ giám sát nhưng đòi hỏi bật NMS theo lớp (IoU $0{,}5$) lúc suy luận.
+
+\subsubsection{Method 17 -- TypoOCR-DINO}
+Method 17 tích hợp lưới đặc trưng kiểu chữ 8 kênh từ các ô chữ PDF qua nhánh phụ \code{TypographyGridSidecarCNN} vào 4 tầng neck, tiêm tối đa 64 cụm ô chữ làm truy vấn dẫn đường và áp dụng \code{cell-snap} ở đầu ra (Hình~\ref{fig:arch-m17}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method17.png}
+  \caption{Sơ đồ kiến trúc Method 17 (TypoOCR-DINO): nhánh phụ lưới kiểu chữ 8 kênh, truy vấn cụm OCR và cell-snap.}
+  \label{fig:arch-m17}
+\end{figure}
+
+Với lưới đầu vào $\mathbf{T}\in\mathbb{R}^{8\times 128\times 128}$ (cỡ chữ chuẩn hóa theo trung vị trang, mật độ ký tự, tỉ lệ khung, tọa độ dọc, lề trái, căn giữa, khoảng cách dòng), đặc trưng đa tỉ lệ $\mathbf{F}_s$ tại 4 tầng neck $s\in\{P_3,P_4,P_5,P_6\}$ được hòa trộn theo cổng khởi tạo 0:
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{CNN}}(\mathbf{T}))\big), \qquad \alpha_s^{(0)}=0 \implies \tilde{\mathbf{F}}_s^{(0)}=\mathbf{F}_s.
+\end{equation}
+Ở giai đoạn hậu xử lý \code{cell-snap}, mỗi hộp dự đoán $\hat{\mathbf{b}}$ thu gọn biên theo bao lồi của tập ô chữ PDF nằm trong nó ($\mathcal{C}(\hat{\mathbf{b}})=\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge \tau_{\text{snap}}\}$):
+\begin{equation}
+  \hat{\mathbf{b}}_{\text{snap}} = \Big(\min_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{1,c},\; \min_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{1,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{2,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{2,c}\Big).
+\end{equation}
+
+\subsubsection{Method 18 -- HiRes5S-DINO}
+Method 18 mở rộng tập đặc trưng chú ý chéo ở bộ giải mã từ 4 mức ($P_3$--$P_6$) lên 5 mức ($P_2$--$P_6$, stride 4) trong cấu hình \code{resnet50\_p2dec}, giữ nguyên 4 mức ở bộ mã hóa để tránh chi phí tự chú ý bậc hai tại độ phân giải $P_2$ (Hình~\ref{fig:arch-m18}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method18.png}
+  \caption{Sơ đồ kiến trúc Method 18 (HiRes5S-DINO): phẫu thuật bộ giải mã 5 tỉ lệ bổ sung mức $P_2$ stride 4.}
+  \label{fig:arch-m18}
+\end{figure}
+
+Trong cơ chế Multi-Scale Deformable Attention tại tầng giải mã $\ell$, tổng có trọng số trên $L=5$ mức đặc trưng được mở rộng:
+\begin{equation}
+  \mathrm{MSDeformAttn}(\mathbf{z}_q, \hat{\mathbf{p}}_q, \{\mathbf{F}_l\}_{l=1}^{5}) = \sum_{m=1}^{M}\mathbf{W}_m \left[\sum_{l=1}^{5}\sum_{k=1}^{K} A_{mlqk}\,\mathbf{W}'_m\,\mathbf{F}_l\!\big(\phi_l(\hat{\mathbf{p}}_q)+\Delta\mathbf{p}_{mlqk}\big)\right],
+\end{equation}
+với mức mới $l=1$ tương ứng $\mathbf{F}_{P_2}$. Trọng số chiếu đặc trưng $P_2$ và độ lệch chú ý mới thỏa $\mathbf{W}_{P_2}^{(0)}=\mathbf{0}$ và $A_{m,1,q,k}^{(0)}=0$ sau khi chuẩn hóa lại softmax trên 4 mức cũ, suy ra tại $t=0$: $\mathrm{MSDeformAttn}_{L=5}^{(0)} \equiv \mathrm{MSDeformAttn}_{L=4}^{\text{pre}}$.
+
+\subsubsection{Method 19 -- StructRel-DINO}
+Method 19 gắn đầu phụ đa nhiệm \code{IntraPageStructRelationHead} lên các truy vấn đã giải mã ở tầng cuối để học đồng thời ba quan hệ có hướng trên trang (\textit{Caption-Of}, \textit{Section-Parent}, \textit{Reading-Next}) cùng thiên vị hình học 2D (Hình~\ref{fig:arch-m19}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method19.png}
+  \caption{Sơ đồ kiến trúc Method 19 (StructRel-DINO): đầu phụ đa nhiệm học 3 quan hệ cấu trúc nội trang.}
+  \label{fig:arch-m19}
+\end{figure}
+
+Với cặp biểu diễn truy vấn $(\mathbf{h}_i, \mathbf{h}_j)$ và hộp $(\hat{\mathbf{b}}_i, \hat{\mathbf{b}}_j)$ từ tầng giải mã cuối, xác suất tồn tại quan hệ loại $r\in\{1,2,3\}$ là:
+\begin{equation}
+  \hat{p}_{ij}^{(r)} = \sigma\!\Big(\mathbf{w}_r^\top \,\mathrm{MLP}\big([\mathbf{h}_i \,\|\, \mathbf{h}_j \,\|\, \mathbf{h}_i\odot\mathbf{h}_j \,\|\, \mathbf{g}_{ij}]\big)\Big),
+\end{equation}
+và tổng hàm mất mát huấn luyện là $\mathcal{L}_{\text{M19}} = \mathcal{L}_{\text{DINO}} + \lambda_{\text{rel}}\sum_{r=1}^{3}\mathrm{BCE}(\hat{p}_{ij}^{(r)}, y_{ij}^{(r)})$ với $\lambda_{\text{rel}}=0{,}5$. Khi suy luận, đầu phụ được tách bỏ nên độ trễ tăng thêm bằng 0.
+
+\subsection{Tinh chỉnh biên và các biến thể phát hiện (Method 20--25)}
+\label{sec:dir-f}
+
+\subsubsection{Method 20 -- DFINE-DINO}
+Method 20 kết hợp bộ giải mã 5 tỉ lệ $P_2$ (Method 18) với cơ chế Fine-grained Distribution Refinement (FDR) và tự chưng cất GO-LSD~\cite{peng2025dfine} để dự đoán phân phối rời rạc của độ lệch từng cạnh hộp (Hình~\ref{fig:arch-m20}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method20.png}
+  \caption{Sơ đồ kiến trúc Method 20 (DFINE-DINO): tinh chỉnh biên theo phân phối rời rạc FDR và tự chưng cất GO-LSD trên nền $P_2$.}
+  \label{fig:arch-m20}
+\end{figure}
+
+Thay vì hồi quy trực tiếp một giá trị vô hướng $\Delta b$, mỗi cạnh $e\in\{l,t,r,b\}$ tại tầng giải mã $\ell$ được cập nhật bằng kỳ vọng trên $n{+}1$ mốc rời rạc $W_k$:
+\begin{equation}
+  \mathrm{pr}^{(\ell)}(e) = \mathrm{softmax}\!\Big(\mathrm{logits}^{(\ell-1)}(e) + \Delta\mathrm{logits}^{(\ell)}(e)\Big), \qquad \Delta e^{(\ell)} = \sum_{k=0}^{n} W_k\,\mathrm{pr}_k^{(\ell)}(e).
+\end{equation}
+Mất mát tự chưng cất cục bộ GO-LSD truyền phân phối tinh nhất ở tầng cuối $L$ ngược về các tầng trung gian $\ell < L$ bằng phân kỳ KL có trọng số theo IoU:
+\begin{equation}
+  \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e\in\{l,t,r,b\}} w_{\text{IoU}}\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}^{(L)}(e)\big) \,\big\|\, \mathrm{pr}^{(\ell)}(e)\Big).
+\end{equation}
+Các tầng hồi quy FDR khởi tạo $\Delta\mathrm{logits}^{(0)}=0$ nên phân phối tại $t=0$ trùng hộp ban đầu của \code{DINO+M2Doc}.
+
+\subsubsection{Method 21 -- DEIM-Align-DINO}
+Method 21 thay nhánh một--nhiều của Method 16 bằng ghép một--một kết hợp Matchability-Aware Loss (MAL)~\cite{huang2025deim}, phạt gộp/tách và tăng cường mật độ mẫu Document Dense-O2O, giúp suy luận không cần NMS (Hình~\ref{fig:arch-m21}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method21.png}
+  \caption{Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO): hàm mất mát MAL, tăng cường Dense-O2O và suy luận 0-NMS.}
+  \label{fig:arch-m21}
+\end{figure}
+
+Khác với VFL có trọng số tuyến tính theo $q$, hàm MAL điều tiết đóng góp của các hộp dương có IoU thấp bằng lũy thừa $q^\gamma$ ($\gamma=1{,}5$):
+\begin{equation}
+  \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^\gamma\log p - (1-q^\gamma)\log(1-p), & q>0, \\ -p^\gamma\log(1-p), & q=0, \end{cases}
+\end{equation}
+kết hợp $\mathcal{L}_{\text{M21}} = \mathcal{L}_{\text{MAL}} + \mathcal{L}_{\text{box}} + \lambda_{\text{ms}}\mathcal{L}_{\text{MS}}$. Nhờ ghép thuần một--một cùng tăng cường Dense-O2O (ghép 2 nửa trang thành mẫu dày), mô hình loại bỏ hộp trùng ngay trong không gian truy vấn mà không cần bước NMS hậu xử lý.
+
+\subsubsection{Method 22 -- Synergy-DINO}
+Method 22 hợp nhất có chọn lọc bốn thành phần bổ trợ không xung đột từ Method 16--19: đặc trưng $P_2$ ở bộ giải mã (M18), lưới kiểu chữ 8 kênh (M17), đầu quan hệ cấu trúc nội trang (M19) và phạt gộp/tách (M16), kèm \code{cell-snap} (Hình~\ref{fig:arch-m22}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method22.png}
+  \caption{Sơ đồ kiến trúc Method 22 (Synergy-DINO): hợp nhất có chọn lọc $P_2$-Dec, lưới kiểu chữ 8 kênh, StructRel và phạt gộp/tách.}
+  \label{fig:arch-m22}
+\end{figure}
+
+Tổng hợp biểu diễn và hàm mất mát của Method 22 có dạng:
+\begin{align}
+  \tilde{\mathbf{F}}_s &= \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\psi_{\text{CNN}}(\mathbf{T})\big), \quad s\in\{P_3..P_6\}, \qquad \mathcal{F}_{\text{dec}} = \{\mathbf{F}_{P_2}, \tilde{\mathbf{F}}_{P_3}, \dots, \tilde{\mathbf{F}}_{P_6}\}, \\
+  \mathcal{L}_{\text{M22}} &= \mathcal{L}_{\text{DINO}} + \lambda_{\text{rel}}\mathcal{L}_{\text{StructRel}} + \lambda_{\text{ms}}\mathcal{L}_{\text{MS}}.
+\end{align}
+Nhờ bỏ hoàn toàn nhánh một--nhiều ($k=4$) và ma trận quan hệ $900\times 900$, mọi cổng $\alpha_s^{(0)}=0$ và trọng số nhánh $P_2$ bằng 0 đảm bảo độ lệch bước 0 bằng 0 tuyệt đối.
+
+\subsubsection{Method 23 -- DEIM-DFINE-DocLayout}
+Method 23 là nhánh đối chứng thuần thị giác 100\% trên ảnh RGB $640\times 640$ (không dùng mBERT hay \code{pdf\_cells}), dùng backbone HGNetv2 + bộ mã hóa lai + bộ giải mã D-FINE với hàm MAL và đầu phụ thứ tự đọc (Hình~\ref{fig:arch-m23}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method23.png}
+  \caption{Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout): bộ phát hiện thuần thị giác 640px tốc độ cao.}
+  \label{fig:arch-m23}
+\end{figure}
+
+Đầu phụ học thứ tự đọc giữa cặp hộp dự đoán $(i,j)$ tối ưu phân loại cặp có hướng trên biểu diễn tầng giải mã cuối:
+\begin{equation}
+  \mathcal{L}_{\text{M23}} = \mathcal{L}_{\text{MAL}} + \mathcal{L}_{\text{FDR/GO-LSD}} + \lambda_{\text{ro}}\,\frac{1}{|\mathcal{P}|}\sum_{(i,j)\in\mathcal{P}}\mathrm{BCE}\!\Big(\sigma\big(\psi_{\text{ro}}(\mathbf{h}_i,\mathbf{h}_j,\mathbf{b}_i,\mathbf{b}_j)\big),\; \mathbb{I}[\text{rank}(i)<\text{rank}(j)]\Big).
+\end{equation}
+
+\subsubsection{Method 24 -- CellGraph-DINO}
+Method 24 giữ nguyên bộ phát hiện trên xuống \code{DINO+M2Doc} và thay quy tắc \code{cell-snap} cố định bằng mạng đồ thị chú ý theo cạnh \code{CellGraphRefiner} 3 tầng trên đồ thị $k$-NN ($k=8$) của các ô chữ PDF (Hình~\ref{fig:arch-m24}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method24.png}
+  \caption{Sơ đồ kiến trúc Method 24 (CellGraph-DINO): hậu tinh chỉnh đồ thị GAT 3 tầng trên các ô chữ PDF.}
+  \label{fig:arch-m24}
+\end{figure}
+
+Mỗi ô chữ $u\in\mathcal{V}$ có vector đặc trưng nút $\mathbf{x}_u\in\mathbb{R}^{24}$ (tọa độ, cỡ chữ, điểm phân lớp kế thừa từ DINO) và mỗi cạnh $(u,v)\in\mathcal{E}$ có đặc trưng hình học $\mathbf{e}_{uv}\in\mathbb{R}^{8}$. Tại tầng GAT $\ell$, thông điệp theo cạnh được cập nhật:
+\begin{equation}
+  \alpha_{uv}^{(\ell)} = \mathrm{softmax}_{v\in\mathcal{N}(u)}\!\Big(\mathrm{LeakyReLU}\big(\mathbf{a}^\top[\mathbf{W}\mathbf{h}_u^{(\ell)} \,\|\, \mathbf{W}\mathbf{h}_v^{(\ell)} \,\|\, \mathbf{W}_e\mathbf{e}_{uv}]\big)\Big), \qquad \mathbf{h}_u^{(\ell+1)} = \sigma\!\Big(\sum_{v\in\mathcal{N}(u)}\alpha_{uv}^{(\ell)}\mathbf{W}\mathbf{h}_v^{(\ell)}\Big).
+\end{equation}
+Mạng dự đoán đồng thời phân lớp nút $\hat{y}_u$ và xác suất liên kết cùng khối $\hat{a}_{uv}=\sigma(\psi_{\text{link}}(\mathbf{h}_u,\mathbf{h}_v,\mathbf{e}_{uv}))$; các thành phần liên thông với $\hat{a}_{uv}\ge 0{,}5$ tạo thành hộp đầu ra cuối.
+
+\subsubsection{Method 25 -- Axial-RoDLA-DINO}
+Method 25 chèn khối chú ý theo dải trục ngang ($1\times W$) và dọc ($H\times 1$) khởi tạo bằng 0 vào 4 tầng neck $P_3$--$P_6$, kết hợp tăng cường nhiễu tài liệu theo hướng RoDLA~\cite{chen2024rodla} (Hình~\ref{fig:arch-m25}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method25.png}
+  \caption{Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO): chú ý theo dải trục ngang/dọc ở 4 tầng neck kèm tăng cường nhiễu RoDLA.}
+  \label{fig:arch-m25}
+\end{figure}
+
+Với bản đồ đặc trưng $\mathbf{F}_s\in\mathbb{R}^{C\times H_s\times W_s}$, phép gộp trung bình theo hàng và cột tạo hai tín hiệu 1D $\mathbf{u}_s = \frac{1}{W_s}\sum_{w}\mathbf{F}_s[:,:,w]\in\mathbb{R}^{C\times H_s}$ và $\mathbf{v}_s = \frac{1}{H_s}\sum_{h}\mathbf{F}_s[:,h,:]\in\mathbb{R}^{C\times W_s}$. Hai lớp tự chú ý 1D chạy dọc hai trục rồi phát sóng ngược lại theo cổng khởi tạo 0:
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\beta_s)\,\Big(\mathrm{MHSA}_{\text{H}}(\mathbf{u}_s)\oplus_{\text{row}} \mathrm{MHSA}_{\text{V}}(\mathbf{v}_s)\Big), \qquad \beta_s^{(0)}=0 \implies \tilde{\mathbf{F}}_s^{(0)}=\mathbf{F}_s.
+\end{equation}
+Thiết kế này giảm độ phức tạp từ $O((H_sW_s)^2)$ xuống $O(H_s^2 + W_s^2)$ nhưng vẫn bắt trọn cấu trúc hàng và cột xuyên suốt trang.
+
+\section{Khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}
+\label{sec:bookctx}
+\label{sec:dir-g}
+
+\subsection{Ý nghĩa và cơ sở khoa học của ngữ cảnh sách (Book-Context)}
+\label{sec:bookctx-meaning}
+
+Các bộ phát hiện bố cục truyền thống xử lý từng trang tài liệu như một ảnh độc lập. Tuy nhiên, trong thực tế, mỗi tài liệu nhiều trang (sách, báo cáo tài chính, bài báo khoa học, văn bản luật hay tài liệu hướng dẫn kỹ thuật) đều được biên tập theo một \emph{khuôn mẫu trình bày thống nhất} (template và style sheet). Việc bỏ qua mối liên hệ giữa các trang trong cùng tài liệu làm lãng phí một nguồn tín hiệu mạnh và ổn định. Hình~\ref{fig:bookctx-repeat} minh họa trực quan tính lặp lại của bố cục giữa các trang cùng một tài liệu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{m10_layout_repeat.png}
+  \caption{Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu (vị trí đầu trang, chân trang, lề cột và phân cấp tiêu đề).}
+  \label{fig:bookctx-repeat}
+\end{figure}
+
+Khai thác \textbf{ngữ cảnh sách (Book-Context)} có thể nâng cao đồng thời độ chính xác định vị lẫn phân loại nhờ bốn cơ chế cốt lõi sau:
+\begin{enumerate}
+  \item \textbf{Tiên nghiệm không gian cho các vùng lặp cố định:} Các thành phần cấu trúc như \textit{Page-header}, \textit{Page-footer}, lề cột hay khung bảng thường lặp lại tại gần như cùng một vùng tọa độ trên nhiều trang (có tính đến quy luật đối xứng trang chẵn/lẻ). Thông tin vị trí tổng hợp từ các trang khác giúp bộ phát hiện định vị chắc chắn hơn các hộp rất mảnh, nhỏ ở rìa trang vốn dễ bị lệch biên hoặc bỏ sót khi chỉ quan sát một trang đơn lẻ.
+  \item \textbf{Mốc chuẩn hóa kiểu chữ cấp tài liệu giúp phân biệt lớp gần nghĩa:} Nhiều cặp lớp khó phân biệt bằng thị giác thuần túy như \textit{Title} với \textit{Section-header}, \textit{Footnote} với \textit{Text}, hay \textit{Caption} với \textit{List-item} phụ thuộc trực tiếp vào thứ bậc cỡ chữ và vị trí tương đối trong cả tài liệu. Khi một trang chỉ có ít khối chữ (ví dụ trang bìa, trang bảng lớn hoặc trang cuối chương), việc chuẩn hóa cỡ chữ theo trung vị và phân vị của toàn tài liệu cung cấp mốc tham chiếu ổn định hơn hẳn chuẩn hóa cục bộ trên từng trang.
+  \item \textbf{Ràng buộc nhất quán liên trang giúp ổn định dự đoán trên trang khó:} Trên các trang có bố cục ngoại lệ, mật độ văn bản dày đặc hoặc bị nhiễu quét, thông tin từ các trang láng giềng ($t\pm 1, t\pm 2$) hoặc các trang neo đóng vai trò điều chuẩn, giảm hiện tượng gộp nhầm tiêu đề vào thân văn bản và thu hẹp dao động biên hộp.
+  \item \textbf{Thiết kế không rò rỉ dữ liệu (Leave-One-Out) và bảo toàn hành vi đơn trang (Zero-Init):} Với trang mục tiêu $t$ thuộc tài liệu $\mathcal{B}$, tập trang tham chiếu luôn được định nghĩa chặt chẽ là $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ (loại hoàn toàn trang đang xét khỏi kho ngữ cảnh \code{BookContextStore}). Đồng thời, mọi nhánh hòa trộn ngữ cảnh đều đi qua cổng khởi tạo bằng 0 ($\alpha^{(0)}=0$) kèm kỹ thuật Context Dropout khi huấn luyện, nhờ đó mô hình khai thác tối đa lợi ích trên tài liệu nhiều trang mà vẫn giữ nguyên độ chính xác ban đầu khi gặp tài liệu một trang.
+\end{enumerate}
+
+\subsection{Các phương pháp khai thác ngữ cảnh tài liệu (Method 26--31)}
+Trên cơ sở phân tích trên, chuỗi Method 26--31 lần lượt kiểm chứng sáu cách biểu diễn ngữ cảnh tài liệu khác nhau trên nền \code{DINO+M2Doc}, từ bản đồ tiên nghiệm không gian, nguyên mẫu phong cách, đặc trưng thị giác, truy vấn neo, lưới kiểu chữ chuẩn hóa toàn tài liệu cho đến cửa sổ trang láng giềng kết hợp ràng buộc nhất quán.
+
+\subsubsection{Method 26 -- BookMap-DINO}
+Method 26 tổng hợp dự đoán LOO của các trang trong $\mathcal{R}_t$ thành bản đồ tiên nghiệm mật độ 22 kênh $\mathbf{M}_t\in\mathbb{R}^{22\times 128\times 128}$ và hòa trộn vào 4 tầng neck qua \code{BookHeatmapSidecarCNN} (Hình~\ref{fig:arch-m26}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method26.png}
+  \caption{Sơ đồ kiến trúc Method 26 (BookMap-DINO): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn vào 4 tầng neck.}
+  \label{fig:arch-m26}
+\end{figure}
+
+Với từng lớp $c\in\{1,\dots,11\}$ và ô lưới $(u,v)$, mật độ trung bình và kênh làm sắc (nhấn mạnh vùng lặp cố định) được xây dựng từ $\mathcal{R}_t$:
+\begin{equation}
+  M_{t,c}(u,v) = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], \qquad M_{t,c+11}(u,v) = \big(M_{t,c}(u,v)\big)^2.
+\end{equation}
+Bản đồ 22 kênh $\mathbf{M}_t$ đi qua CNN phụ $\psi_{\text{map}}$ và hòa trộn vào 4 tầng neck theo cổng khởi tạo 0:
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{map}}(\mathbf{M}_t))\big), \qquad \alpha_s^{(0)}=0.
+\end{equation}
+
+\subsubsection{Method 27 -- BookProto-DINO}
+Method 27 nén toàn bộ phong cách trình bày của tài liệu thành 11 vector nguyên mẫu theo lớp $\mathbf{P}_t\in\mathbb{R}^{11\times 16}$ (chỉ khoảng 11~KB/tài liệu) và tiêm vào tầng giải mã cuối bằng chú ý chéo khởi tạo 0 (Hình~\ref{fig:arch-m27}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method27.png}
+  \caption{Sơ đồ kiến trúc Method 27 (BookProto-DINO): 11 nguyên mẫu phong cách tài liệu và chú ý chéo ở tầng giải mã cuối.}
+  \label{fig:arch-m27}
+\end{figure}
+
+Mỗi hàng $\mathbf{p}_{t,c}\in\mathbb{R}^{16}$ gom các thống kê LOO của lớp $c$ trên $\mathcal{R}_t$ (tâm trung bình, độ lệch chuẩn vị trí, kích thước, tần suất xuất hiện, tỉ lệ ở vùng đầu/chân trang và độ lệch chẵn/lẻ) rồi chiếu lên không gian $d=256$: $\mathbf{K}_P = \mathbf{W}_P\mathbf{P}_t + \mathbf{E}_{\text{cls}}$. Truy vấn tầng cuối $\mathbf{H}^{(L)}\in\mathbb{R}^{900\times d}$ được cập nhật:
+\begin{equation}
+  \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\gamma)\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \mathbf{K}_P,\, \mathbf{K}_P\big), \qquad \gamma^{(0)}=0 \implies \tilde{\mathbf{H}}^{(L,0)}=\mathbf{H}^{(L)}.
+\end{equation}
+
+\subsubsection{Method 28 -- BookFeat-DINO}
+Method 28 trích sẵn đặc trưng thị giác $P_4, P_5$ từ backbone đóng băng cho toàn bộ trang trong tài liệu (lưu dạng memmap) và ghép phần dư (Residual-Concat) trung bình LOO vào trước bộ mã hóa (Hình~\ref{fig:arch-m28}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method28.png}
+  \caption{Sơ đồ kiến trúc Method 28 (BookFeat-DINO): ghép phần dư đặc trưng LOO $P_4/P_5$ trước bộ mã hóa kèm Context Dropout.}
+  \label{fig:arch-m28}
+\end{figure}
+
+Đặc trưng trung bình LOO của tài liệu tại mức $s\in\{P_4,P_5\}$ là $\bar{\mathbf{F}}_{s,\text{LOO}} = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\mathbf{F}_{s,p}$. Khi huấn luyện, mặt nạ Bernoulli $m\sim\mathrm{Bernoulli}(0{,}9)$ (Context Dropout $0{,}1$) được áp dụng để mô hình vẫn vững khi gặp tài liệu đơn trang:
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\Big(\big[\mathbf{F}_s \,\|\, m\cdot\bar{\mathbf{F}}_{s,\text{LOO}}\big]\Big), \qquad \alpha_s^{(0)}=0.
+\end{equation}
+
+\subsubsection{Method 29 -- AnchorQuery-DINO}
+Method 29 chọn $3$--$5$ trang neo phân bố đều trong $\mathcal{R}_t$, trích tối đa $K=48$ hộp neo ưu tiên các lớp lặp cố định thành bảng mô tả $\mathbf{A}_t\in\mathbb{R}^{K\times 16}$, rồi tiêm mềm vào đuôi truy vấn trước giải mã kết hợp chú ý chéo muộn ở tầng giải mã cuối (Hình~\ref{fig:arch-m29}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method29.png}
+  \caption{Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO): tiêm truy vấn neo từ 3--5 trang mẫu LOO và chú ý chéo muộn.}
+  \label{fig:arch-m29}
+\end{figure}
+
+Đặt $\mathbf{U}_t = \phi_{\text{enc}}(\mathbf{A}_t)\in\mathbb{R}^{K\times d}$ là biểu diễn các hộp neo. Tập 900 truy vấn khởi tạo $\mathbf{Q}_0$ được tiêm ở $K$ vị trí cuối, còn tầng giải mã cuối thực hiện chú ý chéo tới $\mathbf{U}_t$:
+\begin{equation}
+  \tilde{\mathbf{Q}}_{0,[-K:]} = \mathbf{Q}_{0,[-K:]} + \tanh(\alpha_{\text{pre}})\,\mathbf{U}_t, \qquad \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\alpha_{\text{post}})\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \mathbf{U}_t,\, \mathbf{U}_t\big),
+\end{equation}
+với $\alpha_{\text{pre}}^{(0)} = \alpha_{\text{post}}^{(0)} = 0$, đảm bảo tính bất biến tuyệt đối tại bước 0.
+
+\subsubsection{Method 30 -- BookTypo-DINO}
+Method 30 nâng cấp lưới kiểu chữ 8 kênh của Method 17 thành lưới 12 kênh chuẩn hóa theo toàn bộ tài liệu $\mathbf{T}_t^{\text{book}}\in\mathbb{R}^{12\times 128\times 128}$ (chỉ dùng tọa độ ô chữ PDF và chỉ số trang, hoàn toàn không dùng nhãn dự đoán trước) kết hợp \code{cell-snap} (Hình~\ref{fig:arch-m30}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method30.png}
+  \caption{Sơ đồ kiến trúc Method 30 (BookTypo-DINO): lưới kiểu chữ 12 kênh chuẩn hóa theo tài liệu kèm kênh chẵn/lẻ và cell-snap.}
+  \label{fig:arch-m30}
+\end{figure}
+
+Gọi $f_{\text{med}}(\mathcal{B})$ và $f_{90}(\mathcal{B})$ là trung vị và phân vị 90 của cỡ chữ trên toàn tài liệu $\mathcal{B}$, còn $y_{\text{hdr}}(\mathcal{B}), y_{\text{ftr}}(\mathcal{B}), x_{\text{lm}}(\mathcal{B})$ là vị trí biên đầu trang, chân trang và lề trái đặc trưng. Các kênh mới (8--11) bổ sung cho 8 kênh cỡ chữ chuẩn hóa tài liệu gồm:
+\begin{equation}
+  T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
+\end{equation}
+Tương tự Method 17, $\mathbf{T}_t^{\text{book}}$ hòa trộn vào 4 tầng neck qua cổng $\tanh(\alpha_s)$ ($\alpha_s^{(0)}=0$) và dùng bao lồi ô chữ \code{cell-snap} ở bước xuất kết quả.
+
+\subsubsection{Method 31 -- BookConsist-DINO}
+Method 31 là kiến trúc tổng hợp (Flagship) kết hợp tinh chỉnh biên mức dưới pixel của Method 20 (FDR + GO-LSD), chú ý chéo tới cửa sổ trang láng giềng $t\pm 1, t\pm 2$ và hàm mất mát nhất quán liên trang (Hình~\ref{fig:arch-m31}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{arch_method31.png}
+  \caption{Sơ đồ kiến trúc Method 31 (BookConsist-DINO): kết hợp D-FINE (FDR + GO-LSD), chú ý cửa sổ láng giềng $t\pm 1,2$ và mất mát nhất quán liên trang.}
+  \label{fig:arch-m31}
+\end{figure}
+
+Với các hộp thuộc cửa sổ láng giềng $\mathcal{N}_2(t)=\{t-2,t-1,t+1,t+2\}\cap\mathcal{B}$, mỗi phần tử được mã hóa thành vector 18 chiều $\mathbf{n}_k$ (gồm tọa độ, lớp, độ tin cậy, khoảng cách trang $\Delta t$ và cờ cùng tính chẵn/lẻ $\mathbb{I}[t\equiv p \pmod 2]$) rồi đưa vào chú ý chéo khởi tạo 0 tại tầng giải mã cuối:
+\begin{equation}
+  \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\gamma_{\text{nb}})\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \phi_{\text{nb}}(\mathbf{N}_t),\, \phi_{\text{nb}}(\mathbf{N}_t)\big), \qquad \gamma_{\text{nb}}^{(0)}=0.
+\end{equation}
+Đồng thời, với các vùng có điểm tiên nghiệm láng giềng $q_i^{\text{nb}}\ge 0{,}70$ (đồng thuận trên cửa sổ $t\pm 1,2$), hàm mất mát nhất quán liên trang phạt độ lệch phân phối lớp:
+\begin{equation}
+  \mathcal{L}_{\text{M31}} = \mathcal{L}_{\text{DINO}} + \mathcal{L}_{\text{FDR/GO-LSD}} + \lambda_{\text{con}}\sum_{i:\,q_i^{\text{nb}}\ge 0{,}70}\mathrm{KL}\!\big(\mathbf{p}_i^{\text{nb}} \,\|\, \hat{\mathbf{p}}_i\big),
+\end{equation}
+trong đó $\lambda_{\text{con}}=0{,}15$. Khi suy luận, toàn bộ nhánh GO-LSD và $\mathcal{L}_{\text{con}}$ được loại bỏ, giữ tốc độ tiệm cận mô hình gốc.
+
+Toàn bộ 17 biến thể từ Method 15 đến Method 31 (bao gồm cả Method 28) đã hoàn tất huấn luyện và đánh giá trên đầy đủ 4.999 trang kiểm thử DocLayNet TEST; phân tích chi tiết theo từng lớp cho các phương pháp trọng tâm và bảng tổng hợp so sánh với \code{DINO+M2Doc} gốc được trình bày tại Chương~\ref{chap:eval}.
+
+\section{Hướng phát triển kiến trúc đa tầng độc lập}
+\label{sec:method-uni}
+
+Song song với hướng tinh chỉnh trên nền \code{DINO+M2Doc}, nhóm phát triển một nhánh kiến trúc nền mới nhẹ hơn và không phụ thuộc vào trọng số \code{DINO+M2Doc}. Mục tiêu của nhánh này là kết hợp ưu thế của các bộ phát hiện nhanh với thông tin văn bản để nâng cao độ chính xác theo đúng hệ nhãn 11 lớp, mà không phải trả chi phí quá lớn như khi dùng mô hình thị giác--ngôn ngữ cho toàn trang. Kiến trúc tiến hóa qua ba giai đoạn nối tiếp, mỗi giai đoạn ra đời để tháo gỡ trực tiếp nút thắt đo được ở giai đoạn trước.
+
+\subsection{Giai đoạn 1: DualSkip-Layout}
+Ở các quy trình phân tích tài liệu hai bước truyền thống, mô hình phát hiện bố cục chạy trước rồi cắt ảnh từng vùng đưa sang bộ nhận dạng; vì vậy mọi lỗi gộp khối, tách mảnh hay gán nhầm nhãn ở bước đầu đều truyền thẳng sang bước sau mà không thể sửa. Để khắc phục mà chưa cần huấn luyện lại mô hình, nhóm thiết kế kiến trúc \code{DualSkip-Layout} dựa trên hai luồng thông tin song song: luồng không gian thô từ \code{PP-DocLayoutV3} (cung cấp hộp vùng, nhãn sơ bộ và thứ tự đọc) và luồng không gian tinh từ \code{PP-OCRv5} (cung cấp ranh giới chi tiết của từng dòng chữ).
+
+Từ hai nguồn này, hệ thống đối chiếu phần văn bản chưa được bao phủ để tìm các vùng bị bỏ sót, đồng thời chỉ cắt những vùng nghi ngờ hoặc thiếu chắc chắn đưa qua \code{GLM-OCR} đọc nội dung. Bằng chứng ngữ nghĩa thu được (chẳng hạn văn bản có tiền tố chú thích, ký hiệu công thức hay cấu trúc cột bảng) được đối chiếu lại với ranh giới dòng chữ và bố cục lân cận để quyết định giữ nguyên, gộp lại, tách ra hay đổi nhãn, kèm cơ chế hoàn tác khi bằng chứng chưa đủ rõ. Tuy chứng minh được tính khả thi của vòng phản hồi ngữ nghĩa, thực nghiệm trên 20 trang mẫu cho thấy việc gọi mô hình thị giác--ngôn ngữ cục bộ nhiều lần khiến độ trễ trung bình lên tới 52,31 giây/trang (trung vị 37,01 giây/trang); ngoài ra các quy tắc chấm điểm thủ công khó tổng quát hóa và bộ phát hiện gốc thiếu lớp \textit{List-item}.
+
+\subsection{Giai đoạn 2: Cascaded-Layout}
+Để giảm tải số lượt gọi mô hình lớn, giữ mức bộ nhớ phù hợp GPU 4~GB và cải thiện độ phủ ở các vùng kích thước nhỏ, nhóm chuyển sang kiến trúc \code{Cascaded-Layout} gồm ba pha nối tiếp:
+\begin{itemize}
+  \item \textbf{Pha 1 (Nền bố cục và dòng chữ):} dùng \code{PP-DocLayout} làm khung phát hiện chính kết hợp \code{PP-OCRv5} trích xuất tọa độ và nội dung các dòng chữ trên trang.
+  \item \textbf{Pha 2 (Bổ sung vùng nhỏ và khôi phục vùng sót):} kết hợp thêm \code{DocLayout-YOLO} chuyên bắt các khối nhỏ dễ bị bỏ qua (như chú thích, đầu trang, chân trang), khôi phục các đề xuất có điểm tin cậy thấp nhưng được dòng chữ hỗ trợ và mở rộng biên vùng khi có dòng chữ liền kề bị cắt thiếu.
+  \item \textbf{Pha 3 (Trọng tài ngữ nghĩa có chọn lọc):} chỉ xử lý các vùng có xung đột nhãn giữa hai bộ phát hiện hoặc các cụm dòng chữ chưa thuộc vùng nào. Hệ thống dùng một bộ phân loại ngữ nghĩa gọn nhẹ (học từ biểu diễn văn bản \code{potion-base-8M} kết hợp đặc trưng hình học) để tự phân xử các ca rõ ràng, chỉ chuyển những ca thật sự khó sang \code{MinerU2.5} dưới dạng ảnh cắt rồi kiểm tra lại với ranh giới dòng chữ trước khi chấp nhận.
+\end{itemize}
+
+Quá trình đánh giá làm lộ ra ba nút thắt cấu trúc cản trở việc nâng cao cả tốc độ lẫn độ chính xác: (i) các bộ phát hiện dùng sẵn có hệ nhãn lệch với 11 lớp DocLayNet (khuyết \textit{List-item} hoặc chỉ có 10 lớp); (ii) việc cắt mảnh nhỏ gửi sang \code{MinerU2.5} làm mô hình mất ngữ cảnh toàn trang nên phần lớn đề xuất trả về bị bộ kiểm tra hình học loại bỏ dù vẫn tiêu tốn thời gian suy luận; (iii) cơ chế chạy ba pha tách rời cùng OCR toàn trang khiến tốc độ khó xuống dưới ngưỡng 1 giây/trang.
+
+\subsection{Giai đoạn 3: GraphCascade-DINO}
+Để giải quyết triệt để các giới hạn trên, nhóm thiết kế lại toàn bộ hệ thống thành \code{GraphCascade-DINO} — kiến trúc \textbf{hai tầng hợp nhất trong một tiến trình duy nhất} (chiếm dưới 2~GB VRAM) và chuẩn hóa chặt chẽ về đúng 11 lớp DocLayNet, loại bỏ hoàn toàn bước cắt vùng gửi VLM:
+\begin{itemize}
+  \item \textbf{Tầng 1 — Kết hợp hai họ bộ phát hiện bổ trợ:} chạy song song một bộ phát hiện họ CNN (\code{DocLayout-YOLO} phiên bản 11 lớp DocLayNet, không giới hạn kích thước hộp) và một bộ phát hiện họ Transformer (\code{DEIM-D-FINE-L}, khởi tạo từ \code{docling-layout-egret-large}) nhằm kết hợp khả năng bắt chi tiết cục bộ với ngữ cảnh toàn trang. Các hộp ứng viên được hợp nhất theo trọng số từng lớp nhưng vẫn bảo toàn mức độ đồng thuận và bất đồng giữa hai nhánh, đồng thời tái sử dụng trực tiếp bản đồ đặc trưng đa tỉ lệ của nhánh Transformer cho Tầng 2 mà không cần chạy lại mạng trích đặc trưng.
+  \item \textbf{Khai thác văn bản theo chính sách lai:} đối với tài liệu PDF số, lớp chữ sẵn có được đọc trực tiếp với chi phí gần như bằng không; đối với ảnh thuần hoặc ảnh quét, hệ thống chỉ dò khung dòng chữ và áp dụng nhận dạng chọn lọc trên tối đa 10 vùng bất định nhất thay vì chạy OCR toàn trang. Nội dung chữ sau đó được mã hóa bằng mô hình nhúng nhẹ \code{potion-base-8M} kết hợp với các dấu hiệu kiểu chữ như cỡ chữ tương đối, định dạng đậm/nghiêng, cấu trúc danh sách và ký hiệu toán học.
+  \item \textbf{Tầng 2 — Bộ tái xếp hạng đồ thị đa phương thức:} trên tập vùng ứng viên từ Tầng 1, hệ thống dựng một đồ thị không gian mô tả quan hệ lân cận bốn hướng, mức độ chồng lấn và thứ tự đọc. Đặc trưng ảnh cắt từ bản đồ đặc trưng Tầng 1 được hòa trộn với đặc trưng văn bản qua cơ chế cổng có mặt nạ (theo hướng \code{LAVT} của M2Doc) để xử lý tự nhiên các vùng không có chữ như hình ảnh hoặc vùng chưa chạy OCR. Các nút vùng trao đổi ngữ cảnh qua mạng đồ thị chú ý theo cạnh kết hợp tinh chỉnh tọa độ lặp và huấn luyện tăng cường với mẫu nhiễu đối lập. Ở bước giải mã cuối, hệ thống lần lượt loại bỏ hộp nhiễu, sửa nhãn, tinh chỉnh biên, gộp các mảnh bị tách vụn, tách các khối bị dính theo khe trống giữa các dòng chữ và xử lý chồng lấn để xuất kết quả hoàn chỉnh.
+\end{itemize}
+
+Kết quả đo từng giai đoạn và phân tích đánh đổi của nhánh kiến trúc độc lập này được trình bày tại mục~\ref{sec:res-method-uni}.
+
+\section{Đối chiếu kết quả và phạm vi đã kiểm chứng}
+\label{sec:choice}
+\label{sec:mod-post}
+
+Các biến thể có thể đối chiếu theo mục tiêu của từng phép thử: dùng đầu ra trực tiếp của mạng để đánh giá cải tiến bộ phát hiện,
+dùng đầu ra sau \code{cell-snap} để đánh giá lợi ích của thông tin ô chữ, và đo tốc độ riêng theo cấu hình suy luận. Kết quả trên các cấu hình
+có \code{cell-snap} phản ánh cả dự đoán của mô hình lẫn bước hiệu chỉnh biên. Tương tự, kết quả của các biến thể ngữ cảnh cần được đọc cùng
+cấu hình đánh giá để xác định đóng góp của từng thành phần. Đối với nhánh kiến trúc độc lập (\code{GraphCascade-DINO}), phép thử hiện tại đánh giá trên tập con 600 ảnh phân tầng ở ngưỡng \code{tau\_keep\_coco=0,05}, cần mở rộng lên đủ 4.999 trang trước khi xếp hạng chung với bảng Max-Setting.
+
+\paragraph{Phần kế thừa và phần nhóm phát triển.}
+\label{sec:own-work}
+Các biến thể trên nền \code{DINO+M2Doc} sử dụng trọng số của mô hình đã huấn luyện; tùy phương pháp, nhóm vận dụng các kỹ thuật như FDR, DEIM hoặc chú ý theo trục. Đối với nhánh kiến trúc độc lập, tầng 1 tái sử dụng trọng số công khai của \code{DocLayout-YOLO} và \code{docling-layout-egret-large}/\code{DEIM-D-FINE-L} cùng bộ nhúng \code{potion-base-8M}. Phần do nhóm tự thiết kế và phát triển gồm mã tích hợp chuỗi Method 15--31, các biểu diễn ngữ cảnh tài liệu liên trang, các kiến trúc \code{DualSkip-Layout}, \code{Cascaded-Layout} và \code{GraphCascade-DINO}, cùng cấu hình huấn luyện và chương trình đánh giá thống nhất trên hệ nhãn 11 lớp. Các kết quả đã ghi nhận là căn cứ để chọn cấu hình cho đánh giá đầu-cuối ở giai đoạn ĐATN.

@@ -1,0 +1,42 @@
+\babel@toc {english}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Mục tiêu, nhiệm vụ và tiêu chí kiểm chứng của giai đoạn ĐACN}}{3}{table.1.1}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Định nghĩa hệ nhãn bố cục 11 lớp của DocLayNet}}{7}{table.caption.10}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces So sánh các bộ dữ liệu phân tích bố cục tài liệu tiêu biểu}}{15}{table.caption.22}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Đối chiếu các nhóm giải pháp theo nhu cầu của pipeline}}{19}{table.3.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Quy mô DocLayNet theo tập (đo trực tiếp từ tệp annotation)}}{22}{table.caption.31}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Phân bố 11 lớp (EDA trên 15.603 trang) — mất cân bằng nghiêm trọng}}{22}{table.caption.32}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Hình học hộp nhãn theo lớp trên DocLayNet test (ảnh $1025\times 1025$)}}{23}{table.caption.33}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Thống kê chất lượng ảnh của DocLayNet test (4.999 trang)}}{24}{table.caption.34}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}}{26}{table.4.5}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức đánh giá của đề tài}}{50}{table.caption.59}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Kết quả tổng hợp các mô hình có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}}{53}{table.caption.65}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Kết quả đánh giá 3 mốc của \texttt {GraphCascade-DINO} (bản đa miền) trên 600 ảnh DocLayNet TEST phân tầng (\texttt {tau\_keep\_coco}=0,05; đơn vị: \%)}}{59}{table.caption.85}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces So sánh tiến bộ giữa hai phiên bản huấn luyện của \texttt {GraphCascade-DINO} trên cùng 600 ảnh test phân tầng}}{59}{table.caption.86}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Các điểm số liệu chưa nhất quán và cách xử lý}}{61}{table.6.5}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Thiết kế đánh giá cho các mô-đun còn lại}}{63}{table.6.6}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Bảng tổng kết so sánh toàn bộ chuỗi Method 15--31 với \texttt {DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST (đơn vị: \%)}}{64}{table.caption.94}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Ước tính thời gian của bước phát hiện bố cục cho 10.000 trang từ số đo thực nghiệm}}{65}{table.caption.95}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Các mốc thực hiện giai đoạn ĐACN (theo lịch sử Git)}}{66}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công giai đoạn ĐACN (tổng hợp từ lịch sử commit)}}{67}{table.caption.97}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{68}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Các mốc kiểm tra và sản phẩm bàn giao}}{70}{table.caption.101}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Rủi ro chính của giai đoạn ĐATN}}{71}{table.caption.102}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {B.1}{\ignorespaces Siêu tham số chính của các mô hình huấn luyện đầy đủ}}{82}{table.caption.109}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {C.1}{\ignorespaces Bảng A — số phận của GT theo lớp (Docling, IoU$\ge $0,95, 4.999 trang). Mỗi hàng cộng lại bằng số GT.}}{83}{table.caption.110}%
+\contentsline {table}{\numberline {C.2}{\ignorespaces Thang tham chiếu độ khít biên của Docling ở IoU$\ge $0,95}}{84}{table.caption.111}%
+\contentsline {table}{\numberline {C.3}{\ignorespaces Tóm tắt Docling theo ba ngưỡng IoU}}{84}{table.caption.112}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {E.1}{\ignorespaces Toàn bộ lịch sử commit của nhánh chính (cũ nhất ở cuối)}}{88}{table.E.1}%

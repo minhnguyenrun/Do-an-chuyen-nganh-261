@@ -49,6 +49,7 @@ Notebook tổng hợp kết quả đánh giá chuẩn hóa ở **cấu hình t�
 - **Nhóm Single-Page DINO (Methods 15–19)**: `M15 Relation-DINO`, `M16 Align-DINO (+NMS)`, `M17 TypoOCR-DINO (+Cell-Snap)`, `M18 HiRes5S-DINO (P2-Dec)`, `M19 StructRel-DINO`.
 - **Nhóm Thế hệ mới 2024–2026 (Methods 20–25)**: `M20 DFINE-DINO`, `M21 DEIM-Align-DINO`, `M22 Synergy-DINO (+Cell-Snap)`, `M23 PureVision D-FINE`, `M24 CellGraph GAT`, `M25 Axial-RoDLA-DINO`.
 - **Nhóm Book-Context Zero-Leakage LOO trên DINO+M2Doc (Methods 26–31)**: `M26 BookMap-DINO`, `M27 BookProto-DINO`, `M28 BookFeat-DINO`, `M29 AnchorQuery-DINO`, `M30 BookTypo-DINO (+Cell-Snap)`, `M31 BookConsist-DINO`.
+- **Nhóm Kiến trúc đa tầng độc lập (`method_uni` — Colab 4,999 trang)**: `DocLayout-YOLO` (Nhánh A), `Class-Aware WBF`, và `GraphCascade-DINO` (`Cascade-3.0 M2-DINO`, `thr=0.30` & `tau_keep=0.55`).
 
 ### Giao thức đánh giá thống nhất (100% đồng nhất với Methods 15–19)
 - **COCO mAP đầy đủ (`score ≥ 0.001`, `maxDets=100`)**: `mAP@[.5:.95]`, `AP50`, `AP75`, `AP95`, `AP_small/medium/large`, Per-class `AP`/`AP50`.
@@ -389,6 +390,139 @@ ax2.set_title("Tỷ lệ đạt độ khít IoU ≥ 0.95 so với Trần nhiễu
 ax2.legend(loc="lower right")
 for i, v in enumerate(df_lr["Đạt IoU ≥ 0.95 (%)"]):
     ax2.text(v + 0.8, i, f"{v:.1f}%", va="center", fontsize=8)
+plt.tight_layout()
+plt.show()"""
+        )
+    )
+
+    # Section 6: method_uni (GraphCascade-DINO / Cascade-3.0 M2-DINO) Colab 4999-page results
+    cells.append(
+        md_cell(
+            """## Phần 6 — Kết quả nhánh kiến trúc đa tầng độc lập `method_uni` (`GraphCascade-DINO`, Colab, 4.999 trang DocLayNet TEST)
+
+Nguồn dữ liệu: `method2/Kết quả/Cascade_3_0_M2_DINO_EndToEnd.ipynb` (Cell 35 — chạy trên toàn bộ **4.999 trang DocLayNet TEST** trên Google Colab GPU NVIDIA L4, `tau_keep_coco=0.05`)."""
+        )
+    )
+    cells.append(
+        code_cell(
+            """uni_summary = [
+    {
+        "Mốc / Cấu hình": "Mốc 1: Nhánh A (DocLayout-YOLO)",
+        "mAP (%)": 73.71, "AP50 (%)": 87.15, "AP75 (%)": 78.25, "AP95 (%)": 39.17, "AP_S (%)": 60.57,
+        "Strict F1 (%)": 87.97, "Macro F1 (%)": 85.56, "Merge (%) ↓": 3.47, "Split (%) ↓": 0.47,
+        "Cls-Acc (%)": 95.94, "Perfect (%)": 32.57, "s/trang ↓": 0.054,
+    },
+    {
+        "Mốc / Cấu hình": "Mốc 2: Class-Aware WBF",
+        "mAP (%)": 73.50, "AP50 (%)": 89.76, "AP75 (%)": 80.66, "AP95 (%)": 27.80, "AP_S (%)": 53.70,
+        "Strict F1 (%)": 79.83, "Macro F1 (%)": 80.86, "Merge (%) ↓": 1.39, "Split (%) ↓": 0.33,
+        "Cls-Acc (%)": 95.43, "Perfect (%)": 23.22, "s/trang ↓": 0.155,
+    },
+    {
+        "Mốc / Cấu hình": "Mốc 3: GraphCascade-DINO (thr=0.30)",
+        "mAP (%)": 71.09, "AP50 (%)": 89.34, "AP75 (%)": 81.10, "AP95 (%)": 16.94, "AP_S (%)": 52.73,
+        "Strict F1 (%)": 89.94, "Macro F1 (%)": 86.94, "Merge (%) ↓": 4.28, "Split (%) ↓": 0.41,
+        "Cls-Acc (%)": 95.93, "Perfect (%)": 46.31, "s/trang ↓": 0.186,
+    },
+    {
+        "Mốc / Cấu hình": "Mốc 3: GraphCascade-DINO (tau_keep=0.55)",
+        "mAP (%)": 68.31, "AP50 (%)": 85.23, "AP75 (%)": 78.03, "AP95 (%)": 16.60, "AP_S (%)": 49.90,
+        "Strict F1 (%)": 89.91, "Macro F1 (%)": 86.79, "Merge (%) ↓": 4.36, "Split (%) ↓": 0.39,
+        "Cls-Acc (%)": 95.85, "Perfect (%)": 47.21, "s/trang ↓": 0.186,
+    },
+]
+df_uni = pd.DataFrame(uni_summary)
+uni_hi = [c for c in df_uni.columns if c != "Mốc / Cấu hình" and "↓" not in c]
+uni_lo = [c for c in df_uni.columns if "↓" in c]
+display(Markdown("### Bảng 6.1 — Kết quả 3 mốc của `method_uni` trên toàn bộ 4.999 trang DocLayNet TEST (Colab)"))
+display(
+    df_uni.style.format({c: "{:.3f}" if "s/trang" in c else "{:.2f}" for c in df_uni.columns if c != "Mốc / Cấu hình"})
+    .highlight_max(subset=uni_hi, color="#dcfce7")
+    .highlight_min(subset=uni_lo, color="#dcfce7")
+    .hide(axis="index")
+)
+
+uni_per_class = [
+    ("Caption",        72.29, 70.51, 87.84, 87.75, 78.06, 86.25),
+    ("Footnote",       66.44, 68.24, 82.82, 85.16, 80.15, 74.45),
+    ("Formula",        72.15, 75.19, 93.72, 94.98, 89.14, 91.59),
+    ("List-item",      82.25, 77.98, 93.45, 91.29, 86.15, 90.60),
+    ("Page-footer",    57.80, 62.68, 90.74, 94.94, 76.87, 92.44),
+    ("Page-header",    70.02, 63.91, 88.35, 86.69, 80.74, 88.55),
+    ("Picture",        76.84, 58.39, 86.80, 85.51, 68.42, 82.40),
+    ("Section-header", 66.78, 71.32, 92.23, 91.72, 81.16, 88.15),
+    ("Table",          85.45, 80.71, 91.54, 88.67, 85.22, 88.03),
+    ("Text",           84.17, 83.44, 94.15, 92.22, 78.39, 91.52),
+    ("Title",          74.32, 69.64, 85.72, 83.84, 85.11, 82.40),
+]
+df_uni_cls = pd.DataFrame(
+    uni_per_class,
+    columns=["Class", "WBF AP (%)", "GraphCascade AP (%)", "WBF AP50 (%)", "GraphCascade AP50 (%)", "WBF St-F1 (%)", "GraphCascade St-F1 (%)"],
+)
+df_uni_cls["Δ St-F1 (%)"] = df_uni_cls["GraphCascade St-F1 (%)"] - df_uni_cls["WBF St-F1 (%)"]
+display(Markdown("### Bảng 6.2 — Chi tiết 11 lớp DocLayNet (WBF vs GraphCascade-DINO, 4.999 trang TEST)"))
+display(
+    df_uni_cls.style.format({c: "{:+.2f}" if "Δ" in c else "{:.2f}" for c in df_uni_cls.columns if c != "Class"})
+    .highlight_max(subset=["GraphCascade AP (%)", "GraphCascade AP50 (%)", "GraphCascade St-F1 (%)", "Δ St-F1 (%)"], color="#dcfce7")
+    .hide(axis="index")
+)
+
+ref_keys = ["method30", "method18", "dino_m2doc", "m2doc", "docling", "method23"]
+rows_cmp = []
+for k in ref_keys:
+    if k in data:
+        j = data[k]["json"]
+        rows_cmp.append({
+            "Model": data[k]["label"],
+            "mAP (%)": j["mAP"]*100, "AP50 (%)": j["AP50"]*100, "AP75 (%)": j["AP75"]*100,
+            "AP95 (%)": j["AP95"]*100, "Strict F1 (%)": j["strict_micro_f1"]*100,
+            "Macro F1 (%)": j["strict_macro_f1"]*100, "Perfect (%)": j["perfect_page_rate"]*100,
+            "Ghi chú": "Max-Setting (4.999 trang)",
+        })
+rows_cmp.append({
+    "Model": "GraphCascade-DINO (thr=0.30)",
+    "mAP (%)": 71.09, "AP50 (%)": 89.34, "AP75 (%)": 81.10,
+    "AP95 (%)": 16.94, "Strict F1 (%)": 89.94,
+    "Macro F1 (%)": 86.94, "Perfect (%)": 46.31,
+    "Ghi chú": "Colab 4.999 trang (tau_keep_coco=0.05, 0.186 s/tr)",
+})
+rows_cmp.append({
+    "Model": "GraphCascade-DINO (tau_keep=0.55)",
+    "mAP (%)": 68.31, "AP50 (%)": 85.23, "AP75 (%)": 78.03,
+    "AP95 (%)": 16.60, "Strict F1 (%)": 89.91,
+    "Macro F1 (%)": 86.79, "Perfect (%)": 47.21,
+    "Ghi chú": "Colab 4.999 trang (tối ưu F1/Perfect, 0.186 s/tr)",
+})
+df_cmp = pd.DataFrame(rows_cmp).sort_values("Strict F1 (%)", ascending=False)
+display(Markdown("### Bảng 6.3 — Đối chiếu `GraphCascade-DINO` với các mốc đại diện trong `overall_max_eval`"))
+display(
+    df_cmp.style.format({c: "{:.2f}" for c in df_cmp.columns if "(%)" in c})
+    .highlight_max(subset=[c for c in df_cmp.columns if "(%)" in c], color="#dcfce7")
+    .hide(axis="index")
+)
+
+fig, ax = plt.subplots(figsize=(11.5, 4.6))
+metrics_plot = ["Strict F1 (%)", "Macro F1 (%)", "AP75 (%)", "Perfect (%)"]
+x = np.arange(len(metrics_plot))
+w = 0.20
+bars = [
+    ("Nhánh A (YOLO)", [87.97, 85.56, 78.25, 32.57], "#64748b"),
+    ("Class-Aware WBF", [79.83, 80.86, 80.66, 23.22], "#f59e0b"),
+    ("GraphCascade-DINO (0.30)", [89.94, 86.94, 81.10, 46.31], "#2563eb"),
+]
+if "dino_m2doc" in data:
+    jd = data["dino_m2doc"]["json"]
+    bars.append(("DINO+M2Doc (Base)", [jd["strict_micro_f1"]*100, jd["strict_macro_f1"]*100, jd["AP75"]*100, jd["perfect_page_rate"]*100], "#16a34a"))
+for idx, (lbl, vals, col) in enumerate(bars):
+    ax.bar(x + (idx - (len(bars)-1)/2)*w, vals, w, label=lbl, color=col)
+    for xi, v in zip(x + (idx - (len(bars)-1)/2)*w, vals):
+        ax.text(xi, v + 0.8, f"{v:.1f}", ha="center", va="bottom", fontsize=7.8)
+ax.set_xticks(x)
+ax.set_xticklabels(metrics_plot)
+ax.set_ylim(0, 102)
+ax.set_ylabel("Điểm (%)")
+ax.set_title("So sánh GraphCascade-DINO (4.999 trang Colab) với các mốc nền", fontweight="bold")
+ax.legend()
 plt.tight_layout()
 plt.show()"""
         )

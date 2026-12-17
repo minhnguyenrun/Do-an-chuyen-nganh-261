@@ -1,0 +1,54 @@
+\babel@toc {english}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng (thang log) trên các trang chủ yếu là văn bản; (b) chỉ số nhiễu $\hat \sigma $ theo miền tài liệu (không vẽ điểm ngoại lai). Nguồn: \texttt {outputs/reports/data\_quality\_test.json}.}}{25}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Minh họa bốn trang đại diện của DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) trang bằng sáng chế quét xám có nhiễu cao hơn ($\hat \sigma =6{,}24$), và (d) trang nền tối/nhiều mực gây báo động giả cho bộ ước lượng độ nghiêng.}}{25}{figure.caption.37}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ kiến trúc Method 15 (Relation-DINO): chèn thiên vị hình học 2D vào tự chú ý của bộ giải mã.}}{31}{figure.caption.40}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Sơ đồ kiến trúc Method 16 (Align-DINO): huấn luyện căn chỉnh điểm tin cậy theo IoU, ghép $k=4$ và phạt gộp/tách.}}{32}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Sơ đồ kiến trúc Method 17 (TypoOCR-DINO): nhánh phụ lưới kiểu chữ 8 kênh, truy vấn cụm OCR và cell-snap.}}{33}{figure.caption.42}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Sơ đồ kiến trúc Method 18 (HiRes5S-DINO): phẫu thuật bộ giải mã 5 tỉ lệ bổ sung mức $P_2$ stride 4.}}{34}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Sơ đồ kiến trúc Method 19 (StructRel-DINO): đầu phụ đa nhiệm học 3 quan hệ cấu trúc nội trang.}}{34}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Sơ đồ kiến trúc Method 20 (DFINE-DINO): tinh chỉnh biên theo phân phối rời rạc FDR và tự chưng cất GO-LSD trên nền $P_2$.}}{35}{figure.caption.45}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO): hàm mất mát MAL, tăng cường Dense-O2O và suy luận 0-NMS.}}{36}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Sơ đồ kiến trúc Method 22 (Synergy-DINO): hợp nhất có chọn lọc $P_2$-Dec, lưới kiểu chữ 8 kênh, StructRel và phạt gộp/tách.}}{37}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout): bộ phát hiện thuần thị giác 640px tốc độ cao.}}{37}{figure.caption.48}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Sơ đồ kiến trúc Method 24 (CellGraph-DINO): hậu tinh chỉnh đồ thị GAT 3 tầng trên các ô chữ PDF.}}{38}{figure.caption.49}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO): chú ý theo dải trục ngang/dọc ở 4 tầng neck kèm tăng cường nhiễu RoDLA.}}{39}{figure.caption.50}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu (vị trí đầu trang, chân trang, lề cột và phân cấp tiêu đề).}}{39}{figure.caption.51}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Sơ đồ kiến trúc Method 26 (BookMap-DINO): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn vào 4 tầng neck.}}{41}{figure.caption.52}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Sơ đồ kiến trúc Method 27 (BookProto-DINO): 11 nguyên mẫu phong cách tài liệu và chú ý chéo ở tầng giải mã cuối.}}{42}{figure.caption.53}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Sơ đồ kiến trúc Method 28 (BookFeat-DINO): ghép phần dư đặc trưng LOO $P_4/P_5$ trước bộ mã hóa kèm Context Dropout.}}{42}{figure.caption.54}%
+\contentsline {figure}{\numberline {5.16}{\ignorespaces Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO): tiêm truy vấn neo từ 3--5 trang mẫu LOO và chú ý chéo muộn.}}{43}{figure.caption.55}%
+\contentsline {figure}{\numberline {5.17}{\ignorespaces Sơ đồ kiến trúc Method 30 (BookTypo-DINO): lưới kiểu chữ 12 kênh chuẩn hóa theo tài liệu kèm kênh chẵn/lẻ và cell-snap.}}{44}{figure.caption.56}%
+\contentsline {figure}{\numberline {5.18}{\ignorespaces Sơ đồ kiến trúc Method 31 (BookConsist-DINO): kết hợp D-FINE (FDR + GO-LSD), chú ý cửa sổ láng giềng $t\pm 1,2$ và mất mát nhất quán liên trang.}}{45}{figure.caption.57}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi hai giai đoạn trên một trang (hàm \texttt {analyze\_image}).}}{52}{figure.caption.64}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$đánh giá trên 50--200 trang do chi phí suy luận VLM).}}{53}{figure.caption.66}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên toàn bộ 4.999 trang DocLayNet TEST.}}{54}{figure.caption.68}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 17 (TypoOCR-DINO + cell-snap) và \texttt {DINO+M2Doc} gốc.}}{55}{figure.caption.70}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 18 (HiRes5S-DINO, thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{55}{figure.caption.72}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 20 (DFINE-DINO, thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{56}{figure.caption.74}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 21 (DEIM-Align-DINO, 0 NMS) và \texttt {DINO+M2Doc} gốc.}}{56}{figure.caption.76}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 22 (Synergy-DINO + cell-snap) và \texttt {DINO+M2Doc} gốc.}}{57}{figure.caption.78}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 26 (BookMap-DINO, \#1 thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{57}{figure.caption.80}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 30 (BookTypo-DINO + cell-snap, \#1 toàn bảng) và \texttt {DINO+M2Doc} gốc.}}{58}{figure.caption.82}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 31 (BookConsist-DINO) và \texttt {DINO+M2Doc} gốc.}}{58}{figure.caption.84}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}}{64}{figure.caption.93}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt giai đoạn ĐATN (16 tuần làm việc). M1–M5 là các mốc kiểm tra với giảng viên hướng dẫn.}}{70}{figure.caption.100}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}}{85}{figure.caption.113}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}}{86}{figure.caption.114}%
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}}{86}{figure.caption.115}%
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}}{87}{figure.caption.116}%
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}}{87}{figure.caption.117}%
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}}{87}{figure.caption.118}%
+\addvspace {10\p@ }

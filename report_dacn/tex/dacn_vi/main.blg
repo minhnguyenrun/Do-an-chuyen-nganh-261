@@ -1,0 +1,69 @@
+This is BibTeX, Version 0.99d
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: tex/dacn_vi/main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: biblatex.bst
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+Reallocating 'name_of_file' (item size: 1) to 10 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'field_info' (item size: 4) to 14520 items.
+Database file #1: main-blx.bib
+Database file #2: refs/dacn.bib
+Biblatex version: 3.19
+Reallocating 'wiz_functions' (item size: 4) to 9000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+You've used 68 entries,
+            6399 wiz_defined-function locations,
+            1512 strings with 20856 characters,
+and the built_in function-call counts, 623631 in all, are:
+= -- 52914
+> -- 7663
+< -- 1521
++ -- 21654
+- -- 3367
+* -- 43876
+:= -- 78158
+add.period$ -- 0
+call.type$ -- 68
+change.case$ -- 504
+chr.to.int$ -- 42
+cite$ -- 134
+duplicate$ -- 70970
+empty$ -- 50603
+format.name$ -- 5448
+if$ -- 121099
+int.to.chr$ -- 0
+int.to.str$ -- 143
+missing$ -- 0
+newline$ -- 2442
+num.names$ -- 2605
+pop$ -- 26213
+preamble$ -- 1
+purify$ -- 1083
+quote$ -- 0
+skip$ -- 11099
+stack$ -- 0
+substring$ -- 95565
+swap$ -- 9838
+text.length$ -- 1763
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 2300
+warning$ -- 0
+while$ -- 10182
+width$ -- 0
+write$ -- 2375

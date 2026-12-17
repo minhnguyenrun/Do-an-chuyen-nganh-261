@@ -1,12 +1,12 @@
 % !TEX program = lualatex
-% Specialized Project Defense Slides (Semester 261) — HCMUT (15 min, 3 presenters)
-% Compile: lualatex slides.tex (2 passes from slides_dacn/)
+% Slide bảo vệ Đồ án Chuyên ngành (Học kỳ 261) — ĐH Bách Khoa TP.HCM (HCMUT)
+% Biên dịch: lualatex slides.tex (2 lần từ thư mục slides_dacn/)
 \documentclass[aspectratio=169,10pt]{beamer}
 
 \usepackage{fontspec}
 \IfFontExistsTF{Segoe UI}{\setsansfont{Segoe UI}}{\setsansfont{Latin Modern Sans}}
 \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.88]}{\setmonofont{Latin Modern Mono}}
-\usepackage[english]{babel}
+\usepackage[vietnamese]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -15,9 +15,9 @@
 \usepackage{xcolor}
 \usepackage{colortbl}
 
-\graphicspath{{../latex_hcmut-research-diary_1.2.0/media/}{../latex_hcmut-research-diary_1.2.0/media/figures/}}
+\graphicspath{{../report_dacn/media/}{../report_dacn/media/figures/}}
 
-% ---------------- HCMUT Palette ----------------
+% ---------------- Bảng màu HCMUT ----------------
 \definecolor{hcmutNavy}{RGB}{0,51,102}
 \definecolor{hcmutBlue}{RGB}{0,102,204}
 \definecolor{hcmutLight}{RGB}{235,243,252}
@@ -43,236 +43,487 @@
 \newcommand{\speaker}[1]{\hfill{\scriptsize\colorbox{hcmutBlue}{\textcolor{white}{\textbf{\;#1\;}}}}}
 \newcommand{\code}[1]{\texttt{\small #1}}
 \newcommand{\best}[1]{\textbf{\textcolor{hcmutGreen}{#1}}}
-
-% ---------------- Metadata ----------------
-\title[Document Layout Analysis Pipeline]{BUILDING A PIPELINE FOR\\DOCUMENT LAYOUT ANALYSIS}
-\subtitle{Specialized Project in Computer Science — Semester 261}
-\author[Minh -- Hoang -- Xuan]{%
-  Nguyen Thien Minh (2312097) \quad\textbullet\quad
-  Nguyen Dang The Hoang \quad\textbullet\quad
-  Nguyen Van Xuan\\[4pt]
-  {\small Supervisor: \textbf{Dr. Tran Tuan Anh}}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4pt}%
+  \setlength{\belowdisplayskip}{4pt}%
 }
-\institute[HCMUT -- CSE]{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY -- HCMUT\\Faculty of Computer Science and Engineering}
-\date{December 2026}
+
+% ---------------- Thông tin đề tài ----------------
+\title[Pipeline Phân tích Bố cục Tài liệu]{XÂY DỰNG PIPELINE CHO BÀI TOÁN\\PHÂN TÍCH BỐ CỤC ẢNH TÀI LIỆU}
+\subtitle{Đồ án Chuyên ngành Khoa học Máy tính — Học kỳ 261}
+\author[Minh -- Hoàng -- Xuân]{%
+  Nguyễn Thiện Minh (2312097) \quad\textbullet\quad
+  Nguyễn Đặng Thế Hoàng \quad\textbullet\quad
+  Nguyễn Vạn Xuân\\[4pt]
+  {\small GVHD: \textbf{TS. Trần Tuấn Anh}}
+}
+\institute[HCMUT -- KH\&KTMT]{ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH -- TRƯỜNG ĐẠI HỌC BÁCH KHOA\\Khoa Khoa học và Kỹ thuật Máy tính}
+\date{Tháng 12, 2026}
 
 \begin{document}
 
 % =====================================================================
-% SLIDE 1: TITLE SLIDE (0:00 - 0:30 | Hoang)
+% SLIDE 1: TRANG BÌA
 % =====================================================================
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
   \fill[hcmutNavy] (current page.north west) rectangle ([yshift=-1.6cm]current page.north east);
   \node[anchor=west,text=white,font=\bfseries\small] at ([xshift=0.7cm,yshift=-0.55cm]current page.north west)
-    {VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY — HCMUT};
+    {ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH — TRƯỜNG ĐẠI HỌC BÁCH KHOA};
   \node[anchor=west,text=white!85,font=\footnotesize] at ([xshift=0.7cm,yshift=-1.05cm]current page.north west)
-    {FACULTY OF COMPUTER SCIENCE AND ENGINEERING};
+    {KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH};
   \node[anchor=east] at ([xshift=-0.6cm,yshift=-0.8cm]current page.north east)
     {\includegraphics[height=1.25cm]{logo/hcmut.png}};
 \end{tikzpicture}
-\vspace{1.5cm}
+\vspace{1.4cm}
 \begin{center}
-  {\footnotesize\textcolor{hcmutBlue}{\textbf{SPECIALIZED PROJECT DEFENSE — SEMESTER 261}}}\\[0.4cm]
-  {\LARGE\bfseries\textcolor{hcmutNavy}{BUILDING A PIPELINE FOR\\[4pt]DOCUMENT LAYOUT ANALYSIS}}\\[0.3cm]
-  {\normalsize\textit{(End-to-End Modular Architecture \& DINO+M2Doc Optimization)}}\\[0.8cm]
-  \rule{0.7\textwidth}{0.8pt}\\[0.5cm]
-  \textbf{Supervisor:} Dr. Tran Tuan Anh\\[0.35cm]
-  \textbf{Team:} Nguyen Thien Minh (2312097) \;\textbullet\; Nguyen Dang The Hoang \;\textbullet\; Nguyen Van Xuan\\[0.5cm]
-  {\footnotesize\textcolor{hcmutGray}{Duration: 15 minutes (3 presenters) \quad|\quad Ho Chi Minh City, December 2026}}
+  {\footnotesize\textcolor{hcmutBlue}{\textbf{BÁO CÁO ĐỒ ÁN CHUYÊN NGÀNH — HỌC KỲ 261}}}\\[0.35cm]
+  {\LARGE\bfseries\textcolor{hcmutNavy}{XÂY DỰNG PIPELINE CHO BÀI TOÁN\\[4pt]PHÂN TÍCH BỐ CỤC ẢNH TÀI LIỆU}}\\[0.3cm]
+  {\normalsize\textit{(Kiến trúc mô-đun đầu-cuối, Chuỗi cải tiến DINO+M2Doc \& Ngữ cảnh sách)}}\\[0.75cm]
+  \rule{0.72\textwidth}{0.8pt}\\[0.45cm]
+  \textbf{Giảng viên hướng dẫn:} TS. Trần Tuấn Anh\\[0.3cm]
+  \textbf{Nhóm thực hiện:} Nguyễn Thiện Minh (2312097) \;\textbullet\; Nguyễn Đặng Thế Hoàng \;\textbullet\; Nguyễn Vạn Xuân\\[0.45cm]
+  {\footnotesize\textcolor{hcmutGray}{TP. Hồ Chí Minh, Tháng 12 năm 2026}}
 \end{center}
 \end{frame}
 
 % =====================================================================
-% SLIDE 2: CONTEXT, PROBLEMS & RESEARCH QUESTIONS (0:30 - 1:30 | Hoang)
+% SLIDE 2: BỐI CẢNH & 5 VẤN ĐỀ THỰC TIỄN
 % =====================================================================
-\begin{frame}{Context, Core Problems (V1--V5) \& Research Questions \speaker{Part 1: Hoang}}
+\begin{frame}{Bối cảnh bài toán \& 5 vấn đề thực tiễn (V1--V5) \speaker{Phần 1: Hoàng}}
 \small
-\begin{columns}[T]
-\begin{column}{0.53\textwidth}
-  \begin{block}{5 Practical Problems Addressed}
-    \begin{itemize}\setlength\itemsep{3pt}
-      \item \textbf{(V1) Fragmented Taxonomies:} PubLayNet (5), DocLayNet (11), Heron (17), PP-DocLayoutV2 (25) $\to$ up to 20-pt gap between Loose and Strict F1.
-      \item \textbf{(V2) Unmeasured Image Quality:} blind preprocessing can degrade already-clean pages.
-      \item \textbf{(V3) Extreme Family Trade-offs:} latency spans \textbf{4 orders of magnitude} (0.02--109 s/page on an 8 GB GPU).
-      \item \textbf{(V4) Hidden Configuration Bugs:} missing EOS, wrong preprocessor, or mask bugs shift F1 by 10--40 pts.
-      \item \textbf{(V5) Unusable Raw Outputs:} duplicate boxes, split/merge errors, and missing reading order.
-    \end{itemize}
-  \end{block}
-\end{column}
-\begin{column}{0.44\textwidth}
-  \begin{exampleblock}{3 Research Questions (RQ1--RQ3)}
-    \begin{itemize}\setlength\itemsep{5pt}
-      \item \textbf{RQ1:} Under one protocol on an 8 GB GPU, how do the 3 DLA families (fast detectors, multimodal models, VLMs) trade off accuracy, speed, and VRAM?
-      \item \textbf{RQ2:} Do remaining errors of top models stem from \emph{localization} or \emph{classification}, and what can spatial post-processing fix?
-      \item \textbf{RQ3:} How much does cross-page document context (\emph{Book-Context}) help when strictly isolated from fine-tuning?
-    \end{itemize}
-  \end{exampleblock}
-\end{column}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% SLIDE 3: OBJECTIVES & DOCLAYNET EDA (1:30 - 2:30 | Hoang)
-% =====================================================================
-\begin{frame}{Project Objectives (MT1--MT5) \& DocLayNet Data Analysis \speaker{Part 1: Hoang}}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-  \begin{block}{5 Specialized Project Objectives}
-    \small
-    \begin{enumerate}\setlength\itemsep{3pt}
-      \item[\textbf{MT1}] Two-level unified label taxonomy (11 classes / 7 condensed) \& deterministic mapping rules.
-      \item[\textbf{MT2}] Quantitative image quality EDA $\to$ evidence-based conditional preprocessing.
-      \item[\textbf{MT3}] Unified evaluation engine (mAP, F1, split/merge error analysis, latency, VRAM).
-      \item[\textbf{MT4}] Evidence-based detector selection \& controlled architectural improvements on 8 GB GPU.
-      \item[\textbf{MT5}] Modular 5-stage pipeline (M0--M4) \& 16-week Graduation Thesis roadmap.
-    \end{enumerate}
-  \end{block}
-\end{column}
-\begin{column}{0.49\textwidth}
-  \begin{alertblock}{EDA Findings on 4,999 DocLayNet TEST Pages}
-    \small
-    \begin{itemize}\setlength\itemsep{3pt}
-      \item \textbf{Primary Dataset:} 80,863 pages, 11 classes, 6 domains, human-annotated (document-level split).
-      \item \textbf{Severe Class Imbalance:} \textit{Text} is \textbf{171$\times$} more frequent than \textit{Title}; headers/footers are ultra-thin strips.
-      \item \textbf{Clean Scan Quality:} \textbf{96.9\%} of pages have skew $< 0.2^\circ$ and low noise; main anomaly is $90^\circ$-rotated scans.
-      \item \textbf{Design Impact:} Preprocessing (M1) must be \textbf{conditional} (triggered only above threshold), prioritizing $90^\circ$ orientation detection.
-    \end{itemize}
-  \end{alertblock}
-\end{column}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% SLIDE 4: UNIFIED EVALUATION & ERROR ANALYSIS (2:30 - 3:20 | Hoang)
-% =====================================================================
-\begin{frame}{Unified Evaluation Framework \& Document-Specific Error Analysis \speaker{Part 1: Hoang}}
-\begin{columns}[T]
-\begin{column}{0.52\textwidth}
-  \begin{block}{Fair \& Reproducible Protocol (MT3)}
-    \small
-    \begin{itemize}\setlength\itemsep{3pt}
-      \item Single evaluation engine (\code{evaluate\_predictions.py} \& \code{overall\_max\_eval}) enforcing strict \code{train/valid/test} split isolation.
-      \item \textbf{Full Metric Suite:} COCO mAP@0.5:0.95, AP50, AP75, \textbf{AP95} (ultra-tight boundaries), AP\textsubscript{S/M/L}, Strict/Loose F1, Cls-Acc.
-      \item \textbf{2-Stage IoA Error Analysis ($\alpha = 0.8$):} explicitly separates \textbf{Split}, \textbf{Merge}, \textbf{Duplicate}, \textbf{Boundary Offset}, and \textbf{Misclassification}.
-      \item \textbf{Verification:} feeding Ground Truth as predictions yields F1 = 1.000, mAP = 1.000, and 0\% spurious errors.
-    \end{itemize}
-  \end{block}
-\end{column}
-\begin{column}{0.45\textwidth}
-  \centering
-  \includegraphics[width=0.98\linewidth]{case_merge.png}\\[4pt]
-  {\scriptsize Example of a \textit{Merge GT} error—the most common failure mode in document layouts, missed by natural-image error tools such as TIDE.}
-\end{column}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% SLIDE 5: 3-FAMILY BASELINE TRADE-OFF (3:20 - 4:10 | Hoang)
-% =====================================================================
-\begin{frame}{Baseline Trade-offs Across 3 Model Families on an 8 GB GPU \speaker{Part 1: Hoang}}
-\small
-\begin{table}
-\centering
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{llrrrrl}
-\toprule
-\textbf{Family} & \textbf{Representative} & \textbf{mAP (\%)} & \textbf{Strict F1} & \textbf{Speed} & \textbf{10k Pages} & \textbf{Key Finding} \\ \midrule
-Vision Detector & Docling (Heron) & 68.18 & 85.8\% & 6.2 pg/s & 27 min & Postprocessor drops \textit{Title} \\
-Vision Detector & M8/M9/M11 (FT) & 71.9--79.4 & 85.6--87.4\% & 24--51 pg/s & 3--7 min & High-speed Pareto frontier \\
-Multimodal & M2Doc & 80.40 & 87.1\% & 3.6 pg/s & 46 min & Requires \code{pdf\_cells} / OCR \\
-Multimodal & \textbf{DINO+M2Doc} & \textbf{83.35} & \textbf{89.8\%} & 2.0 pg/s & 85 min & \textbf{Most accurate (AP95 33.6\%)} \\
-End-to-End VLM & dots.ocr / mocr & --- & 85.7--86.3\% & 0.07--0.09 & 31--41 hrs & 70--90$\times$ slower, no F1 gain \\
-End-to-End VLM & Chandra (4-bit) & --- & 60.8\% & 0.009 pg/s & 12.6 days & Impractical for batch DLA \\
-\bottomrule
-\end{tabular}}
-\end{table}
-\vspace{4pt}
-\begin{alertblock}{Key Takeaway Leading to Part 2}
-  \begin{itemize}\setlength\itemsep{2pt}
-    \item VLMs are prohibitively expensive for batch layout detection $\to$ reserved for selective downstream tasks.
-    \item On \code{DINO+M2Doc}, \textbf{Cls-Acc is already 96.6\%}, while \textbf{AP95 is only 33.63\%} and \textbf{Merge GT = 4.05\%} $\implies$ \textbf{the bottleneck is fine-grained localization \& split/merge}, not classification!
-  \end{itemize}
+\begin{block}{Vai trò của Phân tích Bố cục Tài liệu (Document Layout Analysis -- DLA)}
+  Tự động phát hiện, định vị và phân loại các vùng hình học--ngữ nghĩa (văn bản, tiêu đề, bảng biểu, hình ảnh, công thức, danh sách\dots) làm nền tảng trực tiếp cho OCR nâng cao và hệ thống Xử lý Tài liệu Thông minh (IDP).
+\end{block}
+\vspace{0.1cm}
+\begin{alertblock}{5 nút thắt thực tiễn cần giải quyết}
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item \textbf{(V1) Phân mảnh hệ nhãn:} PubLayNet (5 lớp), DocLayNet (11 lớp), Heron (17 lớp), PP-DocLayoutV2 (25 lớp) $\to$ chênh lệch lớn giữa Loose F1 và Strict F1.
+    \item \textbf{(V2) Chất lượng ảnh chưa định lượng:} tiền xử lý mù (deskew/khử nhiễu mặc định) có thể làm mờ nét chữ trên ảnh PDF số sạch.
+    \item \textbf{(V3) Đánh đổi cực đoan giữa các họ mô hình:} thời gian suy luận chênh tới \textbf{4 bậc độ lớn} (từ 0,02 giây đến hơn 100 giây/trang).
+    \item \textbf{(V4) Lỗi cấu hình ẩn:} thiếu mã kết thúc, sai bộ tiền xử lý ảnh hoặc lỗi mặt nạ khử nhiễu làm lệch F1 từ 10 đến 40 điểm.
+    \item \textbf{(V5) Đầu ra thô chưa dùng ngay được:} còn lỗi gộp đoạn văn, tách mảnh bảng, trùng hộp và chưa có thứ tự đọc.
+  \end{enumerate}
 \end{alertblock}
 \end{frame}
 
 % =====================================================================
-% SLIDE 6: CONFIGURATION BUGS & IMPROVEMENT STRATEGY (4:10 - 4:45 | Hoang -> Minh)
+% SLIDE 3: CÂU HỎI NGHIÊN CỨU & MỤC TIÊU ĐACN
 % =====================================================================
-\begin{frame}{Engineering Lessons \& Transition to Architectural Upgrades \speaker{Part 1: Hoang}}
+\begin{frame}{Câu hỏi nghiên cứu (RQ1--RQ3) \& Mục tiêu ĐACN (MT1--MT5) \speaker{Phần 1: Hoàng}}
+\small
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+  \begin{exampleblock}{3 Câu hỏi nghiên cứu}
+    \begin{itemize}\setlength\itemsep{4pt}
+      \item \textbf{RQ1 (Đánh đổi giữa các họ):} Dưới cùng một giao thức, 3 họ mô hình (detector nhanh, đa phương thức, VLM toàn trang) đánh đổi độ chính xác và tốc độ ra sao?
+      \item \textbf{RQ2 (Bản chất sai số):} Lỗi còn lại của mô hình mạnh nhất nằm ở \emph{định vị} hay \emph{phân loại}, và khắc phục bằng kiến trúc hay hậu xử lý?
+      \item \textbf{RQ3 (Ngữ cảnh tài liệu):} Thông tin bố cục lặp lại giữa các trang cùng tài liệu (\emph{Book-Context}) cải thiện độ chính xác đến đâu?
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\begin{column}{0.50\textwidth}
+  \begin{block}{5 Mục tiêu giai đoạn ĐACN}
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item \textbf{MT1:} Chuẩn hóa hệ nhãn 11 lớp DocLayNet và định dạng JSON thống nhất.
+      \item \textbf{MT2:} Phân tích định lượng dữ liệu (EDA) và chất lượng ảnh để thiết kế tiền xử lý có điều kiện.
+      \item \textbf{MT3:} Xây dựng bộ đánh giá thống nhất, tái lập và phân tích lỗi hai giai đoạn.
+      \item \textbf{MT4:} Đối chứng 3 họ mô hình nền và phát triển chuỗi cải tiến (đơn trang \& ngữ cảnh sách).
+      \item \textbf{MT5:} Đánh giá nguyên mẫu, thiết kế pipeline tổng thể và lập kế hoạch 16 tuần cho ĐATN.
+    \end{itemize}
+  \end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 4: PHÂN TÍCH DỮ LIỆU DOCLAYNET
+% =====================================================================
+\begin{frame}{Khảo sát dữ liệu DocLayNet \& Đặc thù hình học 11 lớp \speaker{Phần 1: Hoàng}}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
-  \begin{alertblock}{Critical Hidden Bugs Identified \& Fixed}
-    \small
-    \begin{itemize}\setlength\itemsep{3pt}
-      \item \textbf{dots.ocr / Chandra:} missing EOS token caused F1 to collapse from 0.857 to 0.413.
-      \item \textbf{Heron preprocessor:} mismatched normalization dropped mAP by 11.2 pts (57.4\% $\to$ 68.6\%).
-      \item \textbf{RT-DETRv2 DN-mask bug (Transformers 4.49):} boolean mask added $+1$ instead of $-\infty$, leaking GT during training $\to$ patched by our team.
+  \begin{block}{Quy mô \& Mất cân bằng lớp nghiêm trọng}
+    \begin{itemize}\setlength\itemsep{5pt}
+      \item \textbf{80.863 trang} chuẩn hóa $1025\times 1025$ px, \textbf{11 lớp}, \textbf{6 miền} (tài chính, khoa học, sáng chế, luật, hướng dẫn, mời thầu).
+      \item Tập kiểm thử chuẩn: \textbf{4.999 trang} với \textbf{66.531 hộp} (không trùng tài liệu với train/valid).
+      \item Mất cân bằng \textbf{$\approx 90:1$}: \textit{Text} chiếm \textbf{45\%} tổng số hộp, trong khi \textit{Title} và \textit{Footnote} mỗi lớp chỉ chiếm \textbf{$\approx 0{,}5\%$}.
+    \end{itemize}
+  \end{block}
+\end{column}
+\begin{column}{0.49\textwidth}
+  \begin{alertblock}{Hệ quả hình học ảnh hưởng trực tiếp tới mô hình}
+    \begin{itemize}\setlength\itemsep{6pt}
+      \item \textbf{Đối tượng rất nhỏ:} 53\% hộp \textit{Page-footer} và 31\% hộp \textit{Page-header} nhỏ hơn ngưỡng $32\times 32$ px ($\mathrm{AP}_S$).
+      \item \textbf{Hộp cực dẹt ($w/h$ trung vị 10--28):} chiều cao trung vị chỉ 13--20 px.
+      \item \textbf{Nhạy cảm dưới pixel:} với hộp cao 14 px, lệch chỉ \textbf{1 px} theo chiều dọc khiến $\mathrm{IoU}$ rơi xuống $\approx 0{,}87$ — là nguyên nhân chính kéo thấp $\mathrm{AP}_{95}$.
     \end{itemize}
   \end{alertblock}
 \end{column}
-\begin{column}{0.49\textwidth}
-  \begin{exampleblock}{Upgrade Strategy (Methods 15 $\to$ 31)}
-    \small
-    \begin{enumerate}\setlength\itemsep{4pt}
-      \item Adopt \textbf{\code{DINO+M2Doc}} as the standard high-accuracy backbone.
-      \item Design every new module to be \textbf{Zero-Init Neutral} (step-0 = 100\% pretrained, fits 8 GB VRAM).
-      \item Benchmark all models under one \textbf{20-Model Max-Setting Engine} on all 4,999 TEST pages.
-    \end{enumerate}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 5: CHẤT LƯỢNG ẢNH & TIỀN XỬ LÝ CÓ ĐIỀU KIỆN
+% =====================================================================
+\begin{frame}{Khảo sát chất lượng ảnh \& Quyết định tiền xử lý có điều kiện \speaker{Phần 1: Hoàng}}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+  \centering
+  \includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{dq_hist.png}\\[3pt]
+  \includegraphics[width=\linewidth,height=0.39\textheight,keepaspectratio]{dq_outliers.png}
+\end{column}
+\begin{column}{0.41\textwidth}
+  \footnotesize
+  \begin{block}{Thống kê trên 4.999 trang TEST}
+    \begin{itemize}\setlength\itemsep{2pt}
+      \item \textbf{96,9\%} trang có độ nghiêng $|\theta|<0{,}2^\circ$; chỉ \textbf{0,75\%} có $|\theta|\ge 0{,}5^\circ$.
+      \item Nhiễu thấp (trung vị $\hat\sigma=2{,}12$); 32,2\% ảnh xám (tập trung ở sáng chế, luật).
+      \item Trang toàn ảnh nền tối (2,2\%) gây \emph{báo động giả} cho bộ ước lượng nghiêng.
+    \end{itemize}
+  \end{block}
+  \vspace{0.08cm}
+  \begin{exampleblock}{Quyết định thiết kế}
+    \begin{itemize}\setlength\itemsep{2pt}
+      \item \textbf{Không} deskew/khử nhiễu mặc định trên PDF số sạch.
+      \item Áp dụng \textbf{tiền xử lý có điều kiện} (phân loại hướng $90^\circ$ trước, chỉ deskew/khử nhiễu khi vượt ngưỡng trên trang văn bản).
+    \end{itemize}
   \end{exampleblock}
 \end{column}
 \end{columns}
 \end{frame}
 
 % =====================================================================
-% SLIDE 7: MODULAR ARCHITECTURE OVERVIEW M15-M25 (4:45 - 5:40 | Minh)
+% SLIDE 6: CÔNG THỨC ĐÁNH GIÁ THỐNG NHẤT (1/2)
 % =====================================================================
-\begin{frame}{Modular Zero-Init Architecture Extensions: Methods 15--25 \speaker{Part 2: Minh}}
-\centering
-\includegraphics[width=0.96\linewidth]{arch_m15_25_evolution.png}
-\vspace{2pt}
-{\footnotesize Every extension is attached via zero-initialized gates ($\text{step-0 diff} = 0.0$), preserving converged \code{DINO+M2Doc} weights while fine-tuning for just 1 epoch on 1,400 stratified pages (RTX 4060 8 GB, bf16 AMP).}
+\begin{frame}{Phương pháp đánh giá thống nhất: Độ chồng lấn \& F1-score \speaker{Phần 1: Hoàng}}
+\small
+\begin{block}{1. Độ chồng lấn không gian ($\mathrm{IoU}$ và $\mathrm{IoA}$)}
+  \[
+    \mathrm{IoU}(g, p) = \frac{|g \cap p|}{|g \cup p|}, \qquad
+    \mathrm{IoA}_{gt}(g, p) = \frac{|g \cap p|}{|g|}, \qquad
+    \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|}
+  \]
+  \footnotesize\textbf{Vai trò:} $\mathrm{IoU}$ quyết định khớp hộp tổng thể; $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ tách bạch hai lỗi đặc thù của tài liệu là \textbf{gộp khối (merge)} và \textbf{tách mảnh (split)}.
+\end{block}
+\vspace{0.06cm}
+\begin{exampleblock}{2. Precision, Recall \& F1-score (Strict Micro, Macro và Loose @$\mathrm{IoU}\ge 0{,}50$)}
+  \[
+    \mathrm{F1}_c = \frac{2\,\mathrm{P}_c\,\mathrm{R}_c}{\mathrm{P}_c + \mathrm{R}_c}, \qquad
+    \mathrm{F1}_{\text{micro}} = \frac{2\sum_{c}\mathrm{TP}_c}{2\sum_{c}\mathrm{TP}_c + \sum_{c}\mathrm{FP}_c + \sum_{c}\mathrm{FN}_c}, \qquad
+    \mathrm{F1}_{\text{macro}} = \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c
+  \]
+  \footnotesize\textbf{Vai trò:} \textbf{Strict Micro-F1} đo hiệu năng tổng tại ngưỡng vận hành; \textbf{Macro-F1} đặt trọng số ngang nhau cho cả 11 lớp (tránh lớp \textit{Text} che lấp lớp hiếm); khoảng cách \textbf{Loose -- Strict F1} định lượng lỗi gán nhầm nhãn.
+\end{exampleblock}
 \end{frame}
 
 % =====================================================================
-% SLIDE 8: SINGLE-PAGE DINO SUITE M15-M19 (5:40 - 6:50 | Minh)
+% SLIDE 7: CÔNG THỨC ĐÁNH GIÁ THỐNG NHẤT (2/2)
 % =====================================================================
-\begin{frame}{Single-Page DINO Suite (Methods 15--19): Mathematical Formulation \speaker{Part 2: Minh}}
+\begin{frame}{Phương pháp đánh giá thống nhất: COCO mAP \& Phân tích lỗi \speaker{Phần 1: Hoàng}}
 \small
+\begin{block}{3. Độ chính xác trung bình COCO ($\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50/75/95}$, $\mathrm{AP}_S$)}
+  \[
+    \mathrm{AP}_c(\tau) = \frac{1}{101}\sum_{r \in \{0,\,0{,}01,\,\dots,\,1\}} \max_{\tilde{r} \ge r} P_c(\tilde{r}; \tau), \qquad
+    \mathrm{mAP}@0{,}5{:}0{,}95 = \frac{1}{10\,C}\sum_{c=1}^{C}\sum_{\tau \in \{0{,}50,\dots,0{,}95\}} \mathrm{AP}_c(\tau)
+  \]
+  \footnotesize\textbf{Vai trò:} Đánh giá đồng thời xếp hạng điểm tin cậy và độ khít biên trên 10 ngưỡng $\mathrm{IoU}$. Trong đó $\mathrm{AP}_{95}$ kiểm tra độ khít mức \emph{dưới pixel} (quyết định chất lượng cắt vùng cho OCR), còn $\mathrm{AP}_S$ đo năng lực bắt chi tiết nhỏ ($<32^2\text{ px}^2$).
+\end{block}
+\vspace{0.06cm}
+\begin{exampleblock}{4. Phân tích lỗi hai giai đoạn \& Hiệu năng suy luận}
+  \[
+    \mathrm{Cls\text{-}Acc} = \frac{N_{\text{đúng vị trí \& nhãn}}}{N_{\text{định vị đúng}}}, \quad
+    \mathrm{Merge\ rate} = \frac{N_{\text{GT bị gộp}}}{|G|}, \quad
+    \mathrm{Split\ rate} = \frac{N_{\text{GT bị tách}}}{|G|}, \quad
+    \mathrm{FPS} = \frac{1}{t_{\text{tb}}}
+  \]
+  \footnotesize\textbf{Vai trò:} Tách bạch lỗi \emph{định vị} và \emph{phân loại}; lượng hóa lỗi gộp/tách và tỉ lệ trang hoàn hảo ($\mathrm{FP}=\mathrm{FN}=0$); kiểm chứng tính khả thi triển khai qua tốc độ xử lý.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 8: KẾT QUẢ 7 MÔ HÌNH CÓ SẴN (TỔNG QUAN)
+% =====================================================================
+\begin{frame}{Kết quả 7 mô hình có sẵn: Độ chính xác \& Tốc độ suy luận \speaker{Phần 1: Hoàng}}
+\centering
+\includegraphics[width=0.90\linewidth,height=0.56\textheight,keepaspectratio]{baseline_overview.png}\\[3pt]
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+  \scriptsize\textbf{\textcolor{hcmutOrange}{Đa phương thức:}} \code{DINO+M2Doc} dẫn đầu mọi chỉ số chính xác (Strict F1 89,8\%, Macro F1 88,1\%, mAP 78,7\%).
+\end{column}
+\begin{column}{0.32\textwidth}
+  \scriptsize\textbf{\textcolor{hcmutBlue}{Thuần thị giác:}} \code{Docling} cân bằng tốc độ/VRAM; \code{PaddleOCR-VL} nhanh nhất (0,06 s) nhưng lệch hệ nhãn nặng.
+\end{column}
+\begin{column}{0.32\textwidth}
+  \scriptsize\textbf{\textcolor{red!75!black}{VLM toàn trang:}} \code{dots.ocr}/\code{dots.mocr} F1 ngang Docling nhưng chậm hơn 70--90 lần; \code{Chandra} (4-bit) chậm nhất (108,6 s).
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 9: KẾT QUẢ 4 MÔ HÌNH CÓ SẴN THEO 11 LỚP
+% =====================================================================
+\begin{frame}{Bản đồ nhiệt Strict F1 theo 11 lớp của 4 mô hình có sẵn \speaker{Phần 1: Hoàng}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.45\textheight,keepaspectratio]{baseline_perclass_f1.png}\\[3pt]
+\footnotesize
+\begin{block}{Phát hiện cốt lõi từ phân tích theo lớp (4.999 trang TEST)}
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Giá trị của tín hiệu văn bản:} \code{DINO+M2Doc} dẫn đầu 10/11 lớp, vượt trội ở \textit{Page-footer}, \textit{Title} và \textit{Footnote}.
+    \item \textbf{Lệch hệ nhãn nghiêm trọng (V1):} \code{Docling} mất hoàn toàn lớp \textit{Title} (0,0\%, gộp vào \textit{Section-header}); \code{PaddleOCR-VL} mất hoàn toàn lớp \textit{List-item} (0,0\%).
+  \end{itemize}
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 10: HAI HƯỚNG PHÁT TRIỂN SONG SONG
+% =====================================================================
+\begin{frame}{Định hướng giải pháp: Hai nhánh phát triển song song \speaker{Phần 2: Minh}}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+  \begin{block}{Hướng 1: Cải tiến trên nền \code{DINO+M2Doc} (M15--M31)}
+    \begin{itemize}\setlength\itemsep{6pt}
+      \item Giữ nguyên trọng số đa phương thức tiền huấn luyện và mở rộng bằng nguyên lý \textbf{Zero-Init} ($\alpha^{(0)}=0$ hoặc $\mathbf{W}_{\text{out}}^{(0)}=\mathbf{0}$).
+      \item \textbf{Nhánh đơn trang (M15--M25):} quan hệ hình học 2D, hàm mất mát căn chỉnh IoU/MAL, đặc trưng $P_2$ stride 4, lưới kiểu chữ PDF, tinh chỉnh biên FDR + GO-LSD, chú ý trục.
+      \item \textbf{Nhánh ngữ cảnh sách (M26--M31):} khai thác tính lặp lại liên trang chuẩn Leave-One-Out (LOO).
+      \item \textbf{Mục tiêu:} Khảo sát giới hạn độ chính xác (mAP, AP95, $\mathrm{AP}_S$).
+    \end{itemize}
+  \end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+  \begin{exampleblock}{Hướng 2: Kiến trúc đa tầng độc lập (\code{GraphCascade-DINO})}
+    \begin{itemize}\setlength\itemsep{6pt}
+      \item Không phụ thuộc trọng số \code{DINO+M2Doc}, loại bỏ hoàn toàn bước cắt vùng gửi VLM.
+      \item Tiến hóa qua 3 giai đoạn: \code{DualSkip-Layout} $\to$ \code{Cascaded-Layout} $\to$ \code{GraphCascade-DINO}.
+      \item \textbf{2 tầng hợp nhất trong 1 tiến trình:} kết hợp \code{DocLayout-YOLO} (CNN) + \code{DEIM-D-FINE-L} (Transformer) và bộ tái xếp hạng đồ thị đa phương thức (< 2 GB VRAM).
+      \item \textbf{Mục tiêu:} Cân bằng tốc độ cao và độ chính xác trên đúng 11 lớp.
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 11: NGUYÊN LÝ ZERO-INIT & CHUỖI ĐƠN TRANG (M15-M19)
+% =====================================================================
+\begin{frame}{Nguyên lý Zero-Init \& Nhóm cải tiến đơn trang (Method 15--19) \speaker{Phần 2: Minh}}
+\begin{exampleblock}{Nguyên lý khởi tạo trung hòa tại bước 0 (Zero-Init)}
+  Mọi nhánh mới đều đi qua cổng $\tanh(\alpha)$ với $\alpha^{(0)}=0$ hoặc tầng chiếu cuối $\mathbf{W}_{\text{out}}^{(0)}=\mathbf{0}$, đảm bảo $f_{\text{mới}}(\mathbf{x};\theta^{(0)}) = f_{\text{gốc}}(\mathbf{x};\theta_{\text{pre}})$ — không phá hủy biểu diễn tiền huấn luyện khi bắt đầu tinh chỉnh.
+\end{exampleblock}
+\vspace{0.15cm}
 \begin{itemize}\setlength\itemsep{5pt}
-  \item \textbf{M15 (\code{Relation-DINO}):} Progressive 2D Geometric Relation Bias (8D) added to Decoder Self-Attention:
-  $$A_{ij}^{(l)} = \frac{q_i^\top k_j}{\sqrt{d}} + \gamma_l\,\mathrm{MLP}(\phi(b_i, b_j)), \quad \gamma_l^{(0)} = 0 \implies \text{84.94\% mAP (+1.59), 44.47\% AP95.}$$
-  \item \textbf{M16 (\code{Align-DINO}):} IoU-Aware Varifocal Loss ($q = \mathrm{IoU}$) + Hybrid 1-to-Many ($k=4$) + Merge/Split Trap Suppression $\implies$ cuts Merge to \textbf{3.21\%} \& Missed to \textbf{0.45\%} (requires NMS).
-  \item \textbf{M17 (\code{TypoOCR-DINO}):} 8-ch Typography Sidecar ($\tilde{F}_l = F_l + \alpha_l \mathrm{Conv}_l(S(G))$) + 64 OCR proposals + \textbf{Cell-Snapping}:
-  $$\hat{b}_{\text{snap}} = \big(\min_{c\in\mathcal{C}} x_{1,c},\,\min y_{1,c},\,\max x_{2,c},\,\max y_{2,c}\big) \implies \textbf{91.41\% mAP, 84.19\% AP95!}$$
-  \item \textbf{M18 (\code{HiRes5S-DINO}, P2-Dec):} Weight Surgery injects high-res $P_2$ (stride 4) into Decoder Cross-Attention $\implies$ highest Strict F1 (\textbf{89.97\%}) \& pure-network AP95 (\textbf{45.04\%}).
-  \item \textbf{M19 (\code{StructRel-DINO}):} Multi-task auxiliary head (\textit{Caption-Of, Section-Parent, Reading-Next}) $\implies$ \textbf{0 ms inference overhead}, 88.30\% Macro F1.
+  \item \textbf{Method 15 (Relation-DINO):} Chèn thiên vị quan hệ hình học 2D (8 chiều) qua MLP khởi tạo 0 vào tự chú ý của bộ giải mã: $B_{ij}^{(\ell,h)} = [\phi_{\text{MLP}}^{(\ell)}(\mathbf{g}_{ij})]_h$.
+  \item \textbf{Method 16 (Align-DINO):} IoU-Aware Varifocal Loss ($\mathcal{L}_{\text{VFL}}$) + ghép một--nhiều ($k=4$) + phạt gộp/tách ($\mathcal{L}_{\text{MS}}$) theo $\mathrm{IoA}$.
+  \item \textbf{Method 17 (TypoOCR-DINO):} Lưới kiểu chữ PDF 8 kênh hòa trộn vào 4 tầng neck + 64 truy vấn cụm OCR + \code{cell-snap} theo bao lồi ô chữ.
+  \item \textbf{Method 18 (HiRes5S-DINO):} Phẫu thuật bộ giải mã 5 tỉ lệ, bổ sung mức $P_2$ stride 4 cho chú ý chéo (giữ 4 mức ở bộ mã hóa).
+  \item \textbf{Method 19 (StructRel-DINO):} Đầu phụ đa nhiệm học 3 quan hệ cấu trúc nội trang (\textit{Caption-Of}, \textit{Section-Parent}, \textit{Reading-Next}), độ trễ suy luận tăng thêm bằng 0.
 \end{itemize}
 \end{frame}
 
 % =====================================================================
-% SLIDE 9: NEXT-GEN 2024-2026 SUITE M20-M25 (6:50 - 7:55 | Minh)
+% SLIDE 12: KIẾN TRÚC TIÊU BIỂU M17 & M18
 % =====================================================================
-\begin{frame}{Next-Generation 2024--2026 Suite (Methods 20--25) \speaker{Part 2: Minh}}
-\footnotesize
+\begin{frame}{Kiến trúc tiêu biểu đơn trang: Method 17 \& Method 18 \speaker{Phần 2: Minh}}
 \begin{columns}[T]
 \begin{column}{0.49\textwidth}
-  \begin{block}{Boundary Precision \& NMS-Free 1-to-1 Matching}
-    \begin{itemize}\setlength\itemsep{4pt}
-      \item \textbf{M20 (\code{DFINE-DINO}, ICLR 2025):} Non-uniform 17-bin discrete distribution per edge:
-      $$\Delta e = s \sum_{n=0}^{16} \mathrm{softmax}(z_e)_n W(n)$$
-      + \textbf{GO-LSD} self-distillation (0 ms) $\to$ \best{85.13\% mAP} (best pure network), best Macro F1 \best{88.34\%}.
-      \item \textbf{M21 (\code{DEIM-Align-DINO}, CVPR 2025):} \emph{Matchability-Aware Loss} ($\mathrm{IoU}^{1.5}$) + Dense-O2O $\to$ best AP50 \best{93.87\%}, Merge 3.53\%, \textbf{0 NMS}.
-      \item \textbf{M22 (\code{Synergy-DINO}):} P2-Dec + Typo + StructRel + Cell-Snap $\to$ \best{91.41\% mAP}, best Cls-Acc \best{96.63\%}.
-    \end{itemize}
+  \centering
+  \textbf{\small Method 17 -- TypoOCR-DINO (+cell-snap)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method17.png}\\[4pt]
+  \scriptsize
+  $\tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{CNN}}(\mathbf{T}))\big)$\\[2pt]
+  $\hat{\mathbf{b}}_{\text{snap}} = \mathrm{Envelope}\big(\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge \tau_{\text{snap}}\}\big)$
+\end{column}
+\begin{column}{0.49\textwidth}
+  \centering
+  \textbf{\small Method 18 -- HiRes5S-DINO ($P_2$-Dec, thuần mạng)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method18.png}\\[4pt]
+  \scriptsize
+  $\mathrm{MSDeformAttn}\big(\mathbf{z}_q, \hat{\mathbf{p}}_q, \{\mathbf{F}_{P_2}, \mathbf{F}_{P_3}, \mathbf{F}_{P_4}, \mathbf{F}_{P_5}, \mathbf{F}_{P_6}\}\big)$\\[2pt]
+  $\mathbf{W}_{P_2}^{(0)}=\mathbf{0},\; A_{m,1,q,k}^{(0)}=0 \implies$ bất biến bước 0.
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 13: TINH CHỈNH BIÊN & ĐỐI CHỨNG (M20-M25)
+% =====================================================================
+\begin{frame}{Tinh chỉnh biên \& Biến thể phát hiện (Method 20--25) \speaker{Phần 2: Minh}}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+  \centering
+  \textbf{\small Method 20 -- DFINE-DINO (FDR + GO-LSD)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method20.png}\\[3pt]
+  \scriptsize
+  $\Delta e^{(\ell)} = \sum_{k=0}^{n} W_k\,\mathrm{pr}_k^{(\ell)}(e)$, tự chưng cất $\mathrm{KL}(\mathrm{sg}(\mathrm{pr}^{(L)}) \| \mathrm{pr}^{(\ell)})$.
+\end{column}
+\begin{column}{0.49\textwidth}
+  \centering
+  \textbf{\small Method 21 -- DEIM-Align-DINO (MAL, 0 NMS)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method21.png}\\[3pt]
+  \scriptsize
+  $\mathcal{L}_{\text{MAL}}(p,q) = -q^\gamma\log p - (1-q^\gamma)\log(1-p)$ ($q>0$) + Dense-O2O.
+\end{column}
+\end{columns}
+\vspace{0.2cm}
+\footnotesize
+\textbf{Các biến thể bổ trợ \& đối chứng:} \textbf{M22 (Synergy-DINO)} hợp nhất chọn lọc $P_2$ + Typo + StructRel + phạt gộp/tách; \textbf{M23 (PureVision 640px)} thuần thị giác tốc độ thực (47,5 trang/s); \textbf{M24 (CellGraph GAT)} đồ thị ô chữ 3 tầng; \textbf{M25 (Axial-RoDLA)} chú ý dải trục ngang/dọc + nhiễu RoDLA.
+\end{frame}
+
+% =====================================================================
+% SLIDE 14: Ý NGHĨA & CƠ CHẾ CỦA NGỮ CẢNH SÁCH (BOOK-CONTEXT)
+% =====================================================================
+\begin{frame}{Ý nghĩa \& 4 cơ chế của Ngữ cảnh sách (Book-Context) \speaker{Phần 2: Minh}}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{m10_layout_repeat.png}\\[4pt]
+  \scriptsize\textit{Các trang trong cùng một tài liệu tuân theo cùng khuôn mẫu trình bày (đầu trang, chân trang, lề cột, thứ bậc tiêu đề).}
+\end{column}
+\begin{column}{0.52\textwidth}
+  \begin{block}{Tại sao ngữ cảnh sách tăng độ chính xác?}
+    \begin{enumerate}\setlength\itemsep{5pt}
+      \item \textbf{Tiên nghiệm không gian lặp cố định:} định vị chắc chắn \textit{Page-header}, \textit{Page-footer}, lề cột (xét cả đối xứng chẵn/lẻ).
+      \item \textbf{Mốc chuẩn hóa kiểu chữ toàn tài liệu:} tách bạch các lớp gần nghĩa (\textit{Title} vs. \textit{Section-header}, \textit{Footnote} vs. \textit{Text}) ngay cả trên trang ít chữ.
+      \item \textbf{Ràng buộc nhất quán liên trang:} trang láng giềng ($t\pm 1,2$) và trang neo điều chuẩn dự đoán trên các trang khó/nhiễu.
+      \item \textbf{Leave-One-Out (LOO) + Zero-Init:} $\mathcal{R}_t=\mathcal{B}\setminus\{t\}$ chống rò rỉ dữ liệu; cổng khởi tạo 0 giữ vững hiệu năng trên tài liệu 1 trang.
+    \end{enumerate}
   \end{block}
 \end{column}
-\begin{column}{0.48\textwidth}
-  \begin{exampleblock}{Vision-Only, Graph Refinement \& Robustness}
-    \begin{itemize}\setlength\itemsep{4pt}
-      \item \textbf{M23 (\code{DEIM-DFINE-DocLayout}):} Vision-only (no mBERT), \textbf{50--120 FPS} for scanned/camera docs; reaches 65.76\% mAP after just 1 epoch on 1,400 pages.
-      \item \textbf{M24 (\code{CellGraph-DINO}, GAT):} Learned Edge-GAT over \code{pdf\_cells} graph $\to$ \textbf{50.25\% AP95} (beats all non-snap networks); Split rate (5.23\%) targeted in thesis.
-      \item \textbf{M25 (\code{Axial-RoDLA-DINO}, CVPR 2024):} Axial Strip Attention ($1\times k, k\times 1$) + RoDLA perturbations $\to$ \textbf{84.84\% mAP}.
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 15: KIẾN TRÚC NGỮ CẢNH SÁCH M26 & M30
+% =====================================================================
+\begin{frame}{Kiến trúc Ngữ cảnh sách tiêu biểu: Method 26 \& Method 30 \speaker{Phần 2: Minh}}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+  \centering
+  \textbf{\small Method 26 -- BookMap-DINO (\#1 thuần mạng)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method26.png}\\[3pt]
+  \scriptsize
+  Bản đồ tiên nghiệm LOO 22 kênh ($M_{t,c}$ và $M_{t,c}^2$) hòa trộn theo cổng Zero-Init vào 4 tầng neck $P_3$--$P_6$.
+\end{column}
+\begin{column}{0.49\textwidth}
+  \centering
+  \textbf{\small Method 30 -- BookTypo-DINO (\#1 toàn bảng)}\\[3pt]
+  \includegraphics[width=\linewidth]{arch_method30.png}\\[3pt]
+  \scriptsize
+  Lưới kiểu chữ 12 kênh chuẩn hóa theo toàn tài liệu (0\% nhãn trước) + kênh chẵn/lẻ $\mathrm{page\_no}\bmod 2$ + \code{cell-snap}.
+\end{column}
+\end{columns}
+\vspace{0.18cm}
+\footnotesize
+\textbf{Các biến thể LOO khác:} \textbf{M27 (BookProto)} nén thành 11 nguyên mẫu phong cách ($\approx 11$ KB/tài liệu); \textbf{M28 (BookFeat)} ghép phần dư đặc trưng $P_4/P_5$ kèm Context Dropout; \textbf{M29 (AnchorQuery)} tiêm tối đa 48 truy vấn từ 3--5 trang neo.
+\end{frame}
+
+% =====================================================================
+% SLIDE 16: KIẾN TRÚC FLAGSHIP METHOD 31
+% =====================================================================
+\begin{frame}{Kiến trúc tổng hợp Flagship: Method 31 (BookConsist-DINO) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.45\textheight,keepaspectratio]{arch_method31.png}\\[3pt]
+\footnotesize
+\begin{block}{Công thức thành phần bổ sung (Chú ý láng giềng $t\pm 1,2$ \& Mất mát nhất quán)}
+  \[
+    \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\gamma_{\text{nb}})\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \phi_{\text{nb}}(\mathbf{N}_t),\, \phi_{\text{nb}}(\mathbf{N}_t)\big), \qquad
+    \mathcal{L}_{\text{con}} = \sum_{i:\,q_i^{\text{nb}}\ge 0{,}70}\mathrm{KL}\!\big(\mathbf{p}_i^{\text{nb}} \,\|\, \hat{\mathbf{p}}_i\big)
+  \]
+  \scriptsize Kết hợp tinh chỉnh biên dưới pixel D-FINE (FDR + GO-LSD) với cửa sổ trang láng giềng $t\pm 1,2$ (kèm cờ cùng chẵn/lẻ); nhánh GO-LSD và $\mathcal{L}_{\text{con}}$ được tách bỏ hoàn toàn lúc suy luận.
+\end{block}
+\end{frame}
+
+% =====================================================================
+% SLIDE 17: KẾT QUẢ THEO LỚP — METHOD 18 (HIRES5S)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 18 -- HiRes5S-DINO (Thuần mạng) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.60\textheight,keepaspectratio]{perclass_method18.png}\\[4pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Bổ sung đặc trưng độ phân giải cao $P_2$ ở bộ giải mã giúp tăng rõ AP ở các lớp đòi hỏi chi tiết biên sắc nét (\textit{Title}, \textit{Page-header}, \textit{Section-header}) và đạt \textbf{Strict F1 cao nhất toàn chuỗi} mà không cần \code{cell-snap}.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 18: KẾT QUẢ THEO LỚP — METHOD 20 (DFINE)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 20 -- DFINE-DINO (Thuần mạng) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.56\textheight,keepaspectratio]{perclass_method20.png}\\[3pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Cơ chế tinh chỉnh phân phối cạnh rời rạc (FDR + GO-LSD) trên nền $P_2$ giúp cải thiện AP đồng đều trên hầu hết các lớp, khắc phục mạnh hiện tượng sụt biên ở \textit{Page-footer} của Method 18 và dẫn đầu nhóm đơn trang thuần mạng về cả mAP lẫn Macro F1.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 19: KẾT QUẢ THEO LỚP — METHOD 21 (DEIM-ALIGN, 0 NMS)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 21 -- DEIM-Align-DINO (0 NMS) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.60\textheight,keepaspectratio]{perclass_method21.png}\\[4pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Hàm mất mát MAL kết hợp ghép một--một và Dense-O2O cho phép suy luận hoàn toàn không cần NMS, đạt \textbf{AP50 cao nhất toàn bảng} và nâng rõ cả AP lẫn Strict F1 ở \textit{Title} và \textit{Page-header} nhờ tách tốt các khối tiêu đề hay bị gộp.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 20: KẾT QUẢ THEO LỚP — METHOD 26 (BOOKMAP, #1 THUẦN MẠNG)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 26 -- BookMap-DINO (\#1 Thuần mạng) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.60\textheight,keepaspectratio]{perclass_method26.png}\\[4pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Bản đồ tiên nghiệm không gian LOO 22 kênh phát huy hiệu quả mạnh nhất ở các lớp lặp theo khuôn mẫu tài liệu (\textit{Section-header}, \textit{Title}, \textit{Caption}), đưa Method 26 lên vị trí \textbf{số 1 nhóm thuần mạng} về mAP và AP95.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 21: KẾT QUẢ THEO LỚP — METHOD 30 (BOOKTYPO, #1 TOÀN BẢNG)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 30 -- BookTypo-DINO (\#1 Toàn bảng) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.60\textheight,keepaspectratio]{perclass_method30.png}\\[4pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Chuẩn hóa lưới kiểu chữ theo toàn tài liệu kèm kênh chẵn/lẻ và \code{cell-snap} lập kỷ lục toàn đề tài: mọi lớp có chứa chữ đều tăng AP vượt bậc (đặc biệt là \textit{Page-footer}, \textit{Page-header}, \textit{Footnote}) mà không cần nhãn dự đoán trước.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 22: KẾT QUẢ THEO LỚP — METHOD 31 (BOOKCONSIST, FLAGSHIP)
+% =====================================================================
+\begin{frame}{Kết quả theo 11 lớp: Method 31 -- BookConsist-DINO (Flagship) \speaker{Phần 2: Minh}}
+\centering
+\includegraphics[width=0.92\linewidth,height=0.60\textheight,keepaspectratio]{perclass_method31.png}\\[4pt]
+\footnotesize
+\begin{exampleblock}{Nhận xét}
+  Kết hợp D-FINE với chú ý cửa sổ láng giềng $t\pm 1,2$ và mất mát nhất quán liên trang giúp nâng mạnh AP ở \textit{Section-header}, \textit{Title}, \textit{Caption}, đứng thứ hai nhóm thuần mạng và đạt Macro F1 cao nhất nhóm ngữ cảnh tài liệu.
+\end{exampleblock}
+\end{frame}
+
+% =====================================================================
+% SLIDE 23: HƯỚNG 2 — TIẾN HÓA KIẾN TRÚC ĐỘC LẬP GRAPHCASCADE-DINO
+% =====================================================================
+\begin{frame}{Hướng 2: Kiến trúc đa tầng độc lập (\code{GraphCascade-DINO}) \speaker{Phần 3: Xuân}}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+  \begin{block}{Tiến hóa qua 3 giai đoạn}
+    \begin{enumerate}\setlength\itemsep{6pt}
+      \item \textbf{\code{DualSkip-Layout}:} \code{PP-DocLayoutV3} + \code{PP-OCRv5} + cắt vùng gửi \code{GLM-OCR} $\to$ quá chậm (52,31 s/trang), thiếu lớp \textit{List-item}.
+      \item \textbf{\code{Cascaded-Layout}:} 3 pha nối tiếp + \code{DocLayout-YOLO} + phân loại nhẹ \code{potion-base-8M} + \code{MinerU2.5} $\to$ vẫn lệch hệ nhãn 10/25 lớp và khó xuống dưới 1 s/trang.
+      \item \textbf{\code{GraphCascade-DINO}:} thiết kế lại thành \textbf{2 tầng hợp nhất trong 1 tiến trình}, chuẩn đúng \textbf{11 lớp DocLayNet}, loại bỏ hoàn toàn VLM, chiếm \textbf{< 2 GB VRAM}.
+    \end{enumerate}
+  \end{block}
+\end{column}
+\begin{column}{0.52\textwidth}
+  \begin{exampleblock}{Kiến trúc 2 tầng của \code{GraphCascade-DINO}}
+    \begin{itemize}\setlength\itemsep{6pt}
+      \item \textbf{Tầng 1 (Bổ trợ CNN + Transformer):} chạy song song \code{DocLayout-YOLO} (11 lớp) và \code{DEIM-D-FINE-L}, hợp nhất theo trọng số lớp và tái sử dụng trực tiếp bản đồ đặc trưng đa tỉ lệ.
+      \item \textbf{Chính sách văn bản lai:} đọc trực tiếp lớp chữ PDF (chi phí $\approx 0$) hoặc OCR chọn lọc tối đa 10 vùng bất định nhất trên ảnh quét; mã hóa bằng \code{potion-base-8M} + dấu hiệu kiểu chữ.
+      \item \textbf{Tầng 2 (Bộ tái xếp hạng đồ thị đa phương thức):} dựng đồ thị không gian 4 hướng, hòa trộn ảnh--chữ có mặt nạ (hướng \code{LAVT}), trao đổi ngữ cảnh GAT cạnh và tinh chỉnh tọa độ lặp.
     \end{itemize}
   \end{exampleblock}
 \end{column}
@@ -280,137 +531,81 @@ End-to-End VLM & Chandra (4-bit) & --- & 60.8\% & 0.009 pg/s & 12.6 days & Impra
 \end{frame}
 
 % =====================================================================
-% SLIDE 10: OVERALL MAX-SETTING 20-MODEL BENCHMARK (7:55 - 8:55 | Minh)
+% SLIDE 24: KẾT QUẢ THỰC NGHIỆM GRAPHCASCADE-DINO
 % =====================================================================
-\begin{frame}{Overall Max-Setting Benchmark of 20 Models (4,999 TEST Pages) \speaker{Part 2: Minh}}
-\centering
-\includegraphics[width=0.95\linewidth,height=0.80\textheight,keepaspectratio]{overall_max_20models.png}
-\end{frame}
-
-% =====================================================================
-% SLIDE 11: AP95 BREAKTHROUGH & MERGE TRADE-OFF (8:55 - 9:45 | Minh)
-% =====================================================================
-\begin{frame}{AP95 Localization Leap \& Merge GT Trade-off (RQ1, RQ2) \speaker{Part 2: Minh}}
-\centering
-\includegraphics[width=0.96\linewidth]{m15_25_tradeoff_ap95_merge.png}
-\vspace{2pt}
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-  \scriptsize\textbf{Confirming RQ2 (Localization Bottleneck):} AP95 climbs from 33.6\% (baseline) $\to$ 45.0\% (pure-network M18/M20) $\to$ 50.3\% (learned GAT M24) $\to$ \textbf{84.2\%} (Cell-Snap M17/M22, \textbf{+50.6 pts}).
-\end{column}
-\begin{column}{0.48\textwidth}
-  \scriptsize\textbf{Reducing Merge Errors:} M16 (3.21\%) and M21 (3.53\%, NMS-free) significantly cut Merge GT, while M20, M18, and M22 dominate the mAP Pareto frontier.
-\end{column}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% SLIDE 12: BOOK-CONTEXT LOO SUITE M26-M31 (9:45 - 10:40 | Minh -> Xuan)
-% =====================================================================
-\begin{frame}{Advancing RQ3: Zero-Leakage LOO Book-Context Suite (M26--M31) \speaker{Part 2: Minh}}
-\centering
-\includegraphics[width=0.88\linewidth]{arch_m26_31_bookctx.png}
-\vspace{2pt}
-{\footnotesize\textbf{100\% Implemented \& Smoke-Tested} ($\text{step-0 diff} = 0.0$, strict LOO $\mathcal{B}(i)\setminus\{i\}$); currently running full 4,999-page TEST evaluation ($\approx 6.5$ hrs): highlights include \textbf{M30} (Book-Normalized Typo + Page Parity + Cell-Snap, 0\% prior labels) and \textbf{M31} (D-FINE + Neighbor Window $t\pm 1,2$ + Consistency Loss).}
-\end{frame}
-
-% =====================================================================
-% SLIDE 13: 5-MODULE PIPELINE ARCHITECTURE (10:40 - 11:40 | Xuan)
-% =====================================================================
-\begin{frame}{Five-Module Pipeline (M0--M4) \& Multi-Mode Detection Strategy \speaker{Part 3: Xuan}}
-\centering
-\resizebox{0.96\linewidth}{!}{%
-\begin{tikzpicture}[
-  m/.style={draw=hcmutNavy, rounded corners=4pt, align=center, font=\small, minimum height=1.45cm, text width=2.4cm, inner sep=4pt, thick},
-  arr/.style={-{Stealth[length=2.8mm]}, thick, hcmutNavy}]
-\node[m, fill=gray!12]        (in)   at (0,0)    {\textbf{M0 Ingest}\\PDF / Image\\(+ \code{pdf\_cells})};
-\node[m, fill=hcmutLight]     (pre)  at (3.3,0)  {\textbf{M1 Preprocess}\\Conditional\\($90^\circ$ rot., denoise)};
-\node[m, fill=orange!16]      (det)  at (6.6,0)  {\textbf{M2 Detect}\\Multi-Mode\\(hot-swappable)};
-\node[m, fill=hcmutGreen!15]  (post) at (9.9,0)  {\textbf{M3 Post-Proc}\\Dedup, Snap,\\DAG Reading Order};
-\node[m, fill=gray!12]        (out)  at (13.2,0) {\textbf{M4 Export}\\11-cls JSON +\\Crops for OCR/Table};
-\draw[arr] (in) -- (pre); \draw[arr] (pre) -- (det); \draw[arr] (det) -- (post); \draw[arr] (post) -- (out);
-\end{tikzpicture}}
-\vspace{8pt}
+\begin{frame}{Kết quả thực nghiệm nhánh độc lập \code{GraphCascade-DINO} \speaker{Phần 3: Xuân}}
 \small
+Đánh giá bản đa miền (huấn luyện 15.000 trang đủ 6 miền, 11 lớp) trên \textbf{600 ảnh DocLayNet TEST phân tầng} (\code{tau\_keep\_coco=0,05}):
+\vspace{0.15cm}
 \begin{table}
 \centering
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{llll}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
 \toprule
-\textbf{M2 Mode} & \textbf{Recommended Model} & \textbf{Performance (TEST)} & \textbf{Deployment Scenario} \\ \midrule
-\textbf{Fast (Scanned Docs)} & M9 / M11 / M23 (full train) & 24--120 pg/s, 0 OCR & High-throughput digitization, no PDF text \\
-\textbf{Pure-Network Accurate} & \textbf{M20 (DFINE)} / \textbf{M18} & \textbf{85.13\% mAP}, 89.97\% F1 & High precision without heuristic snapping \\
-\textbf{Max Precision (PDF)} & \textbf{M17 / M22 (+ Cell-Snap)} & \best{91.41\% mAP / 84.19\% AP95} & Digital PDFs with \code{pdf\_cells} \\
+\textbf{Mốc / Cấu hình} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
+Mốc 1: Nhánh A (\code{DocLayout-YOLO}) & \best{72,54} & 85,31 & 77,08 & \best{39,60} & 87,87 & 84,88 & 37,17 & \best{0,055} \\
+Mốc 2: \code{Class-Aware WBF} & 72,17 & \best{87,40} & 78,75 & 29,01 & 79,47 & 79,10 & 25,17 & 0,156 \\
+Mốc 3: \code{GraphCascade-DINO} (\code{thr}=0,30) & 69,55 & 85,64 & \best{79,47} & 17,72 & 89,21 & 85,32 & 47,00 & 0,189 \\
+Mốc 3: \code{GraphCascade-DINO} (\code{tau}=0,55) & 66,90 & 82,18 & 76,40 & 17,44 & \best{89,34} & \best{85,35} & \best{47,67} & 0,189 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
-\end{frame}
-
-% =====================================================================
-% SLIDE 14: SPATIAL POST-PROCESSING & READING ORDER (11:40 - 12:35 | Xuan)
-% =====================================================================
-\begin{frame}{Spatial Post-Processing (M3) \& Reading Order (From Method 2 v3) \speaker{Part 3: Xuan}}
+\vspace{0.15cm}
 \begin{columns}[T]
-\begin{column}{0.52\textwidth}
-  \begin{block}{5 Verifiable Post-Processing Stages}
-    \small
-    \begin{enumerate}\setlength\itemsep{3pt}
-      \item \textbf{Per-Class Thresholds:} tuned on validation (rare classes like \textit{Title/Footnote} use lower thresholds).
-      \item \textbf{NMS + IoA Deduplication:} suppresses nested boxes ($\mathrm{IoA} \ge 90\%$) missed by standard IoU NMS.
-      \item \textbf{Minimal Conflict Rules:} removes text boxes contained inside \textit{Table}; separates \textit{Caption} from \textit{Picture}.
-      \item \textbf{Boundary Refinement:} ink-hull tightening (scans) or \code{cell-snap} (\code{pdf\_cells}).
-      \item \textbf{DAG Reading Order:} directed constraint graph (``same column, top-before-bottom'') + deterministic cycle breaking (XY-cut fallback).
-    \end{enumerate}
-  \end{block}
-\end{column}
-\begin{column}{0.45\textwidth}
-  \begin{exampleblock}{Validated Impact \& Next Steps}
-    \small
-    \begin{itemize}\setlength\itemsep{4pt}
-      \item Prototype in \code{method2/src/cascaded/} already implements line assignment, box tightening, and DAG ordering with unit tests.
-      \item \textbf{Empirical Proof:} \code{cell-snap} boosts AP95 from 33.6\% $\to$ \textbf{84.2\%}; Docling's rule postprocessor achieves 44.6\% perfect pages.
-      \item \textbf{Thesis Phase:} extract into shared M3 module, ablate every step, and benchmark reading order via Kendall~$\tau$.
-    \end{itemize}
-  \end{exampleblock}
-\end{column}
-\end{columns}
-\end{frame}
-
-% =====================================================================
-% SLIDE 15: 16-WEEK GRADUATION THESIS PLAN (12:35 - 13:50 | Xuan)
-% =====================================================================
-\begin{frame}{16-Week Graduation Thesis Plan (WP1--WP9, M1--M5) \speaker{Part 3: Xuan}}
-\small
-\begin{columns}[T]
-\begin{column}{0.56\textwidth}
-  \begin{table}
-  \centering
-  \resizebox{\linewidth}{!}{%
-  \begin{tabular}{clcl}
-  \toprule
-  \textbf{WP} & \textbf{Core Deliverable} & \textbf{Weeks} & \textbf{Owner} \\ \midrule
-  WP1 & Finalize M26--31 results \& unified latency table & 1--2 & Hoang, Minh \\
-  WP2 & Full 69k-page train of M23 (fast) \& lock M2 modes & 2--5 & Minh, Hoang \\
-  WP3 & Conditional M1 preprocessing + RoDLA stress suite & 3--7 & Hoang \\
-  WP4 & Shared M3 module + reduce Split rate in M24 GAT & 4--9 & Xuan, Minh \\
-  WP5 & Reading order benchmark (100 pages, Kendall $\tau$) & 7--10 & Xuan \\
-  WP6 & 3-seed statistical test for Book-Context M26--31 & 5--10 & Minh, Hoang \\
-  WP7 & Generalization: PubLayNet, UIT-DODV, VN docs (100--200 pg) & 8--12 & Hoang, Xuan \\
-  WP8 & End-to-end CLI M0--M4, Table Transformer, 8 GB Demo & 10--14 & Xuan, Minh \\
-  WP9 & Final thesis report, defense slides \& release tag & 13--16 & All \\
-  \bottomrule
-  \end{tabular}}
-  \end{table}
-\end{column}
-\begin{column}{0.41\textwidth}
-  \begin{block}{Supervisor Checkpoints}
-    \scriptsize
+\begin{column}{0.48\textwidth}
+  \begin{exampleblock}{Điểm mạnh nổi bật}
     \begin{itemize}\setlength\itemsep{3pt}
-      \item \textbf{M1 (W2):} Auto-generated 26-model table (incl. M26--31).
-      \item \textbf{M2 (W5):} Locked fast mode ($\ge$20 pg/s, F1 $\ge$0.871) \& max-precision mode ($\ge$91.4\% mAP).
-      \item \textbf{M3 (W10):} M1/M3 ablation tables, Kendall $\tau$, 95\% CI for RQ3.
-      \item \textbf{M4 (W14):} 1,000-page end-to-end run + 8 GB GPU Demo + Vietnamese benchmark.
-      \item \textbf{M5 (W16):} Thesis report, slides \& tagged code release.
+      \item Nâng Strict F1 lên \textbf{89,34\%}, trang hoàn hảo \textbf{47,67\%} (gấp gần đôi WBF) và khắc phục triệt để lớp \textit{Formula} (0\% $\to$ 80,05\% AP).
+      \item Tốc độ \textbf{0,189 s/trang} (nhanh gấp $\approx 2{,}3\times$ nhóm \code{DINO+M2Doc}).
+    \end{itemize}
+  \end{exampleblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+  \begin{alertblock}{Hướng hoàn thiện ở ĐATN}
+    \begin{itemize}\setlength\itemsep{3pt}
+      \item Hồi quy trên RoI $7\times 7$ kéo AP95 xuống 17,72\% $\to$ cần căn biên \code{pdf\_cells} và giữ nguyên hộp Tầng 1 cho \textit{Picture}/\textit{Table}.
+      \item Mở rộng đánh giá lên trọn bộ 4.999 trang ở \code{tau\_keep\_coco=0,001}.
+    \end{itemize}
+  \end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 25: BẢNG TỔNG KẾT CHUỖI METHOD 15-31 VS DINO+M2DOC
+% =====================================================================
+\begin{frame}{Tổng kết chuỗi Method 15--31 so với \code{DINO+M2Doc} gốc \speaker{Phần 3: Xuân}}
+\begin{columns}[T]
+\begin{column}{0.63\textwidth}
+\scriptsize
+\begin{tabular}{llrrrrrr}
+\toprule
+\textbf{Mã} & \textbf{Phương pháp} & \textbf{mAP} & \textbf{AP50} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} \\ \midrule
+Gốc & DINO+M2Doc (Baseline) & 83,35 & 93,62 & 33,63 & 65,16 & 89,83 & 88,16 \\ \midrule
+M17 & TypoOCR-DINO (+snap) & 91,41 & 93,70 & 84,19 & 77,48 & 89,91 & 88,19 \\
+M18 & HiRes5S-DINO ($P_2$-Dec) & 85,01 & 93,69 & 45,04 & 65,14 & \best{89,97} & 88,26 \\
+M20 & DFINE-DINO (thuần mạng) & 85,13 & 93,72 & 44,13 & 65,92 & 89,89 & \best{88,34} \\
+M21 & DEIM-Align (0 NMS) & 84,60 & \best{93,87} & 43,74 & 67,41 & 89,45 & 87,92 \\
+M22 & Synergy-DINO (+snap) & 91,41 & 93,71 & 84,14 & 77,30 & 89,79 & 88,19 \\
+M23 & PureVision (640px, 47,5 FPS) & 65,76 & 81,71 & 23,44 & 36,61 & 69,56 & 63,16 \\
+M24 & CellGraph-DINO (GAT) & 62,30 & 68,29 & 50,25 & 35,61 & 73,97 & 76,70 \\ \midrule
+M26 & \best{BookMap (\#1 thuần mạng)} & 85,52 & 93,76 & 46,75 & 67,51 & 89,71 & 88,07 \\
+M27 & BookProto-DINO & 85,19 & 93,73 & 45,36 & 67,68 & 89,76 & 88,08 \\
+M28 & BookFeat-DINO & 85,13 & 93,64 & 45,70 & 68,27 & 89,71 & 87,99 \\
+M29 & AnchorQuery-DINO & 85,28 & 93,73 & 45,86 & 67,66 & 89,71 & 87,99 \\
+M30 & \best{BookTypo (+snap, \#1)} & \best{91,45} & 93,76 & \best{84,31} & \best{79,72} & 89,73 & 88,00 \\
+M31 & BookConsist (Flagship) & 85,43 & 93,74 & 46,00 & 67,74 & 89,80 & 88,24 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.35\textwidth}
+  \begin{block}{Điểm nổi bật chính}
+    \scriptsize
+    \begin{itemize}\setlength\itemsep{5pt}
+      \item \textbf{15/15 biến thể} giữ nền \code{DINO+M2Doc} đều vượt mô hình gốc ở cả mAP lẫn AP95.
+      \item \textbf{M30} dẫn đầu toàn bảng (+snap), đặc biệt bứt phá ở vùng nhỏ $\mathrm{AP}_S$.
+      \item \textbf{M26} hạng 1 thuần mạng; \textbf{M31} hạng 2 thuần mạng; \textbf{M28} dẫn đầu thuần mạng ở $\mathrm{AP}_S$.
+      \item \textbf{M18} (\#1 Strict F1), \textbf{M20} (\#1 Macro F1), \textbf{M21} (\#1 AP50, 0 NMS).
     \end{itemize}
   \end{block}
 \end{column}
@@ -418,31 +613,58 @@ End-to-End VLM & Chandra (4-bit) & --- & 60.8\% & 0.009 pg/s & 12.6 days & Impra
 \end{frame}
 
 % =====================================================================
-% SLIDE 16: SUMMARY & THANK YOU (13:50 - 15:00 | Xuan)
+% SLIDE 26: ĐỒ THỊ SO SÁNH TỔNG THỂ & ĐÁNH ĐỔI
 % =====================================================================
-\begin{frame}{Summary of Contributions \& Q\&A \speaker{Part 3: Xuan}}
+\begin{frame}{So sánh tổng thể \& Đánh đổi Tốc độ -- Độ chính xác \speaker{Phần 3: Xuân}}
+\centering
+\includegraphics[width=0.98\linewidth]{overall_m15_31_comparison.png}
+\end{frame}
+
+% =====================================================================
+% SLIDE 27: TRẢ LỜI RQ1-RQ3 & KẾ HOẠCH ĐATN (16 TUẦN)
+% =====================================================================
+\begin{frame}{Trả lời RQ1--RQ3 \& Kế hoạch giai đoạn ĐATN (16 tuần) \speaker{Phần 3: Xuân}}
 \begin{columns}[T]
-\begin{column}{0.56\textwidth}
-  \begin{exampleblock}{4 Core Contributions Achieved}
-    \small
-    \begin{enumerate}\setlength\itemsep{4pt}
-      \item \textbf{Data \& Taxonomy:} Two-level unified taxonomy and 4,999-page image-quality EDA driving conditional preprocessing.
-      \item \textbf{20-Model Max-Setting Benchmark:} Fair comparison across 3 DLA families with document-specific IoA split/merge diagnostics.
-      \item \textbf{8 GB GPU Accuracy Breakthrough:} 11 Zero-Init extensions (M15--M25) all beat baseline; \textbf{M17/M22 reach 91.41\% mAP \& 84.19\% AP95} (+50.56 pts); \textbf{M20 leads pure networks at 85.13\% mAP}.
-      \item \textbf{Modular Pipeline \& Book-Context Suite:} 5-module architecture, 6 LOO Book-Context models (M26--M31) ready, and a 16-week Graduation Thesis roadmap.
-    \end{enumerate}
+\begin{column}{0.48\textwidth}
+  \begin{exampleblock}{Trả lời 3 Câu hỏi nghiên cứu}
+    \begin{itemize}\setlength\itemsep{5pt}
+      \item \textbf{RQ1:} Đa phương thức (\code{DINO+M2Doc} + M15--M31) chính xác nhất; VLM chậm hơn hàng trăm lần; \code{GraphCascade-DINO} mở ra điểm cân bằng mới giữa tốc độ và F1.
+      \item \textbf{RQ2:} Nút thắt là \emph{định vị dưới pixel} và \emph{gộp/tách}, không phải phân loại (Cls-Acc $\approx 97\%$); \code{cell-snap} và tinh chỉnh biên giải quyết trực tiếp điểm nghẽn này.
+      \item \textbf{RQ3:} Cả 6 biến thể ngữ cảnh sách (M26--M31) đều vượt rõ mô hình gốc và nhóm đơn trang thuần mạng về mAP, AP95 và $\mathrm{AP}_S$.
+    \end{itemize}
   \end{exampleblock}
 \end{column}
-\begin{column}{0.41\textwidth}
-  \vspace{0.8cm}
-  \begin{center}
-    \includegraphics[height=1.8cm]{logo/hcmut.png}\\[0.5cm]
-    {\Large\bfseries\textcolor{hcmutNavy}{THANK YOU FOR\\YOUR ATTENTION!}}\\[0.4cm]
-    {\small\textcolor{hcmutBlue}{\textbf{We welcome your questions \& feedback}}}\\[0.4cm]
-    {\scriptsize Minh (2312097) \textbullet{} Hoang \textbullet{} Xuan\\Supervisor: Dr. Tran Tuan Anh}
-  \end{center}
+\begin{column}{0.49\textwidth}
+  \begin{block}{Lộ trình 16 tuần giai đoạn ĐATN}
+    \begin{itemize}\setlength\itemsep{5pt}
+      \item \textbf{M1 (Tuần 4):} Hoàn thiện kiểm thử tự động bộ đánh giá và bộ kiểm tra độ bền ảnh nhiễu/nghiêng.
+      \item \textbf{M2 (Tuần 8):} Tiền xử lý có điều kiện, hậu xử lý không gian, thứ tự đọc DAG và đánh giá đủ 4.999 trang cho \code{GraphCascade-DINO}.
+      \item \textbf{M3 (Tuần 11):} Tổng quát hóa trên tài liệu \textbf{tiếng Việt} (hành chính, hóa đơn, bài báo) và ảnh quét/chụp thực tế.
+      \item \textbf{M4--M5 (Tuần 14--16):} Đóng gói pipeline đầu-cuối (tích hợp Table-Transformer \& OCR), demo và hoàn thiện báo cáo ĐATN.
+    \end{itemize}
+  \end{block}
 \end{column}
 \end{columns}
+\end{frame}
+
+% =====================================================================
+% SLIDE 28: CẢM ƠN & HỎI ĐÁP
+% =====================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[hcmutNavy] (current page.north west) rectangle ([yshift=-1.3cm]current page.north east);
+  \fill[hcmutNavy] (current page.south west) rectangle ([yshift=0.7cm]current page.south east);
+  \node[anchor=east] at ([xshift=-0.6cm,yshift=-0.65cm]current page.north east)
+    {\includegraphics[height=1.0cm]{logo/hcmut.png}};
+\end{tikzpicture}
+\vspace{2.2cm}
+\begin{center}
+  {\Huge\bfseries\textcolor{hcmutNavy}{CẢM ƠN QUÝ THẦY CÔ ĐÃ LẮNG NGHE!}}\\[0.6cm]
+  {\large\textcolor{hcmutBlue}{Kính mời Quý Thầy Cô đặt câu hỏi và góp ý}}\\[1.0cm]
+  \rule{0.55\textwidth}{0.6pt}\\[0.45cm]
+  \textbf{Nguyễn Thiện Minh} \;\textbullet\; \textbf{Nguyễn Đặng Thế Hoàng} \;\textbullet\; \textbf{Nguyễn Vạn Xuân}\\
+  {\small GVHD: TS. Trần Tuấn Anh — Khoa KH\&KTMT, ĐH Bách Khoa TP.HCM}
+\end{center}
 \end{frame}
 
 \end{document}

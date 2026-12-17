@@ -1,0 +1,119 @@
+% \documentclass[11pt, defaultfont]{nguyenpandaReport}
+\documentclass[11pt, defaultfont, twocolumn]{nguyenpandaReport}
+
+% Bibliography
+\addbibresource{refs/refs.bib}
+
+% Document Metadata
+\newcommand{\docTitle}{High-Performance Computing and GPU Acceleration}
+\newcommand{\docAuthor}{Ha Tuong Nguyen}
+\newcommand{\docDate}{\today}
+\newcommand{\userName}{\docAuthor}
+\newcommand{\institution}{HCMUT}
+
+% Cover Page Setup
+\coverTitle{\docTitle}
+\coverType{Research Diary}
+\reportPlace{Ho Chi Minh City}
+\coverHeader{HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY (HCMUT)\\
+HIGH PERFORMANCE COMPUTING LABORATORY (HPCLab)\\
+NGUYENPANDA - \href{https://nguyenpanda.com}{https://nguyenpanda.com}}
+\coverImage{logo/ganggang.png}
+\coverAuthor{\docAuthor}
+\reportTime{\docDate}
+
+% PDF Metadata
+\hypersetup{
+    pdftitle    ={\docTitle},
+    pdfauthor   ={\docAuthor},
+    pdfsubject  ={Parallel Computing},
+    pdfkeywords ={HPC, GPU, CUDA, MPI, OpenMP},
+    pdfcreator  ={\docAuthor},
+}
+
+%%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textsc{\userName}}
+\chead{\textsc{Research Diary}}
+\rhead{\textsc{\docDate}}
+\lfoot{\textsc{\institution}}
+\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}
+\rfoot{\textit{Last modified: \today}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+    \coverpage
+
+    \pagenumbering{roman}
+    \tableofcontents
+    \newpage
+    \lstlistoflistings
+    \newpage
+    \listoffigures
+    \newpage
+    \listoftables
+    
+    \newpage
+    \pagenumbering{arabic}
+
+    % Introduction / Abstract
+    \input{tex/01/abstraction}
+    
+    \section{Introduction to Parallel Computing}
+    Parallel computing has become essential in modern scientific research. 
+    As mentioned by \cite{pacheco2011introduction}, the transition from serial to parallel 
+    execution is necessary to handle massive datasets. Standards like MPI 
+    \cite{mpi1994} provide robust frameworks for distributed memory systems.
+
+    \section{GPU Acceleration with CUDA}
+    Heterogeneous computing leveraging both CPUs and GPUs has revolutionized 
+    fields such as Deep Learning and Molecular Dynamics. 
+    NVIDIA's CUDA architecture \cite{cuda2008} allows developers to harness 
+    the massive parallelism of GPUs.
+
+    \subsection{CUDA Kernel Example}
+    Below is a simple vector addition kernel written in CUDA:
+    
+    \begin{cppcode}[caption={Vector Addition Kernel}]
+    __global__ void vectorAdd(const float *A, const float *B, float *C, int N) {
+        int i = blockDim.x * blockIdx.x + threadIdx.x;
+        if (i < N) C[i] = A[i] + B[i];
+    }
+    \end{cppcode}
+
+    \subsection{Loading CUDA Source from File}
+    We can also include the full source code from an external file:
+    \filecode[language=C++, caption={CUDA Source Code Example}, label={lst:cuda_sample}]{tex/01/sample.cu}
+
+    \section{Concurrent Programming in Python}
+    For tasks that are not computationally intensive but benefit from 
+    multiprocessing, Python's \texttt{multiprocessing} module is a powerful tool.
+    
+    \pyfile[caption={Python Multiprocessing Example}, label={lst:py_parallel}]{tex/01/sample.py}
+
+    \section{Performance Analysis}
+    \begin{equation}
+        S = \frac{1}{(1 - P) + \frac{P}{N}}
+    \end{equation}
+    The equation above represents Amdahl's Law, where $S$ is the theoretical 
+    speedup, $P$ is the parallel fraction, and $N$ is the number of processors.
+
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.3\textwidth]{logo/hcmut.png}
+        \caption{HPC Simulation Result Placeholder}
+        \label{fig:hpc_logo}
+    \end{figure}
+
+    Referencing our CUDA implementation in \cref{lst:cuda_sample} and 
+    distributed patterns in \cite{sanders2010cuda}.
+
+    \input{tex/01/conclusion}
+
+    \newpage
+    \printbibliography
+
+\end{document}
