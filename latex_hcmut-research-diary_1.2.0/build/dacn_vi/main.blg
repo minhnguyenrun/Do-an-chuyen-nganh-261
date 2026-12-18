@@ -1,0 +1,66 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+The style file: biblatex.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 14800 items from 5000.
+Database file #1: main-blx.bib
+Database file #2: refs/dacn.bib
+Biblatex version: 3.21
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 70 entries,
+            6402 wiz_defined-function locations,
+            1520 strings with 21168 characters,
+and the built_in function-call counts, 644185 in all, are:
+= -- 54698
+> -- 7863
+< -- 1553
++ -- 22402
+- -- 3457
+* -- 45291
+:= -- 80792
+add.period$ -- 0
+call.type$ -- 70
+change.case$ -- 518
+chr.to.int$ -- 42
+cite$ -- 138
+duplicate$ -- 73440
+empty$ -- 52297
+format.name$ -- 5613
+if$ -- 124999
+int.to.chr$ -- 0
+int.to.str$ -- 147
+missing$ -- 0
+newline$ -- 2523
+num.names$ -- 2681
+pop$ -- 27094
+preamble$ -- 1
+purify$ -- 1117
+quote$ -- 0
+skip$ -- 11389
+stack$ -- 0
+substring$ -- 98759
+swap$ -- 10138
+text.length$ -- 1804
+text.prefix$ -- 0
+top$ -- 1
+type$ -- 2368
+warning$ -- 0
+while$ -- 10536
+width$ -- 0
+write$ -- 2454

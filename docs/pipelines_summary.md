@@ -1,6 +1,6 @@
 # Tổng hợp tất cả Pipeline / Phương pháp xuất hiện trong Báo cáo (Chương 5 & Chương 6)
 
-Tài liệu này thống kê toàn bộ các mô hình, biến thể và pipeline được trình bày trong báo cáo tiếng Việt (`report_dacn/tex/dacn_vi/`) để tiện đối chiếu và kiểm tra tính nhất quán.
+Tài liệu này thống kê toàn bộ các mô hình, biến thể và pipeline được trình bày trong báo cáo tiếng Việt (`latex_hcmut-research-diary_1.2.0/tex/dacn_vi/`) và bảng đối chứng `benchmarks/overall_max_eval/` để tiện đối chiếu và kiểm tra tính nhất quán.
 
 ---
 
@@ -65,27 +65,29 @@ Huấn luyện 700 trang phân tầng (chọn cấu hình trên 300 trang valida
 |---|---|---|---:|---:|---:|---:|---:|
 | **Method 26** | `BookMap-DINO` | Bản đồ mật độ 22 kênh LOO vào 4 tầng neck $P_3$–$P_6$ | 85,52% | 46,75% | 67,51% | 89,71% | 0,427 |
 | **Method 27** | `BookProto-DINO` | 11 nguyên mẫu phong cách theo lớp (`[11, 16]`, ~11 KB/tài liệu) + Cross-Attn | 85,19% | 45,36% | 67,68% | 89,76% | 0,430 |
-| **Method 28** | `BookFeat-DINO` | Ghép phần dư đặc trưng $P_4/P_5$ memmap từ trang tham chiếu + Context Dropout | -- | -- | -- | -- | -- |
+| **Method 28** | `BookFeat-DINO` | Ghép phần dư đặc trưng $P_4/P_5$ memmap từ trang tham chiếu + Context Dropout | 85,13% | 45,70% | 68,27% | 89,71% | 0,439 |
 | **Method 29** | `AnchorQuery-DINO` | Tiêm mềm tối đa 48 hộp neo từ 3–5 trang neo + Late Cross-Attn | 85,28% | 45,86% | 67,66% | 89,71% | 0,429 |
 | **Method 30** | `BookTypo-DINO` | Lưới chữ 12 kênh chuẩn hóa theo tài liệu + chẵn/lẻ trang + `cell-snap` | **91,45%** | **84,31%** | **79,72%** | 89,73% | 0,427 |
 | **Method 31** | `BookConsist-DINO` | D-FINE (FDR + GO-LSD) + chú ý cửa sổ $t\pm 1, t\pm 2$ + loss nhất quán | 85,43% | 46,00% | 67,74% | 89,80% | 0,440 |
 
-*Ghi chú:* **Method 28 (`BookFeat-DINO`)** đã hoàn tất huấn luyện 700 trang và đạt **87,56% mAP**, **52,30% AP95** và **91,10% Strict F1** trên tập xác thực 300 trang, hiện chưa chạy đánh giá trên tập test.
+*Ghi chú:* Toàn bộ 6 biến thể ngữ cảnh tài liệu (Method 26–31) đều đã hoàn tất đánh giá trên 4.999 trang DocLayNet TEST.
 
 ---
 
-## 5. Nhánh kiến trúc đa tầng độc lập (`DualSkip-Layout` $\to$ `Cascaded-Layout` $\to$ `GraphCascade-DINO`)
+## 5. Nhánh kiến trúc đa tầng độc lập (`DualSkip-Layout` $\to$ `Cascaded-Layout` $\to$ `GraphCascade-DINO` $\to$ `Cascade-3.5`)
 
-Nhánh phát triển độc lập với `DINO+M2Doc` (trình bày tại mục 5.4 và mục 6.9):
+Nhánh phát triển độc lập với `DINO+M2Doc` (mục 5.4, mục 6.9 và đối chứng 4.999 trang tại `benchmarks/overall_max_eval/overall_max_comparison.ipynb`):
 
 | Giai đoạn / Tên | Kiến trúc & Cơ chế | Tập đánh giá | Kết quả chính | Hạn chế / Nút thắt |
 |---|---|---|---|---|
 | **Giai đoạn 1: `DualSkip-Layout`** | Zero-training: `PP-DocLayoutV3` (bố cục thô) + `PP-OCRv5` (dòng chữ) + `GLM-OCR 0.9B` (đọc vùng nghi vấn/sót) + hoàn tác | 20 trang mẫu | Trung bình **52,31 s/trang** (trung vị 37,01 s/trang; 10,5 lượt GLM/trang) | Gọi VLM cục bộ quá chậm; quy tắc thủ công; `PP-DocLayoutV3` thiếu `List-item` |
 | **Giai đoạn 2: `Cascaded-Layout`** | 3 pha tuần tự: `PP-DocLayout` + `PP-OCRv5` $\to$ `DocLayout-YOLO` (bắt vùng nhỏ, recovery) $\to$ bộ phân loại ngữ nghĩa (`potion-base-8M` + 14 đặc trưng) + `MinerU2.5-1.2B` crop | 20 trang valid (226 hộp GT) | Strict F1@0,5: `paddle` 56,06% $\to$ `ensemble` 59,12% $\to$ `recovery` **59,36%** $\to$ `final` 59,23% (Loose 75,17%); Semantic Head: **87,13%** acc | Lệch hệ nhãn 10/25 lớp; cắt crop gửi `MinerU2.5` mất ngữ cảnh; chạy 3 tiến trình rời rạc + OCR toàn trang chậm |
-| **Giai đoạn 3: `GraphCascade-DINO`** | 1 tiến trình (<2 GB VRAM), khóa 11 lớp: Tầng 1 (`DocLayout-YOLO` 11 lớp + `DEIM-D-FINE-L` + `Class-Aware WBF`) + Hybrid Text/Lazy OCR (`potion-base-8M` + kiểu chữ) + Tầng 2 (Graph Reranker LAVT + LFT + CDN + giải mã 6 hành động) | 600 ảnh test phân tầng (`tau_keep_coco=0,05`) | Bản đa miền: **89,34% Strict F1**, **85,35% Macro F1**, **47,67% Perfect Page**, **79,47% AP75**, **0,189 s/trang** ($\approx 5{,}3$ FPS); khắc phục `Formula` $0\% \to 80{,}05\%$ AP | AP95 tụt còn 17,72% (mAP 69,55%); Merge 4,93–5,24% cao hơn WBF (1,33%); cần mở rộng đánh giá lên đủ 4.999 trang |
+| **Giai đoạn 3: `GraphCascade-DINO`** (`method_uni`) | 1 tiến trình (<2 GB VRAM), khóa 11 lớp: Tầng 1 (`DocLayout-YOLO` 11 lớp + `DEIM-D-FINE-L` + `Class-Aware WBF`) + Hybrid Text/Lazy OCR (`potion-base-8M` + kiểu chữ) + Tầng 2 (Graph Reranker LAVT + LFT + CDN + giải mã 6 hành động) | **4.999 trang DocLayNet TEST** (Colab, `tau_keep_coco=0,05`) | `thr=0,30`: **71,09% mAP**, AP50 89,34%, AP75 81,10%, AP95 16,94%, **89,94% Strict F1**, **86,94% Macro F1**, **46,31% Perfect Page**, **0,186 s/trang**; `tau_keep=0,55`: **47,21% Perfect Page** | AP95 thấp (16,94%) kéo mAP xuống (do WBF làm nhòe biên & giảm AP ở `Picture`); Merge 4,28–4,36% cao hơn WBF (1,39%) |
+| **Giai đoạn 4: `Cascade-3.5 (+P2 Refiner)`** (`method_slice`) | 3 tầng nâng cấp trên nền `M2Doc-DINO` + `DocLayout-YOLO`: Tầng 0 (`SWBS 85/15` + `Selective FP16` + `Isotonic` 11 lớp + Non-Merge); Tầng 1 (`Proposal-Guided Query Injection` + `TextDensityModalityGate` + `Align-DETR` + `MPDIoU`); Tầng 2 (`P2BoxAlignedRefiner` stride 4 cho top-60 hộp) | **4.999 trang DocLayNet TEST** (Colab L4) | **87,10% mAP** (cao nhất nhóm không dùng `cell-snap`), AP50 92,83%, AP75 90,84%, **AP95 58,78%**, $\text{AP}_{\text{S}}$ 72,09%, **90,17% Strict F1** (**hạng 1**), **88,45% Macro F1** (**hạng 1**), **46,67% Perfect Page** (**hạng 1**), Merge 4,43%, **0,312 s/trang** | Chưa có file `evaluation_doclaynet_test.txt` trên máy để chấm cột `AR`, `Loose F1`, `Missed` và `jitter_ceiling` (đang lưu trên Google Drive) |
 
 ---
 
 ## 6. Ghi chú kiểm tra nhanh
 - Các số hiệu **Method 2, 3, 6, 13, 14** không được đánh số thành mục riêng trong báo cáo (nguyên mẫu xử lý dòng và đọc của `method2/` chính là tiền thân của nhánh `DualSkip-Layout` $\to$ `Cascaded-Layout`).
-- Khi đối chiếu số liệu, cần lưu ý 3 quy mô tập test khác nhau trong báo cáo: **4.999 trang** (`overall_max_eval`, ngưỡng 0,001), **600 ảnh phân tầng** (`GraphCascade-DINO`, ngưỡng 0,05), và **20–200 trang** (VLM, `DualSkip-Layout`, `Cascaded-Layout`).
+- Notebook [overall_max_comparison.ipynb](../benchmarks/overall_max_eval/overall_max_comparison.ipynb) hiện tổng hợp đầy đủ **28/29 mô hình** trên toàn bộ **4.999 trang DocLayNet TEST** (26 mô hình trong `overall_max_eval/results/` từ Baseline, Method 1–31, cộng thêm `GraphCascade-DINO (Uni)` và `Cascade-3.5 (+P2 Refiner)`). Riêng `PaddleOCR-VL` chưa có trong thư mục `results/` khi build bảng 28 mô hình.
+- Các thử nghiệm nhỏ (`DualSkip-Layout`, `Cascaded-Layout`, VLM `dots.ocr` / `dots.mocr` / `Chandra`) được đánh giá trên tập con **20–200 trang**.

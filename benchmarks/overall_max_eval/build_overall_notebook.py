@@ -49,7 +49,7 @@ Notebook tổng hợp kết quả đánh giá chuẩn hóa ở **cấu hình t�
 - **Nhóm Single-Page DINO (Methods 15–19)**: `M15 Relation-DINO`, `M16 Align-DINO (+NMS)`, `M17 TypoOCR-DINO (+Cell-Snap)`, `M18 HiRes5S-DINO (P2-Dec)`, `M19 StructRel-DINO`.
 - **Nhóm Thế hệ mới 2024–2026 (Methods 20–25)**: `M20 DFINE-DINO`, `M21 DEIM-Align-DINO`, `M22 Synergy-DINO (+Cell-Snap)`, `M23 PureVision D-FINE`, `M24 CellGraph GAT`, `M25 Axial-RoDLA-DINO`.
 - **Nhóm Book-Context Zero-Leakage LOO trên DINO+M2Doc (Methods 26–31)**: `M26 BookMap-DINO`, `M27 BookProto-DINO`, `M28 BookFeat-DINO`, `M29 AnchorQuery-DINO`, `M30 BookTypo-DINO (+Cell-Snap)`, `M31 BookConsist-DINO`.
-- **Nhóm Kiến trúc đa tầng độc lập (`method_uni` — Colab 4,999 trang)**: `DocLayout-YOLO` (Nhánh A), `Class-Aware WBF`, và `GraphCascade-DINO` (`Cascade-3.0 M2-DINO`, `thr=0.30` & `tau_keep=0.55`).
+- **Nhóm Kiến trúc đa tầng độc lập (Colab 4,999 trang)**: `GraphCascade-DINO (Uni)` (`method_uni`) và `Cascade-3.5 (+P2 Refiner)` (`method_slice`) — được tích hợp trực tiếp vào Phần 1–4 cùng 25 mô hình còn lại; xem thêm ablation nội bộ tại Phần 6.
 
 ### Giao thức đánh giá thống nhất (100% đồng nhất với Methods 15–19)
 - **COCO mAP đầy đủ (`score ≥ 0.001`, `maxDets=100`)**: `mAP@[.5:.95]`, `AP50`, `AP75`, `AP95`, `AP_small/medium/large`, Per-class `AP`/`AP50`.
@@ -109,6 +109,8 @@ MODEL_ORDER = [
     ("method29",     "M29 AnchorQuery-DINO",    "BookCtx M26–31", "#b45309"),
     ("method30",     "M30 BookTypo (+Snap)",    "BookCtx M26–31", "#15803d"),
     ("method31",     "M31 BookConsist-DINO",    "BookCtx M26–31", "#be123c"),
+    ("method_uni",   "GraphCascade-DINO (Uni)", "Independent",    "#0891b2"),
+    ("cascade_3_5",  "Cascade-3.5 (+P2 Refiner)", "Independent",  "#10b981"),
 ]
 
 plt.rcParams.update({
@@ -121,24 +123,28 @@ plt.rcParams.update({
     "font.size": 9.5,
 })
 
+def pct(v):
+    return np.nan if v is None else float(v) * 100.0
+
 data = {}
 active_models = []
 for key, label, group, color in MODEL_ORDER:
     d = RESULTS_DIR / key
     jf = d / "test_full_eval.json"
     tf = d / "evaluation_doclaynet_test.txt"
-    if jf.exists() and tf.exists():
+    if jf.exists():
         data[key] = {
             "label": label, "group": group, "color": color,
             "json": json.loads(jf.read_text(encoding="utf-8")),
-            "txt": parse_eval_txt(tf),
+            "txt": parse_eval_txt(tf) if tf.exists() else None,
         }
         active_models.append((key, label, group, color))
 
 print(f"Loaded {len(active_models)}/{len(MODEL_ORDER)} evaluated models from {RESULTS_DIR}:")
 for k, lbl, grp, _ in active_models:
     j = data[k]["json"]
-    print(f"  - {lbl:26s} [{grp:12s}] | mAP={j['mAP']*100:5.2f}% | AP95={j['AP95']*100:5.2f}% | StrictF1={j['strict_micro_f1']*100:5.2f}% | Merge={j['merge_gt_rate']*100:4.2f}%")"""
+    note = "" if data[k]["txt"] is not None else " [no txt: AR/Loose/Multi-IoU/Jitter omitted]"
+    print(f"  - {lbl:26s} [{grp:12s}] | mAP={j['mAP']*100:5.2f}% | AP95={j['AP95']*100:5.2f}% | StrictF1={j['strict_micro_f1']*100:5.2f}% | Merge={j['merge_gt_rate']*100:4.2f}%{note}")"""
         )
     )
 
@@ -153,18 +159,23 @@ for k, lbl, grp, _ in active_models:
             """rows_coco = []
 for k, lbl, grp, _ in active_models:
     j = data[k]["json"]
-    ce = data[k]["txt"]["coco_exported"]
+    et = data[k]["txt"]
+    ce = et["coco_exported"] if et is not None else None
     rows_coco.append({
         "Model": lbl, "Nhóm": grp,
-        "mAP (%)": j["mAP"]*100, "AP50 (%)": j["AP50"]*100, "AP75 (%)": j["AP75"]*100, "AP95 (%)": j["AP95"]*100,
-        "AP_S (%)": j["AP_small"]*100, "AP_M (%)": j["AP_medium"]*100, "AP_L (%)": j["AP_large"]*100,
-        "AR@1 (%)": ce["ar1"]*100, "AR@10 (%)": ce["ar10"]*100, "AR@100 (%)": ce["ar100"]*100,
-        "AR_S (%)": ce["ar_small"]*100, "AR_M (%)": ce["ar_medium"]*100, "AR_L (%)": ce["ar_large"]*100,
+        "mAP (%)": pct(j.get("mAP")), "AP50 (%)": pct(j.get("AP50")), "AP75 (%)": pct(j.get("AP75")), "AP95 (%)": pct(j.get("AP95")),
+        "AP_S (%)": pct(j.get("AP_small")), "AP_M (%)": pct(j.get("AP_medium")), "AP_L (%)": pct(j.get("AP_large")),
+        "AR@1 (%)": pct(ce["ar1"]) if ce else np.nan,
+        "AR@10 (%)": pct(ce["ar10"]) if ce else np.nan,
+        "AR@100 (%)": pct(ce["ar100"]) if ce else np.nan,
+        "AR_S (%)": pct(ce["ar_small"]) if ce else np.nan,
+        "AR_M (%)": pct(ce["ar_medium"]) if ce else np.nan,
+        "AR_L (%)": pct(ce["ar_large"]) if ce else np.nan,
     })
 df_coco = pd.DataFrame(rows_coco).sort_values("mAP (%)", ascending=False)
 num_cols = [c for c in df_coco.columns if "(%)" in c]
 display(Markdown("### Bảng 1.1 — Xếp hạng toàn bộ mô hình theo Full COCO mAP@[.5:.95] (Max Setting)"))
-display(df_coco.style.format({c: "{:.2f}" for c in num_cols}).highlight_max(subset=num_cols, color="#dcfce7").hide(axis="index"))
+display(df_coco.style.format({c: "{:.2f}" for c in num_cols}, na_rep="—").highlight_max(subset=num_cols, color="#dcfce7").hide(axis="index"))
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.2), sharey=True)
 y = np.arange(len(df_coco))
@@ -204,23 +215,24 @@ plt.show()"""
 for k, lbl, grp, _ in active_models:
     j = data[k]["json"]
     et = data[k]["txt"]
-    s_mi, s_ma = et["strict"]["micro"], et["strict"]["macro"]
-    l_mi, l_ma = et["loose"]["micro"], et["loose"]["macro"]
+    s_mi = et["strict"]["micro"] if et is not None else None
+    l_ma = et["loose"]["macro"] if et is not None else None
     rows_sl.append({
-        "Model": lbl, "Pred/GT": et["pred_gt_ratio"],
-        "Strict P (%)": j["strict_micro_precision"]*100,
-        "Strict R (%)": j["strict_micro_recall"]*100,
-        "Strict Micro F1 (%)": j["strict_micro_f1"]*100,
-        "Strict Macro F1 (%)": j["strict_macro_f1"]*100,
-        "Mean IoU (%)": s_mi["mean_iou"]*100,
-        "Loose Micro F1 (%)": j["loose_micro_f1"]*100,
-        "Loose Macro F1 (%)": l_ma["f1"]*100,
-        "Cls-Acc (%)": j["cls_accuracy"]*100,
+        "Model": lbl,
+        "Pred/GT": et["pred_gt_ratio"] if et is not None else np.nan,
+        "Strict P (%)": pct(j.get("strict_micro_precision")),
+        "Strict R (%)": pct(j.get("strict_micro_recall")),
+        "Strict Micro F1 (%)": pct(j.get("strict_micro_f1")),
+        "Strict Macro F1 (%)": pct(j.get("strict_macro_f1")),
+        "Mean IoU (%)": pct(s_mi["mean_iou"]) if s_mi else np.nan,
+        "Loose Micro F1 (%)": pct(j.get("loose_micro_f1")),
+        "Loose Macro F1 (%)": pct(l_ma["f1"]) if l_ma else np.nan,
+        "Cls-Acc (%)": pct(j.get("cls_accuracy")),
     })
 df_sl = pd.DataFrame(rows_sl).sort_values("Strict Micro F1 (%)", ascending=False)
 pct_cols = [c for c in df_sl.columns if "(%)" in c]
 display(Markdown("### Bảng 2.1 — Tổng hợp Strict vs Loose Precision/Recall/F1 & Classification Accuracy"))
-display(df_sl.style.format({**{c: "{:.2f}" for c in pct_cols}, "Pred/GT": "{:.3f}"})
+display(df_sl.style.format({**{c: "{:.2f}" for c in pct_cols}, "Pred/GT": "{:.3f}"}, na_rep="—")
         .highlight_max(subset=pct_cols, color="#dcfce7").hide(axis="index"))"""
         )
     )
@@ -290,33 +302,37 @@ plt.show()"""
 for k in ordered_keys:
     j = data[k]["json"]
     et = data[k]["txt"]
-    ea = et["error_analysis_95"]
-    mi50, mi75, mi95 = et["multi_iou"][0], et["multi_iou"][1], et["multi_iou"][2]
+    if et is not None:
+        ea = et["error_analysis_95"]
+        mi50, mi75, mi95 = et["multi_iou"][0], et["multi_iou"][1], et["multi_iou"][2]
+    else:
+        ea, mi50, mi75, mi95 = None, None, None, None
     rows_err.append({
         "Model": data[k]["label"],
-        "Merge @0.50 (%) ↓": j["merge_gt_rate"]*100,
-        "Split @0.50 (%) ↓": j["split_gt_rate"]*100,
-        "Missed @0.50 (%) ↓": j["missed_rate"]*100,
-        "BG @0.50 (%) ↓": j["bg_rate"]*100,
-        "Perfect @0.50 (%)": j["perfect_page_rate"]*100,
-        "E2E-F1 @0.50 (%)": mi50["e2e_f1"]*100,
-        "E2E-F1 @0.75 (%)": mi75["e2e_f1"]*100,
-        "E2E-F1 @0.95 (%)": mi95["e2e_f1"]*100,
-        "Perfect @0.95 (%)": ea["perfect_page_rate"]*100,
-        "TB GT lỗi/tr @0.95 ↓": ea["mean_gt_errors_per_page"],
+        "Merge @0.50 (%) ↓": pct(j.get("merge_gt_rate")),
+        "Split @0.50 (%) ↓": pct(j.get("split_gt_rate")),
+        "Missed @0.50 (%) ↓": pct(j.get("missed_rate")),
+        "BG @0.50 (%) ↓": pct(j.get("bg_rate")),
+        "Perfect @0.50 (%)": pct(j.get("perfect_page_rate")),
+        "E2E-F1 @0.50 (%)": pct(mi50["e2e_f1"]) if mi50 else np.nan,
+        "E2E-F1 @0.75 (%)": pct(mi75["e2e_f1"]) if mi75 else np.nan,
+        "E2E-F1 @0.95 (%)": pct(mi95["e2e_f1"]) if mi95 else np.nan,
+        "Perfect @0.95 (%)": pct(ea["perfect_page_rate"]) if ea else np.nan,
+        "TB GT lỗi/tr @0.95 ↓": ea["mean_gt_errors_per_page"] if ea else np.nan,
     })
 df_err = pd.DataFrame(rows_err)
 low_c = [c for c in df_err.columns if "↓" in c]
 high_c = [c for c in df_err.columns if c != "Model" and "↓" not in c]
 display(Markdown("### Bảng 4.1 — Phân tích lỗi cấu trúc & độ bền đa ngưỡng IoU (0.50 → 0.75 → 0.95)"))
-display(df_err.style.format({c: "{:.2f}" for c in df_err.columns if c != "Model"})
+display(df_err.style.format({c: "{:.2f}" for c in df_err.columns if c != "Model"}, na_rep="—")
         .highlight_min(subset=low_c, color="#dcfce7")
         .highlight_max(subset=high_c, color="#dcfce7").hide(axis="index"))
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.5))
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.8))
 y = np.arange(len(df_err))
 ax1.barh(y - 0.18, df_err["Merge @0.50 (%) ↓"], 0.34, label="Merge GT (%)", color="#ef4444")
-ax1.barh(y + 0.18, df_err["Missed @0.50 (%) ↓"], 0.34, label="Missed GT (%)", color="#64748b")
+missed_mask = np.isfinite(df_err["Missed @0.50 (%) ↓"].values)
+ax1.barh(y[missed_mask] + 0.18, df_err["Missed @0.50 (%) ↓"].values[missed_mask], 0.34, label="Missed GT (%)", color="#64748b")
 ax1.set_yticks(y)
 ax1.set_yticklabels(df_err["Model"])
 ax1.invert_yaxis()
@@ -324,8 +340,13 @@ ax1.set_xlabel("Tỷ lệ lỗi (%) — càng thấp càng tốt")
 ax1.set_title("So sánh lỗi Gộp (Merge) & Bỏ sót (Missed) tại IoU ≥ 0.50", fontweight="bold")
 ax1.legend()
 
+missing_txt_labels = []
 for k in ordered_keys:
-    mi = data[k]["txt"]["multi_iou"]
+    et = data[k]["txt"]
+    if et is None:
+        missing_txt_labels.append(data[k]["label"])
+        continue
+    mi = et["multi_iou"]
     ax2.plot([0.50, 0.75, 0.95], [r["e2e_f1"]*100 for r in mi], marker="o", lw=1.9,
              color=data[k]["color"], label=data[k]["label"])
 ax2.set_xticks([0.50, 0.75, 0.95])
@@ -334,7 +355,9 @@ ax2.set_ylabel("End-to-End F1 (%)")
 ax2.set_title("Độ bền E2E-F1 khi tăng ngưỡng IoU (0.50 → 0.95)", fontweight="bold")
 ax2.legend(fontsize=7.3, ncol=2, loc="lower left")
 plt.tight_layout()
-plt.show()"""
+plt.show()
+if missing_txt_labels:
+    display(Markdown(f"> *Ghi chú Phần 4:* {', '.join(missing_txt_labels)} chưa có tệp `evaluation_doclaynet_test.txt` nên bỏ qua trong đường cong `E2E-F1` và cột `Missed`."))"""
         )
     )
 
@@ -346,8 +369,9 @@ plt.show()"""
     )
     cells.append(
         code_cell(
-            """rows_lr = []
-for k in ordered_keys:
+            """lr_keys = [k for k in ordered_keys if data[k]["txt"] is not None]
+rows_lr = []
+for k in lr_keys:
     lr = data[k]["txt"]["loc_reference"]
     tot = next(r for r in lr if r["class"] == "TỔNG")
     rows_lr.append({
@@ -368,10 +392,16 @@ display(df_lr.style.format({
 }).highlight_min(subset=["Lệch biên Med (px) ↓", "P90 (px) ↓"], color="#dcfce7")
   .highlight_max(subset=["≤1px (%)", "≤2px (%)", "Đạt IoU ≥ 0.95 (%)"], color="#dcfce7")
   .hide(axis="index"))
+missing_lr = [data[k]["label"] for k in ordered_keys if data[k]["txt"] is None]
+if missing_lr:
+    display(Markdown(
+        f"> *Ghi chú Phần 5:* {', '.join(missing_lr)} chưa có tệp `evaluation_doclaynet_test.txt` trên máy (đang lưu trên Google Drive: `DoAnChuyenNganh261_Cascade3` / `DoAnChuyenNganh261_Cascade35/overall_max_eval_results`). "
+        "Chép thêm tệp `evaluation_doclaynet_test.txt` (và `test_full_eval.json` đầy đủ nếu có) vào `benchmarks/overall_max_eval/results/<model>/` rồi chạy lại để tự động điền Phần 5 và các cột `AR` / `Loose` / `Multi-IoU`."
+    ))
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.5, 5.5), sharey=True)
 y = np.arange(len(df_lr))
-colors_sorted = [data[k]["color"] for k in ordered_keys]
+colors_sorted = [data[k]["color"] for k in lr_keys]
 ax1.barh(y, df_lr["Lệch biên Med (px) ↓"], color=colors_sorted, height=0.65)
 ax1.set_yticks(y)
 ax1.set_yticklabels(df_lr["Model"])
@@ -395,12 +425,12 @@ plt.show()"""
         )
     )
 
-    # Section 6: method_uni (GraphCascade-DINO / Cascade-3.0 M2-DINO) Colab 4999-page results
+    # Section 6: Internal ablations of method_uni and Cascade-3.5 (Colab 4,999 pages)
     cells.append(
         md_cell(
-            """## Phần 6 — Kết quả nhánh kiến trúc đa tầng độc lập `method_uni` (`GraphCascade-DINO`, Colab, 4.999 trang DocLayNet TEST)
+            """## Phần 6 — Ablation nội bộ của `method_uni` & `Cascade-3.5` (Colab, 4.999 trang DocLayNet TEST)
 
-Nguồn dữ liệu: `method2/Kết quả/Cascade_3_0_M2_DINO_EndToEnd.ipynb` (Cell 35 — chạy trên toàn bộ **4.999 trang DocLayNet TEST** trên Google Colab GPU NVIDIA L4, `tau_keep_coco=0.05`)."""
+`GraphCascade-DINO (Uni)` và `Cascade-3.5 (+P2 Refiner)` đã được gộp trực tiếp vào Phần 1–4 ở trên. Hai bảng dưới đây bổ sung đối chiếu nội bộ giữa các tầng/mốc của từng nhánh trên toàn bộ 4.999 trang DocLayNet TEST (Google Colab NVIDIA L4)."""
         )
     )
     cells.append(
@@ -434,7 +464,7 @@ Nguồn dữ liệu: `method2/Kết quả/Cascade_3_0_M2_DINO_EndToEnd.ipynb` (C
 df_uni = pd.DataFrame(uni_summary)
 uni_hi = [c for c in df_uni.columns if c != "Mốc / Cấu hình" and "↓" not in c]
 uni_lo = [c for c in df_uni.columns if "↓" in c]
-display(Markdown("### Bảng 6.1 — Kết quả 3 mốc của `method_uni` trên toàn bộ 4.999 trang DocLayNet TEST (Colab)"))
+display(Markdown("### Bảng 6.1 — Ablation nội bộ 3 mốc của `method_uni` trên 4.999 trang DocLayNet TEST"))
 display(
     df_uni.style.format({c: "{:.3f}" if "s/trang" in c else "{:.2f}" for c in df_uni.columns if c != "Mốc / Cấu hình"})
     .highlight_max(subset=uni_hi, color="#dcfce7")
@@ -442,89 +472,42 @@ display(
     .hide(axis="index")
 )
 
-uni_per_class = [
-    ("Caption",        72.29, 70.51, 87.84, 87.75, 78.06, 86.25),
-    ("Footnote",       66.44, 68.24, 82.82, 85.16, 80.15, 74.45),
-    ("Formula",        72.15, 75.19, 93.72, 94.98, 89.14, 91.59),
-    ("List-item",      82.25, 77.98, 93.45, 91.29, 86.15, 90.60),
-    ("Page-footer",    57.80, 62.68, 90.74, 94.94, 76.87, 92.44),
-    ("Page-header",    70.02, 63.91, 88.35, 86.69, 80.74, 88.55),
-    ("Picture",        76.84, 58.39, 86.80, 85.51, 68.42, 82.40),
-    ("Section-header", 66.78, 71.32, 92.23, 91.72, 81.16, 88.15),
-    ("Table",          85.45, 80.71, 91.54, 88.67, 85.22, 88.03),
-    ("Text",           84.17, 83.44, 94.15, 92.22, 78.39, 91.52),
-    ("Title",          74.32, 69.64, 85.72, 83.84, 85.11, 82.40),
+c35_summary = [
+    {
+        "Mốc / Tầng": "Mốc A: DocLayout-YOLO (Đóng băng)",
+        "mAP (%)": 74.56, "AP50 (%)": 88.41, "AP75 (%)": 79.28, "AP95 (%)": 39.32, "AP_S (%)": 61.02,
+        "Strict F1 (%)": 79.14, "Macro F1 (%)": 74.99, "Merge (%) ↓": 1.83, "Split (%) ↓": 0.50,
+        "Cls-Acc (%)": 95.29, "Perfect (%)": 14.02, "s/trang ↓": np.nan,
+    },
+    {
+        "Mốc / Tầng": "Tầng 0: SWBS + Selective FP16 + Calib",
+        "mAP (%)": 86.91, "AP50 (%)": 92.54, "AP75 (%)": 90.53, "AP95 (%)": 58.82, "AP_S (%)": 71.55,
+        "Strict F1 (%)": 90.17, "Macro F1 (%)": 88.45, "Merge (%) ↓": 4.43, "Split (%) ↓": 0.33,
+        "Cls-Acc (%)": 96.48, "Perfect (%)": 46.67, "s/trang ↓": 0.312,
+    },
+    {
+        "Mốc / Tầng": "Tầng 1: Cascade-3.5 Core (Align+MPDIoU)",
+        "mAP (%)": 86.98, "AP50 (%)": 92.83, "AP75 (%)": 90.82, "AP95 (%)": 57.90, "AP_S (%)": 71.41,
+        "Strict F1 (%)": 90.17, "Macro F1 (%)": 88.45, "Merge (%) ↓": 4.43, "Split (%) ↓": 0.33,
+        "Cls-Acc (%)": 96.48, "Perfect (%)": 46.67, "s/trang ↓": 0.312,
+    },
+    {
+        "Mốc / Tầng": "Tầng 2: Cascade-3.5 + P2 Refiner",
+        "mAP (%)": 87.10, "AP50 (%)": 92.83, "AP75 (%)": 90.84, "AP95 (%)": 58.78, "AP_S (%)": 72.09,
+        "Strict F1 (%)": 90.17, "Macro F1 (%)": 88.45, "Merge (%) ↓": 4.43, "Split (%) ↓": 0.33,
+        "Cls-Acc (%)": 96.48, "Perfect (%)": 46.67, "s/trang ↓": 0.312,
+    },
 ]
-df_uni_cls = pd.DataFrame(
-    uni_per_class,
-    columns=["Class", "WBF AP (%)", "GraphCascade AP (%)", "WBF AP50 (%)", "GraphCascade AP50 (%)", "WBF St-F1 (%)", "GraphCascade St-F1 (%)"],
-)
-df_uni_cls["Δ St-F1 (%)"] = df_uni_cls["GraphCascade St-F1 (%)"] - df_uni_cls["WBF St-F1 (%)"]
-display(Markdown("### Bảng 6.2 — Chi tiết 11 lớp DocLayNet (WBF vs GraphCascade-DINO, 4.999 trang TEST)"))
+df_c35 = pd.DataFrame(c35_summary)
+c35_hi = [c for c in df_c35.columns if c != "Mốc / Tầng" and "↓" not in c]
+c35_lo = [c for c in df_c35.columns if "↓" in c]
+display(Markdown("### Bảng 6.2 — Ablation 4 mốc của `Cascade-3.5` (`method_slice`) trên 4.999 trang DocLayNet TEST"))
 display(
-    df_uni_cls.style.format({c: "{:+.2f}" if "Δ" in c else "{:.2f}" for c in df_uni_cls.columns if c != "Class"})
-    .highlight_max(subset=["GraphCascade AP (%)", "GraphCascade AP50 (%)", "GraphCascade St-F1 (%)", "Δ St-F1 (%)"], color="#dcfce7")
+    df_c35.style.format({c: "{:.3f}" if "s/trang" in c else "{:.2f}" for c in df_c35.columns if c != "Mốc / Tầng"}, na_rep="—")
+    .highlight_max(subset=c35_hi, color="#dcfce7")
+    .highlight_min(subset=c35_lo, color="#dcfce7")
     .hide(axis="index")
-)
-
-ref_keys = ["method30", "method18", "dino_m2doc", "m2doc", "docling", "method23"]
-rows_cmp = []
-for k in ref_keys:
-    if k in data:
-        j = data[k]["json"]
-        rows_cmp.append({
-            "Model": data[k]["label"],
-            "mAP (%)": j["mAP"]*100, "AP50 (%)": j["AP50"]*100, "AP75 (%)": j["AP75"]*100,
-            "AP95 (%)": j["AP95"]*100, "Strict F1 (%)": j["strict_micro_f1"]*100,
-            "Macro F1 (%)": j["strict_macro_f1"]*100, "Perfect (%)": j["perfect_page_rate"]*100,
-            "Ghi chú": "Max-Setting (4.999 trang)",
-        })
-rows_cmp.append({
-    "Model": "GraphCascade-DINO (thr=0.30)",
-    "mAP (%)": 71.09, "AP50 (%)": 89.34, "AP75 (%)": 81.10,
-    "AP95 (%)": 16.94, "Strict F1 (%)": 89.94,
-    "Macro F1 (%)": 86.94, "Perfect (%)": 46.31,
-    "Ghi chú": "Colab 4.999 trang (tau_keep_coco=0.05, 0.186 s/tr)",
-})
-rows_cmp.append({
-    "Model": "GraphCascade-DINO (tau_keep=0.55)",
-    "mAP (%)": 68.31, "AP50 (%)": 85.23, "AP75 (%)": 78.03,
-    "AP95 (%)": 16.60, "Strict F1 (%)": 89.91,
-    "Macro F1 (%)": 86.79, "Perfect (%)": 47.21,
-    "Ghi chú": "Colab 4.999 trang (tối ưu F1/Perfect, 0.186 s/tr)",
-})
-df_cmp = pd.DataFrame(rows_cmp).sort_values("Strict F1 (%)", ascending=False)
-display(Markdown("### Bảng 6.3 — Đối chiếu `GraphCascade-DINO` với các mốc đại diện trong `overall_max_eval`"))
-display(
-    df_cmp.style.format({c: "{:.2f}" for c in df_cmp.columns if "(%)" in c})
-    .highlight_max(subset=[c for c in df_cmp.columns if "(%)" in c], color="#dcfce7")
-    .hide(axis="index")
-)
-
-fig, ax = plt.subplots(figsize=(11.5, 4.6))
-metrics_plot = ["Strict F1 (%)", "Macro F1 (%)", "AP75 (%)", "Perfect (%)"]
-x = np.arange(len(metrics_plot))
-w = 0.20
-bars = [
-    ("Nhánh A (YOLO)", [87.97, 85.56, 78.25, 32.57], "#64748b"),
-    ("Class-Aware WBF", [79.83, 80.86, 80.66, 23.22], "#f59e0b"),
-    ("GraphCascade-DINO (0.30)", [89.94, 86.94, 81.10, 46.31], "#2563eb"),
-]
-if "dino_m2doc" in data:
-    jd = data["dino_m2doc"]["json"]
-    bars.append(("DINO+M2Doc (Base)", [jd["strict_micro_f1"]*100, jd["strict_macro_f1"]*100, jd["AP75"]*100, jd["perfect_page_rate"]*100], "#16a34a"))
-for idx, (lbl, vals, col) in enumerate(bars):
-    ax.bar(x + (idx - (len(bars)-1)/2)*w, vals, w, label=lbl, color=col)
-    for xi, v in zip(x + (idx - (len(bars)-1)/2)*w, vals):
-        ax.text(xi, v + 0.8, f"{v:.1f}", ha="center", va="bottom", fontsize=7.8)
-ax.set_xticks(x)
-ax.set_xticklabels(metrics_plot)
-ax.set_ylim(0, 102)
-ax.set_ylabel("Điểm (%)")
-ax.set_title("So sánh GraphCascade-DINO (4.999 trang Colab) với các mốc nền", fontweight="bold")
-ax.legend()
-plt.tight_layout()
-plt.show()"""
+)"""
         )
     )
 

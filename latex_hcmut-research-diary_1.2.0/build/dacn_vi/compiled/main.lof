@@ -1,0 +1,34 @@
+\babel@toc {english}{}\relax 
+\babel@toc {vietnamese}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng (thang log) trên các trang chủ yếu là văn bản; (b) chỉ số nhiễu $\hat \sigma $ theo miền tài liệu (không vẽ điểm ngoại lai). Nguồn: \texttt {outputs/reports/data\_quality\_test.json}.}}{25}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Minh họa bốn trang đại diện của DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) trang bằng sáng chế quét xám có nhiễu cao hơn ($\hat \sigma =6{,}24$), và (d) trang nền tối/nhiều mực gây báo động giả cho bộ ước lượng độ nghiêng.}}{25}{figure.caption.37}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi trên một trang (hàm \texttt {analyze\_image}).}}{39}{figure.caption.45}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Precision/Recall/F1 theo lớp (Strict) và so sánh Strict–Loose của Docling trên 4.999 trang test. \textit {Title} có Strict F1 = 0 nhưng Loose Recall 0,696: hộp vẫn được tìm thấy, chỉ bị đổi nhãn thành \textit {Section-header}.}}{42}{figure.caption.53}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Biểu đồ theo lớp của M2Doc trên 4.999 trang test.}}{42}{figure.caption.54}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Biểu đồ theo lớp của PaddleOCR-VL (PP-DocLayoutV2). \textit {List-item} bằng 0 vì mô hình không có lớp tương ứng.}}{42}{figure.caption.55}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Hai ca lỗi điển hình của dots.mocr được công cụ \texttt {visualize\_split\_merge.py} tự động trích ra.}}{44}{figure.caption.58}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Tiến trình huấn luyện Method 8: loss, mAP validation, AP theo lớp và giá trị các cổng qua các epoch.}}{47}{figure.caption.63}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Đường cong huấn luyện Method 11: các thành phần loss và mAP/AP50/AP75 trên validation qua các epoch.}}{49}{figure.caption.67}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Phần cộng thêm từ ngữ cảnh sách của Method 10 tại $P_3,P_4,P_5$ trên bốn trang cùng tài liệu. Độ tương đồng cosine giữa phần cộng thêm của các trang ở $P_5$ là 0,999–1,000: ngữ cảnh gần như là \emph {hằng số} cho mọi trang trong tài liệu.}}{51}{figure.caption.71}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Trên: bố cục lặp lại giữa các trang của cùng tài liệu (đầu trang, chân trang, lề). Dưới: “trang trung bình” của tài liệu — thứ mà phép gộp trung bình LOO thực sự đưa vào mô hình.}}{52}{figure.caption.73}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Đánh đổi tốc độ–độ chính xác (Strict F1 @0,5). Đỏ: VLM; cam: đa phương thức; xanh dương: detector có sẵn; xanh lá: biến thể của nhóm. Tốc độ M8/M9 đo trên RTX 4070 với AMP, các mô hình khác trên RTX 4060 — chỉ so sánh được theo bậc độ lớn. Góc trên bên phải là vùng tốt nhất.}}{53}{figure.caption.76}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt giai đoạn ĐATN (16 tuần làm việc). M1–M5 là các mốc kiểm tra với giảng viên hướng dẫn.}}{65}{figure.caption.91}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}}{81}{figure.caption.104}%
+\contentsline {figure}{\numberline {D.2}{\ignorespaces Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}}{82}{figure.caption.105}%
+\contentsline {figure}{\numberline {D.3}{\ignorespaces Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}}{82}{figure.caption.106}%
+\contentsline {figure}{\numberline {D.4}{\ignorespaces Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}}{83}{figure.caption.107}%
+\contentsline {figure}{\numberline {D.5}{\ignorespaces Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}}{83}{figure.caption.108}%
+\contentsline {figure}{\numberline {D.6}{\ignorespaces Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}}{83}{figure.caption.109}%
+\addvspace {10\p@ }

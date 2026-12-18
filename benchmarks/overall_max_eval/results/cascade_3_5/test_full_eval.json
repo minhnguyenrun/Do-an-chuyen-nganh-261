@@ -1,0 +1,85 @@
+{
+  "_source": "Extracted from method_slice/Cascade_3_5_M2Doc_DINO_EndToEnd.ipynb (Cell 26, Tầng 2: Cascade-3.5 + P2 Refiner, Colab 4,999 DocLayNet TEST pages)",
+  "num_images": 4999,
+  "mAP": 0.8710,
+  "AP50": 0.9283,
+  "AP75": 0.9084,
+  "AP95": 0.5878,
+  "AP_small": 0.7209,
+  "AP_medium": null,
+  "AP_large": null,
+  "strict_micro_precision": null,
+  "strict_micro_recall": null,
+  "strict_micro_f1": 0.9017,
+  "strict_macro_f1": 0.8845,
+  "loose_micro_f1": null,
+  "cls_accuracy": 0.9648,
+  "merge_gt_rate": 0.0443,
+  "merge_box_rate": null,
+  "split_gt_rate": 0.0033,
+  "split_frag_rate": null,
+  "missed_rate": null,
+  "bg_rate": null,
+  "perfect_page_rate": 0.4667,
+  "mean_inference_time_s": 0.312,
+  "fps": 3.2051282051282053,
+  "per_category": {
+    "Caption": {
+      "ap": 0.8604,
+      "ap50": 0.9014
+    },
+    "Footnote": {
+      "ap": 0.8451,
+      "ap50": 0.9101
+    },
+    "Formula": {
+      "ap": 0.9108,
+      "ap50": 0.9565
+    },
+    "List-item": {
+      "ap": 0.9213,
+      "ap50": 0.9458
+    },
+    "Page-footer": {
+      "ap": 0.8369,
+      "ap50": 0.9735
+    },
+    "Page-header": {
+      "ap": 0.8765,
+      "ap50": 0.9497
+    },
+    "Picture": {
+      "ap": 0.7876,
+      "ap50": 0.8701
+    },
+    "Section-header": {
+      "ap": 0.8864,
+      "ap50": 0.9362
+    },
+    "Table": {
+      "ap": 0.8689,
+      "ap50": 0.9159
+    },
+    "Text": {
+      "ap": 0.9284,
+      "ap50": 0.9548
+    },
+    "Title": {
+      "ap": 0.8586,
+      "ap50": 0.8974
+    }
+  },
+  "per_class_f1": {
+    "Caption": 0.8389,
+    "Footnote": 0.8791,
+    "Formula": 0.9259,
+    "List-item": 0.9076,
+    "Page-footer": 0.9448,
+    "Page-header": 0.9057,
+    "Picture": 0.8184,
+    "Section-header": 0.8855,
+    "Table": 0.8768,
+    "Text": 0.9131,
+    "Title": 0.8338
+  }
+}

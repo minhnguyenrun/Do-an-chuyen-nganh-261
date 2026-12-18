@@ -1,0 +1,85 @@
+{
+  "_source": "Extracted from method2/Kết quả/Cascade_3_0_M2_DINO_EndToEnd.ipynb (Cell 35, Colab 4,999 DocLayNet TEST pages, thr=0.30, tau_keep_coco=0.05)",
+  "num_images": 4999,
+  "mAP": 0.7109,
+  "AP50": 0.8934,
+  "AP75": 0.8110,
+  "AP95": 0.1694,
+  "AP_small": 0.5273,
+  "AP_medium": null,
+  "AP_large": null,
+  "strict_micro_precision": null,
+  "strict_micro_recall": null,
+  "strict_micro_f1": 0.8994,
+  "strict_macro_f1": 0.8694,
+  "loose_micro_f1": null,
+  "cls_accuracy": 0.9593,
+  "merge_gt_rate": 0.0428,
+  "merge_box_rate": null,
+  "split_gt_rate": 0.0041,
+  "split_frag_rate": null,
+  "missed_rate": null,
+  "bg_rate": null,
+  "perfect_page_rate": 0.4631,
+  "mean_inference_time_s": 0.186,
+  "fps": 5.376344086021505,
+  "per_category": {
+    "Caption": {
+      "ap": 0.7051,
+      "ap50": 0.8775
+    },
+    "Footnote": {
+      "ap": 0.6824,
+      "ap50": 0.8516
+    },
+    "Formula": {
+      "ap": 0.7519,
+      "ap50": 0.9498
+    },
+    "List-item": {
+      "ap": 0.7798,
+      "ap50": 0.9129
+    },
+    "Page-footer": {
+      "ap": 0.6268,
+      "ap50": 0.9494
+    },
+    "Page-header": {
+      "ap": 0.6391,
+      "ap50": 0.8669
+    },
+    "Picture": {
+      "ap": 0.5839,
+      "ap50": 0.8551
+    },
+    "Section-header": {
+      "ap": 0.7132,
+      "ap50": 0.9172
+    },
+    "Table": {
+      "ap": 0.8071,
+      "ap50": 0.8867
+    },
+    "Text": {
+      "ap": 0.8344,
+      "ap50": 0.9222
+    },
+    "Title": {
+      "ap": 0.6964,
+      "ap50": 0.8384
+    }
+  },
+  "per_class_f1": {
+    "Caption": 0.8625,
+    "Footnote": 0.7445,
+    "Formula": 0.9159,
+    "List-item": 0.9060,
+    "Page-footer": 0.9244,
+    "Page-header": 0.8855,
+    "Picture": 0.8240,
+    "Section-header": 0.8815,
+    "Table": 0.8803,
+    "Text": 0.9152,
+    "Title": 0.8240
+  }
+}
