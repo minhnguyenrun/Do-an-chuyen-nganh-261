@@ -1,218 +1,284 @@
-\chapter{Cấu trúc kho mã nguồn và hướng dẫn chạy}
+\chapter{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}
+\label{app:m15-31}
+\label{app:hparams}
+
+Phụ lục này lưu trữ đầy đủ sơ đồ kiến trúc, công thức toán học thành phần bổ sung và cấu hình siêu tham số huấn luyện cho toàn bộ 17 biến thể mở rộng trên nền \code{DINO+M2Doc} (Method 15--31) nhằm phục vụ tra cứu và kiểm chứng chi tiết cho mục~\ref{sec:mod-detect} và Bảng~\ref{tab:overall-max20}. Toàn bộ các biến thể giữ nền đa phương thức đều áp dụng nguyên lý \emph{khởi tạo trung hòa bằng 0} (Zero-Init: $\alpha^{(0)}=0$ hoặc $\mathbf{W}_{\text{out}}^{(0)}=\mathbf{0}$) để bảo toàn chính xác trạng thái tiền huấn luyện tại bước tối ưu $t=0$.
+
+\section{Siêu tham số huấn luyện chung}
+
+Toàn bộ các biến thể Method 15--31 được tinh chỉnh từ trọng số \code{DINO+M2Doc} hội tụ (backbone ResNet-50 đóng băng) với tốc độ học phân biệt giữa các tham số cũ và nhánh mới nhằm tránh phá vỡ biểu diễn đã học (Bảng~\ref{tab:hparams-m15-31}).
+
+\begin{table}[H]
+\centering
+\caption{Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}
+\label{tab:hparams-m15-31}
+\small
+\begin{tabularx}{\textwidth}{L{4.4cm}Y}
+\toprule
+\textbf{Tham số} & \textbf{Thiết lập thực nghiệm} \\ \midrule
+Trọng số khởi tạo & \code{dino\_m2doc\_r50.pth} (riêng Method 23 thuần thị giác khởi tạo từ D-FINE-L) \\
+Dữ liệu tinh chỉnh & Lấy mẫu phân tầng theo 6 miền DocLayNet (1.600 trang cho M15--M25; 700 trang cho M26--M31); chọn checkpoint trên 300 trang validation cố định; đánh giá cuối trên toàn bộ 4.999 trang TEST \\
+Tốc độ học (AdamW) & Tham số Transformer cũ: $10^{-5}$; nhánh bổ sung mới: $2\times 10^{-4}$; lịch học warmup 10\% + cosine decay \\
+Độ chính xác tính toán & Huấn luyện: \code{bf16} kết hợp gradient checkpointing ở bộ mã hóa; suy luận \& đánh giá cuối: \code{fp32} \\
+Quy tắc ngữ cảnh (M26--M31) & Leave-One-Out (LOO): $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ trên kho \code{BookContextStore}, tuyệt đối không dùng nhãn thật trang đang xét \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Nhóm cải tiến đơn trang (Method 15--25)}
+
+\subsection{Method 15 -- Relation-DINO}
+Chèn thiên vị quan hệ hình học 2D (vector 8 chiều $\mathbf{g}_{ij}$) giữa 900 hộp tham chiếu qua MLP khởi tạo 0 vào tự chú ý của bộ giải mã (Hình~\ref{fig:arch-m15}):
+\begin{equation}
+  \mathbf{g}_{ij} = \Big[\tfrac{\Delta x}{w_i},\; \tfrac{\Delta y}{h_i},\; \log\!\big(\tfrac{|\Delta x|}{w_i}+\varepsilon\big),\; \log\!\big(\tfrac{|\Delta y|}{h_i}+\varepsilon\big),\; \log\!\big(\tfrac{w_j}{w_i+\varepsilon}\big),\; \log\!\big(\tfrac{h_j}{h_i+\varepsilon}\big),\; \mathrm{IoU}(\mathbf{b}_i,\mathbf{b}_j),\; \mathrm{IoA}(\mathbf{b}_i,\mathbf{b}_j)\Big],
+\end{equation}
+\begin{equation}
+  \mathrm{Attn}^{(\ell,h)}(\mathbf{Q},\mathbf{K},\mathbf{V}) = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}} + \mathbf{B}^{(\ell,h)}\right)\mathbf{V}, \qquad B_{ij}^{(\ell,h)} = \big[\phi_{\text{MLP}}^{(\ell)}(\mathbf{g}_{ij})\big]_h.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method15.png}
+  \caption{Sơ đồ kiến trúc Method 15 (Relation-DINO).}
+  \label{fig:arch-m15}
+\end{figure}
+
+\subsection{Method 16 -- Align-DINO}
+Dùng IoU-Aware Varifocal Loss, nhánh ghép một--nhiều ($k=4$) và phạt lỗi gộp/tách theo $\mathrm{IoA}$ (Hình~\ref{fig:arch-m16}):
+\begin{equation}
+  \mathcal{L}_{\text{M16}} = \mathcal{L}_{\text{VFL}}(p, q) + \mathcal{L}_{\text{box}} + \lambda_{\text{o2m}}\mathcal{L}_{\text{o2m}}^{(k=4)} + \lambda_{\text{ms}}\mathcal{L}_{\text{MS}}, \qquad
+  \mathcal{L}_{\text{MS}} = \frac{1}{N_{\text{neg}}}\sum_{i}\max\!\big(0,\; \mathrm{IoA}(\hat{\mathbf{b}}_i, \mathbf{b}_j) - 0{,}35\big)\cdot\mathbb{I}[\text{gộp/tách}].
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method16.png}
+  \caption{Sơ đồ kiến trúc Method 16 (Align-DINO).}
+  \label{fig:arch-m16}
+\end{figure}
+
+\subsection{Method 17 -- TypoOCR-DINO}
+Hòa trộn lưới kiểu chữ 8 kênh $\mathbf{T}\in\mathbb{R}^{8\times 128\times 128}$ từ các ô chữ PDF vào 4 tầng neck qua cổng Zero-Init, tiêm tối đa 64 truy vấn cụm OCR và áp dụng \code{cell-snap} (Hình~\ref{fig:arch-m17}):
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{CNN}}(\mathbf{T}))\big), \qquad \alpha_s^{(0)}=0.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method17.png}
+  \caption{Sơ đồ kiến trúc Method 17 (TypoOCR-DINO).}
+  \label{fig:arch-m17}
+\end{figure}
+
+\subsection{Method 18 -- HiRes5S-DINO}
+Mở rộng chú ý chéo biến dạng ở bộ giải mã từ 4 tỉ lệ ($P_3$--$P_6$) lên 5 tỉ lệ ($P_2$--$P_6$, stride 4) với khởi tạo 0 cho mức $P_2$ (Hình~\ref{fig:arch-m18}):
+\begin{equation}
+  \mathrm{MSDeformAttn}(\mathbf{z}_q, \hat{\mathbf{p}}_q, \{\mathbf{F}_l\}_{l=1}^{5}) = \sum_{m=1}^{M}\mathbf{W}_m \left[\sum_{l=1}^{5}\sum_{k=1}^{K} A_{mlqk}\,\mathbf{W}'_m\,\mathbf{F}_l\!\big(\phi_l(\hat{\mathbf{p}}_q)+\Delta\mathbf{p}_{mlqk}\big)\right], \quad \mathbf{W}_{P_2}^{(0)}=\mathbf{0}.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method18.png}
+  \caption{Sơ đồ kiến trúc Method 18 (HiRes5S-DINO).}
+  \label{fig:arch-m18}
+\end{figure}
+
+\subsection{Method 19 -- StructRel-DINO}
+Đầu phụ đa nhiệm học ba quan hệ cấu trúc có hướng nội trang (\textit{Caption-Of}, \textit{Section-Parent}, \textit{Reading-Next}), tách bỏ hoàn toàn lúc suy luận (Hình~\ref{fig:arch-m19}):
+\begin{equation}
+  \hat{p}_{ij}^{(r)} = \sigma\!\Big(\mathbf{w}_r^\top \,\mathrm{MLP}\big([\mathbf{h}_i \,\|\, \mathbf{h}_j \,\|\, \mathbf{h}_i\odot\mathbf{h}_j \,\|\, \mathbf{g}_{ij}]\big)\Big), \qquad \mathcal{L}_{\text{M19}} = \mathcal{L}_{\text{DINO}} + 0{,}5\sum_{r=1}^{3}\mathrm{BCE}(\hat{p}_{ij}^{(r)}, y_{ij}^{(r)}).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method19.png}
+  \caption{Sơ đồ kiến trúc Method 19 (StructRel-DINO).}
+  \label{fig:arch-m19}
+\end{figure}
+
+\subsection{Method 20 -- DFINE-DINO}
+Kết hợp bộ giải mã 5 tỉ lệ $P_2$ với tinh chỉnh phân phối cạnh rời rạc FDR và tự chưng cất GO-LSD~\cite{peng2025dfine} (Hình~\ref{fig:arch-m20}):
+\begin{equation}
+  \Delta e^{(\ell)} = \sum_{k=0}^{n} W_k\,\mathrm{pr}_k^{(\ell)}(e), \qquad
+  \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e\in\{l,t,r,b\}} w_{\text{IoU}}\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}^{(L)}(e)\big) \,\big\|\, \mathrm{pr}^{(\ell)}(e)\Big).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method20.png}
+  \caption{Sơ đồ kiến trúc Method 20 (DFINE-DINO).}
+  \label{fig:arch-m20}
+\end{figure}
+
+\subsection{Method 21 -- DEIM-Align-DINO}
+Ghép một--một kết hợp Matchability-Aware Loss (MAL)~\cite{huang2025deim}, phạt gộp/tách và tăng cường Dense-O2O, suy luận không cần NMS (Hình~\ref{fig:arch-m21}):
+\begin{equation}
+  \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^\gamma\log p - (1-q^\gamma)\log(1-p), & q>0, \\ -p^\gamma\log(1-p), & q=0, \end{cases} \qquad (\gamma=1{,}5).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method21.png}
+  \caption{Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO).}
+  \label{fig:arch-m21}
+\end{figure}
+
+\subsection{Method 22 -- Synergy-DINO}
+Hợp nhất có chọn lọc bốn nhánh không xung đột ($P_2$-Dec, lưới kiểu chữ 8 kênh, StructRel, phạt gộp/tách) kèm \code{cell-snap} (Hình~\ref{fig:arch-m22}):
+\begin{equation}
+  \mathcal{F}_{\text{dec}} = \{\mathbf{F}_{P_2}, \tilde{\mathbf{F}}_{P_3}, \dots, \tilde{\mathbf{F}}_{P_6}\}, \qquad \mathcal{L}_{\text{M22}} = \mathcal{L}_{\text{DINO}} + \lambda_{\text{rel}}\mathcal{L}_{\text{StructRel}} + \lambda_{\text{ms}}\mathcal{L}_{\text{MS}}.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method22.png}
+  \caption{Sơ đồ kiến trúc Method 22 (Synergy-DINO).}
+  \label{fig:arch-m22}
+\end{figure}
+
+\subsection{Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}
+Nhánh đối chứng thuần ảnh RGB $640\times 640$ (0\% văn bản) dùng D-FINE + MAL + đầu phụ thứ tự đọc, đạt tốc độ 47,5 trang/giây (Hình~\ref{fig:arch-m23}):
+\begin{equation}
+  \mathcal{L}_{\text{M23}} = \mathcal{L}_{\text{MAL}} + \mathcal{L}_{\text{FDR/GO-LSD}} + \lambda_{\text{ro}}\,\mathcal{L}_{\text{reading-order}}.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method23.png}
+  \caption{Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout).}
+  \label{fig:arch-m23}
+\end{figure}
+
+\subsection{Method 24 -- CellGraph-DINO}
+Thay quy tắc \code{cell-snap} bằng mạng đồ thị chú ý theo cạnh (GAT 3 tầng) trên đồ thị lân cận $k$-NN ($k=8$) của các ô chữ PDF (Hình~\ref{fig:arch-m24}):
+\begin{equation}
+  \alpha_{uv}^{(\ell)} = \mathrm{softmax}_{v\in\mathcal{N}(u)}\!\Big(\mathrm{LeakyReLU}\big(\mathbf{a}^\top[\mathbf{W}\mathbf{h}_u^{(\ell)} \,\|\, \mathbf{W}\mathbf{h}_v^{(\ell)} \,\|\, \mathbf{W}_e\mathbf{e}_{uv}]\big)\Big), \qquad \mathbf{h}_u^{(\ell+1)} = \sigma\!\Big(\sum_{v\in\mathcal{N}(u)}\alpha_{uv}^{(\ell)}\mathbf{W}\mathbf{h}_v^{(\ell)}\Big).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method24.png}
+  \caption{Sơ đồ kiến trúc Method 24 (CellGraph-DINO).}
+  \label{fig:arch-m24}
+\end{figure}
+
+\subsection{Method 25 -- Axial-RoDLA-DINO}
+Chèn chú ý dải trục ngang ($1\times W$) và dọc ($H\times 1$) khởi tạo 0 vào 4 tầng neck kết hợp tăng cường nhiễu tài liệu theo hướng RoDLA~\cite{chen2024rodla} (Hình~\ref{fig:arch-m25}):
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\beta_s)\,\Big(\mathrm{MHSA}_{\text{H}}(\mathbf{u}_s)\oplus_{\text{row}} \mathrm{MHSA}_{\text{V}}(\mathbf{v}_s)\Big), \qquad \beta_s^{(0)}=0.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method25.png}
+  \caption{Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO).}
+  \label{fig:arch-m25}
+\end{figure}
+
+\section{Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}
+
+\subsection{Method 26 -- BookMap-DINO}
+Bản đồ tiên nghiệm mật độ LOO 22 kênh $\mathbf{M}_t$ (11 kênh mật độ trung bình $M_{t,c}$ và 11 kênh làm sắc $M_{t,c}^2$) hòa trộn theo cổng Zero-Init vào 4 tầng neck (Hình~\ref{fig:arch-m26}):
+\begin{equation}
+  M_{t,c}(u,v) = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], \qquad
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{map}}(\mathbf{M}_t))\big).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method26.png}
+  \caption{Sơ đồ kiến trúc Method 26 (BookMap-DINO).}
+  \label{fig:arch-m26}
+\end{figure}
+
+\subsection{Method 27 -- BookProto-DINO}
+Nén phong cách trình bày tài liệu thành 11 nguyên mẫu theo lớp $\mathbf{P}_t\in\mathbb{R}^{11\times 16}$ ($\approx 11\text{ KB}$/tài liệu) và tiêm qua chú ý chéo khởi tạo 0 ở tầng giải mã cuối (Hình~\ref{fig:arch-m27}):
+\begin{equation}
+  \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\gamma)\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \mathbf{K}_P,\, \mathbf{K}_P\big), \qquad \gamma^{(0)}=0.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method27.png}
+  \caption{Sơ đồ kiến trúc Method 27 (BookProto-DINO).}
+  \label{fig:arch-m27}
+\end{figure}
+
+\subsection{Method 28 -- BookFeat-DINO}
+Ghép phần dư (Residual-Concat) đặc trưng $P_4/P_5$ trung bình LOO từ backbone đóng băng vào trước bộ mã hóa kết hợp Context Dropout $m\sim\mathrm{Bernoulli}(0{,}9)$ (Hình~\ref{fig:arch-m28}):
+\begin{equation}
+  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \tanh(\alpha_s)\,\mathrm{Conv}_{1\times 1}^{(s)}\!\Big(\big[\mathbf{F}_s \,\|\, m\cdot\bar{\mathbf{F}}_{s,\text{LOO}}\big]\Big), \qquad \alpha_s^{(0)}=0.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method28.png}
+  \caption{Sơ đồ kiến trúc Method 28 (BookFeat-DINO).}
+  \label{fig:arch-m28}
+\end{figure}
+
+\subsection{Method 29 -- AnchorQuery-DINO}
+Trích tối đa $K=48$ hộp neo từ 3--5 trang mẫu phân bố đều trong $\mathcal{R}_t$, tiêm mềm vào đuôi 900 truy vấn trước giải mã và chú ý chéo muộn ở tầng giải mã cuối (Hình~\ref{fig:arch-m29}):
+\begin{equation}
+  \tilde{\mathbf{Q}}_{0,[-K:]} = \mathbf{Q}_{0,[-K:]} + \tanh(\alpha_{\text{pre}})\,\mathbf{U}_t, \qquad \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\alpha_{\text{post}})\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \mathbf{U}_t,\, \mathbf{U}_t\big).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method29.png}
+  \caption{Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO).}
+  \label{fig:arch-m29}
+\end{figure}
+
+\subsection{Method 30 -- BookTypo-DINO}
+Lưới kiểu chữ 12 kênh chuẩn hóa theo toàn tài liệu (0\% nhãn dự đoán trước), bổ sung khoảng cách tới vị trí đầu/chân trang, lề trái đặc trưng và chỉ số trang chẵn/lẻ, kết hợp \code{cell-snap} (Hình~\ref{fig:arch-m30}):
+\begin{equation}
+  T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method30.png}
+  \caption{Sơ đồ kiến trúc Method 30 (BookTypo-DINO).}
+  \label{fig:arch-m30}
+\end{figure}
+
+\subsection{Method 31 -- BookConsist-DINO}
+Kết hợp D-FINE (FDR + GO-LSD), chú ý chéo tới cửa sổ trang láng giềng $t\pm 1, t\pm 2$ (kèm cờ cùng tính chẵn/lẻ) và mất mát nhất quán liên trang cho các vùng đồng thuận $q_i^{\text{nb}}\ge 0{,}70$ (Hình~\ref{fig:arch-m31}):
+\begin{equation}
+  \tilde{\mathbf{H}}^{(L)} = \mathbf{H}^{(L)} + \tanh(\gamma_{\text{nb}})\,\mathrm{CrossAttn}\!\big(\mathbf{H}^{(L)},\, \phi_{\text{nb}}(\mathbf{N}_t),\, \phi_{\text{nb}}(\mathbf{N}_t)\big), \qquad
+  \mathcal{L}_{\text{M31}} = \mathcal{L}_{\text{DINO}} + \mathcal{L}_{\text{FDR/GO-LSD}} + 0{,}15\sum_{i:\,q_i^{\text{nb}}\ge 0{,}70}\mathrm{KL}\!\big(\mathbf{p}_i^{\text{nb}} \,\|\, \hat{\mathbf{p}}_i\big).
+\end{equation}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{arch_method31.png}
+  \caption{Sơ đồ kiến trúc Method 31 (BookConsist-DINO).}
+  \label{fig:arch-m31}
+\end{figure}
+
+\chapter{Cấu trúc kho mã nguồn và hướng dẫn tái lập}
 \label{app:repo}
+
+Toàn bộ mã nguồn tải dữ liệu, phân tích chất lượng ảnh, bộ đánh giá thống nhất, các mô hình nền, chuỗi cải tiến và nhánh kiến trúc độc lập được tổ chức theo cấu trúc mô-đun sau:
 
 \begin{lstlisting}
 DO-AN-261/
-|-- datasets/               # du lieu (chay local, khong push)
-|-- eda/                    # notebook EDA + data_quality_stats.py
+|-- datasets/                   # Du lieu chuan (DocLayNet, PubLayNet, DocBank)
+|-- eda/                        # Notebook EDA va data_quality_stats.py
 |-- scripts/
-|   |-- download_datasets/  # tai DocLayNet / PubLayNet / DocBank
-|   `-- evaluate_predictions.py   # danh gia thong nhat
+|   |-- download_datasets/      # Tai va chuan hoa bo du lieu
+|   `-- evaluate_predictions.py # Script danh gia thong nhat
 |-- src/common/
-|   |-- metrics.py          # Strict/Loose F1, COCO mAP, error_analysis
-|   |-- profiling.py        # thoi gian / RAM / VRAM
-|   `-- splits.py           # quy uoc train / valid / test
+|   |-- metrics.py              # IoU/IoA, Strict/Loose F1, COCO mAP, phan tich loi
+|   |-- profiling.py            # Do thoi gian suy luan, FPS va VRAM dinh
+|   `-- splits.py               # Quy uoc chia tap train / valid / test
 |-- methods/
 |   |-- docling/ paddleocr_vl/ m2doc/ dino_m2doc/
-|   |-- dots_ocr/ dots_mocr/ chandra/          # baseline
-|   |-- method15/ ... method31/                # cac bien the phat trien
-|   |-- dino_common/                           # huan luyen va ngu canh dung chung
-|   `-- heron_ft/                              # baseline tinh chinh khong ngu canh
-|-- kaggle/                 # cau hinh Kaggle Kernels
-|-- notebooks/overall_benchmark_comparison.ipynb
-|-- visualization/scripts/  # ve GT vs du doan, ca tach/gop
-`-- outputs/                # predictions/, reports/, runtime/ (khong push)
+|   |-- dots_ocr/ dots_mocr/ chandra/   # Cac mo hinh nen doi chung (POC)
+|   |-- dino_common/                    # Khung huan luyen va BookContextStore
+|   `-- method15/ ... method31/         # Chuoi thu nghiem cai tien DINO+M2Doc
+|-- method_uni/                 # Nhanh kien truc da tang doc lap GraphCascade-DINO
+|-- benchmarks/overall_max_eval/# Dong co cham diem thong nhat 4.999 trang TEST
+|-- visualization/scripts/      # Truc quan hoa hop bao va phan tich loi
+`-- report_dacn/                # Ma nguon bao cao LaTeX (Tieng Viet & Tieng Anh)
 \end{lstlisting}
 
-\paragraph{Tải dữ liệu.}
+\paragraph{Các lệnh tái lập chính:}
 \begin{lstlisting}
-python scripts/download_datasets/download_doclaynet.py --splits test validation
-python scripts/download_datasets/download_doclaynet.py --max-size-gb 1
-\end{lstlisting}
-
-\paragraph{Thống kê chất lượng ảnh (mục~\ref{sec:data-quality}).}
-\begin{lstlisting}
+# 1. Thong ke chat luong anh tren 4.999 trang DocLayNet TEST
 python eda/data_quality_stats.py \
   --ann datasets/doclaynet_test/processed/annotations/test.json \
   --img-dir datasets/doclaynet_test/processed/images \
   --out outputs/reports/data_quality_test.json --workers 16
+
+# 2. Danh gia mot phuong phap bang bo cham diem thong nhat
+python scripts/evaluate_predictions.py \
+  --method docling --dataset doclaynet_test --split test --iou-threshold 0.5 --loose
+
+# 3. Huan luyen va danh gia mot bien the trong chuoi Method 15--31
+python methods/dino_common/full_train.py --method method30
 \end{lstlisting}
-
-\paragraph{Chạy suy luận và đánh giá một phương pháp.}
-\begin{lstlisting}
-python methods/docling/src/run_inference.py --dataset doclaynet_test --skip-existing
-python scripts/evaluate_predictions.py --method docling --dataset doclaynet_test \
-       --split test --iou-threshold 0.5 --loose --plot outputs/reports/docling.png
-\end{lstlisting}
-
-\paragraph{Chạy notebook không giao diện.} Thời gian chờ mặc định của nbconvert là 30 giây/cell, phải đặt \code{-1}:
-\begin{lstlisting}
-python -m jupyter nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=-1 methods/docling/notebooks/docling_report.ipynb
-\end{lstlisting}
-
-\paragraph{Baseline tinh chỉnh không ngữ cảnh.}
-\begin{lstlisting}
-python -u methods/heron_ft/train_heron_ft.py --epochs 3
-# --keep-hf-dn-bug : tai hien loi mat na khu nhieu cua Transformers 4.49
-\end{lstlisting}
-
-\chapter{Siêu tham số huấn luyện}
-\label{app:hparams}
-
-\begin{table}[H]
-\centering
-\caption{Siêu tham số chính của các mô hình huấn luyện đầy đủ}
-\label{tab:hparams}
-\small
-\begin{tabularx}{\textwidth}{L{3.4cm}YYYY}
-\toprule
-\textbf{Tham số} & \textbf{Method 8} & \textbf{Method 9} & \textbf{Method 10} & \textbf{Method 11} \\ \midrule
-Mô hình nền & Heron RT-DETRv2 & YOLOv26-L DocLayNet & Heron RT-DETRv2 & Heron RT-DETRv2 \\
-Kích thước ảnh & 640 & 640 & 640 & 640 \\
-Ngữ cảnh & Heatmap 22 kênh $80^2$ & Heatmap 22 kênh $80^2$ & Đặc trưng $P_{3..5}$ LOO & Đặc trưng $P_{3..5}$ LOO \\
-Cửa sổ sách & 64 trang & 64 trang & cả tài liệu & cả tài liệu \\
-Kết hợp & Cổng vô hướng & Cổng vô hướng & Adapter + cổng & Residual-Concat \\
-Backbone & Đóng băng & Fine-tune (LR thấp) & Đóng băng & Đóng băng \\
-Hàm mất mát & CW-VFL + L1 + GIoU & Loss YOLO & CW-VFL + L1 + GIoU & VFL chuẩn + L1 + GIoU \\
-Batch hiệu dụng & 16 & 16 (8$\times$2) & 16 & 16 (8$\times$2) \\
-Tốc độ học (Sidecar/mô hình/cổng) & $10^{-4}$ / $10^{-5}$ / $5\cdot10^{-3}$ & $10^{-4}$ / $5\cdot10^{-5}$ / $5\cdot10^{-3}$ & $5\cdot10^{-5}$ (cổng riêng) & $5\cdot10^{-5}$ \\
-Lịch học & Warmup 1 epoch + cosine (khởi động lại khi huấn luyện tiếp từ epoch 6) & Warmup 1 epoch & Warmup 5\% + cosine & Warmup 5\% + cosine \\
-Số epoch (ghi nhận) & 14 & 14--15 & 6 (dừng sớm) & 14 \\
-Epoch tốt nhất & 6 & -- & 2 & 11 \\
-Thời gian/epoch & $\approx$67 phút & $\approx$55 phút & 75–95 phút & 79–110 phút \\
-VRAM đỉnh & 3,7~GB & $\approx$0,5~GB$^*$ & 4,0~GB & 4,4~GB \\
-Độ chính xác số & bf16 & AMP & bf16 & bf16 \\
-\bottomrule
-\multicolumn{5}{l}{\footnotesize $^*$ Theo nhật ký huấn luyện của notebook Method 9; cần xác minh lại.}
-\end{tabularx}
-\end{table}
-
-\chapter{Bảng phân tích lỗi chi tiết của Docling}
-\label{app:docling-detail}
-
-\begin{table}[H]
-\centering
-\caption{Bảng A — số phận của GT theo lớp (Docling, IoU$\ge$0,95, 4.999 trang). Mỗi hàng cộng lại bằng số GT.}
-\label{tab:docling-fate}
-\scriptsize
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{lrrrrrrrrrrr}
-\toprule
-\textbf{Lớp} & \textbf{GT} & \textbf{Đúng} & \textbf{Sai nhãn} & \textbf{Lệch} & \textbf{Lệch+sai} & \textbf{Bị tách} & \textbf{Bị gộp} & \textbf{Phức tạp} &
-\textbf{Bỏ sót} & \textbf{Det-R} & \textbf{Cls-Acc} \\ \midrule
-Text & 29.940 & 15.990 & 350 & 9.477 & 1.236 & 398 & 1.791 & 300 & 398 & 0,546 & 0,979 \\
-List-item & 10.522 & 3.776 & 131 & 5.212 & 472 & 41 & 530 & 244 & 116 & 0,371 & 0,966 \\
-Section-header & 8.550 & 993 & 40 & 6.454 & 264 & 28 & 582 & 89 & 100 & 0,121 & 0,961 \\
-Page-footer & 3.994 & 249 & 1 & 3.419 & 18 & 195 & 82 & 0 & 30 & 0,063 & 0,996 \\
-Picture & 3.534 & 2.110 & 18 & 660 & 69 & 172 & 377 & 18 & 110 & 0,602 & 0,992 \\
-Page-header & 3.366 & 595 & 6 & 2.295 & 266 & 54 & 83 & 1 & 66 & 0,179 & 0,990 \\
-Table & 2.394 & 1.699 & 77 & 169 & 27 & 105 & 257 & 33 & 27 & 0,742 & 0,957 \\
-Formula & 1.966 & 408 & 2 & 1.453 & 6 & 27 & 57 & 0 & 13 & 0,209 & 0,995 \\
-Caption & 1.543 & 456 & 21 & 790 & 110 & 7 & 140 & 14 & 5 & 0,309 & 0,956 \\
-Footnote & 387 & 85 & 19 & 232 & 38 & 6 & 7 & 0 & 0 & 0,269 & 0,817 \\
-Title & 335 & 0 & 81 & 0 & 135 & 8 & 37 & 61 & 13 & 0,242 & 0,000 \\ \midrule
-Tổng & 66.531 & 26.361 & 746 & 30.161 & 2.641 & 1.041 & 3.943 & 760 & 878 & 0,407 & 0,972 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở IoU 0,95, cột “Lệch” (IoU trong $[0{,}5; 0{,}95)$) chiếm 45\% số GT — gần bằng số GT “Đúng”. Với \textit{Section-header},
-\textit{Page-footer}, \textit{Page-header}, \textit{Formula}, phần lớn GT rơi vào “Lệch”: đây là các hộp dẹt mà dung sai ở IoU 0,95 dưới 1~px
-(Bảng~\ref{tab:docling-loc}).
-
-\begin{table}[H]
-\centering
-\caption{Thang tham chiếu độ khít biên của Docling ở IoU$\ge$0,95}
-\label{tab:docling-loc}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lrrrrrrrrr}
-\toprule
-\textbf{Lớp} & \textbf{Số cặp} & \textbf{Dung sai} & \textbf{Lệch biên} & \textbf{$\le$1~px} & \textbf{$\le$2~px} & \textbf{Đạt} & \textbf{Trần $\pm$1} &
-\textbf{Trần $\pm$2} & \textbf{Tương đương} \\ \midrule
-Text & 26.893 & 1,07 & 0,82 & 58,7\% & 82,4\% & 60,8\% & 76,8\% & 54,7\% & 1,7~px \\
-List-item & 9.565 & 0,51 & 0,73 & 65,4\% & 85,9\% & 40,8\% & 55,3\% & 25,7\% & 1,4~px \\
-Section-header & 7.714 & 0,34 & 0,86 & 57,1\% & 84,4\% & 13,4\% & 29,7\% & 8,8\% & 1,6~px \\
-Page-footer & 3.436 & 0,26 & 0,77 & 65,5\% & 83,6\% & 7,3\% & 11,3\% & 2,1\% & 1,3~px \\
-Picture & 2.798 & 2,51 & 1,37 & 31,0\% & 70,6\% & 76,1\% & 96,2\% & 87,3\% & 2,9~px \\
-Page-header & 3.138 & 0,28 & 0,66 & 66,2\% & 86,6\% & 19,2\% & 27,1\% & 7,4\% & 1,3~px \\
-Table & 1.957 & 3,34 & 1,31 & 30,4\% & 75,9\% & 90,8\% & 99,0\% & 94,1\% & 2,4~px \\
-Formula & 1.835 & 0,92 & 1,38 & 37,1\% & 62,5\% & 22,3\% & 82,7\% & 47,6\% & 3,6~px \\
-Caption & 1.367 & 0,37 & 0,73 & 67,8\% & 89,8\% & 34,9\% & 43,8\% & 23,7\% & 1,4~px \\
-Footnote & 370 & 0,42 & 0,81 & 65,7\% & 94,3\% & 28,1\% & 45,5\% & 18,6\% & 1,6~px \\
-Title & 201 & 0,45 & 1,09 & 47,3\% & 67,2\% & 40,3\% & 52,8\% & 25,1\% & 1,3~px \\ \midrule
-Tổng & 59.274 & 0,69 & 0,85 & 57,7\% & 82,3\% & 45,7\% & 61,8\% & 40,5\% & 1,7~px \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Đọc ví dụ: với \textit{Page-footer}, nếu lấy chính GT rồi dịch ngẫu nhiên mỗi cạnh $\pm1$~px thì chỉ 11,3\% còn đạt IoU 0,95. Nghĩa là ngay cả
-một người gán nhãn thứ hai cũng khó đạt IoU 0,95 với \textit{Page-footer}; con số mAP@0,95 của lớp này phản ánh độ nhất quán của quy ước gán
-nhãn nhiều hơn là chất lượng mô hình.
-
-\begin{table}[H]
-\centering
-\caption{Tóm tắt Docling theo ba ngưỡng IoU}
-\label{tab:docling-iou}
-\small
-\begin{tabular}{lrrrrrrrrr}
-\toprule
-\textbf{IoU} & \textbf{Det-P} & \textbf{Det-R} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Bị tách} & \textbf{Bị gộp} & \textbf{Bỏ sót} &
-\textbf{Hoàn hảo} \\ \midrule
-$\ge$0,50 & 0,896 & 0,910 & 0,903 & 0,943 & 0,851 & 390 & 3.714 & 883 & 44,61\% \\
-$\ge$0,75 & 0,824 & 0,837 & 0,831 & 0,948 & 0,788 & 718 & 3.763 & 878 & 34,07\% \\
-$\ge$0,95 & 0,401 & 0,407 & 0,404 & 0,972 & 0,393 & 1.041 & 3.943 & 878 & 2,02\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\chapter{Trực quan hóa bổ sung}
-\label{app:vis}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{docling_sample1.png}
-\caption{Ví dụ trực quan GT (trái) và dự đoán của Docling (phải) trên trang 1 của tập test.}
-\label{fig:docling-sample}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{m10_page5053.png}
-\caption{Dự đoán của Method 10 trên một trang thuộc tài liệu SG248459 (sách kỹ thuật nhiều trang có bố cục lặp lại).}
-\label{fig:m10-page}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{m10_charts.png}
-\caption{Đường cong huấn luyện Method 10 (loss và mAP validation; dừng sau epoch 6).}
-\label{fig:m10-charts}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_dots_mocr.png}
-\caption{Biểu đồ theo lớp của dots.mocr trên 200 trang đầu tập test.}
-\label{fig:chart-mocr}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_dots_ocr.png}
-\caption{Biểu đồ theo lớp của dots.ocr trên 150 trang đầu tập test.}
-\label{fig:chart-dots}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_chandra.png}
-\caption{Biểu đồ theo lớp của Chandra (4-bit) trên 50 trang đầu tập test (Strict F1 0,608).}
-\label{fig:chart-chandra}
-\end{figure}
-
-\chapter{Lịch sử commit}
-\label{app:commits}
-
-\input{tex/dacn_vi/commits_table}

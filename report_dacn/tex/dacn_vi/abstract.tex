@@ -1,27 +1,10 @@
 \chapter*{Tóm tắt}
 \addcontentsline{toc}{chapter}{Tóm tắt}
 
-Phân tích bố cục tài liệu (Document Layout Analysis — DLA) là bước tiền đề trước nhận dạng ký tự trong các hệ
-thống xử lý tài liệu thông minh, có nhiệm vụ xác định vị trí và nhãn ngữ nghĩa của từng vùng trên trang như đoạn văn,
-tiêu đề, bảng biểu, hình ảnh, công thức, danh sách, đầu trang, chân trang... Trong thực tế, bài toán này gặp nhiều khó khăn
-do phải cân bằng giữa độ chính xác và tốc độ xử lý trên phần cứng giới hạn, trong khi mô hình vẫn thường khoanh khung chưa
-sát nội dung hoặc tách, gộp nhầm các vùng bố cục liền kề. Mục tiêu của đề tài là xây dựng một pipeline phân tích bố
-cục ảnh tài liệu; trong đó giai đoạn Đồ án chuyên ngành tập trung chuẩn hóa dữ liệu, xây dựng bộ đánh giá thống nhất, đối chứng và cải tiến mô-đun phát hiện, đồng thời
-hoàn thiện thiết kế kiến trúc hệ thống.
+Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là khâu tiền đề cốt lõi trong các hệ thống Xử lý Tài liệu Thông minh (IDP), có nhiệm vụ phát hiện, phân loại và định vị các vùng không gian trên trang tài liệu (khối văn bản, tiêu đề, bảng biểu, hình ảnh, công thức toán học và danh sách) trước khi chuyển sang nhận dạng ký tự (OCR) hoặc trích xuất tri thức. Đồ án \emph{``Xây dựng pipeline cho bài toán phân tích bố cục ảnh tài liệu''} hướng tới phát triển một quy trình xử lý tự động đầu-cuối (end-to-end pipeline) gồm ba mô-đun nối tiếp: tiền xử lý ảnh có điều kiện (OpenCV), phát hiện/phân tích bố cục bằng mô hình học sâu và hậu xử lý hình học không gian (tinh chỉnh hộp bao, sắp xếp thứ tự đọc).
 
-Về phương án đề xuất, nhóm lựa chọn kiến trúc pipeline mô-đun gồm năm thành phần: Nạp dữ liệu, tiền xử lý có điều kiện,
-phát hiện bố cục đa chế độ, hậu xử lý không gian và xuất kết quả. Thiết kế tuân thủ nguyên tắc kiểm chứng bằng số liệu thông qua một bộ đánh giá
-thống nhất.
+Trong giai đoạn Đồ án chuyên ngành (ĐACN), nhóm tập trung xây dựng nền móng lý thuyết và thực nghiệm tiền đề theo ba trụ cột: (1) nghiên cứu và chuẩn hóa dữ liệu trên các bộ benchmark chuẩn (chọn DocLayNet làm dữ liệu chính), phân tích cấu trúc nhãn, định dạng (COCO JSON, Pascal VOC, YOLO) và thống kê định lượng chất lượng ảnh (độ phân giải, mất cân bằng lớp, độ nghiêng, nhiễu quét); (2) khảo sát, đối chứng đánh đổi (độ chính xác mAP/F1, tốc độ FPS, bộ nhớ VRAM) giữa ba họ mô hình chính (thuần thị giác, đa phương thức ảnh--văn bản / Layout-VLM và mô hình chuyên dụng bảng) thông qua thực nghiệm tiền đề trên trọn bộ 4.999 trang DocLayNet TEST; và (3) thiết kế kiến trúc pipeline tổng thể, thống nhất bộ chỉ số đánh giá cùng lộ trình triển khai 16 tuần cho giai đoạn Đồ án tốt nghiệp (ĐATN).
 
-Trong giai đoạn Đồ án chuyên ngành, nhóm đã hoàn thiện chuẩn hóa dữ liệu trên bộ DocLayNet, xây dựng bộ đánh giá thống
-nhất và thực nghiệm, cải tiến mô hình phát hiện bố cục trên toàn bộ tập kiểm thử (4.999 trang). Kết quả bước đầu cho
-thấy các biến thể cải tiến theo hướng độ chính xác cao trên nền \code{DINO+M2Doc} đều vượt mô hình gốc, nâng hiệu năng
-từ 83,35\% lên đến \textbf{91,41\% mAP}; trong khi nhóm mô hình chỉ dùng ảnh tốc độ cao đạt 24--51 trang/giây với
-71,9--79,4\% mAP. Đồng thời, quá trình phân tích lỗi chỉ ra hạn chế chính nằm ở độ khít khung và lỗi tách/gộp vùng thay
-vì phân loại, tạo cơ sở rõ ràng cho thiết kế hậu xử lý và hoàn thiện pipeline ở giai đoạn tiếp theo.
+Kết quả thực nghiệm tiền đề cho thấy mô hình đa phương thức \code{DINO+M2Doc} dẫn đầu nhóm mô hình có sẵn (83,35\% mAP, 89,83\% Strict F1), các mô hình thuần thị giác đạt tốc độ cao nhưng dễ lệch hệ nhãn 11 lớp, còn VLM toàn trang chậm hơn hàng chục đến hàng trăm lần. Trên cơ sở đó, nhóm kiểm chứng hai hướng thiết kế cho mô-đun phát hiện: các cấu hình cải tiến chọn lọc trên nền \code{DINO+M2Doc} (đạt tới \textbf{85,52\% mAP} ở chế độ thuần mạng và \textbf{91,45\% mAP} khi kết hợp căn biên ô chữ PDF) cùng nhánh kiến trúc đa tầng độc lập \code{GraphCascade-DINO} (đạt \textbf{89,34\% Strict F1} ở tốc độ \textbf{0,189 giây/trang} trên tập kiểm thử phân tầng 600 trang). Các kết quả này cung cấp căn cứ rõ ràng để lựa chọn kiến trúc và hoàn thiện tích hợp pipeline đầu-cuối (bao gồm tài liệu tiếng Việt, ảnh quét thực tế và mô-đun trích xuất bảng) ở giai đoạn ĐATN.
 
-Đầu ra dự kiến khi hoàn tất giai đoạn Đồ án tốt nghiệp gồm: một pipeline phân tích bố cục hoàn chỉnh chạy đầu-cuối; kết quả đánh giá khả
-năng tổng quát hóa trên ảnh quét; cùng mã nguồn đóng gói, bản demo chạy thực tế và bộ báo cáo tái lập số liệu tự động.
-
-\noindent\textbf{Từ khóa:} Document Layout Analysis, pipeline mô-đun, DocLayNet, chuẩn hóa nhãn, đánh giá bố cục tài
-liệu, DINO+M2Doc, RT-DETR, YOLO.
+\noindent\textbf{Từ khóa:} Phân tích bố cục ảnh tài liệu, Document Layout Analysis, pipeline đầu-cuối, DocLayNet, tiền xử lý ảnh, hậu xử lý không gian, Object Detection, Multimodal Layout.
