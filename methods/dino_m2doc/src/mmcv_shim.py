@@ -399,10 +399,15 @@ _SHIM_INITIALIZED = False
 def setup_m2doc_environment(mmdet_dir: Optional[str] = None):
     """Initializes the MMCV shim and mounts M2Doc/MMDetection on sys.path."""
     global _SHIM_INITIALIZED
-    if _SHIM_INITIALIZED:
+    if (
+        _SHIM_INITIALIZED
+        and "mmcv" in sys.modules
+        and hasattr(sys.modules["mmcv"], "ops")
+        and getattr(sys.modules["mmcv"], "__version__", "") == "2.1.0"
+    ):
         return
 
-    if not any(isinstance(finder, OpsFinder) for finder in sys.meta_path):
+    if OpsFinder not in sys.meta_path:
         sys.meta_path.insert(0, OpsFinder)
 
     ops_mod = AutoModule("mmcv.ops")
@@ -431,6 +436,7 @@ def setup_m2doc_environment(mmdet_dir: Optional[str] = None):
     sys.modules["mmcv.ops.roi_align"] = roi_align_mod
     sys.modules["mmcv.ops.multi_scale_deform_attn"] = msda_mod
 
+    mmcv_patched = False
     try:
         import mmcv
 
@@ -443,6 +449,7 @@ def setup_m2doc_environment(mmdet_dir: Optional[str] = None):
 
         if "MultiScaleDeformableAttention" not in MODELS.module_dict:
             MODELS.register_module(module=MultiScaleDeformableAttention, force=True)
+        mmcv_patched = True
     except Exception as e:
         warnings.warn(f"[mmcv_shim] Warning initializing mmcv: {e}")
 
@@ -468,4 +475,4 @@ def setup_m2doc_environment(mmdet_dir: Optional[str] = None):
     except Exception:
         pass
 
-    _SHIM_INITIALIZED = True
+    _SHIM_INITIALIZED = mmcv_patched
