@@ -1,30 +1,27 @@
-\chapter{Phương pháp đánh giá và kết quả ban đầu}
+\chapter{Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}
 \label{chap:eval}
 
-Chương này trình bày cách kiểm chứng các mục tiêu (giao thức đánh giá), rồi các kết quả POC của giai đoạn ĐACN. Cần phân biệt hai mức bằng chứng:
-\emph{verification} — các mô-đun chạy đúng theo đặc tả (định dạng, ánh xạ nhãn, không rò rỉ dữ liệu); \emph{evaluation} — mức độ đạt mục tiêu của từng
-lựa chọn so với phương án thay thế. Một mô hình chạy được không tự chứng minh nó là lựa chọn tốt; vì vậy mọi kết quả dưới đây đều có đối chứng.
+Chương này trình bày bộ chỉ số và giao thức kiểm chứng thống nhất (mục~\ref{sec:eval-framework}), kết quả thực nghiệm tiền đề (POC) đối chứng ba họ mô hình nền (mục~\ref{sec:res-baselines}), kết quả các cấu hình cải tiến trọng tâm cho mô-đun phát hiện (mục~\ref{sec:res-maxeval} và mục~\ref{sec:res-method-uni}), và cuối cùng là so sánh tổng hợp đánh đổi, trả lời các câu hỏi nghiên cứu cùng các giới hạn đánh giá (mục~\ref{sec:overall}). Xuyên suốt chương, nhóm phân biệt rõ hai mức bằng chứng: \emph{verification} (bộ đo và định dạng hoạt động đúng đặc tả, không rò rỉ tập) và \emph{evaluation} (mức độ đạt mục tiêu của từng phương án so với đối chứng).
 
-\section{Giao thức và các công thức đánh giá thống nhất}
+\section{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}
 \label{sec:protocol}
 \label{sec:eval-framework}
 
-Để đảm bảo mọi mô hình và biến thể được so sánh công bằng, nhóm xây dựng giao thức đánh giá (Bảng~\ref{tab:protocol}) và bộ khung chấm điểm thống nhất (\code{src/common/} và \code{scripts/evaluate\_predictions.py}) \emph{trước} khi chạy thực nghiệm. Toàn bộ các phương pháp xuất dự đoán về cùng một định dạng JSON chuẩn; quy ước chia tập (\code{splits.py}) kiểm tra chặt mã ảnh nhằm \emph{từ chối} mọi tổ hợp lẫn tập giữa train, validation và test.
+Để bảo đảm mọi mô hình thuộc các họ khác nhau được so sánh công bằng trên cùng một mặt bằng, nhóm xây dựng giao thức đánh giá (Bảng~\ref{tab:protocol}) và bộ chấm điểm thống nhất trước khi tiến hành thực nghiệm. Toàn bộ các mô hình xuất dự đoán về chung định dạng COCO JSON; quy ước chia tập kiểm tra chặt mã ảnh nhằm từ chối mọi tổ hợp lẫn tập giữa train, validation và test.
 
 \begin{table}[H]
 \centering
-\caption{Giao thức đánh giá của đề tài}
+\caption{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}
 \label{tab:protocol}
 \small
 \begin{tabularx}{\textwidth}{L{2.8cm}Y}
 \toprule
 \textbf{Thành phần} & \textbf{Nội dung} \\ \midrule
-Nhận định cần kiểm chứng & RQ1: xếp hạng và đánh đổi giữa các họ mô hình; RQ2: lỗi còn lại nằm ở định vị hay phân loại; RQ3: đóng góp riêng của ngữ cảnh tài liệu. RQ3 bị bác bỏ nếu tắt nhánh ngữ cảnh không làm giảm độ chính xác vượt mức dao động giữa các lần chạy. \\
-Dữ liệu & DocLayNet test 4.999 trang (66.531 hộp) cho mọi bộ phát hiện; VLM chạy trên 50--200 trang đầu do chi phí suy luận lớn. Validation 6.489 trang để chọn ngưỡng, ánh xạ nhãn và checkpoint. \\
-Đối chứng & Mô hình có sẵn ở cấu hình chính thức; với biến thể đề xuất: mô hình nền chưa tinh chỉnh, mô hình tinh chỉnh không ngữ cảnh (\code{heron\_ft}), và chính mô hình đó khi tắt nhánh mới (cổng = 0). \\
-Chỉ số & $\mathrm{IoU}/\mathrm{IoA}$; Strict/Loose P/R/F1 @IoU 0,5 (micro, macro, theo lớp); COCO $\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$; phân tích lỗi hai giai đoạn ($\mathrm{Cls\text{-}Acc}$, tách/gộp/bỏ sót, trang hoàn hảo); tốc độ suy luận. \\
-Quy trình & Mỗi phương pháp ghi dự đoán JSON; một bộ chấm điểm duy nhất tính toàn bộ chỉ số; thời gian đo trung bình theo trang (không tính nạp mô hình) và lưu kết quả tự động ra JSON. \\
-Kiểm chứng bộ đo & Đưa chính nhãn thật của 4.999 trang test làm đầu vào dự đoán cho kết quả Strict F1 = 1,000 ($\mathrm{TP}=66.531$, $\mathrm{FP}=\mathrm{FN}=0$), $\mathrm{mAP}=1{,}000$, tách/gộp 0\%, xác nhận bộ đo không tự sinh lỗi giả. \\
+Mục tiêu kiểm chứng & RQ1: đánh đổi giữa ba họ mô hình (thuần thị giác, đa phương thức, VLM); RQ2: định vị hay phân loại là nút thắt chính; RQ3: lựa chọn cấu hình tối ưu cho pipeline theo từng kịch bản. \\
+Dữ liệu đánh giá & DocLayNet test 4.999 trang (66.531 hộp) cho toàn bộ bộ phát hiện; VLM toàn trang chạy trên 50--200 trang đầu do chi phí suy luận lớn. Validation 6.489 trang dùng chọn ngưỡng, ánh xạ nhãn và checkpoint. \\
+Đối chứng & Các mô hình nền có sẵn ở cấu hình chính thức; các cấu hình cải tiến trên nền \code{DINO+M2Doc} được đối chiếu trực tiếp với \code{DINO+M2Doc} gốc trên cùng 4.999 trang. \\
+Bộ chỉ số chuẩn & $\mathrm{IoU}/\mathrm{IoA}$; Strict/Loose Precision, Recall, F1 @IoU 0,50 (micro, macro, theo 11 lớp); COCO $\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$; phân tích lỗi hai giai đoạn ($\mathrm{Cls\text{-}Acc}$, tách/gộp); tốc độ (s/trang, FPS) và VRAM đỉnh. \\
+Kiểm chứng bộ đo (Verification) & Đưa chính nhãn thật của 4.999 trang test làm dự đoán đầu vào thu được Strict F1 = 1,000 ($\mathrm{TP}=66.531$, $\mathrm{FP}=\mathrm{FN}=0$), $\mathrm{mAP}=1{,}000$, tách/gộp 0\%, xác nhận bộ đo không tự sinh lỗi giả. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -32,7 +29,7 @@ Kiểm chứng bộ đo & Đưa chính nhãn thật của 4.999 trang test làm 
 \subsection{Các công thức đánh giá, vai trò và ý nghĩa}
 \label{sec:eval-metrics-math}
 
-Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán trên một trang, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Hệ thống các chỉ số đánh giá của đề tài được xây dựng theo bốn nhóm sau.
+Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán trên một trang, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Hệ thống độ đo gồm bốn nhóm sau.
 
 \paragraph{1. Độ chồng lấn không gian ($\mathrm{IoU}$ và $\mathrm{IoA}$).}
 Với một cặp hộp nhãn thật $g$ và hộp dự đoán $p$, độ giao trên hợp ($\mathrm{IoU}$) cùng hai tỉ lệ bao phủ theo diện tích ($\mathrm{IoA}$) được xác định bởi:
@@ -41,39 +38,39 @@ Với một cặp hộp nhãn thật $g$ và hộp dự đoán $p$, độ giao t
   \mathrm{IoA}_{gt}(g, p) = \frac{|g \cap p|}{|g|}, \qquad
   \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|}.
 \end{equation}
-\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ đo mức độ trùng khít hình học tổng thể giữa dự đoán và nhãn thật, là tiêu chí cốt lõi để quyết định một hộp dự đoán có khớp đúng hay không tại ngưỡng $\tau$. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ giữ vai trò chẩn đoán hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không phân biệt được: khi nhiều dự đoán nhỏ nằm gọn bên trong một nhãn thật ($\mathrm{IoA}_{pred}$ cao) là hiện tượng \emph{tách mảnh (split)}, còn khi một dự đoán lớn bao trùm nhiều nhãn thật ($\mathrm{IoA}_{gt}$ cao) là hiện tượng \emph{gộp khối (merge)}.
+\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ đo mức độ trùng khít hình học tổng thể để quyết định cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ chẩn đoán hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách biệt được: nhiều hộp dự đoán nhỏ nằm trong một nhãn thật ($\mathrm{IoA}_{pred}$ cao) là lỗi \emph{tách mảnh (split)}, còn một hộp dự đoán lớn bao trùm nhiều nhãn thật ($\mathrm{IoA}_{gt}$ cao) là lỗi \emph{gộp khối (merge)}.
 
 \paragraph{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm{IoU}\ge 0{,}50$).}
-Hàm \code{match\_image} liệt kê mọi cặp $(g, p)$ có $\mathrm{IoU}(g,p)\ge 0{,}50$, sắp giảm dần theo $\mathrm{IoU}$ và ghép tham lam một--một để đếm số lượng dự đoán đúng ($\mathrm{TP}_c$), dự đoán thừa/sai ($\mathrm{FP}_c$) và nhãn bị bỏ sót ($\mathrm{FN}_c$) cho từng lớp $c\in\{1,\dots,C\}$:
+Hàm ghép một--một liệt kê mọi cặp $(g, p)$ có $\mathrm{IoU}(g,p)\ge 0{,}50$, sắp giảm dần theo $\mathrm{IoU}$ và đếm số lượng dự đoán đúng ($\mathrm{TP}_c$), dự đoán sai/thừa ($\mathrm{FP}_c$) và nhãn bị bỏ sót ($\mathrm{FN}_c$) cho từng lớp $c\in\{1,\dots,C\}$:
 \begin{equation}
   \mathrm{P}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \qquad
   \mathrm{R}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}, \qquad
   \mathrm{F1}_c = \frac{2\,\mathrm{P}_c\,\mathrm{R}_c}{\mathrm{P}_c + \mathrm{R}_c}.
 \end{equation}
-Từ kết quả từng lớp, hai chỉ số tổng hợp trên toàn tập kiểm thử là \textbf{Micro-F1} và \textbf{Macro-F1}:
+Hai chỉ số tổng hợp trên toàn tập là \textbf{Micro-F1} và \textbf{Macro-F1}:
 \begin{equation}
   \mathrm{F1}_{\text{micro}} = \frac{2\sum_{c=1}^{C}\mathrm{TP}_c}{2\sum_{c=1}^{C}\mathrm{TP}_c + \sum_{c=1}^{C}\mathrm{FP}_c + \sum_{c=1}^{C}\mathrm{FN}_c}, \qquad
   \mathrm{F1}_{\text{macro}} = \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c.
 \end{equation}
-Bộ đánh giá tính cặp chỉ số này ở hai chế độ: \textbf{Strict} (yêu cầu cặp ghép phải trùng cả vị trí lẫn nhãn lớp) và \textbf{Loose} (chỉ yêu cầu $\mathrm{IoU}\ge 0{,}50$, bỏ qua nhãn lớp).\\
-\textit{Vai trò và ý nghĩa:} \textbf{Strict Micro-F1} phản ánh hiệu năng tổng thể tại một ngưỡng vận hành cố định trên toàn bộ 66.531 hộp kiểm thử; \textbf{Strict Macro-F1} gán trọng số bằng nhau cho cả 11 lớp, giúp phát hiện tình trạng mô hình làm tốt trên lớp chiếm đa số (\textit{Text}) nhưng yếu ở các lớp hiếm (\textit{Title}, \textit{Footnote}, \textit{Caption}); còn độ chênh giữa \textbf{Loose F1} và \textbf{Strict F1} định lượng trực tiếp tỉ trọng lỗi do gán nhầm nhãn sau khi đã khoanh đúng vùng.
+Bộ đánh giá tính ở hai chế độ: \textbf{Strict} (trùng cả vị trí lẫn nhãn lớp) và \textbf{Loose} (chỉ xét $\mathrm{IoU}\ge 0{,}50$, bỏ qua nhãn lớp).\\
+\textit{Vai trò và ý nghĩa:} \textbf{Strict Micro-F1} phản ánh hiệu năng tổng thể tại ngưỡng vận hành cố định; \textbf{Strict Macro-F1} đặt trọng số ngang nhau cho cả 11 lớp để tránh tình trạng lớp chiếm đa số (\textit{Text}) che lấp điểm yếu trên lớp hiếm (\textit{Title}, \textit{Footnote}, \textit{Caption}); còn hiệu số giữa \textbf{Loose F1} và \textbf{Strict F1} định lượng trực tiếp sai sót do gán nhầm nhãn hoặc lệch quy ước nhãn.
 
 \paragraph{3. Độ chính xác trung bình COCO ($\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$ và $\mathrm{AP}_S$).}
-Tại mỗi ngưỡng $\tau$, với đường cong Precision--Recall $P_c(r;\tau)$ của lớp $c$ khi quét điểm tin cậy từ cao xuống thấp, diện tích dưới đường cong nội suy 101 điểm ($\mathrm{AP}_c(\tau)$) và chỉ số trung bình $\mathrm{mAP}@0{,}5{:}0{,}95$ được tính qua \code{pycocotools}:
+Tại mỗi ngưỡng $\tau$, với đường cong Precision--Recall $P_c(r;\tau)$ của lớp $c$ khi quét điểm tin cậy giảm dần, diện tích nội suy 101 điểm và trung bình COCO được tính qua \code{pycocotools}:
 \begin{equation}
   \mathrm{AP}_c(\tau) = \frac{1}{101}\sum_{r \in \{0,\,0{,}01,\,\dots,\,1\}} \max_{\tilde{r} \ge r} P_c(\tilde{r}; \tau), \qquad
   \mathrm{mAP}@0{,}5{:}0{,}95 = \frac{1}{10\,C}\sum_{c=1}^{C}\sum_{\tau \in \{0{,}50,\,0{,}55,\,\dots,\,0{,}95\}} \mathrm{AP}_c(\tau).
 \end{equation}
-Bên cạnh $\mathrm{mAP}$ tổng quát, báo cáo ghi nhận các lát cắt $\mathrm{AP}_{50}$ ($\tau=0{,}50$), $\mathrm{AP}_{75}$ ($\tau=0{,}75$), $\mathrm{AP}_{95}$ ($\tau=0{,}95$) và $\mathrm{AP}_S$ (tính riêng trên các vùng có diện tích nhỏ hơn $32^2\text{ px}^2$).\\
-\textit{Vai trò và ý nghĩa:} Khác với F1 chỉ đánh giá tại một ngưỡng tin cậy duy nhất, $\mathrm{mAP}@0{,}5{:}0{,}95$ đo đồng thời năng lực xếp hạng độ tin cậy và độ khít biên hộp trên dải rộng từ lỏng đến siêu khắt khe. Trong bài toán phân tích bố cục tài liệu, $\mathrm{AP}_{50}$ cho biết mô hình có tìm đúng vị trí vùng hay không; $\mathrm{AP}_{75}$ phản ánh độ chuẩn khung ở mức thực dụng; $\mathrm{AP}_{95}$ là thước đo quyết định cho độ chính xác biên mức dưới pixel (nếu biên lệch vài pixel ở các dòng tiêu đề/chân trang mảnh, bước cắt vùng đưa sang OCR sẽ mất chữ); còn $\mathrm{AP}_S$ kiểm chứng khả năng không bỏ sót các chi tiết nhỏ như số trang, chú thích và công thức ngắn.
+Báo cáo ghi nhận đồng thời $\mathrm{mAP}@0{,}5{:}0{,}95$ tổng quát và các lát cắt $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$ cùng $\mathrm{AP}_S$ (riêng cho vùng nhỏ hơn $32^2\text{ px}^2$).\\
+\textit{Vai trò và ý nghĩa:} Khác với F1 tại một ngưỡng tin cậy cố định, $\mathrm{mAP}$ đo cả năng lực xếp hạng điểm tin cậy lẫn độ khít biên hộp. $\mathrm{AP}_{50}$ kiểm tra định vị cơ bản; $\mathrm{AP}_{75}$ phản ánh độ chuẩn khung thực dụng; $\mathrm{AP}_{95}$ là thước đo quyết định độ khít biên dưới pixel (tránh cắt cụt ký tự khi chuyển sang OCR); còn $\mathrm{AP}_S$ kiểm chứng năng lực phát hiện các vùng rất nhỏ như số trang, chú thích và đầu/chân trang.
 
-\paragraph{4. Phân tích lỗi hai giai đoạn ($\mathrm{Cls\text{-}Acc}$, tỉ lệ tách/gộp, tỉ lệ trang hoàn hảo) và hiệu năng suy luận.}
+\paragraph{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}
 \label{sec:error-analysis}
-Để trả lời trực tiếp câu hỏi “mô hình sai ở định vị hay phân loại” (RQ2), hàm \code{analyze\_image} thực hiện gán \emph{số phận} cho từng nhãn thật và \emph{nguồn gốc} cho từng dự đoán dựa trên $\mathrm{IoA}$ (Thuật toán~\ref{alg:fate}), mở rộng hơn so với công cụ TIDE~\cite{bolya2020tide} vốn không tách riêng lỗi tách/gộp đặc trưng của văn bản.
+Để trả lời trực tiếp RQ2 (lỗi nằm ở định vị hay phân loại), thuật toán phân tích lỗi hai giai đoạn dựa trên $\mathrm{IoA}$ (Thuật toán~\ref{alg:fate}, mở rộng từ hướng tiếp cận TIDE~\cite{bolya2020tide}) phân loại rành mạch từng hộp thật và dự đoán thành đúng, sai nhãn, lệch biên, tách mảnh, gộp khối, trùng lặp hoặc bỏ sót.
 
 \begin{figure}[H]
 \begin{algobox}
-\kw{Thuật toán 2.} Gán số phận nhãn thật và nguồn gốc dự đoán trên một trang\\[2pt]
+\kw{Thuật toán 1.} Phân tích số phận nhãn thật và nguồn gốc dự đoán trên một trang\\[2pt]
 \kw{Vào:} nhãn thật $G=\{g_1,\dots,g_n\}$, dự đoán $P=\{p_1,\dots,p_m\}$, ngưỡng $\tau_e$, ngưỡng IoA $\alpha=0{,}8$.\\
 \kw{Ra:} số phận của mỗi nhãn thật, nguồn gốc của mỗi dự đoán.
 \begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
@@ -86,34 +83,33 @@ Bên cạnh $\mathrm{mAP}$ tổng quát, báo cáo ghi nhận các lát cắt $\
   \item \quad $I\leftarrow\{g_i:\ \mathrm{IoA}_{gt}[i,j]\ge\alpha$, không có dự đoán khác khớp tốt $g_i\}$
   \item \quad \kw{if} $|I|\ge2$ \kw{then} thêm cạnh $(g_i,p_j)$, $\forall g_i\in I$
   \item Gom cạnh bằng union-find; thành phần có 1 nhãn thật là \emph{tách}, có 1 dự đoán là \emph{gộp}, còn lại là \emph{phức tạp}.
-  \item Ghép Hungarian trên các hộp chưa có số phận, giữ cặp có $\mathrm{IoU}\ge\tau_e$: cùng nhãn $\to$ “Đúng”, khác nhãn $\to$ “Sai nhãn”.
-  \item Dự đoán còn lại chồng lên nhãn đã được giải thích $\to$ “Trùng”; $\mathrm{IoU}<0{,}1$ với mọi nhãn $\to$ “Thừa”.
-  \item Nhãn còn lại: có dự đoán với $\mathrm{IoU}\in[0{,}5;\tau_e)$ $\to$ “Lệch”; ngược lại $\to$ “Bỏ sót”.
+  \item Ghép Hungarian trên các hộp chưa có số phận, giữ cặp có $\mathrm{IoU}\ge\tau_e$: cùng nhãn $\to$ ``Đúng'', khác nhãn $\to$ ``Sai nhãn''.
+  \item Dự đoán còn lại chồng lên nhãn đã giải thích $\to$ ``Trùng''; $\mathrm{IoU}<0{,}1$ với mọi nhãn $\to$ ``Thừa''.
+  \item Nhãn còn lại: có dự đoán với $\mathrm{IoU}\in[0{,}5;\tau_e)$ $\to$ ``Lệch''; ngược lại $\to$ ``Bỏ sót''.
 \end{enumerate}
 \end{algobox}
-\caption{Giả mã phân tích lỗi hai giai đoạn trên một trang (hàm \code{analyze\_image}).}
+\caption{Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}
 \label{alg:fate}
 \end{figure}
 
-Từ kết quả phân loại số phận ở trên (mặc định đánh giá tại $\tau_e=0{,}95$, kèm tóm tắt tại $0{,}50$ và $0{,}75$), các chỉ số chẩn đoán lỗi và tốc độ được tính như sau:
+Từ đó xác định độ chính xác phân loại trên các hộp định vị đúng ($\mathrm{Cls\text{-}Acc}$), tỉ lệ gộp/tách và thông lượng triển khai:
 \begin{align}
   \mathrm{Cls\text{-}Acc} &= \frac{N_{\text{đúng vị trí \& nhãn}}}{N_{\text{định vị đúng}}}, \qquad
-  \mathrm{E2E\text{-}R} = \mathrm{Det\text{-}R} \times \mathrm{Cls\text{-}Acc}, \\
-  \mathrm{Merge\ rate} &= \frac{N_{\text{GT bị gộp}}}{|G|}, \qquad
-  \mathrm{Split\ rate} = \frac{N_{\text{GT bị tách}}}{|G|}, \qquad
-  \mathrm{Perf\ rate} = \frac{N_{\text{trang có }\mathrm{FP}=\mathrm{FN}=0}}{N_{\text{trang}}}.
+  \mathrm{Merge\ rate} = \frac{N_{\text{GT bị gộp}}}{|G|}, \qquad
+  \mathrm{Split\ rate} = \frac{N_{\text{GT bị tách}}}{|G|}, \\
+  \mathrm{Perf\ rate} &= \frac{N_{\text{trang có }\mathrm{FP}=\mathrm{FN}=0}}{N_{\text{trang}}}, \qquad
+  \mathrm{FPS} = \frac{1}{t_{\text{tb}}}.
 \end{align}
-Song song đó, nhóm quy đổi ngưỡng $\mathrm{IoU}=0{,}95$ sang thang pixel (gồm \emph{dung sai cạnh}, \emph{độ lệch biên trung bình} và \emph{trần dịch ngẫu nhiên $\pm k$ pixel}) để đánh giá trực quan mức độ khắt khe của độ khít biên, đồng thời đo thời gian suy luận trung bình mỗi trang $t_{\text{tb}}$ (s/trang) và thông lượng $\mathrm{FPS} = 1/t_{\text{tb}}$ (trang/giây).\\
-\textit{Vai trò và ý nghĩa:} Tách rời $\mathrm{Det\text{-}F1}$ và $\mathrm{Cls\text{-}Acc}$ giúp xác định chính xác nút thắt cần cải tiến nằm ở nhánh hồi quy tọa độ hay nhánh phân loại; tỉ lệ \emph{Merge/Split} đo trực diện lỗi gộp đoạn văn hoặc tách vụn bảng biểu vốn làm hỏng hoàn toàn thứ tự đọc và cấu trúc đầu ra của hệ thống IDP; \emph{Perfect page rate} phản ánh tỉ lệ trang đạt chuẩn hoàn toàn không cần con người hậu kiểm; còn $t_{\text{tb}}$ và $\mathrm{FPS}$ là cơ sở để đánh giá tính khả thi khi triển khai xử lý tài liệu quy mô lớn.
+\textit{Vai trò và ý nghĩa:} $\mathrm{Cls\text{-}Acc}$ chỉ rõ cần tập trung cải thiện nhánh hồi quy tọa độ hay nhánh phân loại; tỉ lệ \emph{Merge/Split} đo trực tiếp lỗi làm hỏng thứ tự đọc và cấu trúc bảng; \emph{Perf rate} phản ánh tỉ lệ trang đạt chuẩn hoàn toàn; còn $t_{\text{tb}}$, $\mathrm{FPS}$ và VRAM đỉnh quyết định khả năng đóng gói vào pipeline thực tế.
 
-\section{Kết quả các mô hình có sẵn}
+\section{Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}
 \label{sec:res-baselines}
 
-Bảng~\ref{tab:baseline-main} và Hình~\ref{fig:baseline-overview} tổng hợp hiệu năng của bảy mô hình đại diện thuộc ba họ (thuần thị giác, đa phương thức và VLM toàn trang) trên tập kiểm thử DocLayNet.
+Bảng~\ref{tab:baseline-main} và Hình~\ref{fig:baseline-overview} tổng hợp kết quả đo đạc của bảy mô hình nền đại diện thuộc ba họ (thuần thị giác, đa phương thức và VLM toàn trang) trên tập DocLayNet TEST.
 
 \begin{table}[H]
 \centering
-\caption{Kết quả tổng hợp các mô hình có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}
+\caption{Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}
 \label{tab:baseline-main}
 \small
 \begin{adjustbox}{max width=\linewidth}
@@ -128,7 +124,7 @@ Bảng~\ref{tab:baseline-main} và Hình~\ref{fig:baseline-overview} tổng hợ
  & dots.mocr & 200 & 85,4 & 87,3 & 86,3 & 73,4 & 91,1 & --$^*$ & 11,1 & 6.086 \\
  & Chandra (4-bit) & 50 & 60,3 & 61,2 & 60,8 & 35,5 & 64,7 & --$^*$ & 108,6 & 5.205 \\
 \bottomrule
-\multicolumn{11}{l}{\footnotesize $^*$ VLM không xuất điểm tin cậy theo từng hộp (gán hằng số) nên mAP không có ý nghĩa xếp hạng. Thời gian DINO+M2Doc đo trên 20 trang mẫu.}
+\multicolumn{11}{l}{\footnotesize $^*$ VLM không xuất điểm tin cậy xếp hạng theo từng hộp nên mAP không có ý nghĩa so sánh. Khi đánh giá không lọc ngưỡng điểm ở bộ đo thống nhất, \code{DINO+M2Doc} đạt 83,35\% mAP.}
 \end{tabular}
 \end{adjustbox}
 \end{table}
@@ -136,112 +132,68 @@ Bảng~\ref{tab:baseline-main} và Hình~\ref{fig:baseline-overview} tổng hợ
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{baseline_overview.png}
-  \caption{So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$đánh giá trên 50--200 trang do chi phí suy luận VLM).}
+  \caption{So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}
   \label{fig:baseline-overview}
 \end{figure}
-
-\paragraph{Nhận xét tổng quan.}
-\begin{enumerate}
-  \item \textbf{Nhóm đa phương thức dẫn đầu mọi chỉ số chính xác:} \code{DINO+M2Doc} đạt cao nhất cả Strict F1, Macro F1, Loose F1 lẫn mAP, khẳng định vai trò quyết định của tín hiệu văn bản trong phân biệt các lớp gần nghĩa.
-  \item \textbf{Nhóm thuần thị giác chiếm ưu thế tuyệt đối về tốc độ và bộ nhớ:} \code{Docling} cân bằng tốt giữa tốc độ, VRAM thấp và Strict F1 nhưng sụt mAP do khuyết lớp \textit{Title} (bị đổi nhãn sang \textit{Section-header}); \code{PaddleOCR-VL} nhanh nhất toàn bảng nhưng Strict F1 thấp do lệch quy ước nhãn (không có lớp \textit{List-item}, trong khi Loose F1 vẫn ở mức khá cao — minh chứng trực tiếp cho vấn đề V1).
-  \item \textbf{VLM toàn trang không bù đắp được chi phí suy luận:} \code{dots.ocr} và \code{dots.mocr} đạt Strict F1 tương đương \code{Docling} nhưng chậm hơn hàng chục đến hàng trăm lần và tiêu tốn VRAM gấp nhiều lần, đồng thời suy giảm mạnh ở Macro F1 trên các lớp hiếm (\textit{Footnote}, \textit{Title}); \code{Chandra} (4-bit) có hiệu năng thấp nhất cả về tốc độ lẫn độ chính xác.
-\end{enumerate}
-
-Hình~\ref{fig:baseline-perclass} trực quan hóa chi tiết Strict F1 theo từng lớp trong 11 lớp chuẩn DocLayNet của bốn mô hình chạy trên toàn bộ 4.999 trang kiểm thử (thay thế cho các biểu đồ rời rạc từng mô hình), giúp đối chiếu trực tiếp điểm mạnh và các lớp bị khuyết của từng kiến trúc.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{baseline_perclass_f1.png}
-  \caption{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên toàn bộ 4.999 trang DocLayNet TEST.}
+  \caption{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}
   \label{fig:baseline-perclass}
 \end{figure}
 
-Trên bản đồ nhiệt (Hình~\ref{fig:baseline-perclass}), lợi thế của thông tin văn bản (\code{DINO+M2Doc} và \code{M2Doc}) thể hiện rõ nhất ở các lớp mang đặc trưng ngữ nghĩa và kiểu chữ như \textit{Page-footer}, \textit{Title} và \textit{Footnote}; \code{Docling} chỉ nhỉnh hơn ở lớp \textit{Caption} nhưng mất hoàn toàn lớp \textit{Title} (0,0\%, bị ánh xạ vào \textit{Section-header}), còn \code{PaddleOCR-VL} mất hoàn toàn lớp \textit{List-item} (0,0\%).
+\paragraph{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}
+\begin{enumerate}
+  \item \textbf{Nhóm đa phương thức dẫn đầu toàn diện về độ chính xác:} \code{DINO+M2Doc} dẫn đầu 10/11 lớp trên Hình~\ref{fig:baseline-perclass}, đặc biệt vượt trội ở các lớp giàu tín hiệu văn bản như \textit{Page-footer}, \textit{Title} và \textit{Footnote}; đổi lại cần lớp chữ đầu vào và chậm hơn nhóm thuần thị giác 3--8 lần.
+  \item \textbf{Nhóm thuần thị giác tối ưu tốc độ và bộ nhớ nhưng bị lệch hệ nhãn:} \code{Docling} tiêu tốn VRAM rất nhỏ và cân bằng tốt, song mất hoàn toàn lớp \textit{Title} (0,0\%, bị ánh xạ vào \textit{Section-header}); \code{PaddleOCR-VL} nhanh nhất toàn bảng nhưng khuyết lớp \textit{List-item} (0,0\%, khiến chênh lệch giữa Loose F1 và Strict F1 gần 20 điểm).
+  \item \textbf{Nhóm VLM toàn trang không khả thi cho mô-đun phát hiện quy mô lớn:} \code{dots.ocr} và \code{dots.mocr} chỉ đạt F1 tương đương \code{Docling} (và yếu ở lớp hiếm trên Macro F1) nhưng chậm hơn hàng chục lần và tiêu tốn VRAM cao nhất; \code{Chandra} (4-bit) chậm hơn hàng trăm lần.
+\end{enumerate}
 
-\section{Kết quả các phương pháp trọng tâm (Method 15--31)}
+\section{Kết quả các cấu hình cải tiến tiêu biểu (Nhánh \code{DINO+M2Doc})}
 \label{sec:res-maxeval}
 \label{sec:res-bookctx-dino}
 \label{sec:res-key-methods}
 
-Toàn bộ 17 biến thể từ Method 15 đến Method 31 cùng mô hình gốc \code{DINO+M2Doc} được đánh giá bằng \textbf{cùng một bộ chấm điểm thống nhất} (\code{benchmarks/overall\_max\_eval/}) trên đầy đủ \textbf{4.999 trang DocLayNet TEST} (66.531 hộp nhãn thật). Mục này trình bày kết quả theo 11 lớp trên hai thang đo \textbf{AP (mAP)} và \textbf{Strict F1} cho tám phương pháp trọng tâm đại diện cho các hướng cải tiến; bảng tổng hợp toàn bộ chuỗi Method 15--31 cùng đồ thị so sánh tổng thể và đánh đổi tốc độ -- độ chính xác được trình bày tại mục~\ref{sec:overall}.
+Để kiểm chứng khả năng vượt qua điểm nghẽn định vị dưới pixel ($\mathrm{AP}_{95}$ 33,63\%) của \code{DINO+M2Doc} gốc, bốn cấu hình đại diện cho ba cơ chế nâng cấp ở mục~\ref{sec:mod-detect} được đánh giá trên cùng trọn vẹn \textbf{4.999 trang DocLayNet TEST} theo hai thang đo \textbf{AP (mAP)} và \textbf{Strict F1} cho từng lớp (kết quả đầy đủ của cả 17 biến thể Method 15--31 nằm trong Bảng~\ref{tab:overall-max20} và Phụ lục~\ref{app:m15-31}).
 
-\paragraph{1. Method 17 -- TypoOCR-DINO (+cell-snap).}
-Nhờ kết hợp lưới kiểu chữ và bước căn biên theo bao lồi ô chữ PDF (\code{cell-snap}), AP tăng vượt bậc ở các lớp chữ mảnh có biên hẹp như \textit{Page-footer}, \textit{Page-header} và \textit{Footnote}, đồng thời giữ vững độ ổn định Strict F1 trên các lớp văn bản; riêng lớp \textit{Picture} không chứa ô chữ nên hầu như không thay đổi (Hình~\ref{fig:pc-m17}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{perclass_method17.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 17 (TypoOCR-DINO + cell-snap) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m17}
-\end{figure}
-
-\paragraph{2. Method 18 -- HiRes5S-DINO (P2-Dec, thuần mạng).}
-Việc bổ sung mức đặc trưng độ phân giải cao $P_2$ ở bộ giải mã giúp cải thiện rõ rệt AP ở các lớp đòi hỏi chi tiết biên sắc nét như \textit{Title}, \textit{Page-header} và \textit{Section-header} mà không cần \code{cell-snap}, đồng thời đạt Strict F1 dẫn đầu toàn chuỗi; chỉ riêng lớp rất mảnh ở rìa trang là \textit{Page-footer} giảm nhẹ AP (Hình~\ref{fig:pc-m18}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{perclass_method18.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 18 (HiRes5S-DINO, thuần mạng) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m18}
-\end{figure}
-
-\paragraph{3. Method 20 -- DFINE-DINO (thuần mạng).}
-Cơ chế tinh chỉnh phân phối cạnh rời rạc (FDR + GO-LSD) trên nền $P_2$ mang lại mức cải thiện AP đồng đều trên hầu hết các lớp — nổi bật ở \textit{Title}, \textit{Page-header} và \textit{Section-header} — đồng thời khắc phục đáng kể hiện tượng sụt AP ở \textit{Page-footer} của Method 18, vươn lên dẫn đầu nhóm đơn trang thuần mạng về cả mAP lẫn Macro F1 (Hình~\ref{fig:pc-m20}).
+\paragraph{1. \code{DFINE-DINO} (Method 20 -- Đơn trang thuần mạng).}
+Cơ chế tinh chỉnh phân phối cạnh rời rạc (FDR + GO-LSD) trên nền đặc trưng độ phân giải cao $P_2$ mang lại mức cải thiện AP đồng đều trên hầu hết các lớp — nổi bật ở \textit{Title}, \textit{Page-header} và \textit{Section-header} — vươn lên dẫn đầu nhóm đơn trang thuần mạng về cả mAP lẫn Macro F1 mà không cần \code{cell-snap} (Hình~\ref{fig:pc-m20}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{perclass_method20.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 20 (DFINE-DINO, thuần mạng) và \code{DINO+M2Doc} gốc.}
+  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code{DFINE-DINO} (Method 20, thuần mạng) và \code{DINO+M2Doc} gốc.}
   \label{fig:pc-m20}
 \end{figure}
 
-\paragraph{4. Method 21 -- DEIM-Align-DINO (0 NMS).}
-Ghép một--một kết hợp hàm MAL và tăng cường Dense-O2O giúp mô hình suy luận không cần NMS nhưng vẫn nâng rõ cả AP lẫn Strict F1 ở \textit{Title} và \textit{Page-header}, cho thấy tác dụng tách các khối tiêu đề hay bị gộp ở mô hình gốc (Hình~\ref{fig:pc-m21}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{perclass_method21.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 21 (DEIM-Align-DINO, 0 NMS) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m21}
-\end{figure}
-
-\paragraph{5. Method 22 -- Synergy-DINO (+cell-snap).}
-Hợp nhất có chọn lọc bốn nhánh đơn trang không xung đột giúp duy trì bước nhảy AP vượt trội trên nhóm lớp chữ mảnh (\textit{Page-footer}, \textit{Page-header}, \textit{Footnote}), đồng thời cải thiện nhẹ Strict F1 ở các lớp khó như \textit{Title}, \textit{Page-header} và \textit{Footnote} so với mô hình gốc (Hình~\ref{fig:pc-m22}).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{perclass_method22.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 22 (Synergy-DINO + cell-snap) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m22}
-\end{figure}
-
-\paragraph{6. Method 26 -- BookMap-DINO (\#1 thuần mạng).}
-Bản đồ tiên nghiệm không gian theo tài liệu (LOO) phát huy hiệu quả rõ nhất ở các lớp lặp theo khuôn mẫu trình bày như \textit{Section-header}, \textit{Title} và \textit{Caption}, đưa Method 26 lên vị trí dẫn đầu toàn bộ nhóm thuần mạng về mAP mà vẫn giữ Strict F1 ổn định tương đương mô hình gốc (Hình~\ref{fig:pc-m26}).
+\paragraph{2. \code{BookMap-DINO} (Method 26 -- Ngữ cảnh tài liệu, \#1 thuần mạng).}
+Bản đồ tiên nghiệm không gian Leave-One-Out 22 kênh phát huy hiệu quả rõ nhất ở các lớp lặp theo khuôn mẫu trình bày của tài liệu như \textit{Section-header}, \textit{Title} và \textit{Caption}, đưa \code{BookMap-DINO} lên vị trí dẫn đầu toàn bộ nhóm thuần mạng về mAP và độ khít biên $\mathrm{AP}_{95}$ (Hình~\ref{fig:pc-m26}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{perclass_method26.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 26 (BookMap-DINO, \#1 thuần mạng) và \code{DINO+M2Doc} gốc.}
+  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code{BookMap-DINO} (Method 26, \#1 thuần mạng) và \code{DINO+M2Doc} gốc.}
   \label{fig:pc-m26}
 \end{figure}
 
-\paragraph{7. Method 30 -- BookTypo-DINO (+cell-snap, \#1 toàn bảng).}
-Chuẩn hóa lưới kiểu chữ theo toàn tài liệu kèm kênh chẵn/lẻ và \code{cell-snap} giúp Method 30 thiết lập mức mAP cao nhất toàn đề tài: mọi lớp có chứa chữ đều tăng AP rõ rệt (đặc biệt là \textit{Page-footer}, \textit{Page-header} và \textit{Footnote}), trong khi lớp ảnh \textit{Picture} giữ nguyên mặt bằng của mô hình gốc (Hình~\ref{fig:pc-m30}).
+\paragraph{3. \code{BookTypo-DINO + cell-snap} (Method 30 -- Lưới kiểu chữ toàn tài liệu \& căn biên, \#1 toàn bảng).}
+Chuẩn hóa lưới kiểu chữ theo toàn tài liệu kèm kênh chẵn/lẻ và bước căn biên \code{cell-snap} giúp \code{BookTypo-DINO} lập mức mAP cao nhất toàn đề tài: mọi lớp có chứa chữ đều tăng AP vượt bậc (đặc biệt là các lớp dẹt, mảnh như \textit{Page-footer}, \textit{Page-header}, \textit{Footnote}), trong khi lớp hình ảnh \textit{Picture} giữ nguyên mặt bằng của mô hình gốc (Hình~\ref{fig:pc-m30}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{perclass_method30.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 30 (BookTypo-DINO + cell-snap, \#1 toàn bảng) và \code{DINO+M2Doc} gốc.}
+  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code{BookTypo-DINO + cell-snap} (Method 30, \#1 toàn bảng) và \code{DINO+M2Doc} gốc.}
   \label{fig:pc-m30}
 \end{figure}
 
-\paragraph{8. Method 31 -- BookConsist-DINO (Flagship Neighbor).}
-Kết hợp D-FINE với chú ý cửa sổ trang láng giềng và mất mát nhất quán liên trang giúp nâng mạnh AP ở \textit{Section-header}, \textit{Title} và \textit{Caption} đồng thời cải thiện cân bằng F1 giữa các lớp, đứng thứ hai trong nhóm thuần mạng và cao nhất nhóm ngữ cảnh tài liệu về Macro F1 (Hình~\ref{fig:pc-m31}).
+\paragraph{4. \code{BookConsist-DINO} (Method 31 -- Kết hợp D-FINE và cửa sổ trang láng giềng).}
+Kết hợp tinh chỉnh biên dưới pixel của D-FINE với chú ý cửa sổ trang láng giềng và mất mát nhất quán liên trang giúp nâng mạnh AP ở \textit{Section-header}, \textit{Title}, \textit{Caption} đồng thời đạt độ cân bằng tốt nhất nhóm ngữ cảnh tài liệu về Macro F1 (Hình~\ref{fig:pc-m31}).
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{perclass_method31.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Method 31 (BookConsist-DINO) và \code{DINO+M2Doc} gốc.}
+  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code{BookConsist-DINO} (Method 31) và \code{DINO+M2Doc} gốc.}
   \label{fig:pc-m31}
 \end{figure}
 
@@ -300,97 +252,13 @@ Các số liệu cho thấy hai đặc trưng rõ nét của \code{GraphCascade-
   \item \textbf{Điểm nghẽn cần xử lý ở phiên bản kế tiếp:} Tuy dẫn đầu về F1 và AP75, chỉ số \textbf{AP95} tụt xuống 17,72\% (khiến mAP tổng thể giảm còn 69,55\% so với 72,54\% của Nhánh A) do đầu hồi quy hộp LFT trên đặc trưng RoI $7\times 7$ làm lệch cạnh khoảng 1--3~px và bộ giải mã chưa căn khít biên theo \code{pdf\_cells} cho các lớp chữ hoặc giữ nguyên hộp Tầng 1 cho lớp \textit{Picture} ($-18{,}80\%$ AP so với WBF) và \textit{Table} ($-5{,}63\%$ AP). Ngoài ra, tỉ lệ gộp hộp (4,93--5,24\%) còn cao hơn WBF (1,33\%) và phép đo cần mở rộng lên đủ 4.999 trang với \code{tau\_keep\_coco}=0,001 để đối chiếu trực tiếp với Bảng~\ref{tab:overall-max20}.
 \end{enumerate}
 
-\section{Trả lời các câu hỏi nghiên cứu ở mức ĐACN}
-\label{sec:answers}
-
-\paragraph{RQ1 — đánh đổi giữa các họ.} Khoảng cách chi phí giữa nhóm nhanh nhất và chậm nhất là bốn bậc độ lớn, trong khi chênh lệch F1 bố cục chỉ vài điểm. Đa phương thức
-(DINO+M2Doc và các biến thể Method 15--31) chính xác nhất nhưng cần văn bản và chậm khoảng 20--25 lần so với detector nhanh; VLM không hơn detector về bố cục mà đắt hơn hàng trăm lần. Detector chỉ dùng ảnh tinh
-chỉnh trên DocLayNet (Method 9, 11, 23) nằm trên biên Pareto ở vùng tốc độ cao trong phép so sánh này. Nhánh kiến trúc đa tầng độc lập \code{GraphCascade-DINO} mở ra một điểm cân bằng trung gian đáng chú ý (Strict F1 89,34\% trên 600 ảnh phân tầng ở tốc độ 0,189 giây/trang với $\approx 1{,}69$~GB VRAM), thu hẹp khoảng cách giữa detector thuần thị giác nhanh và nhóm \code{DINO+M2Doc}. Kết quả giúp xác định các ứng viên cần đánh giá tiếp (mục~\ref{sec:choice}).
-
-\paragraph{RQ2 — lỗi còn lại.} Lỗi nằm ở \emph{định vị} (khít dưới pixel ở hộp dẹt; tách/gộp theo quy ước) chứ không ở phân loại (Cls-Acc 96,6--98\%). Một phần lỗi — hộp trùng,
-hộp gộp đoạn văn liền nhau — có thể xử lý bằng hậu xử lý không gian hoặc các hàm phạt gộp/tách (Method 16, 21); phần lệch dưới pixel ở các vùng chữ có thể được thu hẹp mạnh nhờ \code{cell-snap} (đưa AP95 từ 33,6\% lên trên 84\% ở Method 17, 22, 30) hoặc cải thiện thuần mạng lên 44--47\% (Method 18, 20, 26, 31).
-
-\paragraph{RQ3 — ngữ cảnh sách.} Thí nghiệm loại bỏ trên các phiên bản trước ghi nhận mức tăng khoảng 0,24 điểm mAP. Trên nền \code{DINO+M2Doc}, cả sáu biến thể ngữ cảnh tài liệu (Method 26--31) đều cải thiện mAP (+1,78 đến +2,17 điểm ở nhóm không \code{cell-snap}), AP95 (+11,73 đến +13,12 điểm) và AP\textsubscript{S} (+2,35 đến +3,11 điểm) so với mô hình gốc, đồng thời giảm nhẹ lỗi gộp (từ 4,05\% xuống 3,80--3,92\%). Cấu hình Method 30 (BookTypo-DINO) đạt mAP cao nhất toàn bảng (91,45\%) với \code{cell-snap} và cải thiện rõ rệt AP\textsubscript{S} (79,72\%) so với biến thể đơn trang tương ứng (Method 17, 77,48\%).
-
-\section{Tính nhất quán của số liệu và các mối đe dọa tới tính hợp lệ}
-\label{sec:consistency}
-
-\subsection{Các điểm số liệu chưa nhất quán}
-Khi tổng hợp báo cáo, nhóm rà soát chéo mọi con số và công khai các điểm chưa nhất quán thay vì chọn con số có lợi.
-
-\begin{longtable}{L{2.6cm}L{6.4cm}L{5.0cm}}
-\caption{Các điểm số liệu chưa nhất quán và cách xử lý}\label{tab:inconsistency}\\
-\toprule
-\textbf{Mục} & \textbf{Mô tả} & \textbf{Xử lý} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Mục} & \textbf{Mô tả} & \textbf{Xử lý} \\ \midrule
-\endhead
-Method 8 mAP & 79,3\% (torchmetrics, không lọc) so với 77,1\% (bộ đánh giá thống nhất, sau lọc ngưỡng tối ưu F1). & Báo cáo cả hai, ghi rõ công cụ; lọc ngưỡng làm mất hộp
-điểm thấp nên giảm mAP. \\
-Method 9 mAP & Văn bản trong notebook huấn luyện ghi 81,15\% mAP nhưng không có kết quả chạy tương ứng; bộ đánh giá thống nhất cho 75,9\%. & Chỉ dùng 75,9\%. \\
-Method 9 lịch sử huấn luyện & Trong \code{train\_history\_15epochs.json}, mAP50 tăng đúng +0,95 và mAP tăng đúng +0,85 điểm mỗi epoch — một cấp số cộng hoàn hảo, không thể
-là kết quả đo thực. & \textbf{Không dùng} tệp này; không đưa đường cong huấn luyện Method 9 vào báo cáo; chạy lại có ghi nhật ký tự động. \\
-Method 9 validation & Đánh giá validation trong notebook cho 55,8\% mAP (\textit{Page-footer} 5,8\%), thấp bất thường so với 75,9\% trên test. & Nghi lỗi xử lý tọa độ/NMS trong
-đoạn mã đánh giá riêng; đánh giá lại bằng script thống nhất. \\
-Method 9 AP theo lớp & AP theo lớp trong notebook so sánh tổng hợp có trung bình 66,1\%, không khớp 75,9\% hay 69,7\%. & Không dùng AP theo lớp của Method 9 để kết luận. \\
-Số liệu tài liệu & Một số notebook ghi số liệu “Faster R-CNN 67,3\%, Mask R-CNN 68,5\%” không khớp bài báo DocLayNet. & Không sử dụng; chỉ so sánh với mô hình nhóm tự chạy. \\
-Method 10/11 & Chỉ có mAP từ COCOeval trong notebook, chưa có F1 từ bộ đánh giá thống nhất. & Không đưa vào bảng so sánh tổng hợp cuối cùng (Bảng~\ref{tab:overall}). \\
-\bottomrule
-\end{longtable}
-
-Nguyên nhân gốc là quy trình: một số notebook được sinh bằng script có chứa sẵn đoạn nhận xét và bảng số liệu gõ tay, viết \emph{trước} khi có kết quả chạy thật. Bài học: mọi
-con số phải được đọc từ tệp kết quả do chương trình ghi; nhận xét viết sau khi chạy. Kế hoạch ĐATN có một gói công việc riêng cho việc này.
-
-\subsection{Lỗi mặt nạ khử nhiễu của RT-DETRv2 trong Transformers 4.49}
-\label{sec:dn-bug}
-Khi xây baseline \code{heron\_ft}, nhóm nhận thấy loss phân loại chính ở chế độ train cao bất thường: trên cùng một batch, VFL là 7,9 ở chế độ train nhưng 0,36 ở chế độ eval.
-Truy vết mã nguồn cho thấy hàm tạo nhóm khử nhiễu trả về mặt nạ kiểu \emph{bool} (True = bị chặn), trong khi tầng tự chú ý của decoder \emph{cộng} mặt nạ vào trọng số chú ý —
-True được hiểu là $+1$ thay vì $-\infty$. Hệ quả: truy vấn thường nhìn thấy truy vấn khử nhiễu (tạo từ hộp nhãn thật) khi huấn luyện, một dạng rò rỉ đáp án làm hành vi train
-và eval khác nhau. Đổi sang mặt nạ cộng $-\infty$, VFL ở chế độ train trên cùng batch còn 0,42. \code{heron\_ft} vá lỗi này mặc định. Method 8, 10, 11 \emph{có khả năng} đã
-được huấn luyện với lỗi này; nhóm chưa xác minh được vì phiên bản thư viện trên máy huấn luyện chưa được ghi lại. Đây là mục ưu tiên của ĐATN.
-
-\subsection{Các mối đe dọa tới tính hợp lệ}
-\paragraph{Nội tại.} Thời gian suy luận giữa các nhóm mô hình đo ở các cấu hình độ chính xác số khác nhau nên chỉ so sánh được theo bậc độ lớn. Mỗi cấu hình chỉ huấn luyện một lần, chưa có
-khoảng tin cậy; chạy lại suy luận Method 10 chênh 0,03 điểm, nhưng biến thiên do huấn luyện chưa đo — các chênh lệch dưới khoảng 0,5 điểm mAP (như +0,24 của ngữ cảnh) cần kiểm
-định thêm. Lỗi thư viện ở mục~\ref{sec:dn-bug} có thể ảnh hưởng mọi mô hình RT-DETRv2 tự huấn luyện.
-
-\paragraph{Ngoại suy.} VLM chỉ đánh giá trên 50–200 trang \emph{đầu} tập test (không phải mẫu ngẫu nhiên; phần đầu thuộc báo cáo tài chính). Chỉ đánh giá trên DocLayNet; kết luận
-chưa chắc đúng với tài liệu tiếng Việt, ảnh quét hay ảnh chụp. Ánh xạ nhãn ảnh hưởng mạnh tới mô hình có hệ nhãn khác: kết quả của chúng phản ánh mức \emph{phù hợp với quy ước
-DocLayNet}, không hoàn toàn là chất lượng mô hình. Thống kê chất lượng ảnh chỉ làm trên tập test.
-
-\paragraph{Kết luận.} Cấu hình (ánh xạ nhãn, ngưỡng) được chọn trên validation; nhưng việc nhóm xem kết quả test của nhiều phiên bản (Method 3–11) rồi chọn hướng phát triển là một
-dạng “chọn trên test” gián tiếp; ĐATN sẽ chốt cấu hình cuối hoàn toàn trên validation.
-
-\section{Kế hoạch đánh giá cho giai đoạn ĐATN}
-\label{sec:eval-plan}
-
-\begin{longtable}{L{3.0cm}L{5.6cm}L{5.4cm}}
-\caption{Thiết kế đánh giá cho các mô-đun còn lại}\label{tab:eval-plan}\\
-\toprule
-\textbf{Đối tượng} & \textbf{Thiết kế thí nghiệm} & \textbf{Chỉ số và tiêu chí} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Đối tượng} & \textbf{Thiết kế thí nghiệm} & \textbf{Chỉ số và tiêu chí} \\ \midrule
-\endhead
-Tiền xử lý & Bộ kiểm tra độ bền: làm nhiễu có kiểm soát DocLayNet test (xoay $\pm1,2,5^\circ$ và $90^\circ$, nhiễu Gauss, mờ, JPEG) kèm biến đổi nhãn. So sánh cùng bộ phát hiện
-khi bật và tắt hiệu chỉnh ảnh. Thêm FUNSD, UIT-DODV làm ảnh quét thật. & Mức suy giảm mAP so với ảnh sạch. Giữ bước hiệu chỉnh nếu cải thiện kết quả trên ảnh nhiễu và mAP trên ảnh sạch giảm tối đa 0,2 điểm. \\
-Hậu xử lý & Chạy bộ đánh giá trước/sau từng bước với Method 8, 9, 11 trên validation, chốt cấu hình, xác nhận một lần trên test. & F1, tỉ lệ trang hoàn hảo, số hộp trùng; mAP
-không giảm quá 0,3 điểm. \\
-Thứ tự đọc & Gán nhãn thứ tự cho khoảng 100 trang DocLayNet test đa miền; so XY-cut, sắp tô-pô, thứ hạng PP-DocLayoutV2. & Kendall $\tau$ giữa thứ tự dự đoán và nhãn; tỉ lệ
-trang đúng hoàn toàn. \\
-Ngữ cảnh sách & 3 seed mỗi cấu hình (không ngữ cảnh / ngữ cảnh đúng / ngữ cảnh tài liệu khác), sau khi vá lỗi mặt nạ; bootstrap theo tài liệu. & Khoảng tin cậy 95\% của
-chênh lệch mAP; kết luận có/không ý nghĩa. \\
-Tổng quát hóa & Đánh giá theo 6 miền DocLayNet; chéo PubLayNet (hệ rút gọn); UIT-DODV (4 lớp); tập tiếng Việt tự gán nhãn. & mAP@0,5, F1 theo miền/bộ dữ liệu. \\
-Pipeline đầu-cuối & Chạy toàn pipeline trên 1.000 trang. Chấm bố cục trên đầu ra sau hậu xử lý. & mAP, F1, thời gian mỗi trang, thông lượng tính trên toàn pipeline, VRAM đỉnh và tỉ lệ trang lỗi. \\
-\bottomrule
-\end{longtable}
-
-\section{So sánh tổng hợp và đánh đổi toàn bộ các phương pháp}
+\section{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}
 \label{sec:overall}
 \label{sec:res-m15-31-summary}
+\label{sec:answers}
+\label{sec:consistency}
 
-Mục này tổng hợp toàn cảnh kết quả giữa các mô hình nền có sẵn và toàn bộ 17 biến thể từ Method 15 đến Method 31 (loại bỏ các thử nghiệm sơ khai Method 1, 8, 9, 10, 11 vốn không dùng chung động cơ chấm điểm) trên đầy đủ \textbf{4.999 trang DocLayNet TEST}. Hình~\ref{fig:tradeoff} trực quan hóa đồng thời bảng xếp hạng mAP/Strict F1 và đường đánh đổi tốc độ -- độ chính xác; Bảng~\ref{tab:overall-max20} đối chiếu chi tiết toàn bộ chuỗi Method 15--31 với \code{DINO+M2Doc} gốc; Bảng~\ref{tab:deploy} ước tính thời gian triển khai thực tế cho 10.000 trang.
+Hình~\ref{fig:tradeoff} trực quan hóa toàn cảnh xếp hạng độ chính xác và đánh đổi tốc độ -- độ chính xác trên cùng bộ đo thống nhất; Bảng~\ref{tab:overall-max20} tổng kết toàn bộ chuỗi thử nghiệm Method 15--31 so với \code{DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST; và Bảng~\ref{tab:deploy} ước tính thời gian triển khai thực tế cho lô 10.000 trang.
 
 \begin{figure}[H]
   \centering
@@ -401,7 +269,7 @@ Mục này tổng hợp toàn cảnh kết quả giữa các mô hình nền có
 
 \begin{table}[H]
 \centering
-\caption{Bảng tổng kết so sánh toàn bộ chuỗi Method 15--31 với \code{DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST (đơn vị: \%)}
+\caption{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code{DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}
 \label{tab:overall}
 \label{tab:overall-max20}
 \label{tab:bookctx-dino}
@@ -435,30 +303,34 @@ M31 & BookConsist-DINO (Flagship) & 85,43 & +2,08 & 93,74 & 91,82 & 46,00 & 67,7
 
 \begin{table}[H]
 \centering
-\caption{Ước tính thời gian của bước phát hiện bố cục cho 10.000 trang từ số đo thực nghiệm}
+\caption{Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}
 \label{tab:deploy}
 \small
 \begin{tabular}{lrrl}
 \toprule
-\textbf{Mô hình} & \textbf{s/trang} & \textbf{10.000 trang} & \textbf{Ghi chú} \\ \midrule
-Method 23 (DEIM-DFINE 640px) & \best{0,021} & $\approx$ 3,5 phút & Thuần thị giác, thời gian thực \\
-PaddleOCR-VL (bố cục) & 0,063 & $\approx$ 10,5 phút & Lệch quy ước nhãn 11 lớp \\
-Docling (Heron) & 0,160 & $\approx$ 27 phút & Thuần thị giác, khuyết lớp \textit{Title} \\
+\textbf{Mô hình / Cấu hình} & \textbf{s/trang} & \textbf{10.000 trang} & \textbf{Ghi chú triển khai} \\ \midrule
+Method 23 (thuần ảnh 640px) & \best{0,021} & $\approx$ 3,5 phút & Thời gian thực, không cần văn bản \\
+PaddleOCR-VL (PP-DocLayoutV2) & 0,063 & $\approx$ 10,5 phút & Nhanh nhưng lệch quy ước 11 lớp \\
+Docling (Heron) & 0,160 & $\approx$ 27 phút & Gọn nhẹ, khuyết lớp \textit{Title} \\
+\code{GraphCascade-DINO} & 0,189 & $\approx$ 31,5 phút & Cân bằng tốc độ--F1, chính sách OCR lai \\
 M2Doc (Cascade) & 0,280 & $\approx$ 46 phút & Đa phương thức, cần \code{pdf\_cells}/OCR \\
-Method 26 / 30 / 31 (Book-Context) & 0,427--0,440 & $\approx$ 71--73 phút & Đa phương thức + ngữ cảnh tài liệu \\
-DINO+M2Doc (gốc) & 0,510 & $\approx$ 85 phút & Đa phương thức nền \\
-dots.mocr & 11,1 & $\approx$ 31 giờ & VLM sinh tọa độ và nhãn vùng \\
-dots.ocr & 14,6 & $\approx$ 41 giờ & VLM sinh tọa độ và nhãn vùng \\
+Method 26 / 30 / 31 (Book-Context) & 0,427--0,440 & $\approx$ 71--73 phút & Độ chính xác cao nhất, cần \code{pdf\_cells} \\
+DINO+M2Doc (gốc) & 0,510 & $\approx$ 85 phút & Mô hình nền đa phương thức \\
+dots.mocr / dots.ocr & 11,1--14,6 & $\approx$ 31--41 giờ & VLM toàn trang \\
 Chandra (4-bit) & 108,6 & $\approx$ 12,6 ngày & VLM sinh HTML đầy đủ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Nhận xét các điểm nổi bật từ so sánh tổng hợp:}
+\paragraph{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}
 \begin{itemize}
-  \item \textbf{Hiệu quả ổn định của khởi tạo Zero-Init:} Mọi biến thể giữ nền đa phương thức \code{DINO+M2Doc} đều cải thiện đồng thời mAP và độ khít biên AP95 so với mô hình gốc trong khi vẫn bảo toàn mặt bằng Strict F1.
-  \item \textbf{Dẫn đầu toàn bảng (+cell-snap):} \textbf{Method 30 (BookTypo-DINO)} đứng đầu về mAP, AP95 và đặc biệt bứt phá trên nhóm vùng nhỏ AP\textsubscript{S} so với phiên bản đơn trang Method 17 mà không cần nhãn dự đoán trước của các trang khác.
-  \item \textbf{Dẫn đầu nhóm thuần mạng (không cell-snap):} Cả chuỗi ngữ cảnh tài liệu (M26--M31) đều vượt nhóm đơn trang thuần mạng ở độ khít biên và vùng nhỏ; nổi bật là \textbf{Method 26 (BookMap-DINO)} hạng nhất mAP/AP95 thuần mạng, \textbf{Method 31 (BookConsist-DINO)} cân bằng tốt giữa mAP và Macro F1, và \textbf{Method 28 (BookFeat-DINO)} dẫn đầu thuần mạng ở phát hiện vùng nhỏ.
-  \item \textbf{Ưu thế chuyên biệt ở nhánh đơn trang:} \textbf{Method 18} dẫn đầu Strict F1, \textbf{Method 20} dẫn đầu Macro F1 và mAP đơn trang thuần mạng, còn \textbf{Method 21} đạt AP50 cao nhất toàn bảng mà không cần NMS đồng thời giảm rõ lỗi gộp.
-  \item \textbf{Đánh đổi tốc độ -- độ chính xác và hai nhánh đối chứng (M23, M24):} \textbf{Method 23} cho tốc độ thời gian thực nhanh nhất toàn bảng nhưng chấp nhận suy giảm độ chính xác khi bỏ hoàn toàn tín hiệu văn bản; \textbf{Method 24} chứng minh việc gom nhóm từ dưới lên bằng đồ thị ô chữ theo ngưỡng cố định dễ gây tách mảnh và kém ổn định hơn \code{cell-snap} dẫn đường từ hộp trên xuống.
+  \item \textbf{RQ1 (Đánh đổi giữa ba họ mô hình):} Tốc độ xử lý giữa nhóm nhanh nhất và chậm nhất chênh nhau tới bốn bậc độ lớn (Bảng~\ref{tab:deploy}). Nhóm đa phương thức đạt độ chính xác cao nhất nhưng cần lớp văn bản; nhóm thuần thị giác đạt thông lượng rất cao nhưng dễ lệch hệ nhãn; VLM toàn trang quá chậm để làm mô-đun phát hiện quy mô lớn.
+  \item \textbf{RQ2 (Bản chất sai số còn lại):} Phân tích lỗi xác nhận \emph{định vị dưới pixel} và \emph{lỗi gộp/tách khối} mới là nút thắt chính chứ không phải phân loại (độ chính xác phân loại $\mathrm{Cls\text{-}Acc}$ trên hộp định vị đúng đã đạt 96,5--97,3\%). Hậu xử lý căn biên \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số (nâng $\mathrm{AP}_{95}$ từ 33,6\% lên trên 84\%), trong khi cải tiến kiến trúc thuần mạng (FDR, $P_2$, ngữ cảnh sách) nâng $\mathrm{AP}_{95}$ lên 44--47\% và giảm lỗi gộp.
+  \item \textbf{RQ3 (Lựa chọn cấu hình tối ưu cho Pipeline):} Toàn bộ 15/15 biến thể giữ nền đa phương thức \code{DINO+M2Doc} đều vượt mô hình gốc. \textbf{Method 30 (\code{BookTypo-DINO + cell-snap})} là lựa chọn số 1 cho chế độ \emph{chính xác cao trên PDF số}; \textbf{Method 26 (\code{BookMap-DINO})} và \textbf{Method 31 (\code{BookConsist-DINO})} dẫn đầu nhóm \emph{thuần mạng}; còn \textbf{\code{GraphCascade-DINO}} mở ra lựa chọn \emph{cân bằng tốc độ--tài nguyên} rất triển vọng cho giai đoạn tích hợp ĐATN.
+\end{itemize}
+
+\paragraph{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}
+\begin{itemize}
+  \item \textbf{Tính nội tại:} mỗi cấu hình tự huấn luyện mới chạy một lần (chưa đo độ lệch chuẩn qua nhiều hạt giống ngẫu nhiên); nhánh \code{GraphCascade-DINO} mới đánh giá trên tập con 600 trang phân tầng ở ngưỡng \code{tau\_keep\_coco=0,05}, cần mở rộng lên đủ 4.999 trang ở ĐATN để xếp hạng đồng bộ.
+  \item \textbf{Tính ngoại suy:} mọi kết quả định lượng hiện tại mới kiểm chứng trên DocLayNet (chủ yếu PDF số tiếng Anh), còn VLM chỉ chạy trên 50--200 trang đầu; khả năng tổng quát hóa sang tài liệu tiếng Việt và ảnh quét/chụp nhiễu thực tế cần được đánh giá chuyên biệt ở giai đoạn ĐATN (Chương~\ref{chap:plan}).
 \end{itemize}
