@@ -6,103 +6,80 @@ Chương này khảo sát có hệ thống hiện trạng nghiên cứu phục v
 \section{Tổng quan bài toán và các hướng nghiên cứu}
 \label{sec:rel-overview}
 
-Bài toán phân tích bố cục tài liệu (Document Layout Analysis -- DLA) gồm hai nhiệm vụ song hành trên cùng một trang tài liệu: \emph{phân tích bố cục vật lý} (định vị chính xác tọa độ hình học của từng vùng đồng nhất) và \emph{phân tích bố cục logic} (gán đúng vai trò ngữ nghĩa như khối văn bản, tiêu đề, bảng biểu, hình ảnh, danh sách, công thức toán hay chú thích). Đầu ra của DLA đóng vai trò tầng phân tách cấu trúc đầu vào trước khi thực hiện nhận dạng chữ (OCR), khôi phục thứ tự đọc, trích xuất cấu trúc bảng biểu hay phục vụ các hệ thống xử lý tài liệu thông minh (IDP) và hỏi đáp truy xuất tăng cường (RAG).
-
-Khác với bài toán phát hiện đối tượng trên ảnh tự nhiên (như bộ chuẩn COCO), trang tài liệu là cấu trúc hai chiều chịu chi phối đồng thời bởi hình thái điểm ảnh, ngữ nghĩa ngôn ngữ, quy ước kiểu chữ và tính nhất quán dàn trang xuyên nhiều trang. Để bao quát trọn vẹn toàn bộ chuỗi xử lý của một hệ thống phân tích bố cục ảnh tài liệu hiện đại, Hình~\ref{fig:dla-survey-map} khái quát hóa bức tranh tổng quan gồm bốn tầng thành phần liên kết từ dữ liệu đầu vào đến các module hạ nguồn.
+Khác với bài toán phát hiện đối tượng trên ảnh tự nhiên (như bộ chuẩn COCO), trang tài liệu là cấu trúc hai chiều chịu chi phối đồng thời bởi hình thái thị giác, ngữ nghĩa văn bản, quy ước kiểu chữ và tính lặp dàn trang xuyên nhiều trang. Đầu ra của phân tích bố cục tài liệu (DLA) đóng vai trò tầng phân tách cấu trúc đầu vào cho nhận dạng chữ (OCR), trích xuất bảng biểu, khôi phục thứ tự đọc và các hệ thống xử lý tài liệu thông minh (IDP). Hình~\ref{fig:dla-survey-map} khái quát bức tranh tổng quan các hướng nghiên cứu hiện nay theo bốn tầng liên kết từ dữ liệu đến mô-đun hạ nguồn.
 
 \begin{figure}[htbp]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[
-  tier/.style={rounded corners=5pt, draw=black!65, thick, fill=gray!6},
-  tierfocus/.style={rounded corners=5pt, draw=hcmutdb, very thick, fill=hl!55},
-  tierpost/.style={rounded corners=5pt, draw=hcmutdb, thick, fill=blue!4},
-  tierspec/.style={rounded corners=5pt, dashed, draw=good, thick, fill=good!6},
-  subbox/.style={rectangle, rounded corners=3pt, draw=black!50, fill=white, minimum width=4.15cm, text width=3.98cm, minimum height=1.32cm, inner sep=3pt, align=center, font=\scriptsize},
-  subboxwide/.style={rectangle, rounded corners=3pt, draw=hcmutdb!70, fill=white, minimum width=6.35cm, text width=6.10cm, minimum height=1.22cm, inner sep=3pt, align=center, font=\scriptsize},
-  subboxspec/.style={rectangle, rounded corners=3pt, draw=good!75, fill=white, minimum width=4.15cm, text width=3.98cm, minimum height=1.32cm, inner sep=3pt, align=center, font=\scriptsize},
-  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=hcmutdb}
-]
-  % Tier 1: y center = 0
-  \draw[tier] (-6.8,-1.16) rectangle (6.8,1.16);
-  \node[anchor=west, font=\footnotesize\bfseries] at (-6.55,0.86) {1. Chuẩn hóa dữ liệu \& Tiền xử lý ảnh};
-  \node[subbox] (t1a) at (-4.40,-0.26) {\textbf{Hệ dữ liệu chuẩn}\\DocLayNet, PubLayNet,\\bộ dữ liệu tiếng Việt};
-  \node[subbox] (t1b) at (0.00,-0.26) {\textbf{Nhãn \& Định dạng chuẩn}\\6 lớp mục tiêu / 11 lớp,\\COCO, VOC, YOLO, OBB};
-  \node[subbox] (t1c) at (4.40,-0.26) {\textbf{Tiền xử lý OpenCV}\\150--200 DPI, IQA,\\Deskew, giữ kênh RGB};
-
-  % Tier 2: y center = -2.76
-  \draw[tierfocus] (-6.8,-3.92) rectangle (6.8,-1.60);
-  \node[anchor=west, font=\footnotesize\bfseries, text=hcmutdb] at (-6.55,-1.90) {2. Phát hiện \& Phân loại bố cục lõi (Trọng tâm phân tích)};
-  \node[subbox] (t2a) at (-4.40,-3.02) {\textbf{Vision-only Object Detection}\\Faster/Cascade R-CNN,\\DocLayout-YOLO, DETR};
-  \node[subbox] (t2b) at (0.00,-3.02) {\textbf{Multimodal}\\LayoutLMv3, DocFormer,\\VGT, M2Doc};
-  \node[subbox] (t2c) at (4.40,-3.02) {\textbf{Layout-VLM \& Hệ tách tầng}\\dots.ocr, Chandra,\\PaddleOCR-VL, MinerU2.5};
-
-  % Tier 3: y center = -5.44
-  \draw[tierpost] (-6.8,-6.52) rectangle (6.8,-4.36);
-  \node[anchor=west, font=\footnotesize\bfseries] at (-6.55,-4.66) {3. Hậu xử lý hình học không gian \& Khôi phục thứ tự đọc};
-  \node[subboxwide] (t3a) at (-3.30,-5.66) {\textbf{Tinh chỉnh \& Lọc chồng lấn hộp bao}\\Soft-NMS, lọc bao hàm $\mathrm{IoA}$, tránh nhòe biên WBF};
-  \node[subboxwide] (t3b) at (3.30,-5.66) {\textbf{Khôi phục thứ tự đọc logic}\\Recursive XY-Cut, XY-Cut++, LayoutReader};
-
-  % Tier 4: y center = -8.12
-  \draw[tierspec] (-6.8,-9.28) rectangle (6.8,-6.96);
-  \node[anchor=west, font=\footnotesize\bfseries, text=good!80!black] at (-6.55,-7.26) {4. Module chuyên gia hạ nguồn \& Khung tích hợp Pipeline};
-  \node[subboxspec] (t4a) at (-4.40,-8.38) {\textbf{Table Extraction Specialist}\\CascadeTabNet,\\Table-Transformer (TATR)};
-  \node[subboxspec] (t4b) at (0.00,-8.38) {\textbf{OCR \& Công thức}\\PP-OCR, VietOCR,\\nhận dạng \LaTeX};
-  \node[subboxspec] (t4c) at (4.40,-8.38) {\textbf{Bộ công cụ \& Đánh giá}\\LayoutParser, Docling,\\mAP, $\mathrm{AP}_{95}$, LED, TEDS};
-
-  % Centered vertical arrows between tiers
-  \draw[arr] (0,-1.16) -- (0,-1.60);
-  \draw[arr] (0,-3.92) -- (0,-4.36);
-  \draw[arr] (0,-6.52) -- (0,-6.96);
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Kiến trúc phân tầng tổng quan các khối nghiên cứu của pipeline phân tích bố cục ảnh tài liệu.}
-\label{fig:dla-survey-map}
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_survey_map.png}
+  \caption{Sơ đồ tổng quan bốn tầng nghiên cứu trong pipeline phân tích bố cục ảnh tài liệu.}
+  \label{fig:dla-survey-map}
 \end{figure}
 
-Nhìn trên toàn bộ bản đồ ở Hình~\ref{fig:dla-survey-map}, các hướng nghiên cứu hiện nay trải rộng trên bốn tầng chính trước khi đi sâu vào từng công trình ở các mục kế tiếp:
+Bốn tầng nghiên cứu ở Hình~\ref{fig:dla-survey-map} phản ánh các trục phát triển trọng tâm của lĩnh vực:
 \begin{itemize}
-  \item \textbf{Tầng dữ liệu, chuẩn hóa và tiền xử lý ảnh:} cộng đồng đã phát triển từ các tập dữ liệu học thuật sinh tự động quy mô hàng trăm nghìn trang sang các chuẩn gán nhãn thủ công đa miền (bổ sung ảnh quét, ảnh chụp di động và các bộ dữ liệu chuyên biệt đồ họa, bảng biểu, biểu mẫu cũng như ngữ liệu tiếng Việt). Đi kèm là các chuẩn trao đổi tọa độ (COCO JSON, Pascal VOC XML, YOLO TXT, YOLO OBB) và các kỹ thuật tiền xử lý hình học--quang học có điều kiện (chuẩn hóa DPI, hiệu chỉnh nghiêng OpenCV, nắn trang cong 3D bằng học sâu) nhằm giữ nguyên vẹn thông tin màu sắc và nét chữ cho mô hình phía sau.
-  \item \textbf{Tầng mô hình phát hiện và phân tích bố cục:} tồn tại bốn nhóm tiếp cận chủ đạo. Nhóm \emph{Pixel/Instance Segmentation} (như \code{dhSegment}~\cite{oliveira2018dhsegment} hay \code{DocSAM}) phù hợp tài liệu lịch sử, trang cong không vuông góc; nhóm \emph{Vision-only Object Detection} từ Two-stage CNN, One-stage CNN thời gian thực đến Transformer kiểu Set Prediction (DETR/DINO/RT-DETR) nổi trội về tốc độ và tính độc lập ngôn ngữ; nhóm \emph{Multimodal} kết hợp ảnh với ngữ nghĩa chữ viết và vị trí 2D (từ token-level pre-training đến 2D Textual Grid fusion); và nhóm \emph{Layout-VLM} phát triển từ mô hình sinh chuỗi đầu-cuối nguyên khối sang kiến trúc tách tầng hai giai đoạn. Song song đó là nhóm \emph{Table Extraction Specialist} chuyên xử lý cấu trúc bảng biểu phức tạp.
-  \item \textbf{Tầng hậu xử lý không gian và khôi phục thứ tự đọc:} đóng vai trò biến tập hộp dự đoán thô thành luồng nội dung mạch lạc thông qua lọc trùng khớp không gian ($\mathrm{Soft\text{-}NMS}$, lọc bao hàm $\mathrm{IoA}$, kiểm soát hợp nhất đa mô hình tránh nhòe biên), căn biên ô chữ khi có lớp văn bản, và các thuật toán khôi phục thứ tự đọc từ phân hoạch hình học đệ quy cải tiến đến mô hình học sâu theo trình tự.
-  \item \textbf{Tầng khung tích hợp và thước đo đánh giá:} bao gồm các thư viện module hóa mã nguồn mở (\code{LayoutParser}, \code{Docling}, \code{MinerU}, \code{PP-Structure}) lẫn dịch vụ đám mây thương mại, đi cùng hệ thước đo bốn tầng đánh giá đồng thời khả năng định vị hộp khít từng pixel, lỗi cấu trúc trang, chất lượng trích xuất bảng/thứ tự đọc và chi phí phần cứng triển khai.
+  \item \textbf{Tầng dữ liệu, chuẩn hóa và tiền xử lý ảnh:} chuyển dịch từ các tập bài báo sinh tự động quy mô lớn sang các chuẩn gán nhãn thủ công đa miền (bổ sung dữ liệu bảng biểu, biểu mẫu và tài liệu tiếng Việt), thống nhất chuẩn tọa độ COCO/VOC/YOLO và áp dụng tiền xử lý OpenCV có điều kiện dựa trên đo định lượng độ nghiêng, mức nhiễu.
+  \item \textbf{Tầng mô hình phát hiện và phân tích bố cục:} tập trung vào ba họ chính là \emph{Vision-only Object Detection} (R-CNN hai giai đoạn, YOLO một giai đoạn, DETR/DINO dựa trên Transformer), \emph{Multimodal} (kết hợp thị giác với ngữ nghĩa chữ viết, kiểu chữ và ngữ cảnh liên trang) và \emph{Layout-VLM} (sinh cấu trúc trực tiếp hoặc kiến trúc tách tầng).
+  \item \textbf{Tầng hậu xử lý không gian và thứ tự đọc:} hoàn thiện đầu ra thô thông qua lọc trùng khớp/bao hàm theo $\mathrm{IoU}$--$\mathrm{IoA}$, hợp nhất hộp bảo toàn biên, hiệu chỉnh xác suất, căn biên theo ô chữ điện tử và khôi phục thứ tự đọc logic.
+  \item \textbf{Tầng mô-đun chuyên gia hạ nguồn và bộ công cụ:} tích hợp nhánh trích xuất cấu trúc bảng chuyên sâu (\code{Table-Transformer}), bộ nhận dạng OCR/công thức trong các khung mã nguồn mở (\code{LayoutParser}, \code{Docling}) cùng hệ thước đo thống nhất về độ chính xác, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
 \end{itemize}
 
-Từ bức tranh tổng quan rộng trên, các mục~\ref{sec:rel-datasets}--\ref{sec:rel-post-tools} lần lượt đi sâu khảo sát và giải phẫu từng thành phần tiêu biểu.
+Các mục~\ref{sec:rel-datasets}--\ref{sec:rel-post-tools} lần lượt đi sâu khảo sát và đối chiếu các công trình tiêu biểu ở từng tầng.
 
-\section{Dữ liệu chuẩn, hệ nhãn và tiền xử lý}
+\section{Hệ sinh thái bộ dữ liệu chuẩn}
 \label{sec:rel-datasets}
 
 \subsection{Bộ dữ liệu chuẩn quốc tế}
 
-Kho dữ liệu công khai cho phân tích và hiểu tài liệu được phân hóa rõ rệt thành ba nhóm phục vụ những mắt xích khác nhau trong pipeline: (1) phân tích bố cục trang tổng quát; (2) phát hiện đồ họa và trích xuất bảng biểu; và (3) hiểu biểu mẫu, trích xuất thực thể khóa--giá trị (KIE) ở tầng sau OCR. Bảng~\ref{tab:datasets} tổng hợp thông số và vai trò của các bộ dữ liệu quốc tế tiêu biểu.
+Kho dữ liệu công khai cho phân tích và hiểu tài liệu được phân hóa thành ba nhóm phục vụ những mắt xích khác nhau trong pipeline: (1) phân tích bố cục trang tổng quát; (2) phát hiện đồ họa và trích xuất bảng biểu; và (3) hiểu biểu mẫu, trích xuất thực thể khóa--giá trị (KIE) ở tầng sau OCR. Bảng~\ref{tab:datasets} tổng hợp các thông số cốt lõi của các bộ dữ liệu quốc tế tiêu biểu.
 
-{\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{longtable}{L{2.20cm}rC{1.05cm}L{2.30cm}L{2.25cm}L{1.65cm}L{2.85cm}}
+{\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{L{2.45cm}rC{1.25cm}L{2.85cm}L{2.95cm}L{2.10cm}}
 \caption{Đối chiếu hệ sinh thái bộ dữ liệu chuẩn quốc tế cho bài toán phân tích bố cục tài liệu}\label{tab:datasets}\\
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền tài liệu} & \textbf{Nguồn ảnh} & \textbf{Vai trò trong đồ án} \\ \midrule
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền tài liệu} & \textbf{Nguồn ảnh} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền tài liệu} & \textbf{Nguồn ảnh} & \textbf{Vai trò trong đồ án} \\ \midrule
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền tài liệu} & \textbf{Nguồn ảnh} \\ \midrule
 \endhead
-PubLayNet~\cite{zhong2019publaynet} & 358.353 & 5 & Tự động từ XML--PDF & Bài báo y sinh & PDF số & Tiền huấn luyện trọng số nền \\
-DocBank~\cite{li2020docbank} & 500.000 & 13 & Tự động từ mã \LaTeX & Bài báo khoa học & PDF số & Tham khảo gán nhãn đa phương thức \\
-DocLayNet~\cite{pfitzmann2022doclaynet} & 80.863 & 11 & Thủ công theo ô chữ & Đa miền 6 loại & PDF số & \textbf{Huấn luyện và đánh giá chính} \\
-M6Doc~\cite{cheng2023m6doc} & 9.080 & 74 & Thủ công & Song ngữ 7 loại & PDF, scan, chụp & Tham khảo hệ nhãn chi tiết \\
-D4LA~\cite{da2023vgt} & 11.092 & 27 & Thủ công & Lưu trữ 12 loại & Ảnh quét & Tham khảo độ bền ảnh quét \\
-RoDLA~\cite{chen2024rodla} & 450.000 & 11 & Tổng hợp biến dạng & Đa miền 6 loại & Ảnh biến dạng & Tham khảo kiểm thử biến dạng \\
-IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13.000 & 5 & Thủ công & Báo cáo thường niên & PDF số & Mở rộng kiểm thử lớp đồ họa \\
-PubTables-1M~\cite{smock2022pubtables} & 575.305 & 8 & Tự động từ XML--PDF & Bài báo y sinh & PDF số & Mở rộng trích xuất cấu trúc bảng \\
-FUNSD~\cite{jaume2019funsd} & 199 & 4 & Thủ công & Biểu mẫu hành chính & Ảnh quét & Mở rộng kiểm thử tiền xử lý nhiễu \\
-CORD~\cite{park2019cord} & 1.000 & 30 & Thủ công & Hóa đơn bán lẻ & Ảnh chụp & Ngoài phạm vi đồ án \\
-OmniDocBench~\cite{ouyang2025omnidocbench} & 981 & Đa cấp & Thủ công & Đa miền 9 loại & PDF, scan & Tham khảo đánh giá toàn trình VLM \\
+PubLayNet~\cite{zhong2019publaynet} & 358.353 & 5 & Tự động từ XML--PDF & Bài báo y sinh & PDF số \\
+DocBank~\cite{li2020docbank} & 500.000 & 13 & Tự động từ mã \LaTeX & Bài báo khoa học & PDF số \\
+DocLayNet~\cite{pfitzmann2022doclaynet} & 80.863 & 11 & Thủ công theo ô chữ & Đa miền 6 loại & PDF số \\
+M6Doc~\cite{cheng2023m6doc} & 9.080 & 74 & Thủ công & Song ngữ 7 loại & PDF, scan, chụp \\
+D4LA~\cite{da2023vgt} & 11.092 & 27 & Thủ công & Lưu trữ 12 loại & Ảnh quét \\
+RoDLA~\cite{chen2024rodla} & 450.000 & 11 & Tổng hợp biến dạng & Đa miền 6 loại & Ảnh biến dạng \\
+IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13.000 & 5 & Thủ công & Báo cáo thường niên & PDF số \\
+PubTables-1M~\cite{smock2022pubtables} & 575.305 & 8 & Tự động từ XML--PDF & Bài báo y sinh & PDF số \\
+FUNSD~\cite{jaume2019funsd} & 199 & 4 & Thủ công & Biểu mẫu hành chính & Ảnh quét \\
+CORD~\cite{park2019cord} & 1.000 & 30 & Thủ công & Hóa đơn bán lẻ & Ảnh chụp \\
+OmniDocBench~\cite{ouyang2025omnidocbench} & 981 & Đa cấp & Thủ công & Đa miền 9 loại & PDF, scan \\
 \bottomrule
 \end{longtable}}
 
-Sự tiến hóa của các tập dữ liệu phản ánh rõ bước chuyển từ quy mô thuần túy sang tính đa dạng và độ khó thực tế. Thế hệ đầu như \textbf{PubLayNet}~\cite{zhong2019publaynet} (335.703 trang train / 11.245 val / 11.405 test) và \textbf{DocBank}~\cite{li2020docbank} (500.000 trang, 12 đơn vị ngữ nghĩa chính cộng nhãn \textit{Date} ở cấp token) giải quyết cơn khát dữ liệu nhờ khớp tự động mã nguồn XML/\LaTeX{} với PDF, nhưng thuần nhất trên bài báo khoa học nên suy giảm mạnh khi chuyển sang tài liệu kinh doanh hay pháp luật.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig_ch3_ds_publaynet.png}
+  \caption{Minh họa trang mẫu gốc và phân vùng bố cục của bộ dữ liệu PubLayNet.}
+  \label{fig:ch3-datasets-viz}
+  \label{fig:ch3-ds-publaynet}
+\end{figure}
 
-Từ năm 2022, \textbf{DocLayNet}~\cite{pfitzmann2022doclaynet} (80.863 trang chia chặt theo tài liệu gốc: 69.375 train / 6.489 val / 4.999 test) thiết lập chuẩn đánh giá đa miền với 11 lớp gán nhãn thủ công trên sáu loại tài liệu thực tế và sử dụng công cụ Corpus Conversion Service (CCS) bám khít cạnh hộp vào các ô chữ \code{pdf\_cells}. Ngay cả dưới quy trình đào tạo chặt chẽ (7.059 trang gán nhãn đôi và 1.591 trang gán nhãn ba), mức đồng thuận liên chuyên gia trên DocLayNet chỉ đạt 82--83\% mAP@0,5:0,95 tổng thể và 60--72\% riêng lớp \textit{Title}~\cite{pfitzmann2022doclaynet}, phản ánh tính phức tạp thực chất của dữ liệu đa miền. Tiếp nối hướng này, \textbf{M6Doc}~\cite{cheng2023m6doc} mở rộng lên 74 lớp kèm ảnh quét/chụp thực tế và bố cục phi Manhattan, \textbf{D4LA}~\cite{da2023vgt} kiểm thử độ bền trên 12 loại tài liệu quét nhiễu từ IIT-CDIP, còn \textbf{RoDLA}~\cite{chen2024rodla} tổng hợp 12 dạng biến dạng thực tế trên khoảng 450.000 ảnh. Trong khi đó, \textbf{FUNSD}~\cite{jaume2019funsd} và \textbf{CORD}~\cite{park2019cord} phục vụ hiểu biểu mẫu/KIE sau bước OCR chứ không thay thế DocLayNet ở tầng phân vùng trang; còn \textbf{IIIT-AR-13K}~\cite{mondal2020iiitar13k} và \textbf{PubTables-1M}~\cite{smock2022pubtables} (cùng mở rộng PubTables-v2 bổ sung 136K bảng rất dài/rộng và 9.492 bảng đa trang) đóng vai trò chuyên sâu cho đồ họa và trích xuất cấu trúc bảng.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig_ch3_ds_doclaynet.png}
+  \caption{Minh họa trang mẫu gốc và phân vùng bố cục của bộ dữ liệu DocLayNet.}
+  \label{fig:ch3-ds-doclaynet}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\linewidth]{fig_ch3_ds_funsd.png}
+  \caption{Minh họa trang mẫu gốc và phân vùng bố cục của bộ dữ liệu FUNSD.}
+  \label{fig:ch3-ds-funsd}
+\end{figure}
+
+Sự phát triển của các bộ dữ liệu phản ánh bước chuyển từ \emph{quy mô đơn miền} sang \emph{đa dạng thực tế và độ chính xác biên}: các tập sinh tự động như PubLayNet~\cite{zhong2019publaynet} và DocBank~\cite{li2020docbank} cung cấp lượng lớn mẫu bài báo khoa học cho tiền huấn luyện, nhưng suy giảm mạnh khi chuyển sang tài liệu kinh doanh hay pháp luật. Ngược lại, DocLayNet~\cite{pfitzmann2022doclaynet} thiết lập chuẩn đánh giá đa miền với 11 lớp gán nhãn thủ công bám sát ô chữ (ngay cả mức đồng thuận liên chuyên gia chỉ đạt 82--83\% mAP@0,5:0,95, cho thấy độ khó thực chất của bài toán), còn các bộ như M6Doc~\cite{cheng2023m6doc}, D4LA~\cite{da2023vgt} và RoDLA~\cite{chen2024rodla} mở rộng sang ảnh quét/chụp và biến dạng hình học.
+
+Như minh họa tại các Hình~\ref{fig:ch3-ds-publaynet}--\ref{fig:ch3-ds-funsd}, sự khác biệt giữa các nhóm dữ liệu thể hiện rõ cả ở chất lượng ảnh lẫn độ mịn hệ nhãn: trong khi PubLayNet và DocLayNet phục vụ phân vùng bố cục toàn trang trên PDF số, các tập như FUNSD~\cite{jaume2019funsd} và CORD~\cite{park2019cord} tập trung trích xuất thực thể khóa--giá trị trên biểu mẫu/hóa đơn sau OCR, còn IIIT-AR-13K~\cite{mondal2020iiitar13k} và PubTables-1M~\cite{smock2022pubtables} chuyên sâu cho đồ họa và cấu trúc hàng--cột bảng biểu.
 
 \subsection{Bộ dữ liệu tài liệu tiếng Việt}
 
@@ -128,40 +105,7 @@ VNDoc & 226 & Văn bản luật, hóa đơn và hồ sơ & Nhận dạng chữ �
 \end{adjustbox}
 \end{table}
 
-Qua Bảng~\ref{tab:vn-datasets}, các bộ dữ liệu tiếng Việt công khai đều mới phủ từng miền hẹp: \textbf{UIT-DODV}~\cite{dieu2021uitdodv} và \textbf{UIT-DODV-Ext} chỉ có 4 lớp vùng học thuật (\textit{Table, Figure, Caption, Formula}); \textbf{MC-OCR} và \textbf{VietReceipt OCR} phục vụ hóa đơn bán lẻ; còn \textbf{ViFinTab} tập trung phát hiện bảng báo cáo tài chính xoay nghiêng dưới dạng hộp xoay (YOLO OBB). Khoảng trống rõ rệt nhất là \emph{sự thiếu hụt bộ dữ liệu DLA công khai cho văn bản hành chính tiếng Việt}. Bên cạnh đó, tài liệu tiếng Việt thực tế thường có dấu thanh điệu mảnh dễ mất nét khi mờ, trộn lẫn chữ in với chữ viết tay trên biểu mẫu và có con dấu mực đỏ đóng đè lên vùng chữ ký. Tuy vậy, văn bản hành chính Việt Nam tuân thủ chặt quy chuẩn hình học theo \textbf{Nghị định 30/2020/NĐ-CP} (khổ A4 $210 \times 297\text{ mm}$, phông Times New Roman Unicode TCVN 6909:2001, lề trên/dưới 20--25 mm, lề trái 30--35 mm, lề phải 15--20 mm cùng 9 thành phần thể thức chính thức) --- tạo nền tảng thuận lợi để nhóm xây dựng tập chuyển miền ở giai đoạn ĐATN.
-
-\subsection{Chuẩn hóa nhãn và tiền xử lý ảnh}
-
-Để huấn luyện và đối chứng công bằng trên một không gian nhãn thống nhất, cần ánh xạ 6 lớp mục tiêu của đồ án (\textit{Text Block, Title, Table, Figure, List, Formula}) sang các tập chuẩn công khai và nhận diện sớm các xung đột ngữ nghĩa dễ gây nhiễu mô hình (Bảng~\ref{tab:label-conflicts}).
-
-\begin{table}[htbp]
-\centering
-\caption{Đối chiếu ánh xạ và xung đột ngữ nghĩa giữa tập nhãn mục tiêu và các bộ dữ liệu chuẩn}
-\label{tab:label-conflicts}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{L{2.0cm}L{2.4cm}L{2.0cm}L{2.6cm}L{1.7cm}L{3.8cm}}
-\toprule
-\textbf{Lớp mục tiêu} & \textbf{DocLayNet} & \textbf{PubLayNet} & \textbf{DocBank} & \textbf{UIT-DODV} & \textbf{Xung đột ngữ nghĩa cần chuẩn hóa} \\ \midrule
-Text Block & \textit{Text} & \textit{Text} & \textit{Paragraph, Abstract, Reference, Author, Date} & --- & PubLayNet gộp cả \textit{Caption} vào \textit{Text}, còn DocLayNet tách riêng \\
-Title & \textit{Title, Section-header} & \textit{Title} & \textit{Title, Section} & --- & DocLayNet tách rạch ròi tiêu đề chính và đề mục con \\
-Table & \textit{Table} & \textit{Table} & \textit{Table} & \textit{Table} & Đồng nhất cao; không gộp dòng \textit{Caption} vào vùng \textit{Table} \\
-Figure & \textit{Picture} & \textit{Figure} & \textit{Figure} & \textit{Figure} & Các hình con ghép liền khối thường gom chung một hộp \\
-List & \textit{List-item} & \textit{List} & \textit{List} & --- & DocLayNet gán từng mục lẻ, còn PubLayNet và DocBank bọc cả cụm \\
-Formula & \textit{Formula} & --- & \textit{Equation} & \textit{Formula} & DocLayNet gộp cả số thứ tự công thức vào trong hộp \textit{Formula} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Về định dạng lưu trữ, \textbf{COCO JSON}~\cite{lin2014coco} ($[x_{\min},y_{\min},w,h]$) được chọn làm định dạng gốc trung tâm (\emph{Master Format}), chuyển đổi tự động sang \textbf{Pascal VOC XML}~\cite{everingham2010voc} và \textbf{YOLO TXT} theo công thức~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo} ở Chương~\ref{chap:theory}, đồng thời hỗ trợ mở rộng \textbf{YOLO OBB} (4 tọa độ đỉnh chuẩn hóa) cho bảng xoay nghiêng. Bên cạnh đó, thống kê thực tế cho thấy các bộ DLA đều chịu hiện tượng \textbf{class imbalance} theo phân bố \textbf{long-tail} cực đoan: lớp \textit{Text} chiếm tới \textbf{71,81\%} trong 3.263.046 đối tượng của PubLayNet (gấp 29,0 lần \textit{List} ở mức 2,47\%) và \textbf{46,08\%} trong 1.107.470 đối tượng của DocLayNet (gấp \textbf{100,7 lần \textit{Title}} ở mức 0,46\% và \textbf{80,8 lần \textit{Footnote}} ở mức 0,57\%, trong khi \textit{Caption} chỉ 2,03\% và \textit{Formula} 2,26\%); tương tự trên IIIT-AR-13K (\textit{Table} 69,3\% so với \textit{Logo} 2,2\%) và DocBank (\textit{Paragraph} xuất hiện trên 99,52\% trang so với \textit{Date} 1,60\%). Phân bố lệch này đòi hỏi phải thay Cross-Entropy chuẩn bằng Focal/Varifocal Loss~\cite{zhang2021varifocal}, tăng cường mẫu hiếm (Copy-Paste/Mosaic), theo dõi Macro F1 và chia tập train/val/test chặt chẽ ở \textbf{cấp độ tài liệu} để tránh rò rỉ bố cục.
-
-Đối với \textbf{tiền xử lý ảnh đầu vào}, các khảo sát định lượng và chuẩn độ bền 12 dạng biến dạng của RoDLA~\cite{chen2024rodla} (xoay nghiêng, cong trang, méo phối cảnh, watermark, nền phức tạp, chiếu sáng không đều, lem/đứt nét mực, mờ tiêu cự, rung, nhiễu hạt, vân giấy) xác lập ba nguyên tắc cốt lõi:
-\begin{enumerate}
-  \item \textbf{Vật lý độ phân giải (DPI) và ngưỡng chiều cao ký tự:} chiều cao ký tự tính bằng pixel tuân theo công thức $\text{Chiều cao (px)} = \text{Cỡ chữ (pt)} \times \frac{\text{DPI}}{72}$. Thực nghiệm OCR cho thấy dưới 8--12 px khả năng nhận dạng sụp đổ nhanh, chỉ ổn định từ $\ge 14\text{ px}$ (tương đương tối thiểu 126 DPI cho chữ 8 pt). Do đó, \textbf{150--200 DPI} là điểm cân bằng tối ưu: hạ về 72 DPI làm nhòe dấu thanh tiếng Việt, còn vượt quá 300 DPI làm tăng tải bộ nhớ và độ trễ mà ít cải thiện độ chính xác.
-  \item \textbf{Ngưỡng sụp đổ phi tuyến của xoay nghiêng và mờ:} góc nghiêng $5^\circ$ chỉ làm sai khoảng 3\% số từ nhưng tăng lên $8^\circ$ tỷ lệ mất chữ vọt trên 90\%; tương tự, độ mờ 2 px ít gây hại nhưng tăng lên 3 px làm sai tới 25\% số từ. Vì vậy, bước ước lượng và xoay thẳng góc nghiêng bằng OpenCV (\emph{Deskew} qua biến đổi Hough, phương sai chiếu ngang~\cite{postl1986,hull1998skew} hoặc \code{minAreaRect}) đem lại hiệu quả cải thiện rất cao với chi phí tính toán thấp.
-  \item \textbf{Tránh ``Bẫy Nhị phân hóa'' (Binarization Trap):} nhị phân hóa toàn trang ngay từ đầu (như Otsu~\cite{otsu1979} hay Sauvola~\cite{sauvola2000adaptive}) xóa sạch tín hiệu màu sắc (tiêu đề màu, nền bảng, biểu đồ đa sắc, con dấu đỏ hành chính) và làm đứt nét dấu phụ tiếng Việt. Giải pháp hợp lý là \textbf{tiền xử lý OpenCV có điều kiện hai tầng, giữ nguyên 3 kênh RGB} cho bộ phát hiện bố cục (chỉ xoay chỉnh nghiêng hoặc lọc mịn giữ cạnh khi bộ kiểm định chất lượng ảnh IQA vượt ngưỡng; chỉ kích hoạt tăng tương phản cục bộ hoặc tách kênh mực đỏ sau khi cắt vùng OCR, và có thể kết hợp nắn phẳng 3D như \code{DocUNet}~\cite{ma2018docunet}/UVDoc ở bước mở rộng cho ảnh chụp trang cong).
-\end{enumerate}
+Qua Bảng~\ref{tab:vn-datasets}, các bộ dữ liệu tiếng Việt công khai hiện chủ yếu phục vụ từng miền hẹp (bài báo khoa học ít lớp, hóa đơn bán lẻ hoặc bảng tài chính) và vẫn thiếu bộ dữ liệu phân tích bố cục đa lớp cho văn bản hành chính tiếng Việt. Ngoài ra, đặc thù dấu thanh điệu mảnh, chữ viết tay xen kẽ và con dấu mực đỏ đặt ra yêu cầu cao về độ bền khi chuyển miền từ dữ liệu tiếng Anh sang tài liệu tiếng Việt thực tế.
 
 \section{Các nhóm mô hình giải pháp}
 \label{sec:rel-models}
