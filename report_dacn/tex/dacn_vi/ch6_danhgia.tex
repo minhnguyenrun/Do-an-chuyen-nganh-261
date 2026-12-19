@@ -26,7 +26,7 @@ Kiểm chứng bộ đo & Đưa nhãn thật của 4.999 trang test làm dự đ
 \end{tabularx}
 \end{table}
 
-\subsection{Nhóm 1: Độ chồng lấn hình học không gian ($\mathrm{IoU}$, $\mathrm{IoA}_{gt}$, $\mathrm{IoA}_{pred}$)}
+\subsection{Độ chồng lấn hình học không gian}
 \label{sec:eval-metrics-math}
 
 Trên mỗi trang tài liệu, mỗi bounding box được biểu diễn bởi bộ bốn tọa độ góc trái--trên và phải--dưới $b = (x_1, y_1, x_2, y_2)$ với $x_2 \ge x_1$, $y_2 \ge y_1$. Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Diện tích của một hộp $b$, diện tích phần giao $|g \cap p|$ và phần hợp $|g \cup p|$ giữa cặp hộp $g = (x_1^g, y_1^g, x_2^g, y_2^g)$ và $p = (x_1^p, y_1^p, x_2^p, y_2^p)$ được xác định bởi:
@@ -46,7 +46,7 @@ Từ đó, ba chỉ số đo độ chồng lấn hình học giữa $g$ và $p$ 
 
 \textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ là thước đo đối xứng phản ánh mức độ trùng khít tổng thể giữa hai bounding box, dùng làm điều kiện quyết định một cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ cho phép nhận diện hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách bạch được: khi một hộp dự đoán $p$ nhỏ nằm lọt bên trong nhãn thật $g$, ta có $\mathrm{IoA}_{pred}(g,p) \approx 1$ trong khi $\mathrm{IoU}$ nhỏ (dấu hiệu lỗi \emph{tách mảnh}); ngược lại, khi một hộp dự đoán $p$ quá lớn bao trùm trọn nhãn thật $g$, ta có $\mathrm{IoA}_{gt}(g,p) \approx 1$ (dấu hiệu lỗi \emph{gộp khối}).
 
-\subsection{Nhóm 2: Bộ chỉ số tại ngưỡng cố định (Precision, Recall, Strict và Loose F1)}
+\subsection{Bộ chỉ số đánh giá tại ngưỡng cố định}
 
 Tại ngưỡng chồng lấn cố định $\tau = 0{,}50$, các cặp ứng viên $(g, p) \in G \times P$ thỏa điều kiện $\mathrm{IoU}(g,p) \ge 0{,}50$ được ghép một--một theo thứ tự $\mathrm{IoU}$ giảm dần. Ở chế độ \textbf{Strict}, một cặp ghép hợp lệ đòi hỏi trùng cả nhãn lớp ($c_g = c_p$); với từng lớp $c \in \{1, \dots, C\}$, gọi $\mathrm{TP}_c$ là số cặp ghép đúng, $\mathrm{FP}_c$ là số hộp dự đoán lớp $c$ không ghép được (dự đoán thừa hoặc sai nhãn), và $\mathrm{FN}_c$ là số nhãn thật lớp $c$ bị bỏ sót. Các chỉ số theo từng lớp gồm:
 \begin{equation}
@@ -70,7 +70,7 @@ Tại ngưỡng chồng lấn cố định $\tau = 0{,}50$, các cặp ứng vi�
 
 \textit{Vai trò và ý nghĩa:} $\mathrm{P}_c$ đo mức độ sạch của dự đoán (ít hộp rác), $\mathrm{R}_c$ đo mức độ đầy đủ (ít bỏ sót vùng tài liệu), còn $\mathrm{F1}_c$ là trung bình điều hòa cân bằng giữa hai đại lượng này. \textbf{Strict Micro-F1} phản ánh chất lượng vận hành tổng thể ở ngưỡng tin cậy triển khai cố định; \textbf{Strict Macro-F1} ngăn các lớp chiếm tỉ trọng lớn như \textit{Text} che lấp yếu điểm ở các lớp hiếm như \textit{Title}, \textit{Footnote} hay \textit{Caption}; trong khi hiệu số $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ định lượng trực tiếp tỉ lệ sai sót phát sinh từ việc gán nhầm nhãn hoặc lệch quy ước nhãn giữa các bộ dữ liệu.
 
-\subsection{Nhóm 3: Độ chính xác trung bình theo chuẩn COCO ($\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$)}
+\subsection{Độ chính xác trung bình theo chuẩn COCO}
 
 Khác với F1 chỉ đánh giá tại một ngưỡng tin cậy cứng, họ chỉ số COCO AP đánh giá toàn bộ phổ điểm tin cậy $s \in [0, 1]$ do mô hình xuất ra. Với mỗi lớp $c$ và mỗi ngưỡng chồng lấn $\tau$, toàn bộ dự đoán lớp $c$ trên tập kiểm thử được sắp xếp theo điểm tin cậy $s$ giảm dần; duyệt từ đầu danh sách thu được đường cong Precision--Recall $P_c(r; \tau)$ theo độ phủ $r \in [0, 1]$. Diện tích nội suy 101 điểm của lớp $c$ tại ngưỡng $\tau$ được tính theo chuẩn \code{pycocotools}:
 \begin{equation}
@@ -94,7 +94,7 @@ Ngoài ra, báo cáo theo dõi thêm hai chỉ số bổ trợ là độ chính 
 
 \textit{Vai trò và ý nghĩa:} $\mathrm{mAP}@0{,}5{:}0{,}95$ đánh giá đồng thời chất lượng xếp hạng điểm tin cậy lẫn độ chính xác tọa độ trên toàn dải ngưỡng. Trong đó, $\mathrm{AP}_{50}$ đo năng lực phát hiện sự tồn tại của vùng bố cục; $\mathrm{AP}_{75}$ phản ánh độ chuẩn khung ở mức thực dụng; $\mathrm{AP}_{95}$ là thước đo cực khắt khe (đòi hỏi $\mathrm{IoU} \ge 0{,}95$) quyết định hộp cắt có ôm sát ký tự dưới pixel để tránh cắt cụt chữ khi đưa vào OCR hay không; còn $\mathrm{AP}_S$ kiểm chứng khả năng bắt các thành phần mảnh và nhỏ như số trang, đầu trang, chân trang và chú thích.
 
-\subsection{Nhóm 4: Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu ($\mathrm{Cls\text{-}Acc}$, $\mathrm{Merge}$, $\mathrm{Split}$, $\mathrm{Perf\ rate}$)}
+\subsection{Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}
 \label{sec:error-analysis}
 
 Kế thừa khung phân tích lỗi TIDE~\cite{bolya2020tide}, bộ đo trên từng trang $i \in \{1, \dots, N_{\text{trang}}\}$ dùng ngưỡng bao phủ $\alpha = 0{,}8$ để nhận diện tường minh hai quan hệ cấu trúc nhiều--một (gộp khối) và một--nhiều (tách mảnh), rồi ghép Hungarian một--một trên phần còn lại:
@@ -113,7 +113,7 @@ trong đó $\mathbb{I}[\cdot]$ là hàm chỉ thị nhận giá trị $1$ khi đ
 
 \textit{Vai trò và ý nghĩa:} $\mathrm{Cls\text{-}Acc}$ phân định rõ nút thắt hiệu năng nằm ở nhánh hồi quy tọa độ hay nhánh phân loại lớp; $\mathrm{Merge\ rate}$ và $\mathrm{Split\ rate}$ đo trực tiếp hai dạng sai sót hình học làm hỏng thứ tự đọc và cấu trúc bảng/đoạn văn; còn $\mathrm{Perf\ rate}$ (tỉ lệ trang hoàn hảo) là thước đo khắc nghiệt nhất về độ tin cậy vận hành, cho biết có bao nhiêu phần trăm trang tài liệu không phát sinh bất kỳ lỗi thừa hay sót nào.
 
-\subsection{Nhóm 5: Chỉ số hiệu năng và thông lượng triển khai ($t_{\text{tb}}$, $\mathrm{FPS}$, $T_{10\text{k}}$)}
+\subsection{Chỉ số hiệu năng và thông lượng triển khai}
 
 Gọi $t_i$ (giây) là thời gian suy luận thực tế trên trang thứ $i$ của tập kiểm thử. Độ trễ trung bình mỗi trang $t_{\text{tb}}$, thông lượng xử lý $\mathrm{FPS}$ (trang/giây) và thời gian xử lý ước lượng cho lô tài liệu quy mô $N = 10.000$ trang được tính bởi:
 \begin{equation}
