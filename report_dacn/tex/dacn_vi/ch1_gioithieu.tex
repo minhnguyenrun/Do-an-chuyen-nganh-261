@@ -3,11 +3,17 @@
 
 \section{Bối cảnh và động lực}
 
-Hiện nay, trong các hệ thống Xử lý Tài liệu Thông Minh (Intelligent Document Processing -- IDP), dữ liệu đầu vào phổ biến của các hệ thống này là các tệp PDF hoặc ảnh quét của các tài liệu trình bày cho con người đọc như báo cáo tài chính, văn bản pháp luật, hồ sơ mời thầu, sách hướng dẫn kỹ thuật, bằng sáng chế và bài báo khoa học. Các định dạng này chỉ lưu trữ tọa độ nét vẽ hoặc điểm ảnh mà không biểu diễn trực tiếp cấu trúc hình học và vai trò ngữ nghĩa của từng vùng nội dung. Nếu đưa thẳng trang tài liệu vào bộ nhận dạng ký tự quang học (OCR) theo thứ tự quét từ trên xuống dưới, hệ thống dễ trộn lẫn tiêu đề với thân văn bản, đọc xuyên qua ranh giới nhiều cột và phá vỡ hoàn toàn cấu trúc hàng--cột của bảng biểu.
+Hiện nay, trong các hệ thống Xử lý Tài liệu Thông Minh (Intelligent Document Processing -- IDP), dữ liệu đầu vào phổ biến của các hệ thống này là các tệp PDF hoặc ảnh scan của các tài liệu, và các tài liệu ấy gồm các dạng như báo cáo tài chính, văn bản pháp luật, hồ sơ mời thầu, sách hướng dẫn kỹ thuật, bằng sáng chế và bài báo khoa học.
+Các định dạng này chỉ lưu trữ tọa độ nét vẽ hoặc điểm ảnh mà không biểu diễn trực 
+tiếp cấu trúc hình học và vai trò ngữ nghĩa của từng vùng nội dung.
+Nếu đưa thẳng trang tài liệu vào bộ nhận dạng ký tự quang học (OCR)
+ theo thứ tự quét từ trên xuống dưới, hệ thống dễ trộn lẫn tiêu đề với
+  thân văn bản, đọc xuyên qua ranh giới nhiều cột và phá vỡ hoàn toàn
+cấu trúc hàng--cột của bảng biểu.
 
-Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là mô-đun nền tảng đặt trước OCR nhằm giải quyết vấn đề trên: từ ảnh một trang tài liệu, DLA tự động phát hiện, định vị hộp bao (bounding box), phân loại vai trò ngữ nghĩa và cắt tách từng vùng không gian phục vụ các mô-đun hạ nguồn (Hình~\ref{fig:ch1-dla-demo}):
+Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là module nền tảng đặt trước OCR nhằm giải quyết vấn đề trên: từ ảnh một trang tài liệu, DLA tự động phát hiện, định vị hộp bao (bounding box), phân loại vai trò ngữ nghĩa và cắt tách từng vùng không gian phục vụ các module hạ nguồn (Hình~\ref{fig:ch1-dla-demo}):
 \begin{itemize}
-  \item Vùng Table được chuyển sang mô-đun trích xuất cấu trúc bảng chuyên dụng, vùng Formula sang bộ nhận dạng công thức, còn các khối văn bản sang mô-đun OCR;
+  \item Vùng Table được chuyển sang phần trích xuất cấu trúc bảng chuyên dụng, vùng Formula sang bộ nhận dạng công thức, còn các khối văn bản sang bộ OCR;
   \item Các vùng phụ lặp lại (đầu trang, chân trang) được tách khỏi luồng nội dung chính và các khối nội dung còn lại được sắp xếp theo đúng thứ tự đọc tự nhiên;
   \item Các hệ thống lưu trữ thông minh và truy xuất tri thức bảo toàn được tính toàn vẹn của đề mục, đoạn văn và bảng biểu.
 \end{itemize}
@@ -15,7 +21,7 @@ Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là m
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch1_dla_demo.png}
-  \caption{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn hộp bao các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các mô-đun hạ nguồn.}
+  \caption{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn hộp bao các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn.}
   \label{fig:ch1-dla-demo}
 \end{figure}
 Thực nghiệm trên DocLayNet~\cite{pfitzmann2022doclaynet} cho thấy các mô hình huấn luyện trên miền hẹp (chẳng hạn chỉ bài báo khoa học) suy giảm rõ rệt khi gặp tài liệu đa miền có bố cục phức tạp. Do đó, việc xây dựng một \emph{pipeline phân tích bố cục ảnh tài liệu đầu-cuối} có cơ sở lý thuyết, chuẩn hóa dữ liệu bài bản và đánh giá đối chứng định lượng là yêu cầu cấp thiết.
@@ -30,7 +36,7 @@ Từ khảo sát hiện trạng triển khai các hệ thống DLA và tài li�
   \item \textbf{Thiếu căn cứ định lượng cho tiền xử lý ảnh:} Việc áp dụng xoay chỉnh nghiêng (deskew) hoặc khử nhiễu (denoise) một cách mặc định trên ảnh vốn sạch có thể làm mờ nét chữ nhỏ và tăng độ trễ. Cần thống kê định lượng độ phân giải, mất cân bằng lớp, độ nghiêng và mức nhiễu trên dữ liệu chuẩn để đề xuất chiến lược tiền xử lý phù hợp.
   \item \textbf{Đánh đổi lớn giữa các họ mô hình phát hiện:} Ba họ mô hình DLA phổ biến — bộ phát hiện thuần thị giác (Vision-only Object Detection), mô hình đa phương thức / Layout-VLM và mô hình chuyên dụng bảng — khác biệt rất lớn về độ chính xác (mAP), tốc độ suy luận (FPS), bộ nhớ tiêu thụ (RAM/VRAM) và mức độ phụ thuộc vào lớp văn bản đầu vào.
   \item \textbf{Thiếu bộ chỉ số đánh giá thống nhất phản ánh lỗi đặc thù tài liệu:} Các công trình công bố trên bộ dữ liệu và giao thức khác nhau khiến số liệu khó đối chiếu trực tiếp; bên cạnh các chỉ số chuẩn (IoU, Precision, Recall, mAP@0,5, mAP@0,5:0,95), cần tách bạch lỗi định vị với lỗi phân loại cũng như lỗi gộp/tách khối văn bản.
-  \item \textbf{Đầu ra thô của mô hình phát hiện chưa dùng trực tiếp được cho OCR/IDP:} Dự đoán thô từ bộ phát hiện vẫn còn hộp trùng lặp, sai lệch biên dưới pixel trên các khối chữ mảnh và chưa có thứ tự đọc — đòi hỏi kết hợp chặt chẽ mô-đun hậu xử lý hình học không gian vào pipeline đầu-cuối.
+  \item \textbf{Đầu ra thô của mô hình phát hiện chưa dùng trực tiếp được cho OCR/IDP:} Dự đoán thô từ bộ phát hiện vẫn còn hộp trùng lặp, sai lệch biên dưới pixel trên các khối chữ mảnh và chưa có thứ tự đọc — đòi hỏi kết hợp chặt chẽ module hậu xử lý hình học không gian vào pipeline đầu-cuối.
 \end{enumerate}
 
 \section{Mục đích, mục tiêu và câu hỏi nghiên cứu}
@@ -50,7 +56,7 @@ Từ khảo sát hiện trạng triển khai các hệ thống DLA và tài li�
 \textbf{Mục tiêu đầu ra} & \textbf{Nhiệm vụ chính} & \textbf{Tiêu chí kiểm chứng} \\ \midrule
 Chuẩn hóa bộ dữ liệu, hệ nhãn và căn cứ tiền xử lý & Khảo sát bộ dữ liệu chuẩn; ánh xạ hệ nhãn và định dạng trao đổi; thống kê chất lượng ảnh & Xác định bộ dữ liệu chính; bảng ánh xạ nhãn rõ ràng; số liệu chất lượng ảnh làm căn cứ tiền xử lý \\
 Đánh giá đối chứng các họ mô hình và chọn kiến trúc lõi & Khảo sát ba họ mô hình chính; thực nghiệm đối chứng mô hình nền và năm pipeline đề xuất & Bảng và đồ thị đối chiếu mAP, F1, tốc độ trên cùng giao thức; biện luận lựa chọn theo kịch bản \\
-Thiết kế kiến trúc Pipeline đầu-cuối và lộ trình triển khai & Thiết kế sơ đồ ba mô-đun nối tiếp; thống nhất công thức độ đo; lập kế hoạch 16 tuần tiếp theo & Sơ đồ kiến trúc rõ đầu vào và đầu ra; bộ độ đo chuẩn hóa; kế hoạch đầy đủ nhân sự và cột mốc \\
+Thiết kế kiến trúc Pipeline đầu-cuối và lộ trình triển khai & Thiết kế sơ đồ ba module nối tiếp; thống nhất công thức độ đo; lập kế hoạch 16 tuần tiếp theo & Sơ đồ kiến trúc rõ đầu vào và đầu ra; bộ độ đo chuẩn hóa; kế hoạch đầy đủ nhân sự và cột mốc \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -59,20 +65,20 @@ Thiết kế kiến trúc Pipeline đầu-cuối và lộ trình triển khai & 
 \begin{enumerate}
   \item Dưới cùng một giao thức đánh giá, các họ mô hình DLA (thuần thị giác, đa phương thức, VLM toàn trang) đánh đổi giữa độ chính xác, tốc độ suy luận và bộ nhớ như thế nào?
   \item Sai số còn lại của các mô hình phát hiện mạnh nhất nằm chủ yếu ở khâu định vị (độ khít biên, tách/gộp khối) hay phân loại, và có thể cải thiện bằng kiến trúc mô hình hay hậu xử lý không gian?
-  \item Khi nâng cấp mô-đun phát hiện cho pipeline (kết hợp đặc trưng độ phân giải cao, tinh chỉnh biên, căn biên ô chữ, ngữ cảnh tài liệu hoặc kiến trúc đa tầng), cấu hình nào đạt cân bằng tốt nhất cho từng kịch bản triển khai?
+  \item Khi nâng cấp module phát hiện cho pipeline (kết hợp đặc trưng độ phân giải cao, tinh chỉnh biên, căn biên ô chữ, ngữ cảnh tài liệu hoặc kiến trúc đa tầng), cấu hình nào đạt cân bằng tốt nhất cho từng kịch bản triển khai?
 \end{enumerate}
 
 \section{Loại đề tài, đối tượng và phạm vi}
 \label{sec:scope}
 
-\paragraph{Loại đề tài:} Đề tài thuộc nhóm kết hợp giữa ứng dụng kỹ thuật (thiết kế quy trình pipeline xử lý ảnh tài liệu đầu-cuối đáp ứng nhu cầu hệ thống IDP) và nghiên cứu (khảo sát đối chứng các họ mô hình học sâu và kiểm chứng các cơ chế cải tiến cho mô-đun phát hiện). Do đó, tiêu chí đánh giá gồm cả tính hợp lý của kiến trúc hệ thống lẫn bằng chứng thực nghiệm định lượng.
+\paragraph{Loại đề tài:} Đề tài thuộc nhóm kết hợp giữa ứng dụng kỹ thuật (thiết kế quy trình pipeline xử lý ảnh tài liệu đầu-cuối đáp ứng nhu cầu hệ thống IDP) và nghiên cứu (khảo sát đối chứng các họ mô hình học sâu và kiểm chứng các cơ chế cải tiến cho module phát hiện). Do đó, tiêu chí đánh giá gồm cả tính hợp lý của kiến trúc hệ thống lẫn bằng chứng thực nghiệm định lượng.
 
 \paragraph{Đối tượng nghiên cứu:} Cấu trúc bố cục hình học--ngữ nghĩa của trang tài liệu và quy trình xử lý tự động gồm ba khâu nối tiếp: tiền xử lý ảnh, phát hiện/phân loại vùng bố cục và hậu xử lý hình học không gian.
 
 \paragraph{Phạm vi đề tài:}
 \begin{itemize}
   \item \textbf{Nội dung lõi giai đoạn ĐACN:} khảo sát và chuẩn hóa dữ liệu/hệ nhãn; thống kê chất lượng ảnh làm căn cứ tiền xử lý; xây dựng bộ đánh giá thống nhất; khảo sát và thực nghiệm tiền đề (POC) trên các họ mô hình cùng các hướng cải tiến chọn lọc; thiết kế kiến trúc pipeline tổng thể và lập lộ trình ĐATN.
-  \item \textbf{Nội dung triển khai hoàn thiện ở giai đoạn ĐATN:} hiện thực và kiểm chứng độ bền mô-đun tiền xử lý trên ảnh quét/nhiễu thực tế; hoàn thiện và đo định lượng mô-đun hậu xử lý không gian và sắp xếp thứ tự đọc; tích hợp mô-đun trích xuất cấu trúc bảng chuyên dụng (Table-Transformer); đánh giá tổng quát hóa trên tài liệu tiếng Việt và đóng gói pipeline đầu-cuối.
+  \item \textbf{Nội dung triển khai hoàn thiện ở giai đoạn ĐATN:} hiện thực và kiểm chứng độ bền module tiền xử lý trên ảnh quét/nhiễu thực tế; hoàn thiện và đo định lượng module hậu xử lý không gian và sắp xếp thứ tự đọc; tích hợp module trích xuất cấu trúc bảng chuyên dụng (Table-Transformer); đánh giá tổng quát hóa trên tài liệu tiếng Việt và đóng gói pipeline đầu-cuối.
   \item \textbf{Ngoài phạm vi đề tài:} huấn luyện bộ nhận dạng ký tự OCR từ đầu, trích xuất cặp khóa--giá trị trên biểu mẫu (tác vụ sau DLA của FUNSD, CORD) và huấn luyện VLM toàn trang từ đầu.
 \end{itemize}
 
@@ -85,7 +91,7 @@ Báo cáo được tổ chức thành tám chương đi theo mạch từ vấn �
   \item \textbf{Chương~\ref{chap:theory} (Cơ sở lý thuyết):} hệ thống hóa các kiến thức nền tảng phục vụ ba khối của pipeline (ảnh tài liệu, hệ nhãn và định dạng, tiền xử lý OpenCV, các họ mô hình phát hiện/đa phương thức, hậu xử lý không gian và thứ tự đọc).
   \item \textbf{Chương~\ref{chap:related} (Nghiên cứu tổng quan):} khảo sát các bộ dữ liệu chuẩn, ba họ mô hình chính, bộ công cụ pipeline hiện có và tổng hợp khoảng trống nghiên cứu.
   \item \textbf{Chương~\ref{chap:analysis} (Phân tích bài toán, dữ liệu và yêu cầu):} phát biểu hình thức bài toán, phân tích dữ liệu DocLayNet và chất lượng ảnh, chuẩn hóa nhãn/định dạng và phát biểu chi tiết chín yêu cầu của đề tài.
-  \item \textbf{Chương~\ref{chap:solution} (Thiết kế kiến trúc Pipeline và Giải pháp đề xuất):} thiết kế kiến trúc pipeline tổng thể 3 mô-đun nối tiếp, trình bày và biện luận lựa chọn các phương án cho mô-đun phát hiện, đồng thời phân định phần kế thừa và phần nhóm tự làm.
+  \item \textbf{Chương~\ref{chap:solution} (Thiết kế kiến trúc Pipeline và Giải pháp đề xuất):} thiết kế kiến trúc pipeline tổng thể 3 module nối tiếp, trình bày và biện luận lựa chọn các phương án cho module phát hiện, đồng thời phân định phần kế thừa và phần nhóm tự làm.
   \item \textbf{Chương~\ref{chap:eval} (Phương pháp đánh giá và Kết quả thực nghiệm tiền đề):} định nghĩa bộ chỉ số đánh giá thống nhất, trình bày kết quả POC của 3 họ mô hình, kết quả các phương án cải tiến trọng tâm và so sánh tổng hợp trade-off.
   \item \textbf{Chương~\ref{chap:plan} (Quá trình thực hiện và Roadmap giai đoạn ĐATN):} ghi nhận tiến độ ĐACN, giới hạn/rủi ro kỹ thuật và kế hoạch chi tiết 16 tuần cho ĐATN.
   \item \textbf{Chương~\ref{chap:conclusion} (Kết luận):} tóm tắt các nền móng đã xác lập và định hướng bước tiếp theo.
@@ -105,7 +111,7 @@ V1: Hệ nhãn và định dạng phân mảnh & Ánh xạ 6 lớp mục tiêu s
 V2: Thiếu căn cứ tiền xử lý ảnh & Đo định lượng độ nghiêng, mức nhiễu và đề xuất tiền xử lý có điều kiện & Hoàn thành thống kê trên 4.999 trang kiểm thử tại mục~\ref{sec:data-quality} \\
 V3: Đánh đổi lớn giữa ba họ mô hình & Khảo sát ba họ mô hình, đối chứng baseline và xây dựng năm pipeline cải tiến & Hoàn thành đo mAP, F1 và tốc độ trên 4.999 trang tại Chương~\ref{chap:eval} \\
 V4: Thiếu bộ đo thống nhất & Xây dựng bộ chấm điểm chung với IoU/IoA, P/R/F1, mAP và phân tích tách/gộp & Hoàn thành cài đặt và kiểm định tuyệt đối với nhãn chuẩn tại mục~\ref{sec:eval-framework} \\
-V5: Đầu ra thô cần tinh chỉnh & Thiết kế khung Pipeline 3 mô-đun tích hợp lọc chồng lấn, căn biên và thứ tự đọc & Hoàn thành thiết kế khung và kiểm chứng căn biên tại Chương~\ref{chap:solution} \\
+V5: Đầu ra thô cần tinh chỉnh & Thiết kế khung Pipeline 3 module tích hợp lọc chồng lấn, căn biên và thứ tự đọc & Hoàn thành thiết kế khung và kiểm chứng căn biên tại Chương~\ref{chap:solution} \\
 \bottomrule
 \end{tabularx}
 \end{table}

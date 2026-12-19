@@ -1,7 +1,7 @@
 \chapter{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}
 \label{chap:solution}
 
-Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài liệu đầu-cuối, chương này trình bày trọn vẹn phần \textbf{thiết kế kỹ thuật và phương pháp hiện thực}: trước hết xác lập \textbf{khung kiến trúc pipeline tổng thể} gồm ba mô-đun nối tiếp dùng chung cho toàn hệ thống (mục~\ref{sec:architecture}); tiếp theo trình bày chi tiết cơ chế, kiến trúc, công thức toán học và quy trình hiện thực của \textbf{năm pipeline hoàn chỉnh} đại diện cho năm hướng tiếp cận khác nhau (mục~\ref{sec:pipe1}--\ref{sec:pipe5}); cuối cùng là \textbf{so sánh đặc tính kiến trúc giữa năm pipeline và phân định phần kế thừa -- phần nhóm tự thiết kế} (mục~\ref{sec:choice}). Toàn bộ kết quả benchmark định lượng và quyết định lựa chọn cấu hình theo từng kịch bản triển khai được trình bày tập trung tại Chương~\ref{chap:eval}.
+Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài liệu đầu-cuối, chương này trình bày trọn vẹn phần \textbf{thiết kế kỹ thuật và phương pháp hiện thực}: trước hết xác lập \textbf{khung kiến trúc pipeline tổng thể} gồm ba module nối tiếp dùng chung cho toàn hệ thống (mục~\ref{sec:architecture}); tiếp theo trình bày chi tiết cơ chế, kiến trúc, công thức toán học và quy trình hiện thực của \textbf{năm pipeline hoàn chỉnh} đại diện cho năm hướng tiếp cận khác nhau (mục~\ref{sec:pipe1}--\ref{sec:pipe5}); cuối cùng là \textbf{so sánh đặc tính kiến trúc giữa năm pipeline và phân định phần kế thừa -- phần nhóm tự thiết kế} (mục~\ref{sec:choice}). Toàn bộ kết quả benchmark định lượng và quyết định lựa chọn cấu hình theo từng kịch bản triển khai được trình bày tập trung tại Chương~\ref{chap:eval}.
 
 \section{Khung kiến trúc Pipeline tổng thể}
 \label{sec:idea}
@@ -14,16 +14,16 @@ Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài l
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch5_overall.png}
-  \caption{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba mô-đun có điều kiện.}
+  \caption{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba module có điều kiện.}
   \label{fig:ch5-overall}
 \end{figure}
 
-Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline mô-đun ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa (Hình~\ref{fig:ch5-overall}). Nhờ tách biệt tiền xử lý, mô-đun phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi:
+Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline module ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa (Hình~\ref{fig:ch5-overall}). Nhờ tách biệt tiền xử lý, module phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi:
 
 \begin{itemize}
-  \item \textbf{Mô-đun 1 -- Tiền xử lý ảnh có điều kiện:} Dựa trên căn cứ chất lượng ảnh ở mục~\ref{sec:data-quality}, mô-đun thực hiện kiểm định chất lượng đầu vào (đo góc nghiêng theo~\eqref{eq:skew} và mức nhiễu theo~\eqref{eq:noise}) để chỉ kích hoạt hiệu chỉnh hướng trang, deskew hoặc lọc nhiễu trên ảnh quét/chụp vượt ngưỡng. Trên tập chuẩn DocLayNet (ảnh kết xuất từ PDF sạch), nhánh deskew/denoise được bỏ qua (\emph{bypass}) để bảo toàn nét chữ mảnh, và cả năm pipeline thực thi trực tiếp bước chuẩn hóa kích thước, không gian màu RGB và tensor đầu vào tương ứng với bộ phát hiện.
-  \item \textbf{Mô-đun 2 -- Phát hiện và phân tích bố cục:} Nhận ảnh đã chuẩn hóa (kèm lớp ô chữ \code{pdf\_cells} hoặc ngữ cảnh tài liệu khi khả dụng) và xuất danh sách vùng thuộc đúng \textbf{11 lớp DocLayNet}. Giao diện mô-đun cho phép cắm rút linh hoạt giữa năm pipeline hoàn chỉnh ở mục~\ref{sec:pipe1}--\ref{sec:pipe5}; đồng thời quy hoạch nhánh mở rộng \textbf{Table-Transformer (TATR)} tiếp nhận trực tiếp các vùng \textit{Table} ở giai đoạn tiếp theo để phân rã cấu trúc hàng--cột.
-  \item \textbf{Mô-đun 3 -- Hậu xử lý hình học không gian:} Thực hiện lọc ngưỡng theo lớp, khử hộp trùng hoặc bao hàm theo cả $\mathrm{IoU}$ lẫn $\mathrm{IoA}$, áp dụng cơ chế bảo toàn hình học hoặc căn chỉnh biên hộp (như \code{SWBS}, hiệu chỉnh xác suất đơn điệu hoặc \code{cell-snap} tùy pipeline), và xuất kết quả cuối dưới định dạng COCO JSON mở rộng sẵn sàng cho OCR và các hệ thống IDP.
+  \item \textbf{Module 1 -- Tiền xử lý ảnh có điều kiện:} Dựa trên căn cứ chất lượng ảnh ở mục~\ref{sec:data-quality}, module thực hiện kiểm định chất lượng đầu vào (đo góc nghiêng theo~\eqref{eq:skew} và mức nhiễu theo~\eqref{eq:noise}) để chỉ kích hoạt hiệu chỉnh hướng trang, deskew hoặc lọc nhiễu trên ảnh quét/chụp vượt ngưỡng. Trên tập chuẩn DocLayNet (ảnh kết xuất từ PDF sạch), nhánh deskew/denoise được bỏ qua (\emph{bypass}) để bảo toàn nét chữ mảnh, và cả năm pipeline thực thi trực tiếp bước chuẩn hóa kích thước, không gian màu RGB và tensor đầu vào tương ứng với bộ phát hiện.
+  \item \textbf{Module 2 -- Phát hiện và phân tích bố cục:} Nhận ảnh đã chuẩn hóa (kèm lớp ô chữ \code{pdf\_cells} hoặc ngữ cảnh tài liệu khi khả dụng) và xuất danh sách vùng thuộc đúng \textbf{11 lớp DocLayNet}. Giao diện module cho phép cắm rút linh hoạt giữa năm pipeline hoàn chỉnh ở mục~\ref{sec:pipe1}--\ref{sec:pipe5}; đồng thời quy hoạch nhánh mở rộng \textbf{Table-Transformer (TATR)} tiếp nhận trực tiếp các vùng \textit{Table} ở giai đoạn tiếp theo để phân rã cấu trúc hàng--cột.
+  \item \textbf{Module 3 -- Hậu xử lý hình học không gian:} Thực hiện lọc ngưỡng theo lớp, khử hộp trùng hoặc bao hàm theo cả $\mathrm{IoU}$ lẫn $\mathrm{IoA}$, áp dụng cơ chế bảo toàn hình học hoặc căn chỉnh biên hộp (như \code{SWBS}, hiệu chỉnh xác suất đơn điệu hoặc \code{cell-snap} tùy pipeline), và xuất kết quả cuối dưới định dạng COCO JSON mở rộng sẵn sàng cho OCR và các hệ thống IDP.
 \end{itemize}
 
 \paragraph{Định hướng thiết kế năm Pipeline lõi.} Xuất phát từ các hạn chế cốt lõi của mô hình đa phương thức chuẩn \code{DINO+M2Doc} --- gồm hồi quy tọa độ vô hướng ở đặc trưng thô thiếu $P_2$, lệch pha giữa điểm phân loại và độ khớp biên, xử lý độc lập từng trang bỏ qua tính lặp bố cục của cả tài liệu, và suy giảm độ khít biên trên các vùng phi văn bản --- nhóm thiết kế và hiện thực năm pipeline đại diện cho năm cơ chế giải quyết trực diện khác nhau, tất cả đều tuân thủ nguyên lý \emph{khởi tạo trung hòa bằng 0} (Zero-Init) để bảo toàn tuyệt đối trạng thái hội tụ của mô hình nền tại bước tối ưu đầu tiên.
@@ -131,7 +131,7 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
   \label{fig:ch5-pipe4}
 \end{figure}
 
-\paragraph{Mục tiêu thiết kế.} Chuẩn hóa cỡ chữ trên một trang đơn lẻ dễ sai lệch khi trang có ít văn bản (ví dụ trang chứa chủ yếu bảng hoặc hình), trong khi Pipeline 3 lại đòi hỏi một lượt suy luận trước để dựng bản đồ LOO. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, hiện thực tại \code{methods/method30/models/book\_typo\_dino.py}) loại bỏ hoàn toàn nhu cầu nhãn dự đoán trước bằng cách chỉ khai thác tọa độ ô chữ PDF không nhãn của cả tài liệu kết hợp chỉ số trang chẵn/lẻ, đi cùng bước hậu xử lý hình học \code{cell-snap} trong Mô-đun 3.
+\paragraph{Mục tiêu thiết kế.} Chuẩn hóa cỡ chữ trên một trang đơn lẻ dễ sai lệch khi trang có ít văn bản (ví dụ trang chứa chủ yếu bảng hoặc hình), trong khi Pipeline 3 lại đòi hỏi một lượt suy luận trước để dựng bản đồ LOO. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, hiện thực tại \code{methods/method30/models/book\_typo\_dino.py}) loại bỏ hoàn toàn nhu cầu nhãn dự đoán trước bằng cách chỉ khai thác tọa độ ô chữ PDF không nhãn của cả tài liệu kết hợp chỉ số trang chẵn/lẻ, đi cùng bước hậu xử lý hình học \code{cell-snap} trong Module 3.
 
 \paragraph{Kiến trúc và cơ chế hiện thực.}
 \begin{itemize}
@@ -140,7 +140,7 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
     T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
   \end{equation}
   Nhánh \code{BookTypographySidecarCNN} hòa trộn lưới 12 kênh vào 4 tầng neck của \code{DINO+M2Doc} qua cổng Zero-Init ($\alpha_s^{(0)}=0$).
-  \item \textbf{Hậu xử lý căn biên ô chữ (\code{cell-snap}):} Tại Mô-đun 3, mỗi hộp dự đoán thuộc nhóm lớp văn bản được kéo khớp về bao lồi của tập ô chữ PDF nằm bên trong ($\mathcal{C}(\hat{\mathbf{b}})=\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge\tau_{\text{snap}}\}$) nhằm triệt tiêu sai lệch biên mức dưới pixel:
+  \item \textbf{Hậu xử lý căn biên ô chữ (\code{cell-snap}):} Tại Module 3, mỗi hộp dự đoán thuộc nhóm lớp văn bản được kéo khớp về bao lồi của tập ô chữ PDF nằm bên trong ($\mathcal{C}(\hat{\mathbf{b}})=\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge\tau_{\text{snap}}\}$) nhằm triệt tiêu sai lệch biên mức dưới pixel:
   \begin{equation}
     \hat{\mathbf{b}}_{\text{snap}} = \Big(\min_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{1,c},\; \min_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{1,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{2,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{2,c}\Big).
   \end{equation}
@@ -164,7 +164,7 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 
 \paragraph{Kiến trúc ba tầng và cơ chế hiện thực.} Toàn bộ backbone ResNet-50, nhánh mBERT, Early Fusion và bộ mã hóa DINO được đóng băng để giữ vững đặc trưng gốc và tối ưu chi phí huấn luyện:
 \begin{enumerate}
-  \item \textbf{Tầng 1 (\code{Cascade-3.5 Core} -- Hợp nhất từ bên trong Bộ giải mã):} Mô-đun \code{ProposalGuidedQueryInjector} bơm trực tiếp top 100--150 hộp đề xuất từ nhánh \code{DocLayout-YOLO} 11 lớp (đóng băng) vào không gian tọa độ của 300 truy vấn bộ giải mã qua cổng \code{ZeroInitBoxDeltaGate} khởi tạo bằng 0 (bảo toàn sai lệch tọa độ tại bước 0 bằng đúng $0{,}0$):
+  \item \textbf{Tầng 1 (\code{Cascade-3.5 Core} -- Hợp nhất từ bên trong Bộ giải mã):} Module \code{ProposalGuidedQueryInjector} bơm trực tiếp top 100--150 hộp đề xuất từ nhánh \code{DocLayout-YOLO} 11 lớp (đóng băng) vào không gian tọa độ của 300 truy vấn bộ giải mã qua cổng \code{ZeroInitBoxDeltaGate} khởi tạo bằng 0 (bảo toàn sai lệch tọa độ tại bước 0 bằng đúng $0{,}0$):
   \begin{equation}
     \mathbf{b}^{(\ell)} = \sigma\!\Big(\sigma^{-1}(\mathbf{b}^{(\ell-1)}) + \tanh(g_\ell)\,\Delta\mathbf{b}^{(\ell)}\Big), \qquad g_\ell^{(0)} = 0.
   \end{equation}
@@ -208,5 +208,5 @@ Pipeline 5 \code{Cascade-3.5} & Đơn trang đa nhánh & Đề xuất YOLO tiêm
 \paragraph{Phân định phần kế thừa và phần nhóm tự thiết kế.}
 \begin{itemize}
   \item \textbf{Phần kế thừa:} bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo COCO chuẩn (\code{pycocotools}), trọng số tiền huấn luyện công khai của \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, \code{PP-DocLayoutV2} cùng các nguyên lý đã công bố (Zero-Init, D-FINE, DEIM, Align-DETR, MPDIoU, Isotonic Calibration).
-  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 mô-đun có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế, lập trình và tích hợp trọn vẹn năm pipeline hoàn chỉnh gồm \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} kèm kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc ba tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}.
+  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 module có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế, lập trình và tích hợp trọn vẹn năm pipeline hoàn chỉnh gồm \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} kèm kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc ba tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}.
 \end{itemize}
