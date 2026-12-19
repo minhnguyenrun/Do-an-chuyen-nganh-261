@@ -13,9 +13,9 @@ Quy trình phân tích bố cục ánh xạ từng trang sang danh sách có th�
   \hat{\mathcal{B}}_i = \mathcal{P}_{\text{post}}\!\Big(\mathcal{M}_{\text{det}}\big(\mathcal{P}_{\text{pre}}(I_i),\,\mathcal{X}_i\big)\Big) = \big[(\hat b_k,\,\hat c_k,\,\hat s_k,\,\hat r_k)\big]_{k=1}^{K},
   \label{eq:pipeline}
 \end{equation}
-trong đó $\mathcal{P}_{\text{pre}}$, $\mathcal{M}_{\text{det}}$ và $\mathcal{P}_{\text{post}}$ lần lượt là ba mô-đun nối tiếp (tiền xử lý ảnh, phát hiện bố cục và hậu xử lý không gian); $\mathcal{X}_i$ là thông tin phụ tùy cấu hình (lớp chữ PDF hoặc ngữ cảnh tài liệu, bằng $\varnothing$ với mô hình thuần thị giác); mỗi vùng gồm hộp bao $\hat b_k=(x,y,w,h)$ theo tọa độ ảnh gốc, nhãn lớp $\hat c_k\in\mathcal{C}$, điểm tin cậy $\hat s_k\in[0,1]$ và chỉ số thứ tự đọc $\hat r_k$.
+trong đó $\mathcal{P}_{\text{pre}}$, $\mathcal{M}_{\text{det}}$ và $\mathcal{P}_{\text{post}}$ lần lượt là ba module nối tiếp (tiền xử lý ảnh, phát hiện bố cục và hậu xử lý không gian); $\mathcal{X}_i$ là thông tin phụ tùy cấu hình (lớp chữ PDF hoặc ngữ cảnh tài liệu, bằng $\varnothing$ với mô hình thuần thị giác); mỗi vùng gồm hộp bao $\hat b_k=(x,y,w,h)$ theo tọa độ ảnh gốc, nhãn lớp $\hat c_k\in\mathcal{C}$, điểm tin cậy $\hat s_k\in[0,1]$ và chỉ số thứ tự đọc $\hat r_k$.
 
-\paragraph{Ràng buộc và tiêu chí.} Mọi mô-đun tuyệt đối không sử dụng thông tin nhãn thật của trang đang xử lý; tập kiểm thử chỉ dùng một lần để đánh giá cuối. Hiệu năng được đo thống nhất bằng bộ chỉ số ở mục~\ref{sec:eval-framework} (mAP@0,5, mAP@0,5:0,95, IoU, Precision, Recall, F1 theo từng lớp, tốc độ FPS và bộ nhớ VRAM).
+\paragraph{Ràng buộc và tiêu chí.} Mọi module tuyệt đối không sử dụng thông tin nhãn thật của trang đang xử lý; tập kiểm thử chỉ dùng một lần để đánh giá cuối. Hiệu năng được đo thống nhất bằng bộ chỉ số ở mục~\ref{sec:eval-framework} (mAP@0,5, mAP@0,5:0,95, IoU, Precision, Recall, F1 theo từng lớp, tốc độ FPS và bộ nhớ VRAM).
 
 \paragraph{Chuẩn hóa hệ nhãn và định dạng dữ liệu.} Để vừa bám sát sáu loại vùng mục tiêu trong mô tả đề tài (\textit{Text Block, Title, Table, Figure, List, Formula}) vừa tương thích với chuẩn đánh giá đa miền 11 lớp của DocLayNet, nhóm thiết lập bảng ánh xạ hai cấp (Bảng~\ref{tab:label-mapping}). Mọi đầu ra của các mô hình có hệ nhãn khác nhau (như Docling 17 lớp, PP-DocLayoutV2 25 lớp) đều được quy về cùng hệ 11 lớp này và lưu dưới định dạng trao đổi trung tâm \textbf{COCO JSON}; khi huấn luyện hoặc đối chiếu trên các bộ dữ liệu khác, tọa độ được chuyển đổi nhất quán sang \textbf{YOLO TXT} và \textbf{Pascal VOC XML} theo công thức~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}.
 
@@ -27,12 +27,12 @@ trong đó $\mathcal{P}_{\text{pre}}$, $\mathcal{M}_{\text{det}}$ và $\mathcal{
 \begin{tabularx}{\textwidth}{L{3.2cm}L{4.8cm}Y}
 \toprule
 \textbf{Nhãn mục tiêu đề tài} & \textbf{Lớp chuẩn DocLayNet tương ứng} & \textbf{Vai trò định tuyến trong pipeline IDP} \\ \midrule
-Text Block & \textit{Text} & Chuyển thẳng sang mô-đun OCR đọc đoạn văn \\
+Text Block & \textit{Text} & Chuyển thẳng sang module OCR đọc đoạn văn \\
 Title & \textit{Title}, \textit{Section-header} & Xác định tiêu đề tài liệu và cây phân cấp đề mục \\
 Table & \textit{Table} & Định tuyến sang nhánh trích xuất cấu trúc bảng chuyên dụng \\
 Figure & \textit{Picture}, \textit{Caption} & Trích xuất hình ảnh gắn kèm đoạn chú giải tương ứng \\
 List & \textit{List-item} & Bảo toàn cấu trúc từng mục liệt kê khi tái tạo văn bản \\
-Formula & \textit{Formula} & Định tuyến sang mô-đun nhận dạng công thức toán học \\
+Formula & \textit{Formula} & Định tuyến sang module nhận dạng công thức toán học \\
 Thành phần cấu trúc phụ & \textit{Footnote}, \textit{Page-header}, \textit{Page-footer} & Tách riêng khỏi luồng nội dung chính hoặc giữ làm siêu dữ liệu trang \\
 \bottomrule
 \end{tabularx}
@@ -187,7 +187,7 @@ YC5 & \textbf{Đánh giá đánh đổi hiệu năng:} so sánh đồng bộ mAP
 YC6 & \textbf{Thực nghiệm đối chứng:} chạy mô hình nền đại diện và kiểm chứng năm pipeline cải tiến trên 4.999 trang test. & MT2 & Đạt vượt mức -- Chương~\ref{chap:eval} \\
 \midrule
 \multicolumn{4}{l}{\textit{Nhóm 3: Định hình hướng tiếp cận và thiết kế Pipeline}} \\
-YC7 & \textbf{Thiết kế kiến trúc Pipeline:} xây dựng sơ đồ ba mô-đun nối tiếp kèm giao diện JSON thống nhất. & MT3 & Đạt -- Chương~\ref{chap:solution} \\
+YC7 & \textbf{Thiết kế kiến trúc Pipeline:} xây dựng sơ đồ ba module nối tiếp kèm giao diện JSON thống nhất. & MT3 & Đạt -- Chương~\ref{chap:solution} \\
 YC8 & \textbf{Xác định bộ chỉ số đánh giá:} thống nhất công thức IoU, Precision, Recall, F1, mAP, AP95 và tách/gộp theo IoA. & MT3 & Đạt -- mục~\ref{sec:eval-framework} \\
 YC9 & \textbf{Lập lộ trình triển khai:} xác định giới hạn, rủi ro kỹ thuật và kế hoạch chi tiết 16 tuần tiếp theo. & MT3 & Đạt -- Chương~\ref{chap:plan} \\
 \bottomrule
