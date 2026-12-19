@@ -128,15 +128,15 @@ Ba hệ quả trực tiếp chi phối việc lựa chọn mô hình và thiết
 \caption{Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}
 \label{tab:data-quality}
 \small
-\begin{tabularx}{\textwidth}{L{5.2cm}Y}
+\begin{tabularx}{\textwidth}{L{4.8cm}Y}
 \toprule
-\textbf{Đại lượng chất lượng} & \textbf{Kết quả đo đạc} \\ \midrule
-Độ phân giải & 100\% ảnh $1025\times 1025\text{ px}$ (chuẩn hóa khung vuông có đệm biên) \\
-Tỉ lệ ảnh xám & 32,2\% toàn tập (cao nhất ở bằng sáng chế 99,1\% và văn bản luật 78,2\%) \\
-Độ nghiêng $|\theta|$ (4.818 trang văn bản) & 96,9\% trang có $|\theta|<0{,}2^\circ$; chỉ 36 trang (0,75\%) có $|\theta|\ge 0{,}5^\circ$ và 9 trang (0,19\%) có $|\theta|\ge 1^\circ$ \\
-Trang nền tối / toàn hình ảnh & 112 trang (2,2\%) có tỉ lệ mực $\ge 50\%$ sau Otsu (gây báo động giả cho ước lượng nghiêng) \\
-Chỉ số nhiễu $\hat\sigma$ & Trung vị 2,12; phân vị 95 là 5,14; 277 trang $>5$ (cao nhất ở miền luật 2,96 và sáng chế 2,46) \\
-Thành phần liên thông $\le 4\text{ px}$ & Trung vị 270/trang, phân vị 95 là 1.532/trang \\
+\textbf{Chỉ số chất lượng} & \textbf{Kết quả đo đạc} \\ \midrule
+Độ phân giải ảnh & 100\% ảnh kích thước $1025\times 1025\text{ px}$ \\
+Tỉ lệ ảnh xám & 32,2\% toàn tập; cao nhất ở bằng sáng chế 99,1\% và luật 78,2\% \\
+Độ nghiêng $|\theta|$ trên trang văn bản & 96,9\% dưới $0{,}2^\circ$; 0,75\% từ $0{,}5^\circ$ trở lên; 0,19\% từ $1^\circ$ trở lên \\
+Trang nền tối sau Otsu & 112 trang, chiếm 2,2\%, có tỉ lệ mực từ 50\% trở lên \\
+Chỉ số nhiễu $\hat\sigma$ & Trung vị 2,12; phân vị 95 đạt 5,14; 277 trang vượt ngưỡng 5 \\
+Thành phần liên thông nhỏ $\le 4\text{ px}$ & Trung vị 270 vùng/trang; phân vị 95 đạt 1.532 vùng/trang \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -168,27 +168,27 @@ Kiểm tra trực quan 16 trang ngoại lệ có $|\theta|\ge 1^\circ$ cho thấ
 
 Từ phân tích bài toán và dữ liệu trên, Bảng~\ref{tab:requirements} phát biểu chín yêu cầu chức năng và phi chức năng của giai đoạn ĐACN (bám sát ba nhóm yêu cầu đã đăng ký), gắn với mục tiêu MT1--MT3 và tiêu chí kiểm chứng cụ thể.
 
-\begin{longtable}{C{0.9cm}L{6.9cm}C{1.3cm}L{4.7cm}}
+\begin{longtable}{C{0.9cm}L{7.2cm}C{1.3cm}L{4.4cm}}
 \caption{Phát biểu các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}\label{tab:requirements}\\
 \toprule
-\textbf{Mã} & \textbf{Yêu cầu và tiêu chí kiểm chứng} & \textbf{Mục tiêu} & \textbf{Trạng thái / Minh chứng} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung yêu cầu} & \textbf{Mục tiêu} & \textbf{Trạng thái và minh chứng} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Yêu cầu và tiêu chí kiểm chứng} & \textbf{Mục tiêu} & \textbf{Trạng thái / Minh chứng} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung yêu cầu} & \textbf{Mục tiêu} & \textbf{Trạng thái và minh chứng} \\ \midrule
 \endhead
-\multicolumn{4}{l}{\textit{Nhóm 1: Nghiên cứu \& Chuẩn hóa dữ liệu (Data Research)}} \\
-YC1 & \textbf{Khảo sát bộ dữ liệu chuẩn:} phân tích và đối chiếu PubLayNet, DocBank, IIIT-AR-13K, FUNSD, CORD, DocLayNet và bộ dữ liệu tiếng Việt (UIT-DODV) để chọn tập chuẩn chính. & MT1 & Đạt — Chương~\ref{chap:related}, mục~\ref{sec:data} \\
-YC2 & \textbf{Phân tích cấu trúc nhãn \& định dạng:} ánh xạ tập nhãn mục tiêu 6 nhóm với hệ 11 lớp chuẩn và thống nhất quy đổi định dạng COCO JSON, Pascal VOC, YOLO. & MT1 & Đạt — mục~\ref{sec:th-formats}, Bảng~\ref{tab:label-mapping} (bộ chuyển VOC hoàn thiện ở ĐATN) \\
-YC3 & \textbf{Đánh giá chất lượng ảnh \& xử lý nhiễu:} thống kê độ phân giải, mất cân bằng lớp, độ nghiêng và nhiễu trên tập chuẩn để đề xuất phương án tiền xử lý OpenCV phù hợp. & MT1 & Đạt trên 4.999 trang test — mục~\ref{sec:data-quality} \\
+\multicolumn{4}{l}{\textit{Nhóm 1: Nghiên cứu và chuẩn hóa dữ liệu}} \\
+YC1 & \textbf{Khảo sát bộ dữ liệu chuẩn:} phân tích và đối chiếu các tập quốc tế và tiếng Việt để chọn tập chuẩn chính. & MT1 & Đạt -- Chương~\ref{chap:related}, mục~\ref{sec:data} \\
+YC2 & \textbf{Phân tích nhãn và định dạng:} ánh xạ 6 nhóm mục tiêu sang hệ 11 lớp và thống nhất quy đổi COCO, VOC, YOLO. & MT1 & Đạt -- mục~\ref{sec:th-formats}, Bảng~\ref{tab:label-mapping} \\
+YC3 & \textbf{Đánh giá chất lượng ảnh:} thống kê độ phân giải, mất cân bằng lớp, độ nghiêng và nhiễu để đề xuất tiền xử lý. & MT1 & Đạt -- mục~\ref{sec:data-quality} \\
 \midrule
-\multicolumn{4}{l}{\textit{Nhóm 2: Khảo sát \& Đánh giá giải pháp (Solution Exploration)}} \\
-YC4 & \textbf{Nghiên cứu 3 họ mô hình chính:} Vision-only (YOLO, Faster R-CNN, Deformable DETR/RT-DETR), Multimodal/Layout-VLM (LayoutLMv3, DocFormer, DINO+M2Doc, VLM) và Table Specialist (Table-Transformer, Cascade R-CNN). & MT2 & Đạt — Chương~\ref{chap:theory}, Chương~\ref{chap:related} \\
-YC5 & \textbf{Đánh giá trade-off:} so sánh đồng bộ độ chính xác (mAP, F1), tốc độ suy luận (FPS), bộ nhớ (VRAM) và khả năng tích hợp pipeline. & MT2 & Đạt — Chương~\ref{chap:eval} \\
-YC6 & \textbf{Thực nghiệm Baseline (POC):} chạy đối chứng các mô hình nền đại diện và kiểm chứng có chọn lọc các hướng nâng cấp để chọn kiến trúc lõi. & MT2 & \textbf{Vượt mức tối thiểu} — đánh giá thống nhất trên trọn vẹn 4.999 trang DocLayNet test \\
+\multicolumn{4}{l}{\textit{Nhóm 2: Khảo sát và đánh giá giải pháp}} \\
+YC4 & \textbf{Nghiên cứu ba họ mô hình chính:} phân tích Vision-only, Multimodal/VLM và Table Specialist. & MT2 & Đạt -- Chương~\ref{chap:theory}, Chương~\ref{chap:related} \\
+YC5 & \textbf{Đánh giá đánh đổi hiệu năng:} so sánh đồng bộ mAP, F1, tốc độ suy luận và khả năng tích hợp pipeline. & MT2 & Đạt -- Chương~\ref{chap:eval} \\
+YC6 & \textbf{Thực nghiệm đối chứng:} chạy mô hình nền đại diện và kiểm chứng năm pipeline cải tiến trên 4.999 trang test. & MT2 & Đạt vượt mức -- Chương~\ref{chap:eval} \\
 \midrule
-\multicolumn{4}{l}{\textit{Nhóm 3: Định hình hướng tiếp cận \& Thiết kế Pipeline (Approach Formulation)}} \\
-YC7 & \textbf{Thiết kế kiến trúc Pipeline tổng thể:} sơ đồ khối chi tiết 3 mô-đun nối tiếp (\emph{Image Preprocessing} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing}) kèm đặc tả đầu vào/đầu ra JSON. & MT3 & Đạt ở mức thiết kế kiến trúc \& nguyên mẫu mô-đun phát hiện (Chương~\ref{chap:solution}); tích hợp đầu-cuối ở ĐATN \\
-YC8 & \textbf{Xác định bộ chỉ số đánh giá:} thống nhất công thức và vai trò của IoU, Precision, Recall, F1, mAP@0,5, mAP@0,5:0,95 theo từng lớp bố cục (mở rộng thêm AP95 và tách/gộp theo IoA). & MT3 & Đạt và đã kiểm chứng bộ đo — mục~\ref{sec:eval-framework} \\
-YC9 & \textbf{Lập Roadmap triển khai ĐATN:} xác định giới hạn bài toán, rủi ro kỹ thuật và kế hoạch chi tiết 16 tuần (gói công việc, lịch trình, nhân sự, kết quả mong đợi). & MT3 & Đạt — Chương~\ref{chap:plan} \\
+\multicolumn{4}{l}{\textit{Nhóm 3: Định hình hướng tiếp cận và thiết kế Pipeline}} \\
+YC7 & \textbf{Thiết kế kiến trúc Pipeline:} xây dựng sơ đồ ba mô-đun nối tiếp kèm giao diện JSON thống nhất. & MT3 & Đạt -- Chương~\ref{chap:solution} \\
+YC8 & \textbf{Xác định bộ chỉ số đánh giá:} thống nhất công thức IoU, Precision, Recall, F1, mAP, AP95 và tách/gộp theo IoA. & MT3 & Đạt -- mục~\ref{sec:eval-framework} \\
+YC9 & \textbf{Lập lộ trình triển khai:} xác định giới hạn, rủi ro kỹ thuật và kế hoạch chi tiết 16 tuần tiếp theo. & MT3 & Đạt -- Chương~\ref{chap:plan} \\
 \bottomrule
 \end{longtable}

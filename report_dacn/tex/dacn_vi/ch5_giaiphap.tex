@@ -201,10 +201,10 @@ Nhánh \code{BookTypographySidecarCNN} hòa trộn lưới 12 kênh vào 4 tần
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrrrrrrrrrr}
 \toprule
-\textbf{Cấu hình / Mốc đánh giá} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
-Mốc A: \code{DocLayout-YOLO} (Đóng băng) & 74,56 & 88,41 & 79,28 & 39,32 & 61,02 & 79,14 & 74,99 & 14,02 & -- \\
+\textbf{Mốc cấu hình} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
+Mốc A: \code{DocLayout-YOLO} & 74,56 & 88,41 & 79,28 & 39,32 & 61,02 & 79,14 & 74,99 & 14,02 & -- \\
 Tầng 0: SWBS + Selective FP16 + Calib & 86,91 & 92,54 & 90,53 & \best{58,82} & 71,55 & \best{90,17} & \best{88,45} & \best{46,67} & 0,312 \\
-Tầng 1: \code{Cascade-3.5 Core} (Align + MPDIoU) & 86,98 & \best{92,83} & 90,82 & 57,90 & 71,41 & \best{90,17} & \best{88,45} & \best{46,67} & 0,312 \\
+Tầng 1: \code{Cascade-3.5 Core} & 86,98 & \best{92,83} & 90,82 & 57,90 & 71,41 & \best{90,17} & \best{88,45} & \best{46,67} & 0,312 \\
 \best{Tầng 2: \code{Cascade-3.5} + $P_2$ Refiner} & \best{87,10} & \best{92,83} & \best{90,84} & 58,78 & \best{72,09} & \best{90,17} & \best{88,45} & \best{46,67} & \best{0,312} \\
 \bottomrule
 \end{tabular}
@@ -228,13 +228,13 @@ Bảng~\ref{tab:5pipelines-compare} đối chiếu trực tiếp cả năm pipel
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llrrrrrrrrrr}
 \toprule
-\textbf{Pipeline} & \textbf{Cơ chế đặc trưng} & \textbf{mAP} & \textbf{AP50} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
-Baseline & \code{DINO+M2Doc} (Gốc) & 83,35 & 93,62 & 33,63 & 65,16 & 89,83 & 88,16 & 4,05 & 43,29 & 0,510 \\ \midrule
-\textbf{Pipeline 1} & \code{DFINE-DINO} ($P_2$ + FDR, đơn trang) & 85,13 & 93,72 & 44,13 & 65,92 & 89,89 & 88,34 & 3,99 & 42,85 & $\approx$0,43 \\
-\textbf{Pipeline 2} & \code{DEIM-Align-DINO} (MAL, 0-NMS) & 84,60 & \best{93,87} & 43,74 & 67,41 & 89,45 & 87,92 & \best{3,53} & 40,49 & $\approx$0,43 \\
-\textbf{Pipeline 3} & \code{BookMap-DINO} (LOO 22-ch, thuần mạng) & 85,52 & 93,76 & 46,75 & 67,51 & 89,71 & 88,07 & 3,80 & 42,67 & 0,427 \\
-\textbf{Pipeline 4} & \code{BookTypo-DINO} (+ \code{cell-snap}) & \best{91,45} & 93,76 & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 3,84 & 42,99 & 0,427 \\
-\textbf{Pipeline 5} & \code{Cascade-3.5} (3 tầng thuần mạng) & 87,10 & 92,83 & 58,78 & 72,09 & \best{90,17} & \best{88,45} & 4,43 & \best{46,67} & \best{0,312} \\
+\textbf{Nhóm} & \textbf{Mô hình} & \textbf{mAP} & \textbf{AP50} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
+Baseline & \code{DINO+M2Doc} & 83,35 & 93,62 & 33,63 & 65,16 & 89,83 & 88,16 & 4,05 & 43,29 & 0,510 \\ \midrule
+\textbf{Pipeline 1} & \code{DFINE-DINO} & 85,13 & 93,72 & 44,13 & 65,92 & 89,89 & 88,34 & 3,99 & 42,85 & $\approx$0,43 \\
+\textbf{Pipeline 2} & \code{DEIM-Align-DINO} & 84,60 & \best{93,87} & 43,74 & 67,41 & 89,45 & 87,92 & \best{3,53} & 40,49 & $\approx$0,43 \\
+\textbf{Pipeline 3} & \code{BookMap-DINO} & 85,52 & 93,76 & 46,75 & 67,51 & 89,71 & 88,07 & 3,80 & 42,67 & 0,427 \\
+\textbf{Pipeline 4} & \code{BookTypo-DINO + cell-snap} & \best{91,45} & 93,76 & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 3,84 & 42,99 & 0,427 \\
+\textbf{Pipeline 5} & \code{Cascade-3.5} & 87,10 & 92,83 & 58,78 & 72,09 & \best{90,17} & \best{88,45} & 4,43 & \best{46,67} & \best{0,312} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

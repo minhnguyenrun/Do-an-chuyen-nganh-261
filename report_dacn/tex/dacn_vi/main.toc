@@ -10,11 +10,11 @@
 \contentsline {section}{\numberline {1.3}Mục đích, mục tiêu và câu hỏi nghiên cứu}{2}{section.1.3}%
 \contentsline {paragraph}{Mục đích chung.}{2}{section*.8}%
 \contentsline {paragraph}{Mục tiêu giai đoạn Đồ án chuyên ngành (ĐACN).}{2}{section*.9}%
-\contentsline {paragraph}{Các câu hỏi nghiên cứu dẫn dắt thực nghiệm (RQ1--RQ3).}{3}{section*.11}%
+\contentsline {paragraph}{Các câu hỏi nghiên cứu dẫn dắt thực nghiệm.}{3}{section*.11}%
 \contentsline {section}{\numberline {1.4}Loại đề tài, đối tượng và phạm vi}{3}{section.1.4}%
-\contentsline {paragraph}{Loại đề tài.}{3}{section*.12}%
-\contentsline {paragraph}{Đối tượng nghiên cứu}{4}{section*.13}%
-\contentsline {paragraph}{Phạm vi đề tài:}{4}{section*.14}%
+\contentsline {paragraph}{Loại đề tài:}{3}{section*.12}%
+\contentsline {paragraph}{Đối tượng nghiên cứu:}{3}{section*.13}%
+\contentsline {paragraph}{Phạm vi đề tài:}{3}{section*.14}%
 \contentsline {section}{\numberline {1.5}Cấu trúc báo cáo và ma trận truy vết}{4}{section.1.5}%
 \contentsline {chapter}{\numberline {2}Cơ sở lý thuyết}{6}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Ảnh tài liệu, hệ nhãn và định dạng dữ liệu}{6}{section.2.1}%
@@ -42,12 +42,12 @@
 \contentsline {section}{\numberline {3.2}Khảo sát hệ sinh thái dữ liệu, chuẩn hóa và tiền xử lý ảnh}{18}{section.3.2}%
 \contentsline {subsection}{\numberline {3.2.1}Hệ sinh thái bộ dữ liệu chuẩn quốc tế}{18}{subsection.3.2.1}%
 \contentsline {subsection}{\numberline {3.2.2}Dữ liệu tài liệu tiếng Việt và đặc thù bản địa}{20}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Chuẩn hóa nhãn, định dạng dữ liệu, mất cân bằng lớp và tiền xử lý ảnh}{21}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.3}Chuẩn hóa nhãn, định dạng dữ liệu, mất cân bằng lớp và tiền xử lý ảnh}{20}{subsection.3.2.3}%
 \contentsline {section}{\numberline {3.3}Phân tích chuyên sâu các nhóm mô hình giải pháp}{22}{section.3.3}%
 \contentsline {subsection}{\numberline {3.3.1}Nhóm mô hình Vision-only Object Detection}{22}{subsection.3.3.1}%
-\contentsline {paragraph}{Nhánh Two-stage CNN --- Tiêu biểu: Faster R-CNN và Cascade R-CNN.}{23}{section*.26}%
+\contentsline {paragraph}{Nhánh Two-stage CNN --- Tiêu biểu: Faster R-CNN và Cascade R-CNN.}{22}{section*.26}%
 \contentsline {paragraph}{Nhánh One-stage CNN thời gian thực --- Tiêu biểu: DocLayout-YOLO (đối chiếu YOLO11/YOLO26).}{23}{section*.27}%
-\contentsline {paragraph}{Nhánh Set-Prediction Transformer --- Tiêu biểu: Deformable DETR, DINO, RT-DETR và các tối ưu DETR hiện đại.}{24}{section*.29}%
+\contentsline {paragraph}{Nhánh Set-Prediction Transformer --- Tiêu biểu: Deformable DETR, DINO, RT-DETR và các tối ưu DETR hiện đại.}{23}{section*.29}%
 \contentsline {subsection}{\numberline {3.3.2}Nhóm mô hình Multimodal và Layout-VLM}{24}{subsection.3.3.2}%
 \contentsline {paragraph}{Thế hệ 1: Multimodal Document Pre-training cấp token --- Tiêu biểu: LayoutLMv3.}{24}{section*.30}%
 \contentsline {paragraph}{Thế hệ 2: 2D Textual Grid Fusion chuyên sâu cho DLA --- Tiêu biểu: M2Doc (và làm rõ khái niệm ``LayoutDINO'').}{25}{section*.31}%
@@ -63,15 +63,15 @@
 \contentsline {subsection}{\numberline {3.4.3}Hệ thống bộ chỉ số đánh giá đa tầng}{29}{subsection.3.4.3}%
 \contentsline {section}{\numberline {3.5}Tổng hợp đối chiếu, Hạn chế hiện trạng và Khoảng trống nghiên cứu}{29}{section.3.5}%
 \contentsline {subsection}{\numberline {3.5.1}Bảng tổng hợp đối chiếu các họ mô hình và giải pháp}{29}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Phân tích các hạn chế và vấn đề tồn đọng từ khảo sát}{31}{subsection.3.5.2}%
-\contentsline {paragraph}{Hạn chế nội tại đã được ghi nhận trong thực nghiệm.}{31}{section*.38}%
+\contentsline {subsection}{\numberline {3.5.2}Phân tích các hạn chế và vấn đề tồn đọng từ khảo sát}{30}{subsection.3.5.2}%
+\contentsline {paragraph}{Hạn chế nội tại đã được ghi nhận trong thực nghiệm.}{30}{section*.38}%
 \contentsline {paragraph}{Vướng mắc phát sinh từ điều kiện áp dụng thực tế.}{31}{section*.39}%
-\contentsline {paragraph}{Những khía cạnh chưa có đủ dữ liệu kiểm chứng.}{32}{section*.40}%
-\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng cho bài toán của đề tài}{32}{subsection.3.5.3}%
+\contentsline {paragraph}{Những khía cạnh chưa có đủ dữ liệu kiểm chứng.}{31}{section*.40}%
+\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng cho bài toán của đề tài}{31}{subsection.3.5.3}%
 \contentsline {paragraph}{Chuẩn hóa hệ nhãn, định dạng trao đổi và hệ quy chiếu đối chứng thống nhất.}{32}{section*.41}%
-\contentsline {paragraph}{Thiết lập căn cứ định lượng cho tiền xử lý ảnh đầu vào.}{33}{section*.42}%
-\contentsline {paragraph}{Khép kín khoảng cách giữa dự đoán vùng thô và đầu ra phục vụ OCR/IDP.}{33}{section*.43}%
-\contentsline {paragraph}{Lựa chọn cấu hình theo kịch bản vận hành và lộ trình mở rộng bảng biểu, tiếng Việt.}{33}{section*.44}%
+\contentsline {paragraph}{Thiết lập căn cứ định lượng cho tiền xử lý ảnh đầu vào.}{32}{section*.42}%
+\contentsline {paragraph}{Khép kín khoảng cách giữa dự đoán vùng thô và đầu ra phục vụ OCR/IDP.}{32}{section*.43}%
+\contentsline {paragraph}{Lựa chọn cấu hình theo kịch bản vận hành và lộ trình mở rộng bảng biểu, tiếng Việt.}{32}{section*.44}%
 \contentsline {chapter}{\numberline {4}Phân tích bài toán, dữ liệu và yêu cầu}{34}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Phát biểu bài toán và chuẩn hóa hệ nhãn -- định dạng}{34}{section.4.1}%
 \contentsline {paragraph}{Đầu vào và đầu ra.}{34}{section*.45}%
@@ -83,86 +83,86 @@
 \contentsline {subsection}{\numberline {4.2.2}Đặc thù hình học của 11 lớp vùng bố cục}{36}{subsection.4.2.2}%
 \contentsline {subsection}{\numberline {4.2.3}Thống kê chất lượng ảnh và đề xuất chiến lược tiền xử lý}{37}{subsection.4.2.3}%
 \contentsline {section}{\numberline {4.3}Phát biểu yêu cầu của đề tài}{38}{section.4.3}%
-\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{41}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Khung Pipeline tổng thể chung của hệ thống}{41}{section.5.1}%
-\contentsline {paragraph}{Cơ sở lựa chọn hướng phát triển bộ phát hiện.}{42}{section*.57}%
-\contentsline {section}{\numberline {5.2}Pipeline 1: \texttt {DFINE-DINO} -- Tinh chỉnh biên đơn trang thuần mạng}{43}{section.5.2}%
-\contentsline {paragraph}{Ý tưởng giải quyết.}{43}{section*.58}%
-\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{43}{section*.59}%
-\contentsline {paragraph}{Kết quả thu được và nhận xét.}{44}{section*.61}%
-\contentsline {section}{\numberline {5.3}Pipeline 2: \texttt {DEIM-Align-DINO} -- Căn chỉnh phân loại--định vị và suy luận 0-NMS}{44}{section.5.3}%
-\contentsline {paragraph}{Ý tưởng giải quyết.}{44}{section*.62}%
-\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{44}{section*.63}%
-\contentsline {paragraph}{Kết quả thu được và nhận xét.}{45}{section*.65}%
-\contentsline {section}{\numberline {5.4}Pipeline 3: \texttt {BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}{45}{section.5.4}%
-\contentsline {paragraph}{Ý tưởng và cơ sở khoa học của ngữ cảnh tài liệu (Book-Context).}{45}{section*.66}%
-\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{46}{section*.68}%
-\contentsline {paragraph}{Kết quả thu được và nhận xét.}{46}{section*.70}%
-\contentsline {section}{\numberline {5.5}Pipeline 4: \texttt {BookTypo-DINO + cell-snap} -- Kiểu chữ toàn tài liệu và căn biên ô chữ}{47}{section.5.5}%
-\contentsline {paragraph}{Ý tưởng giải quyết.}{47}{section*.71}%
-\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{47}{section*.72}%
-\contentsline {paragraph}{Kết quả thu được và nhận xét.}{48}{section*.74}%
-\contentsline {section}{\numberline {5.6}Pipeline 5: \texttt {Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}{48}{section.5.6}%
-\contentsline {paragraph}{Ý tưởng và bài toán giải quyết.}{48}{section*.75}%
-\contentsline {paragraph}{Kiến trúc ba tầng và cơ chế toán học.}{48}{section*.76}%
-\contentsline {paragraph}{Kết quả thực nghiệm từng tầng và nhận xét.}{49}{section*.78}%
-\contentsline {section}{\numberline {5.7}So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}{50}{section.5.7}%
-\contentsline {paragraph}{Biện luận lựa chọn giải pháp cho từng kịch bản triển khai.}{50}{section*.81}%
-\contentsline {paragraph}{Phân định rõ phần kế thừa và phần nhóm tự thiết kế.}{50}{section*.82}%
-\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{52}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{52}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Các công thức đánh giá, vai trò và ý nghĩa}{53}{subsection.6.1.1}%
-\contentsline {paragraph}{1. Độ chồng lấn không gian ($\mathrm {IoU}$ và $\mathrm {IoA}$).}{53}{section*.84}%
-\contentsline {paragraph}{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm {IoU}\ge 0{,}50$).}{53}{section*.85}%
-\contentsline {paragraph}{3. Độ chính xác trung bình COCO ($\mathrm {mAP}@0{,}5{:}0{,}95$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$ và $\mathrm {AP}_S$).}{54}{section*.86}%
-\contentsline {paragraph}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}{54}{section*.87}%
-\contentsline {section}{\numberline {6.2}Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{55}{section.6.2}%
-\contentsline {paragraph}{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}{56}{section*.92}%
-\contentsline {section}{\numberline {6.3}Phân tích theo 11 lớp của năm Pipeline trọng tâm}{56}{section.6.3}%
-\contentsline {paragraph}{1. Pipeline 1 -- \texttt {DFINE-DINO} (Đơn trang thuần mạng).}{57}{section*.93}%
-\contentsline {paragraph}{2. Pipeline 2 -- \texttt {DEIM-Align-DINO} (Căn chỉnh MAL, 0-NMS).}{57}{section*.95}%
-\contentsline {paragraph}{3. Pipeline 3 -- \texttt {BookMap-DINO} (Ngữ cảnh tài liệu liên trang LOO).}{57}{section*.97}%
-\contentsline {paragraph}{4. Pipeline 4 -- \texttt {BookTypo-DINO + cell-snap} (Lưới kiểu chữ toàn tài liệu \& căn biên).}{58}{section*.99}%
-\contentsline {paragraph}{5. Pipeline 5 -- \texttt {Cascade-3.5} (Hợp nhất 3 tầng bảo toàn hình học, thuần mạng).}{58}{section*.101}%
-\contentsline {section}{\numberline {6.4}So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{59}{section.6.4}%
-\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{60}{section*.106}%
-\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{61}{section*.107}%
-\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{62}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Quá trình thực hiện giai đoạn ĐACN}{62}{section.7.1}%
-\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{63}{section*.110}%
-\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{63}{section.7.2}%
-\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{63}{section*.111}%
-\contentsline {section}{\numberline {7.3}Roadmap triển khai giai đoạn ĐATN (16 tuần)}{64}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Mục tiêu giai đoạn ĐATN}{64}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Các gói công việc và phân công nhân sự}{65}{subsection.7.3.2}%
-\contentsline {subsection}{\numberline {7.3.3}Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}{66}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}{67}{subsection.7.3.4}%
-\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{68}{section*.115}%
-\contentsline {chapter}{\numberline {8}Kết luận}{69}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Những nền móng giai đoạn ĐACN đã xác lập}{69}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{70}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Định hướng giai đoạn ĐATN}{70}{section.8.3}%
-\contentsline {chapter}{Tài liệu tham khảo}{71}{chapter*.116}%
-\contentsline {chapter}{\numberline {A}Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{77}{appendix.A}%
-\contentsline {section}{\numberline {A.1}Siêu tham số huấn luyện chung}{77}{section.A.1}%
-\contentsline {section}{\numberline {A.2}Nhóm cải tiến đơn trang (Method 15--25)}{78}{section.A.2}%
-\contentsline {subsection}{\numberline {A.2.1}Method 15 -- Relation-DINO}{78}{subsection.A.2.1}%
-\contentsline {subsection}{\numberline {A.2.2}Method 16 -- Align-DINO}{78}{subsection.A.2.2}%
-\contentsline {subsection}{\numberline {A.2.3}Method 17 -- TypoOCR-DINO}{79}{subsection.A.2.3}%
-\contentsline {subsection}{\numberline {A.2.4}Method 18 -- HiRes5S-DINO}{79}{subsection.A.2.4}%
-\contentsline {subsection}{\numberline {A.2.5}Method 19 -- StructRel-DINO}{80}{subsection.A.2.5}%
-\contentsline {subsection}{\numberline {A.2.6}Method 20 -- DFINE-DINO}{80}{subsection.A.2.6}%
-\contentsline {subsection}{\numberline {A.2.7}Method 21 -- DEIM-Align-DINO}{81}{subsection.A.2.7}%
-\contentsline {subsection}{\numberline {A.2.8}Method 22 -- Synergy-DINO}{81}{subsection.A.2.8}%
-\contentsline {subsection}{\numberline {A.2.9}Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}{82}{subsection.A.2.9}%
-\contentsline {subsection}{\numberline {A.2.10}Method 24 -- CellGraph-DINO}{82}{subsection.A.2.10}%
-\contentsline {subsection}{\numberline {A.2.11}Method 25 -- Axial-RoDLA-DINO}{83}{subsection.A.2.11}%
-\contentsline {section}{\numberline {A.3}Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}{84}{section.A.3}%
-\contentsline {subsection}{\numberline {A.3.1}Method 26 -- BookMap-DINO}{84}{subsection.A.3.1}%
-\contentsline {subsection}{\numberline {A.3.2}Method 27 -- BookProto-DINO}{84}{subsection.A.3.2}%
-\contentsline {subsection}{\numberline {A.3.3}Method 28 -- BookFeat-DINO}{85}{subsection.A.3.3}%
-\contentsline {subsection}{\numberline {A.3.4}Method 29 -- AnchorQuery-DINO}{85}{subsection.A.3.4}%
-\contentsline {subsection}{\numberline {A.3.5}Method 30 -- BookTypo-DINO}{86}{subsection.A.3.5}%
-\contentsline {subsection}{\numberline {A.3.6}Method 31 -- BookConsist-DINO}{86}{subsection.A.3.6}%
-\contentsline {chapter}{\numberline {B}Cấu trúc kho mã nguồn và hướng dẫn tái lập}{88}{appendix.B}%
-\contentsline {paragraph}{Các lệnh tái lập chính:}{88}{lstlisting.B.-2}%
+\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{40}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Khung Pipeline tổng thể chung của hệ thống}{40}{section.5.1}%
+\contentsline {paragraph}{Cơ sở lựa chọn hướng phát triển bộ phát hiện.}{41}{section*.57}%
+\contentsline {section}{\numberline {5.2}Pipeline 1: \texttt {DFINE-DINO} -- Tinh chỉnh biên đơn trang thuần mạng}{42}{section.5.2}%
+\contentsline {paragraph}{Ý tưởng giải quyết.}{42}{section*.58}%
+\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{42}{section*.59}%
+\contentsline {paragraph}{Kết quả thu được và nhận xét.}{43}{section*.61}%
+\contentsline {section}{\numberline {5.3}Pipeline 2: \texttt {DEIM-Align-DINO} -- Căn chỉnh phân loại--định vị và suy luận 0-NMS}{43}{section.5.3}%
+\contentsline {paragraph}{Ý tưởng giải quyết.}{43}{section*.62}%
+\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{43}{section*.63}%
+\contentsline {paragraph}{Kết quả thu được và nhận xét.}{44}{section*.65}%
+\contentsline {section}{\numberline {5.4}Pipeline 3: \texttt {BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}{44}{section.5.4}%
+\contentsline {paragraph}{Ý tưởng và cơ sở khoa học của ngữ cảnh tài liệu (Book-Context).}{44}{section*.66}%
+\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{45}{section*.68}%
+\contentsline {paragraph}{Kết quả thu được và nhận xét.}{45}{section*.70}%
+\contentsline {section}{\numberline {5.5}Pipeline 4: \texttt {BookTypo-DINO + cell-snap} -- Kiểu chữ toàn tài liệu và căn biên ô chữ}{46}{section.5.5}%
+\contentsline {paragraph}{Ý tưởng giải quyết.}{46}{section*.71}%
+\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{46}{section*.72}%
+\contentsline {paragraph}{Kết quả thu được và nhận xét.}{47}{section*.74}%
+\contentsline {section}{\numberline {5.6}Pipeline 5: \texttt {Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}{47}{section.5.6}%
+\contentsline {paragraph}{Ý tưởng và bài toán giải quyết.}{47}{section*.75}%
+\contentsline {paragraph}{Kiến trúc ba tầng và cơ chế toán học.}{47}{section*.76}%
+\contentsline {paragraph}{Kết quả thực nghiệm từng tầng và nhận xét.}{48}{section*.78}%
+\contentsline {section}{\numberline {5.7}So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}{49}{section.5.7}%
+\contentsline {paragraph}{Biện luận lựa chọn giải pháp cho từng kịch bản triển khai.}{49}{section*.81}%
+\contentsline {paragraph}{Phân định rõ phần kế thừa và phần nhóm tự thiết kế.}{49}{section*.82}%
+\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{51}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{51}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Các công thức đánh giá, vai trò và ý nghĩa}{52}{subsection.6.1.1}%
+\contentsline {paragraph}{1. Độ chồng lấn không gian ($\mathrm {IoU}$ và $\mathrm {IoA}$).}{52}{section*.84}%
+\contentsline {paragraph}{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm {IoU}\ge 0{,}50$).}{52}{section*.85}%
+\contentsline {paragraph}{3. Độ chính xác trung bình COCO ($\mathrm {mAP}@0{,}5{:}0{,}95$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$ và $\mathrm {AP}_S$).}{53}{section*.86}%
+\contentsline {paragraph}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}{53}{section*.87}%
+\contentsline {section}{\numberline {6.2}Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{54}{section.6.2}%
+\contentsline {paragraph}{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}{55}{section*.92}%
+\contentsline {section}{\numberline {6.3}Phân tích theo 11 lớp của năm Pipeline trọng tâm}{55}{section.6.3}%
+\contentsline {paragraph}{1. Pipeline 1 -- \texttt {DFINE-DINO} (Đơn trang thuần mạng).}{55}{section*.93}%
+\contentsline {paragraph}{2. Pipeline 2 -- \texttt {DEIM-Align-DINO} (Căn chỉnh MAL, 0-NMS).}{56}{section*.95}%
+\contentsline {paragraph}{3. Pipeline 3 -- \texttt {BookMap-DINO} (Ngữ cảnh tài liệu liên trang LOO).}{56}{section*.97}%
+\contentsline {paragraph}{4. Pipeline 4 -- \texttt {BookTypo-DINO + cell-snap} (Lưới kiểu chữ toàn tài liệu \& căn biên).}{57}{section*.99}%
+\contentsline {paragraph}{5. Pipeline 5 -- \texttt {Cascade-3.5} (Hợp nhất 3 tầng bảo toàn hình học, thuần mạng).}{57}{section*.101}%
+\contentsline {section}{\numberline {6.4}So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{58}{section.6.4}%
+\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{59}{section*.106}%
+\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{60}{section*.107}%
+\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{61}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Quá trình thực hiện giai đoạn ĐACN}{61}{section.7.1}%
+\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{62}{section*.110}%
+\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{62}{section.7.2}%
+\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{62}{section*.111}%
+\contentsline {section}{\numberline {7.3}Roadmap triển khai giai đoạn ĐATN (16 tuần)}{63}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Mục tiêu giai đoạn ĐATN}{63}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Các gói công việc và phân công nhân sự}{63}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}{65}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}{66}{subsection.7.3.4}%
+\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{66}{section*.115}%
+\contentsline {chapter}{\numberline {8}Kết luận}{67}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Những nền móng giai đoạn ĐACN đã xác lập}{67}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{68}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Định hướng giai đoạn ĐATN}{68}{section.8.3}%
+\contentsline {chapter}{Tài liệu tham khảo}{69}{chapter*.116}%
+\contentsline {chapter}{\numberline {A}Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{75}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Siêu tham số huấn luyện chung}{75}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Nhóm cải tiến đơn trang (Method 15--25)}{76}{section.A.2}%
+\contentsline {subsection}{\numberline {A.2.1}Method 15 -- Relation-DINO}{76}{subsection.A.2.1}%
+\contentsline {subsection}{\numberline {A.2.2}Method 16 -- Align-DINO}{77}{subsection.A.2.2}%
+\contentsline {subsection}{\numberline {A.2.3}Method 17 -- TypoOCR-DINO}{77}{subsection.A.2.3}%
+\contentsline {subsection}{\numberline {A.2.4}Method 18 -- HiRes5S-DINO}{78}{subsection.A.2.4}%
+\contentsline {subsection}{\numberline {A.2.5}Method 19 -- StructRel-DINO}{78}{subsection.A.2.5}%
+\contentsline {subsection}{\numberline {A.2.6}Method 20 -- DFINE-DINO}{79}{subsection.A.2.6}%
+\contentsline {subsection}{\numberline {A.2.7}Method 21 -- DEIM-Align-DINO}{79}{subsection.A.2.7}%
+\contentsline {subsection}{\numberline {A.2.8}Method 22 -- Synergy-DINO}{80}{subsection.A.2.8}%
+\contentsline {subsection}{\numberline {A.2.9}Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}{80}{subsection.A.2.9}%
+\contentsline {subsection}{\numberline {A.2.10}Method 24 -- CellGraph-DINO}{81}{subsection.A.2.10}%
+\contentsline {subsection}{\numberline {A.2.11}Method 25 -- Axial-RoDLA-DINO}{81}{subsection.A.2.11}%
+\contentsline {section}{\numberline {A.3}Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}{82}{section.A.3}%
+\contentsline {subsection}{\numberline {A.3.1}Method 26 -- BookMap-DINO}{82}{subsection.A.3.1}%
+\contentsline {subsection}{\numberline {A.3.2}Method 27 -- BookProto-DINO}{82}{subsection.A.3.2}%
+\contentsline {subsection}{\numberline {A.3.3}Method 28 -- BookFeat-DINO}{83}{subsection.A.3.3}%
+\contentsline {subsection}{\numberline {A.3.4}Method 29 -- AnchorQuery-DINO}{83}{subsection.A.3.4}%
+\contentsline {subsection}{\numberline {A.3.5}Method 30 -- BookTypo-DINO}{84}{subsection.A.3.5}%
+\contentsline {subsection}{\numberline {A.3.6}Method 31 -- BookConsist-DINO}{84}{subsection.A.3.6}%
+\contentsline {chapter}{\numberline {B}Cấu trúc kho mã nguồn và hướng dẫn tái lập}{86}{appendix.B}%
+\contentsline {paragraph}{Các lệnh tái lập chính:}{86}{lstlisting.B.-2}%

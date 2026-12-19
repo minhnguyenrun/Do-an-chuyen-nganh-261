@@ -116,15 +116,15 @@ Khi chuyển mô hình từ ngữ liệu tiếng Anh sang tài liệu tiếng Vi
 \label{tab:vn-datasets}
 \small
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{L{2.5cm}rL{3.6cm}L{2.8cm}L{3.6cm}}
+\begin{tabular}{L{2.5cm}rL{3.3cm}L{3.0cm}L{3.5cm}}
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Nguồn \& Chất lượng ảnh} & \textbf{Nhãn / Tác vụ chính} & \textbf{Giá trị \& Giới hạn cho đề tài} \\ \midrule
-UIT-DODV~\cite{dieu2021uitdodv} & 2.394 ảnh & Bài báo CNTT tiếng Việt (1.696 PDF, 247 scan, 451 chụp) & 4 lớp: \textit{Table, Figure, Caption, Formula} & Đánh giá chuyển miền tiếng Việt; thiếu \textit{Text, Title, List} \\
-UIT-DODV-Ext~\cite{dieu2021uitdodv} & 5.000 ảnh & Bài báo khoa học + Sách giáo khoa Việt Nam & Phát hiện 4 lớp bố cục & Độ khó cao hơn nhờ bố cục SGK đa dạng \\
-MC-OCR & 2.436 ảnh & Hóa đơn chụp di động (nhàu, mờ, nghiêng, thiếu sáng) & Đánh giá chất lượng ảnh (IQA) + 4 trường KIE & Giá trị cho kiểm thử tiền xử lý ảnh chụp \& lọc IQA \\
-VietReceipt OCR & 2.530 ảnh & Tổng hợp MC-OCR + UIT-MLReceipts (101.963 vùng) & Phát hiện \& nhận dạng dòng chữ (clear/partial) & Chuẩn kiểm thử sạch cho tầng OCR tiếng Việt \\
-ViFinTab & $\approx$2.460 mẫu & Báo cáo tài chính doanh nghiệp Việt Nam (xoay nghiêng) & 3 loại bảng tài chính (YOLO OBB) & Giải bài toán phát hiện bảng xoay nghiêng \\
-VNDoc \& ViOCRVQA & 226 / >28K ảnh & Văn bản luật, hóa đơn, CV / ảnh chữ hỏi--đáp & OCR đa miền \& Document VQA & Quy mô DLA nhỏ; phù hợp kiểm thử OCR hậu DLA \\
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Miền tài liệu và nguồn ảnh} & \textbf{Tác vụ chính} & \textbf{Giá trị đối với đề tài} \\ \midrule
+UIT-DODV~\cite{dieu2021uitdodv} & 2.394 & Bài báo CNTT dạng PDF, scan, chụp & Phát hiện 4 lớp bố cục & Đánh giá chuyển miền tiếng Việt nhưng thiếu lớp văn bản \\
+UIT-DODV-Ext~\cite{dieu2021uitdodv} & 5.000 & Bài báo khoa học và sách giáo khoa & Phát hiện 4 lớp bố cục & Kiểm thử bố cục sách giáo khoa đa dạng \\
+MC-OCR & 2.436 & Hóa đơn bán lẻ chụp di động & Đánh giá chất lượng ảnh và 4 trường KIE & Kiểm thử tiền xử lý ảnh chụp và lọc chất lượng \\
+VietReceipt OCR & 2.530 & Hóa đơn chụp tổng hợp & Phát hiện và nhận dạng dòng chữ & Kiểm thử tầng nhận dạng chữ tiếng Việt \\
+ViFinTab & 2.460 & Báo cáo tài chính xoay nghiêng & Phát hiện 3 loại bảng dạng hộp xoay & Tham khảo phát hiện bảng xoay nghiêng \\
+VNDoc & 226 & Văn bản luật, hóa đơn và hồ sơ & Nhận dạng chữ đa miền & Kiểm thử đọc chữ sau phân tích bố cục \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -142,15 +142,15 @@ Qua Bảng~\ref{tab:vn-datasets}, các bộ dữ liệu tiếng Việt công kha
 \label{tab:label-conflicts}
 \small
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{L{2.2cm}L{2.7cm}L{2.3cm}L{2.5cm}L{1.8cm}L{3.5cm}}
+\begin{tabular}{L{2.0cm}L{2.4cm}L{2.0cm}L{2.6cm}L{1.7cm}L{3.8cm}}
 \toprule
-\textbf{Lớp mục tiêu} & \textbf{DocLayNet (11 lớp)} & \textbf{PubLayNet (5 lớp)} & \textbf{DocBank (13 nhãn)} & \textbf{UIT-DODV (4 lớp)} & \textbf{Xung đột ngữ nghĩa cần chuẩn hóa} \\ \midrule
-Text Block & \textit{Text} (tách riêng \textit{Caption, Footnote, Header/Footer}) & \textit{Text} (gộp cả \textit{Caption} \& \textit{Abstract}) & \textit{Paragraph, Abstract, Reference, Author, Date} & \textit{(Không có)} & Trộn thẳng PubLayNet sẽ làm mờ ranh giới \textit{Text} và \textit{Caption} \\
-Title & \textit{Title} + \textit{Section-header} & \textit{Title} & \textit{Title} + \textit{Section} & \textit{(Không có)} & DocLayNet tách rạch ròi tiêu đề tài liệu và đề mục con \\
-Table & \textit{Table} & \textit{Table} & \textit{Table} & \textit{Table} & Khá đồng nhất; không gộp dòng \textit{Caption} bảng vào \textit{Table} \\
-Figure & \textit{Picture} & \textit{Figure} & \textit{Figure} & \textit{Figure} & Các hình con ghép liền khối thường gán thành một hộp duy nhất \\
-List & \textit{List-item} & \textit{List} & \textit{List} & \textit{(Không có)} & \textbf{Xung đột lớn nhất:} DocLayNet gán từng mục lẻ; PubLayNet/DocBank bọc cả cụm \\
-Formula & \textit{Formula} & \textit{(Không có)} & \textit{Equation} & \textit{Formula} & DocLayNet gộp cả số thứ tự công thức vào trong hộp \textit{Formula} \\
+\textbf{Lớp mục tiêu} & \textbf{DocLayNet} & \textbf{PubLayNet} & \textbf{DocBank} & \textbf{UIT-DODV} & \textbf{Xung đột ngữ nghĩa cần chuẩn hóa} \\ \midrule
+Text Block & \textit{Text} & \textit{Text} & \textit{Paragraph, Abstract, Reference, Author, Date} & --- & PubLayNet gộp cả \textit{Caption} vào \textit{Text}, còn DocLayNet tách riêng \\
+Title & \textit{Title, Section-header} & \textit{Title} & \textit{Title, Section} & --- & DocLayNet tách rạch ròi tiêu đề chính và đề mục con \\
+Table & \textit{Table} & \textit{Table} & \textit{Table} & \textit{Table} & Đồng nhất cao; không gộp dòng \textit{Caption} vào vùng \textit{Table} \\
+Figure & \textit{Picture} & \textit{Figure} & \textit{Figure} & \textit{Figure} & Các hình con ghép liền khối thường gom chung một hộp \\
+List & \textit{List-item} & \textit{List} & \textit{List} & --- & DocLayNet gán từng mục lẻ, còn PubLayNet và DocBank bọc cả cụm \\
+Formula & \textit{Formula} & --- & \textit{Equation} & \textit{Formula} & DocLayNet gộp cả số thứ tự công thức vào trong hộp \textit{Formula} \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -299,22 +299,22 @@ Sắp xếp tọa độ cơ bản theo thứ tự Trái--Phải/Trên--Dưới c
 
 Bảng~\ref{tab:related-compare} tổng hợp đối chiếu tám họ mô hình và nhóm giải pháp tiêu biểu đã khảo sát theo cùng các tiêu chí kỹ thuật của đề tài.
 
-\begin{longtable}{L{2.55cm}L{2.4cm}L{2.25cm}L{1.95cm}L{1.95cm}L{2.3cm}}
+\begin{longtable}{L{2.55cm}L{2.65cm}L{2.35cm}L{1.85cm}C{1.45cm}L{2.65cm}}
 \caption{Tổng hợp đối chiếu các họ mô hình và giải pháp cho pipeline phân tích bố cục tài liệu}\label{tab:related-compare}\\
 \toprule
-\textbf{Họ / Đại diện mô hình} & \textbf{Cơ chế kiến trúc chính} & \textbf{Kết quả tham chiếu} & \textbf{Tốc độ / Tài nguyên} & \textbf{Cần văn bản trước?} & \textbf{Vai trò / Hạn chế đối với đề tài} \\ \midrule
+\textbf{Họ mô hình} & \textbf{Cơ chế kiến trúc} & \textbf{Kết quả tham chiếu} & \textbf{Tốc độ} & \textbf{Cần chữ} & \textbf{Vai trò đối với đề tài} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Họ / Đại diện mô hình} & \textbf{Cơ chế kiến trúc chính} & \textbf{Kết quả tham chiếu} & \textbf{Tốc độ / Tài nguyên} & \textbf{Cần văn bản trước?} & \textbf{Vai trò / Hạn chế đối với đề tài} \\ \midrule
+\textbf{Họ mô hình} & \textbf{Cơ chế kiến trúc} & \textbf{Kết quả tham chiếu} & \textbf{Tốc độ} & \textbf{Cần chữ} & \textbf{Vai trò đối với đề tài} \\ \midrule
 \endhead
-YOLOv8 / YOLO11 / YOLO26 & One-stage CNN anchor-free (C3k2+C2PSA; YOLO26 bỏ NMS) & Cân bằng tốt trên COCO; dễ tinh chỉnh & Rất nhanh (>50--100 FPS GPU); VRAM nhẹ & Không & Baseline POC nhanh trên ảnh quét; thiếu ngữ nghĩa chữ \cite{ultralytics2025yolo26} \\
-DocLayout-YOLO & YOLO + DocSynth-300K + mô-đun GL-CRM đa tỉ lệ & 79,7\% DocLayNet; 70,3\% D4LA & 85,5 FPS GPU & Không & Lựa chọn thuần thị giác mạnh; vẫn nhầm lớp hình thức giống nhau \cite{zhao2024doclayoutyolo} \\
-Faster / Cascade R-CNN & Two-stage CNN (RPN + RoIAlign; Cascade 3 ngưỡng IoU) & 90,0\% PubLayNet; 73,4\% DocLayNet & Trung bình--chậm; cần NMS & Không & Mốc đối chứng học thuật kinh điển; nền CascadeTabNet \cite{ren2017faster,cai2018cascade} \\
-Deformable DETR / RT-DETR / Heron & Transformer không NMS (chú ý biến dạng; AIFI+CCFF) & 76,1\% DocLayNet (Def. DETR); RoDLA 80,5\% & Nhanh trên RT-DETR (>100 FPS); VRAM lớn hơn YOLO & Không & Baseline POC không NMS; bản sẵn lệch 17--25 lớp \cite{zhu2021deformable,livathinos2025heron} \\
-LayoutLMv3 / DocFormer & Transformer đa phương thức (patch + token + 2D pos) & 95,1\% PubLayNet; 90--97\% F1 FUNSD / CORD & Chậm hơn CNN ($\approx$270 ms/trang) & Có (OCR + tọa độ từ) & Hợp tầng hiểu biểu mẫu hậu OCR; backbone ảnh đơn không vượt trội trên DocLayNet \cite{huang2022layoutlmv3,appalaraju2021docformer} \\
-VGT / DINO+M2Doc & Detector + lưới văn bản 2D (Early \& Late Fusion) & 81,2\% (VGT) và 89,0\% (M2Doc gốc) DocLayNet & $\approx$0,46--0,51 s/trang + BERT/OCR & Có (PDF text hoặc OCR) & Nền đa phương thức chủ lực; còn đơn trang, thiếu $P_2$ và cổng Ảnh--Chữ \cite{da2023vgt,zhang2024m2doc} \\
-Table-Transformer (TATR) / CascadeTabNet & DETR 2 pha (TD 2 lớp, TSR 6 lớp + chuẩn hóa) / HRNet & 99,5\% AP50 TD; 98,45\% $\mathrm{GriTS}_{\text{Top}}$ & Nhanh hơn >130 lần so với MLLM bảng & Không (cho cấu trúc ô) & Mô-đun chuyên gia bắt buộc nối tiếp sau DLA cho vùng \textit{Table} \cite{smock2022pubtables,prasad2020cascadetabnet} \\
-VLM nguyên khối \& Hệ tách tầng & VLM sinh chuỗi tự hồi quy / Detector tầng 1 + VLM 0,9B đọc vùng & Tốt trên OmniDoc\-Bench (tách tầng 94,50đ) & VLM nguyên khối rất chậm; tốn VRAM & Không & Loại VLM nguyên khối khỏi tầng phát hiện chính; tham khảo kiến trúc tách tầng \cite{dotsocr2025,cui2025paddleocrvl} \\
+YOLOv8 / YOLO11 / YOLO26 & CNN một giai đoạn không hộp neo & Cân bằng tốt trên chuẩn COCO & Rất nhanh & Không & Đối chứng tốc độ cao cho ảnh quét \cite{ultralytics2025yolo26} \\
+DocLayout-YOLO & YOLO kết hợp DocSynth-300K và GL-CRM & 79,7\% DocLayNet; 70,3\% D4LA & Rất nhanh & Không & Mô hình nền thuần thị giác mạnh \cite{zhao2024doclayoutyolo} \\
+Faster / Cascade R-CNN & CNN hai giai đoạn RPN và RoI Align & 90,0\% PubLayNet; 73,4\% DocLayNet & Trung bình & Không & Mốc đối chứng học thuật kinh điển \cite{ren2017faster,cai2018cascade} \\
+Deformable DETR / RT-DETR & Transformer không NMS chú ý biến dạng & 76,1\% DocLayNet; 80,5\% RoDLA & Nhanh & Không & Mô hình nền Transformer không NMS \cite{zhu2021deformable,livathinos2025heron} \\
+LayoutLMv3 / DocFormer & Transformer đa phương thức cấp token & 95,1\% PubLayNet; 90--97\% FUNSD & Trung bình & Có & Tham khảo hiểu biểu mẫu hậu OCR \cite{huang2022layoutlmv3,appalaraju2021docformer} \\
+VGT / DINO+M2Doc & Bộ phát hiện kết hợp lưới chữ 2D & 81,2\% VGT; 89,0\% M2Doc trên DocLayNet & Trung bình & Có & Nền đa phương thức chủ lực của đồ án \cite{da2023vgt,zhang2024m2doc} \\
+Table-Transformer / CascadeTabNet & DETR hai pha TD--TSR hoặc HRNet & 99,5\% AP50 TD; 98,45\% $\mathrm{GriTS}_{\text{Top}}$ & Nhanh & Không & Mô-đun mở rộng trích xuất cấu trúc bảng \cite{smock2022pubtables,prasad2020cascadetabnet} \\
+VLM nguyên khối và tách tầng & VLM sinh chuỗi tự hồi quy hoặc tách hai tầng & 94,5 điểm trên OmniDocBench & Rất chậm & Không & Đối chứng độ trễ và tham khảo tách tầng \cite{dotsocr2025,cui2025paddleocrvl} \\
 \bottomrule
 \end{longtable}
 

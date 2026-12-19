@@ -13,14 +13,14 @@ Toàn bộ các biến thể Method 15--31 được tinh chỉnh từ trọng s�
 \caption{Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}
 \label{tab:hparams-m15-31}
 \small
-\begin{tabularx}{\textwidth}{L{4.4cm}Y}
+\begin{tabularx}{\textwidth}{L{4.0cm}Y}
 \toprule
 \textbf{Tham số} & \textbf{Thiết lập thực nghiệm} \\ \midrule
-Trọng số khởi tạo & \code{dino\_m2doc\_r50.pth} (riêng Method 23 thuần thị giác khởi tạo từ D-FINE-L) \\
-Dữ liệu tinh chỉnh & Lấy mẫu phân tầng theo 6 miền DocLayNet (1.600 trang cho M15--M25; 700 trang cho M26--M31); chọn checkpoint trên 300 trang validation cố định; đánh giá cuối trên toàn bộ 4.999 trang TEST \\
-Tốc độ học (AdamW) & Tham số Transformer cũ: $10^{-5}$; nhánh bổ sung mới: $2\times 10^{-4}$; lịch học warmup 10\% + cosine decay \\
-Độ chính xác tính toán & Huấn luyện: \code{bf16} kết hợp gradient checkpointing ở bộ mã hóa; suy luận \& đánh giá cuối: \code{fp32} \\
-Quy tắc ngữ cảnh (M26--M31) & Leave-One-Out (LOO): $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ trên kho \code{BookContextStore}, tuyệt đối không dùng nhãn thật trang đang xét \\
+Trọng số khởi tạo & Khởi tạo từ \code{dino\_m2doc\_r50.pth}; riêng Method 23 thuần thị giác khởi tạo từ D-FINE-L \\
+Dữ liệu tinh chỉnh & Lấy mẫu phân tầng theo 6 miền DocLayNet: 1.600 trang cho M15--M25 và 700 trang cho M26--M31; chọn checkpoint trên 300 trang validation cố định; đánh giá cuối trên 4.999 trang TEST \\
+Tốc độ học AdamW & Tham số Transformer cũ $10^{-5}$; nhánh bổ sung mới $2\times 10^{-4}$; lịch học warmup 10\% kèm cosine decay \\
+Độ chính xác tính toán & Huấn luyện dùng \code{bf16} kết hợp gradient checkpointing ở bộ mã hóa; suy luận và đánh giá cuối dùng \code{fp32} \\
+Quy tắc ngữ cảnh & Áp dụng Leave-One-Out $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ trên \code{BookContextStore} cho M26--M31, không dùng nhãn thật trang đang xét \\
 \bottomrule
 \end{tabularx}
 \end{table}

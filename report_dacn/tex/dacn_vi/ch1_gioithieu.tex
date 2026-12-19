@@ -40,10 +40,10 @@ Từ khảo sát hiện trạng triển khai các hệ thống DLA và tài li�
 \small
 \begin{tabularx}{\textwidth}{YYY}
 \toprule
-\textbf{Mục tiêu (trạng thái đầu ra)} & \textbf{Nhiệm vụ chính} & \textbf{Tiêu chí kiểm chứng} \\ \midrule
-Bộ dữ liệu chuẩn, hệ nhãn mục tiêu và định dạng trao đổi thống nhất kèm căn cứ định lượng cho tiền xử lý & Khảo sát benchmark (PubLayNet, DocBank, IIIT-AR-13K, FUNSD, CORD, DocLayNet, tiếng Việt); chuẩn hóa nhãn \& định dạng (COCO, VOC, YOLO); thống kê chất lượng ảnh & Chọn được dữ liệu chính có lập luận; bảng ánh xạ nhãn rõ ràng; số liệu thống kê độ phân giải, mất cân bằng, nghiêng, nhiễu làm căn cứ thiết kế tiền xử lý \\
-Bức tranh định lượng về đánh đổi hiệu năng giữa các họ mô hình và cơ sở chọn kiến trúc lõi cho pipeline & Khảo sát 3 họ mô hình (Vision-only, Multimodal/Layout-VLM, Table Specialist); thực nghiệm baseline (POC) và thử nghiệm cải tiến có đối chứng & Bảng \& đồ thị đối chiếu mAP, F1, FPS, VRAM trên cùng bộ đánh giá; biện luận rõ lý do chọn kiến trúc cho từng kịch bản \\
-Bản thiết kế kiến trúc Pipeline đầu-cuối, bộ chỉ số đánh giá thống nhất và lộ trình triển khai ĐATN khả thi & Thiết kế sơ đồ khối 3 mô-đun nối tiếp; thống nhất công thức độ đo; xác định giới hạn, rủi ro và kế hoạch 16 tuần ĐATN & Sơ đồ kiến trúc rõ đầu vào/đầu ra từng khối; bộ công thức độ đo chuẩn; lộ trình ĐATN đủ nội dung, thời gian, nhân sự, cột mốc \\
+\textbf{Mục tiêu đầu ra} & \textbf{Nhiệm vụ chính} & \textbf{Tiêu chí kiểm chứng} \\ \midrule
+Chuẩn hóa bộ dữ liệu, hệ nhãn và căn cứ tiền xử lý & Khảo sát bộ dữ liệu chuẩn; ánh xạ hệ nhãn và định dạng trao đổi; thống kê chất lượng ảnh & Xác định bộ dữ liệu chính; bảng ánh xạ nhãn rõ ràng; số liệu chất lượng ảnh làm căn cứ tiền xử lý \\
+Đánh giá đối chứng các họ mô hình và chọn kiến trúc lõi & Khảo sát ba họ mô hình chính; thực nghiệm đối chứng mô hình nền và năm pipeline đề xuất & Bảng và đồ thị đối chiếu mAP, F1, tốc độ trên cùng giao thức; biện luận lựa chọn theo kịch bản \\
+Thiết kế kiến trúc Pipeline đầu-cuối và lộ trình triển khai & Thiết kế sơ đồ ba mô-đun nối tiếp; thống nhất công thức độ đo; lập kế hoạch 16 tuần tiếp theo & Sơ đồ kiến trúc rõ đầu vào và đầu ra; bộ độ đo chuẩn hóa; kế hoạch đầy đủ nhân sự và cột mốc \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -91,14 +91,14 @@ Bảng~\ref{tab:traceability} cung cấp ma trận truy vết tổng quát giúp
 \caption{Ma trận truy vết xuyên suốt giữa vấn đề, giải pháp và đánh giá}
 \label{tab:traceability}
 \small
-\begin{tabularx}{\textwidth}{L{3.4cm}YY}
+\begin{tabularx}{\textwidth}{L{3.5cm}YY}
 \toprule
-\textbf{Vấn đề \& căn cứ} & \textbf{Giải pháp đề xuất} & \textbf{Đánh giá \& trạng thái ĐACN} \\ \midrule
-(V1) Hệ nhãn \& định dạng phân mảnh & Chuẩn hóa hệ nhãn (6 nhãn cốt lõi $\leftrightarrow$ 11 lớp DocLayNet) và định dạng COCO/VOC/YOLO & Đã xác lập bảng ánh xạ và chuẩn JSON (Chương~\ref{chap:analysis}); hoàn thiện bộ chuyển VOC ở ĐATN \\
-(V2) Thiếu căn cứ tiền xử lý ảnh & Thống kê chất lượng ảnh (nghiêng, nhiễu, xám) $\to$ thiết kế tiền xử lý OpenCV có điều kiện & Đã đo định lượng trên 4.999 trang test (mục~\ref{sec:data-quality}); kiểm chứng độ bền ảnh nhiễu ở ĐATN \\
-(V3) Đánh đổi lớn giữa 3 họ mô hình & Khảo sát 3 họ mô hình; thực nghiệm đối chứng baseline và các hướng cải tiến chọn lọc & Đã đo trade-off mAP/F1/FPS/VRAM trên 4.999 trang test (Chương~\ref{chap:eval}) \\
-(V4) Thiếu bộ đo thống nhất & Xây bộ chấm điểm thống nhất (IoU/IoA, P/R/F1, mAP@0,5, mAP@0,5:0,95, phân tích tách/gộp) & Đã hiện thực và kiểm chứng (verification = 1,000 với GT, mục~\ref{sec:eval-framework}) \\
-(V5) Đầu ra thô cần tinh chỉnh \& sắp xếp & Thiết kế kiến trúc Pipeline 3 khối (có Spatial Post-processing, căn biên và Reading Order) & Đã thiết kế kiến trúc \& kiểm chứng căn biên; tích hợp hoàn chỉnh đầu-cuối ở ĐATN (Chương~\ref{chap:plan}) \\
+\textbf{Vấn đề cần giải quyết} & \textbf{Giải pháp đề xuất} & \textbf{Kết quả kiểm chứng} \\ \midrule
+V1: Hệ nhãn và định dạng phân mảnh & Ánh xạ 6 lớp mục tiêu sang hệ 11 lớp DocLayNet và thống nhất COCO, VOC, YOLO & Hoàn thành bảng ánh xạ và chuẩn trao đổi JSON tại Chương~\ref{chap:analysis} \\
+V2: Thiếu căn cứ tiền xử lý ảnh & Đo định lượng độ nghiêng, mức nhiễu và đề xuất tiền xử lý có điều kiện & Hoàn thành thống kê trên 4.999 trang kiểm thử tại mục~\ref{sec:data-quality} \\
+V3: Đánh đổi lớn giữa ba họ mô hình & Khảo sát ba họ mô hình, đối chứng baseline và xây dựng năm pipeline cải tiến & Hoàn thành đo mAP, F1 và tốc độ trên 4.999 trang tại Chương~\ref{chap:eval} \\
+V4: Thiếu bộ đo thống nhất & Xây dựng bộ chấm điểm chung với IoU/IoA, P/R/F1, mAP và phân tích tách/gộp & Hoàn thành cài đặt và kiểm định tuyệt đối với nhãn chuẩn tại mục~\ref{sec:eval-framework} \\
+V5: Đầu ra thô cần tinh chỉnh & Thiết kế khung Pipeline 3 mô-đun tích hợp lọc chồng lấn, căn biên và thứ tự đọc & Hoàn thành thiết kế khung và kiểm chứng căn biên tại Chương~\ref{chap:solution} \\
 \bottomrule
 \end{tabularx}
 \end{table}

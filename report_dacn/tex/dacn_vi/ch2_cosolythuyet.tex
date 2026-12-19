@@ -188,12 +188,12 @@ Họ DETR là kiến trúc nền tảng trực tiếp của mô hình chuẩn \c
 \small
 \begin{tabularx}{\textwidth}{L{2.5cm}L{3.5cm}L{3.6cm}Y}
 \toprule
-\textbf{Tiêu chí} & \textbf{R-CNN (2 giai đoạn)} & \textbf{YOLO (1 giai đoạn)} & \textbf{DETR / DINO (Transformer)} \\ \midrule
-Cơ chế sinh vùng & RPN + Anchor boxes + RoI Align & Lưới đa tỉ lệ trực tiếp (Anchor-free + DFL) & $N$ truy vấn đối tượng + Deformable Attention \\
-Gán nhãn / Khử trùng & Ngưỡng IoU tĩnh + bắt buộc NMS & TAL động + NMS (hoặc Dual 0-NMS) & Ghép 1--1 Hungarian (0-NMS nguyên lý) \\
-Ngữ cảnh không gian & Cục bộ theo từng RoI & Trường tiếp nhận CNN cục bộ--bán toàn cục & Tự chú ý toàn cục trên toàn trang \\
-Điểm mạnh DLA & Biên hộp sắc nét nhờ tinh chỉnh tầng (Cascade) & Tốc độ rất cao, Recall hình học mạnh & Phân biệt tốt lớp gần nghĩa, dễ tích hợp đa phương thức \& ngữ cảnh \\
-Vai trò trong đề tài & Cơ sở lý thuyết tinh chỉnh đa tầng (Cascade) & Baseline (\code{DocLayout-YOLO}) \& nguồn đề xuất của \code{Cascade-3.5} & Nền tảng \code{Docling/Heron}, \code{DINO+M2Doc} và cả 5 Pipeline \\
+\textbf{Tiêu chí} & \textbf{Họ R-CNN} & \textbf{Họ YOLO} & \textbf{Họ DETR / DINO} \\ \midrule
+Cơ chế sinh vùng & RPN, hộp neo và RoI Align & Lưới đa tỉ lệ không hộp neo và DFL & Truy vấn đối tượng và chú ý biến dạng \\
+Gán nhãn và khử trùng & Ngưỡng IoU tĩnh và bắt buộc NMS & Gán nhãn động TAL và NMS hoặc 0-NMS & Ghép một--một Hungarian không cần NMS \\
+Ngữ cảnh không gian & Cục bộ theo từng vùng RoI & Trường tiếp nhận CNN cục bộ đến bán toàn cục & Tự chú ý toàn cục trên toàn trang \\
+Điểm mạnh trong DLA & Biên hộp sắc nét nhờ tinh chỉnh đa tầng & Tốc độ rất cao và độ phủ hình học mạnh & Phân biệt lớp gần nghĩa và dễ tích hợp đa phương thức \\
+Vai trò trong đề tài & Cơ sở lý thuyết tinh chỉnh đa tầng & Mô hình nền \code{DocLayout-YOLO} và nguồn đề xuất \code{Cascade-3.5} & Nền tảng \code{Docling/Heron}, \code{DINO+M2Doc} và cả năm Pipeline \\
 \bottomrule
 \end{tabularx}
 \end{table}
