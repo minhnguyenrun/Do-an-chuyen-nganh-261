@@ -111,26 +111,24 @@
 \contentsline {paragraph}{Nhận xét tổng hợp trên cả 9 mô hình:}{46}{section*.42}%
 \contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{47}{subsection.6.2.2}%
 \contentsline {paragraph}{Phân tích theo từng nhóm chỉ số trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{47}{section*.45}%
-\contentsline {subsection}{\numberline {6.2.3}Phân tích theo 11 lớp bố cục và kiểm chứng tăng tiến}{49}{subsection.6.2.3}%
-\contentsline {paragraph}{Nhận xét cấp lớp và tăng tiến:}{49}{section*.50}%
-\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{50}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{50}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{50}{subsection.6.3.2}%
-\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{50}{section*.52}%
-\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{51}{section*.53}%
-\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{52}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{52}{section.7.1}%
-\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{53}{section*.56}%
-\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{53}{section.7.2}%
-\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{53}{section*.57}%
-\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{54}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{54}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{54}{subsection.7.3.2}%
-\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các module}{56}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{57}{subsection.7.3.4}%
-\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{58}{section*.61}%
-\contentsline {chapter}{\numberline {8}Kết luận}{59}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Kết quả đạt được}{59}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{60}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{60}{section.8.3}%
-\contentsline {chapter}{Tài liệu tham khảo}{61}{chapter*.62}%
+\contentsline {subsection}{\numberline {6.2.3}Phân tích và đánh giá hiệu năng theo từng lớp}{49}{subsection.6.2.3}%
+\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{51}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{51}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{51}{subsection.6.3.2}%
+\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{52}{section*.51}%
+\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{53}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{53}{section.7.1}%
+\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{54}{section*.54}%
+\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{54}{section.7.2}%
+\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{54}{section*.55}%
+\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{55}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{55}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{55}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các module}{57}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{58}{subsection.7.3.4}%
+\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{59}{section*.59}%
+\contentsline {chapter}{\numberline {8}Kết luận}{60}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Kết quả đạt được}{60}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{61}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{61}{section.8.3}%
+\contentsline {chapter}{Tài liệu tham khảo}{62}{chapter*.60}%
