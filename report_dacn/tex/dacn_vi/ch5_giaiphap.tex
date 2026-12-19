@@ -11,7 +11,14 @@ Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài l
 \label{sec:mod-post}
 \label{sec:hypotheses}
 
-Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline mô-đun ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa. Nhờ tách biệt tiền xử lý, mô-đun phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi:
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_overall.png}
+  \caption{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba mô-đun có điều kiện.}
+  \label{fig:ch5-overall}
+\end{figure}
+
+Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline mô-đun ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa (Hình~\ref{fig:ch5-overall}). Nhờ tách biệt tiền xử lý, mô-đun phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi:
 
 \begin{itemize}
   \item \textbf{Mô-đun 1 -- Tiền xử lý ảnh có điều kiện:} Dựa trên căn cứ chất lượng ảnh ở mục~\ref{sec:data-quality}, mô-đun thực hiện kiểm định chất lượng đầu vào (đo góc nghiêng theo~\eqref{eq:skew} và mức nhiễu theo~\eqref{eq:noise}) để chỉ kích hoạt hiệu chỉnh hướng trang, deskew hoặc lọc nhiễu trên ảnh quét/chụp vượt ngưỡng. Trên tập chuẩn DocLayNet (ảnh kết xuất từ PDF sạch), nhánh deskew/denoise được bỏ qua (\emph{bypass}) để bảo toàn nét chữ mảnh, và cả năm pipeline thực thi trực tiếp bước chuẩn hóa kích thước, không gian màu RGB và tensor đầu vào tương ứng với bộ phát hiện.
@@ -26,6 +33,13 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 % =====================================================================
 \section{Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}
 \label{sec:pipe1}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe1.png}
+  \caption{Luồng xử lý của Pipeline 1 (\code{DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR.}
+  \label{fig:ch5-pipe1}
+\end{figure}
 
 \paragraph{Mục tiêu thiết kế.} Các khối chữ mảnh trên trang tài liệu (\textit{Page-header}, \textit{Page-footer}, \textit{Section-header}, \textit{Caption}) có chiều cao trung vị rất nhỏ; hồi quy tọa độ vô hướng tiêu chuẩn ở mức đặc trưng thô ($P_3$--$P_6$) dễ lệch vài pixel theo chiều dọc. Pipeline 1 (\code{DFINE-DINO}, hiện thực tại \code{methods/method20/models/dfine\_dino.py}) giữ nguyên xử lý độc lập từng trang (không cần ngữ cảnh nhiều trang hay hậu xử lý \code{cell-snap}) và nâng cấp khả năng định vị biên ngay bên trong mạng bằng hai cơ chế: bổ sung đặc trưng độ phân giải cao $P_2$ (stride 4) cho bộ giải mã, và chuyển hồi quy biên sang dự đoán phân phối rời rạc theo tinh thần D-FINE~\cite{peng2025dfine}.
 
@@ -50,6 +64,13 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 \section{Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}
 \label{sec:pipe2}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe2.png}
+  \caption{Luồng xử lý của Pipeline 2 (\code{DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS.}
+  \label{fig:ch5-pipe2}
+\end{figure}
+
 \paragraph{Mục tiêu thiết kế.} Sự lệch pha giữa điểm phân loại và chất lượng định vị IoU khiến nhiều hộp lỏng mang điểm tin cậy cao hơn hộp khít, đồng thời phát sinh lỗi gộp khối và trùng lặp. Pipeline 2 (\code{DEIM-Align-DINO}, hiện thực tại \code{methods/method21/models/deim\_align\_dino.py}) giữ nguyên ghép một--một tuyệt đối để suy luận đầu-cuối không cần NMS, đồng thời tái thiết kế mục tiêu huấn luyện theo hướng DEIM~\cite{huang2025deim} gồm ba thành phần phối hợp.
 
 \paragraph{Kiến trúc và cơ chế hiện thực.}
@@ -68,6 +89,13 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 \section{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}
 \label{sec:pipe3}
 \label{sec:bookctx}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe3.png}
+  \caption{Luồng xử lý của Pipeline 3 (\code{BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh.}
+  \label{fig:ch5-pipe3}
+\end{figure}
 
 \paragraph{Cơ sở thiết kế ngữ cảnh tài liệu (Book-Context).} Các trang trong cùng một tài liệu (báo cáo tài chính, sách hướng dẫn, bài báo, văn bản luật) chia sẻ chung khuôn mẫu trình bày về vị trí đầu trang, chân trang, lề cột và phân cấp đề mục (Hình~\ref{fig:bookctx-repeat}). Pipeline 3 (\code{BookMap-DINO}, hiện thực tại \code{methods/method26/models/book\_map\_dino.py}) đưa trực tiếp tiên nghiệm không gian của toàn bộ tài liệu vào bộ phát hiện mà vẫn đảm bảo chống rò rỉ dữ liệu tuyệt đối bằng nguyên tắc \textbf{Leave-One-Out (LOO)}: với trang $t$ thuộc tài liệu $\mathcal{B}$, tập trang tham chiếu luôn là $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$.
 
@@ -96,6 +124,13 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 \section{Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}
 \label{sec:pipe4}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe4.png}
+  \caption{Luồng xử lý của Pipeline 4 (\code{BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \code{cell-snap}.}
+  \label{fig:ch5-pipe4}
+\end{figure}
+
 \paragraph{Mục tiêu thiết kế.} Chuẩn hóa cỡ chữ trên một trang đơn lẻ dễ sai lệch khi trang có ít văn bản (ví dụ trang chứa chủ yếu bảng hoặc hình), trong khi Pipeline 3 lại đòi hỏi một lượt suy luận trước để dựng bản đồ LOO. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, hiện thực tại \code{methods/method30/models/book\_typo\_dino.py}) loại bỏ hoàn toàn nhu cầu nhãn dự đoán trước bằng cách chỉ khai thác tọa độ ô chữ PDF không nhãn của cả tài liệu kết hợp chỉ số trang chẵn/lẻ, đi cùng bước hậu xử lý hình học \code{cell-snap} trong Mô-đun 3.
 
 \paragraph{Kiến trúc và cơ chế hiện thực.}
@@ -117,6 +152,13 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
 \section{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}
 \label{sec:pipe5}
 \label{sec:method-uni}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe5.png}
+  \caption{Luồng xử lý ba tầng của Pipeline 5 (\code{Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS.}
+  \label{fig:ch5-pipe5}
+\end{figure}
 
 \paragraph{Mục tiêu thiết kế.} Khi kết hợp ưu thế tốc độ và biên hộp sắc nét của họ YOLO với khả năng phân loại ngữ cảnh mạnh của Transformer đa phương thức, phép trung bình hộp WBF truyền thống dễ làm \emph{nhòe biên} các hộp nhỏ; cổng văn bản cố định kéo lệch biên trên vùng phi văn bản (\textit{Picture}, \textit{Table}); và lượng tử hóa FP16 ở các phép nội suy \code{GridSample} / \code{inverse\_sigmoid} gây sai số tọa độ. Pipeline 5 (\code{Cascade-3.5}, hiện thực tại \code{method\_slice/Cascade\_3\_5\_M2Doc\_DINO\_EndToEnd.ipynb}) được thiết kế thành kiến trúc \textbf{Proposal-Guided, Geometry-Preserving M2Doc-DINO gồm ba tầng tích hợp} để giải quyết đồng thời các nút thắt trên mà \textbf{không cần \code{cell-snap}}.
 
