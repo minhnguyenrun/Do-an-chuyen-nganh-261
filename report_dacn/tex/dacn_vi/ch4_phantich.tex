@@ -1,207 +1,161 @@
 \chapter{Phân tích bài toán, dữ liệu và yêu cầu}
 \label{chap:analysis}
 
-Từ các phân tích tổng quan ở Chương~\ref{chap:related}, chương này cụ thể hóa bài toán phân tích bố cục ảnh tài liệu thành nền tảng kỹ thuật cho thiết kế pipeline ở Chương~\ref{chap:solution}. Nội dung gồm ba phần: phát biểu bài toán cùng quy chuẩn nhãn--định dạng (mục~\ref{sec:formal}), phân tích dữ liệu chuẩn và chất lượng ảnh đầu vào (mục~\ref{sec:data}), và đặc tả yêu cầu của hệ thống pipeline (mục~\ref{sec:requirements}).
+Từ các khoảng trống nghiên cứu đã xác định ở Chương~\ref{chap:related}, chương này đi sâu phân tích bản chất bài toán phân tích bố cục ảnh tài liệu ở góc độ mô hình hóa toán học và sai số hình học (mục~\ref{sec:formal}), tóm lược các đặc trưng định lượng cốt lõi của bộ dữ liệu chuẩn DocLayNet (mục~\ref{sec:data}), và chốt đặc tả yêu cầu chức năng cùng phi chức năng cho thiết kế pipeline ở Chương~\ref{chap:solution} (mục~\ref{sec:requirements}).
 
-\section{Phát biểu bài toán và chuẩn hóa hệ nhãn -- định dạng}
+\section{Phân tích và mô hình hóa bài toán}
 \label{sec:formal}
 
-\subsection{Phát biểu hình thức bài toán}
+\subsection{Phát biểu hình thức bài toán đầu-cuối}
 
-Trong bài toán phân tích bố cục ảnh tài liệu, hệ thống nhận vào từng trang tài liệu dưới dạng ảnh màu và cần tự động nhận diện toàn bộ các vùng nội dung trên trang. Mỗi vùng phát hiện được phải cho biết vị trí hình học (bounding box), vai trò ngữ nghĩa (như đoạn văn, tiêu đề, bảng biểu, hình ảnh, danh sách hay công thức), mức độ tin cậy và thứ tự đọc tự nhiên để làm đầu vào trực tiếp cho các bước OCR hoặc trích xuất dữ liệu phía sau.
+Cho một tập tài liệu đa trang, mỗi trang thứ $i$ được biểu diễn bởi ảnh màu $I_i \in \{0,\dots,255\}^{H\times W\times 3}$, kèm thông tin phụ tùy chọn $\mathcal{X}_i$ (tập các ô chữ điện tử $\{(t_j, u_j)\}_{j=1}^{L_i}$ gồm chuỗi ký tự $t_j$ và hộp tọa độ $u_j$ trích từ PDF số, hoặc $\mathcal{X}_i = \varnothing$ đối với ảnh quét/chụp). Gọi $\mathcal{B}(i)$ là tập toàn bộ các trang thuộc cùng một tài liệu gốc với trang $i$; tập trang tham chiếu liên trang tuân theo nguyên tắc loại trừ trang hiện tại được định nghĩa là $\mathcal{R}_i = \mathcal{B}(i)\setminus\{i\}$.
 
-Trong thực tế, ảnh đầu vào đến từ hai nguồn khác nhau: tài liệu PDF số gốc (cho phép trích sẵn tọa độ cùng nội dung các cụm ký tự \code{pdf\_cells} và định danh tài liệu gốc \code{original\_filename}) và tài liệu quét hoặc chụp (chỉ có ảnh điểm ảnh thuần túy, dễ bị xoay, nghiêng, mờ hoặc nhiễu). Vì vậy, pipeline phải xử lý được cả hai trường hợp: khai thác thêm lớp chữ và ngữ cảnh tài liệu khi có sẵn, đồng thời vẫn vận hành độc lập hoàn toàn từ ảnh khi không có dữ liệu chữ đi kèm.
-
-Về mặt hình thức, với mỗi trang thứ $i$ của tài liệu biểu diễn bằng ảnh màu $I_i \in \{0,\dots,255\}^{H\times W\times 3}$ cùng thông tin phụ tùy chọn $\mathcal{X}_i$ (gồm \code{pdf\_cells} và định danh tài liệu với PDF số, hoặc $\mathcal{X}_i=\varnothing$ với ảnh quét/chụp), quy trình xử lý ba khâu nối tiếp ánh xạ trang đầu vào sang danh sách có thứ tự các vùng bố cục:
+Pipeline phân tích bố cục tài liệu đầu-cuối được mô hình hóa như phép hợp của ba ánh xạ nối tiếp --- tiền xử lý có điều kiện $\mathcal{P}_{\text{pre}}$, mô-đun phát hiện bố cục $\mathcal{M}_{\text{det}}$ và hậu xử lý hình học không gian $\mathcal{P}_{\text{post}}$:
 \begin{equation}
-  \hat{\mathcal{B}}_i = \mathcal{P}_{\text{post}}\!\Big(\mathcal{M}_{\text{det}}\big(\mathcal{P}_{\text{pre}}(I_i),\,\mathcal{X}_i\big)\Big) = \big[(\hat b_k,\,\hat c_k,\,\hat s_k,\,\hat r_k)\big]_{k=1}^{K},
+  \hat{\mathcal{B}}_i = \mathcal{P}_{\text{post}}\!\Big(\mathcal{M}_{\text{det}}\big(\mathcal{P}_{\text{pre}}(I_i),\,\mathcal{X}_i,\,\mathcal{R}_i\big)\Big) = \big[(\hat b_k,\,\hat c_k,\,\hat s_k,\,\hat r_k)\big]_{k=1}^{K_i},
   \label{eq:pipeline}
 \end{equation}
-trong đó $\mathcal{P}_{\text{pre}}$, $\mathcal{M}_{\text{det}}$ và $\mathcal{P}_{\text{post}}$ lần lượt là ba module tiền xử lý ảnh có điều kiện, phát hiện bố cục và hậu xử lý hình học không gian; mỗi vùng đầu ra gồm bounding box $\hat b_k=(x,y,w,h)$ theo tọa độ ảnh gốc, nhãn lớp $\hat c_k\in\mathcal{C}$, điểm tin cậy $\hat s_k\in[0,1]$ và chỉ số thứ tự đọc $\hat r_k$. Trong phạm vi thực nghiệm của giai đoạn ĐACN, bộ đánh giá kiểm chứng trực tiếp bộ ba $(\hat b_k, \hat c_k, \hat s_k)$, còn trường $\hat r_k$ được chuẩn hóa sẵn trong giao diện đầu ra cho bước hoàn thiện thứ tự đọc ở giai đoạn ĐATN.
+trong đó mỗi phần tử đầu ra gồm hộp bao $\hat b_k = (x_k, y_k, w_k, h_k)$ trên hệ tọa độ ảnh gốc, nhãn ngữ nghĩa $\hat c_k \in \mathcal{C}$ ($|\mathcal{C}| = 11$ lớp chuẩn), điểm tin cậy $\hat s_k \in [0, 1]$ và chỉ số thứ tự đọc $\hat r_k \in \{1,\dots,K_i\}$. Như vậy, hệ thống phải đồng thời giải hai bài toán con gắn chặt với nhau: định vị hình học chính xác trên miền liên tục $\mathbb{R}^4$ và phân loại ngữ nghĩa rời rạc trên $\mathcal{C}$ trong điều kiện đầu vào có thể là PDF số đa phương thức hoặc ảnh quét thuần thị giác.
 
-Tại thời điểm suy luận, mọi module tuyệt đối không sử dụng thông tin nhãn thật của trang đang xử lý; các tập dữ liệu huấn luyện, xác thực và kiểm thử được chia tách chặt theo tài liệu gốc để phản ánh đúng khả năng tổng quát hóa trên tài liệu chưa từng thấy. Về mục tiêu tối ưu, thiết kế pipeline cần cân bằng giữa chất lượng định vị--phân loại trên 11 lớp mất cân bằng (đo bằng \code{mAP@0,5}, \code{mAP@0,5:0,95}, \code{AP95}, \code{Macro-F1} và lỗi gộp/tách khối) với tốc độ suy luận (\code{FPS}, độ trễ trên mỗi trang) và bộ nhớ tiêu thụ (\code{VRAM}/\code{RAM}) trên GPU phổ thông (mục~\ref{sec:eval-framework}).
+\subsection{Đặc thù đa phương thức và cấu trúc không gian liên trang}
 
-\subsection{Chuẩn hóa hệ nhãn và định dạng dữ liệu}
+Khác với phát hiện vật thể trên ảnh tự nhiên --- nơi hình dáng điểm ảnh cục bộ thường đủ để phân biệt lớp đối tượng --- phân tích bố cục tài liệu chịu chi phối đồng thời bởi ba nguồn phụ thuộc thống kê:
+\begin{enumerate}
+  \item \textit{Phụ thuộc ngữ nghĩa và kiểu chữ cục bộ:} nhiều cặp lớp như \textit{Text} với \textit{Caption}, hoặc \textit{Section-header} với \textit{Title} có hình thái điểm ảnh gần như đồng nhất. Khi bổ sung đặc trưng văn bản và kiểu chữ chuẩn hóa từ $\mathcal{X}_i$, phân phối hậu nghiệm $P(c \mid I_i, \mathcal{X}_i)$ có độ bất định (entropy) nhỏ hơn đáng kể so với $P(c \mid I_i)$ thuần thị giác:
+  \begin{equation}
+    H\!\big(C \mid I_i, \mathcal{X}_i\big) \;\le\; H\!\big(C \mid I_i\big).
+  \end{equation}
+  \item \textit{Phụ thuộc vị trí tương đối trên trang:} vai trò ngữ nghĩa của nhiều lớp gắn chặt với tọa độ chuẩn hóa $(x/W, y/H)$ (chẳng hạn \textit{Page-header} tập trung sát biên trên $y/H \to 0$, \textit{Page-footer} và \textit{Footnote} sát biên dưới $y/H \to 1$).
+  \item \textit{Tính lặp cấu trúc xuyên trang trong cùng tài liệu:} các trang trong cùng một văn bản $\mathcal{B}(i)$ chia sẻ chung khuôn mẫu lề cột, cỡ chữ chuẩn, đầu trang và chân trang. Việc điều kiện hóa dự đoán của trang $i$ theo tập trang tham chiếu $\mathcal{R}_i$ cung cấp tiên nghiệm không gian $P(c \mid x, y, \mathcal{R}_i)$ sắc nét hơn nhiều so với tiên nghiệm trung bình toàn tập dữ liệu, giúp giảm nhầm lẫn giữa các lớp dễ gây mơ hồ ở mức đơn trang.
+\end{enumerate}
 
-Do các bộ dữ liệu và công cụ hiện có sử dụng quy ước nhãn khác nhau (mục~\ref{sec:rel-datasets}), đồng thời đề tài cần bám sát sáu loại vùng mục tiêu (\textit{Text Block, Title, Table, Figure, List, Formula}), nhóm thiết lập bảng ánh xạ hai cấp sang hệ 11 lớp chuẩn của DocLayNet (Bảng~\ref{tab:label-mapping}). Đầu ra của mọi mô hình ngoài (như Docling 17 lớp hay PP-DocLayoutV2 25 lớp) đều được quy về đúng không gian 11 lớp này trước khi chấm điểm để phản ánh trung thực mọi sai lệch hệ nhãn. Toàn bộ dữ liệu chuẩn và kết quả dự đoán được lưu thống nhất theo định dạng trung tâm COCO JSON (bảo toàn các trường \code{image\_id}, \code{category\_id}, \code{bbox}, \code{score} và \code{original\_filename}), đồng thời hỗ trợ quy đổi không mất mát sang Pascal VOC XML và YOLO TXT theo công thức~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}.
+\subsection{Bài toán tối ưu đa mục tiêu và độ nhạy sai số biên}
 
-\begin{table}[htbp]
-\centering
-\caption{Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}
-\label{tab:label-mapping}
-\small
-\begin{tabularx}{\textwidth}{L{3.2cm}L{4.8cm}Y}
-\toprule
-\textbf{Nhãn mục tiêu đề tài} & \textbf{Lớp chuẩn DocLayNet tương ứng} & \textbf{Vai trò định tuyến trong pipeline IDP} \\ \midrule
-Text Block & \textit{Text} & Chuyển thẳng sang module OCR đọc đoạn văn \\
-Title & \textit{Title}, \textit{Section-header} & Xác định tiêu đề tài liệu và cây phân cấp đề mục \\
-Table & \textit{Table} & Định tuyến sang nhánh trích xuất cấu trúc bảng chuyên dụng \\
-Figure & \textit{Picture}, \textit{Caption} & Trích xuất hình ảnh gắn kèm đoạn chú giải tương ứng \\
-List & \textit{List-item} & Bảo toàn cấu trúc từng mục liệt kê khi tái tạo văn bản \\
-Formula & \textit{Formula} & Định tuyến sang module nhận dạng công thức toán học \\
-Thành phần cấu trúc phụ & \textit{Footnote}, \textit{Page-header}, \textit{Page-footer} & Tách riêng khỏi luồng nội dung chính hoặc giữ làm siêu dữ liệu trang \\
-\bottomrule
-\end{tabularx}
-\end{table}
+Về bản chất tối ưu hóa, huấn luyện và thiết kế pipeline tìm bộ tham số $\theta$ cân bằng giữa chất lượng phát hiện đa lớp và ràng buộc tốc độ vận hành:
+\begin{equation}
+  \min_{\theta}\;\; \mathcal{L}_{\text{loc}}(\theta) + \lambda_{\text{cls}}\,\mathcal{L}_{\text{cls}}^{\text{bal}}(\theta) + \lambda_{\text{struct}}\,\mathcal{L}_{\text{struct}}(\theta)
+  \qquad \text{thỏa mãn} \qquad t_{\text{tb}}(\theta) \le T_{\max},
+  \label{eq:multiobj}
+\end{equation}
+trong đó $\mathcal{L}_{\text{loc}}$ tối ưu độ chính xác tọa độ hộp, $\mathcal{L}_{\text{cls}}^{\text{bal}}$ là hàm mất mát phân loại có cơ chế cân bằng lớp thiểu số, $\mathcal{L}_{\text{struct}}$ phạt các sai sót cấu trúc không gian (lệch pha điểm tin cậy -- IoU, gộp hoặc tách khối), và $T_{\max}$ là ngưỡng độ trễ chấp nhận được khi xử lý hàng loạt.
 
-\section{Phân tích dữ liệu chuẩn và chất lượng ảnh}
+Một đặc tính toán học then chốt của tài liệu là \textit{độ nhạy cực cao của $\mathrm{IoU}$ đối với sai số biên dọc trên các khối chữ mảnh}. Xét một hộp chữ nhật kích thước $w \times h$ có chiều rộng rất lớn so với chiều cao ($w \gg h$). Giả sử hai cạnh ngang dự đoán khớp chính xác, còn hộp dự đoán bị dịch chuyển một lượng nhỏ $\delta \in (0, h)$ pixel theo phương dọc (hoặc co/giãn hai cạnh dọc tổng cộng $\delta$ pixel). Khi đó độ chồng lấn $\mathrm{IoU}$ suy giảm theo hàm:
+\begin{equation}
+  \mathrm{IoU}_{\text{dịch}}(\delta) = \frac{w(h - \delta)}{w(h + \delta)} = \frac{1 - \delta/h}{1 + \delta/h}, \qquad
+  \mathrm{IoU}_{\text{co}}(\delta) = 1 - \frac{\delta}{h}.
+  \label{eq:iou-sensitivity}
+\end{equation}
+Từ~\eqref{eq:iou-sensitivity}, với một vùng bảng hoặc hình ảnh lớn có $h = 150\text{ px}$, sai số $\delta = 1{,}5\text{ px}$ vẫn giữ $\mathrm{IoU}_{\text{dịch}} \approx 0{,}980$ (đạt chuẩn $\mathrm{AP}_{95}$). Ngược lại, với một dòng tiêu đề hoặc đầu/chân trang mảnh chỉ cao $h = 15\text{ px}$, cùng mức sai lệch $\delta = 1{,}5\text{ px}$ kéo $\mathrm{IoU}_{\text{dịch}}$ tụt mạnh xuống $0{,}818$ --- lập tức trượt ngưỡng $\mathrm{AP}_{95}$ và làm tăng nguy cơ cắt cụt ký tự khi đưa sang OCR. Hệ quả trực tiếp là mọi mô-đun chỉ hồi quy tọa độ trên bản đồ đặc trưng độ phân giải thấp (stride 8--32) đều gặp trần độ khít biên; để vượt trần này cần kết hợp đặc trưng độ phân giải cao (stride 4), tinh chỉnh phân phối biên hoặc căn biên theo ô chữ.
+
+\subsection{Các dạng lỗi cấu trúc và ràng buộc tính hợp lệ}
+
+Phân tích đầu ra của các bộ phát hiện cho thấy bốn dạng lỗi đặc thù cần giải quyết trực tiếp trong thiết kế pipeline:
+\begin{itemize}
+  \item \textit{Lệch pha phân loại -- định vị:} hộp dự đoán lỏng biên mang điểm tin cậy $\hat s_k$ cao hơn hộp khít biên, làm suy giảm thứ hạng Precision--Recall và khiến NMS giữ sai hộp.
+  \item \textit{Lỗi gộp khối (Merge) và tách mảnh (Split):} hai đoạn văn hoặc đề mục kề nhau bị gộp thành một hộp lớn, hoặc một đoạn văn bị cắt vụn thành nhiều hộp nhỏ, phá vỡ trực tiếp luồng đọc OCR.
+  \item \textit{Hộp lồng nhau bất hợp lệ:} hộp \textit{Text} nhỏ nằm lọt bên trong hộp \textit{Table} hoặc \textit{Picture} lớn có $\mathrm{IoU}$ rất nhỏ nên lọt qua NMS chuẩn, dẫn tới OCR đọc lặp nội dung bảng.
+  \item \textit{Sai lệch trên vùng phi văn bản:} các mô hình đa phương thức gắn cứng nhánh chữ dễ kéo lệch biên khi gặp \textit{Picture} hoặc \textit{Table} có mật độ ký tự bằng 0 hoặc phân bố rời rạc.
+\end{itemize}
+
+Để bảo đảm tính khách quan và khả năng tổng quát hóa, bài toán đặt ra hai ràng buộc bắt buộc: (i) chia tách tập huấn luyện, kiểm định và kiểm thử tuyệt đối ở cấp độ tài liệu gốc ($\mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{val}} = \mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{test}} = \mathcal{B}_{\text{val}} \cap \mathcal{B}_{\text{test}} = \varnothing$); và (ii) tại thời điểm suy luận tuyệt đối không sử dụng bất kỳ thông tin nhãn thật nào của trang đang xét.
+
+\section{Phân tích dữ liệu chuẩn DocLayNet}
 \label{sec:data}
 \label{sec:data-quality}
 
-\subsection{Lựa chọn bộ dữ liệu chuẩn, quy mô và phân bố lớp}
+\subsection{Quy mô, phân bố lớp và đặc trưng hình học}
 
-Trong số các bộ dữ liệu đã khảo sát ở Chương~\ref{chap:related} (Bảng~\ref{tab:datasets}--\ref{tab:vn-datasets}), DocLayNet~\cite{pfitzmann2022doclaynet} phù hợp nhất để làm bộ chuẩn chính cho giai đoạn ĐACN vì khắc phục được tính đơn miền của các tập bài báo khoa học như PubLayNet hay DocBank. Bộ dữ liệu này trải rộng trên sáu miền tài liệu thực tế với hệ 11 lớp bao phủ trọn vẹn sáu nhóm vùng mục tiêu, đồng thời đi kèm lớp ô văn bản \code{pdf\_cells} giúp đánh giá công bằng cả mô hình thuần thị giác lẫn mô hình đa phương thức trên cùng một tập kiểm thử. Ngoài ra, việc chia tách chặt các tập huấn luyện, xác thực và kiểm thử theo từng tài liệu gốc (\code{original\_filename}) bảo đảm không có trang nào cùng tài liệu xuất hiện đồng thời ở hai tập (Bảng~\ref{tab:splits}). Vì nguồn dữ liệu của DocLayNet chủ yếu là PDF số tiếng Anh, phạm vi đánh giá trên ảnh quét thực tế và văn bản hành chính tiếng Việt (theo Nghị định 30/2020/NĐ-CP) sẽ được mở rộng tiếp ở giai đoạn ĐATN.
+Trong hệ sinh thái dữ liệu đã khảo sát ở Chương~\ref{chap:related}, DocLayNet~\cite{pfitzmann2022doclaynet} được chọn làm bộ chuẩn chính nhờ tính đa miền trên sáu loại tài liệu thực tế (báo cáo tài chính, bài báo khoa học, sách hướng dẫn, luật, bằng sáng chế và hồ sơ mời thầu), hệ 11 lớp gán nhãn thủ công bám sát ô chữ, kèm lớp văn bản điện tử cho phép đánh giá công bằng cả mô hình thuần thị giác lẫn đa phương thức. Bộ dữ liệu được chia chặt theo tài liệu gốc thành 69.375 trang huấn luyện (2.587 tài liệu, 941.123 hộp), 6.489 trang kiểm định (160 tài liệu, 99.816 hộp) và 4.999 trang kiểm thử (196 tài liệu, 66.531 hộp).
 
-\begin{table}[htbp]
-\centering
-\caption{Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}
-\label{tab:splits}
-\small
-\begin{tabular}{lrrrl}
-\toprule
-\textbf{Tập dữ liệu} & \textbf{Số trang} & \textbf{Số tài liệu} & \textbf{Số hộp} & \textbf{Vai trò trong đề tài} \\ \midrule
-Train & 69.375 & 2.587 & 941.123 & Huấn luyện và tinh chỉnh các mô hình phát hiện \\
-Validation & 6.489 & 160 & 99.816 & Chọn checkpoint, ngưỡng tin cậy và quy tắc ánh xạ \\
-Test & 4.999 & 196 & 66.531 & Đánh giá đối chứng thống nhất giữa mọi phương pháp \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Phân tích khám phá (EDA) trên 15.603 trang (10.604 trang train mẫu và 4.999 trang test, tổng 198.817 hộp) xác nhận tình trạng mất cân bằng lớp (Bảng~\ref{tab:class-dist}): lớp \textit{Text} chiếm gần nửa tổng số hộp (49,13\%) và nhiều gấp 171 lần lớp \textit{Title} (0,29\%). Mật độ trung bình là 12,77 hộp/trang (trung vị 11, phân vị 95 dưới 28 hộp). Tập test phủ đủ sáu miền: báo cáo tài chính (1.755 trang), bài báo khoa học (943), sách hướng dẫn (802), luật (784), bằng sáng chế (442) và hồ sơ mời thầu (273).
+Bảng~\ref{tab:class-geometry} tổng hợp đồng thời mức độ mất cân bằng lớp và đặc trưng hình học trên trọn vẹn 4.999 trang kiểm thử (kích thước chuẩn hóa $1025\times 1025\text{ px}$).
 
 \begin{table}[htbp]
 \centering
-\caption{Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}
-\label{tab:class-dist}
-\small
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Lớp} & \textbf{Số hộp} & \textbf{Tỉ lệ (\%)} & \textbf{Hệ số mất cân bằng} & \textbf{Số trang chứa} \\ \midrule
-Text & 97.688 & 49,13 & 1,0 & 10.583 \\
-Section-header & 32.793 & 16,49 & 3,0 & 9.191 \\
-List-item & 18.823 & 9,47 & 5,2 & 2.553 \\
-Page-footer & 12.789 & 6,43 & 7,6 & 8.865 \\
-Table & 10.434 & 5,25 & 9,4 & 5.737 \\
-Page-header & 9.766 & 4,91 & 10,0 & 6.324 \\
-Picture & 9.602 & 4,83 & 10,2 & 4.344 \\
-Caption & 3.739 & 1,88 & 26,1 & 2.027 \\
-Formula & 1.966 & 0,99 & 49,7 & 476 \\
-Footnote & 645 & 0,32 & 151,5 & 292 \\
-Title & 572 & 0,29 & 170,8 & 357 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Do lớp \textit{Text} chi phối mạnh các chỉ số trung bình micro, bộ đánh giá bắt buộc phải báo cáo song hành Macro-F1 và AP/F1 theo từng lớp để không che lấp sai sót trên các lớp thiểu số nhưng có vai trò cấu trúc cao như \textit{Title}, \textit{Footnote} và \textit{Caption}; đồng thời đặt ra yêu cầu hiệu chuẩn điểm tin cậy theo từng lớp trước khi lọc ngưỡng hoặc hợp nhất dự đoán.
-
-\subsection{Đặc trưng hình học theo lớp}
-\label{sec:class-geometry}
-
-Khác với vật thể trên ảnh tự nhiên vốn có tỉ lệ khung hình tương đối cân đối, các vùng bố cục tài liệu trải dài trên biên độ kích thước và hình dạng rất rộng: từ các dòng chữ mảnh ở đầu/chân trang cao chỉ 13--20 px với tỉ lệ $w/h$ lên tới 27,5 cho tới các bảng biểu và hình ảnh chiếm 4--10\% diện tích trang. Để định lượng mức độ biến thiên này làm căn cứ chọn độ phân giải đầu vào và thiết kế hậu xử lý, nhóm thống kê diện tích trung vị, chiều cao, tỉ lệ khung hình và tỉ lệ hộp nhỏ ($<32^2\text{ px}^2$) trên toàn bộ 4.999 trang DocLayNet test chuẩn hóa $1025\times 1025\text{ px}$ (Bảng~\ref{tab:class-geometry}).
-
-\begin{table}[htbp]
-\centering
-\caption{Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text{ px}$)}
+\caption{Phân bố lớp và đặc trưng hình học hộp nhãn trên 4.999 trang DocLayNet TEST ($1025\times 1025\text{ px}$)}
 \label{tab:class-geometry}
+\label{tab:class-dist}
+\label{tab:splits}
 \small
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Lớp} & \textbf{Số hộp} & \makecell{\textbf{Diện tích trung vị}\\\textbf{(\% trang)}} & \makecell{\textbf{Chiều cao}\\\textbf{trung vị (px)}} &
-\makecell{\textbf{Tỉ lệ $w/h$}\\\textbf{trung vị}} & \makecell{\textbf{Hộp nhỏ}\\\textbf{$<32^2\text{ px}^2$}} \\ \midrule
-Text & 29.940 & 2,38 & 44,1 & 10,7 & 2,9\% \\
-List-item & 10.522 & 0,93 & 20,8 & 18,5 & 1,4\% \\
-Section-header & 8.550 & 0,29 & 14,4 & 15,1 & 8,5\% \\
-Page-footer & 3.994 & 0,07 & 13,5 & 2,6 & \textbf{53,1\%} \\
-Picture & 3.534 & 4,41 & 147,0 & 2,0 & 2,0\% \\
-Page-header & 3.366 & 0,19 & 13,4 & 7,6 & \textbf{31,4\%} \\
-Table & 2.394 & 10,49 & 163,1 & 3,7 & 0,0\% \\
-Formula & 1.966 & 1,51 & 39,0 & 10,2 & 0,2\% \\
-Caption & 1.543 & 0,43 & 14,6 & 16,3 & 7,2\% \\
-Footnote & 387 & 0,86 & 16,4 & 27,5 & 4,1\% \\
-Title & 335 & 0,67 & 18,0 & 15,1 & 0,6\% \\
+\textbf{Lớp} & \textbf{Số hộp} & \textbf{Tỉ lệ (\%)} & \makecell{\textbf{Chiều cao}\\\textbf{trung vị (px)}} & \makecell{\textbf{Tỉ lệ $w/h$}\\\textbf{trung vị}} & \makecell{\textbf{Hộp nhỏ}\\\textbf{$<32^2\text{ px}^2$}} \\ \midrule
+Text & 29.940 & 45,00 & 44,1 & 10,7 & 2,9\% \\
+List-item & 10.522 & 15,82 & 20,8 & 18,5 & 1,4\% \\
+Section-header & 8.550 & 12,85 & 14,4 & 15,1 & 8,5\% \\
+Page-footer & 3.994 & 6,00 & 13,5 & 2,6 & 53,1\% \\
+Picture & 3.534 & 5,31 & 147,0 & 2,0 & 2,0\% \\
+Page-header & 3.366 & 5,06 & 13,4 & 7,6 & 31,4\% \\
+Table & 2.394 & 3,60 & 163,1 & 3,7 & 0,0\% \\
+Formula & 1.966 & 2,96 & 39,0 & 10,2 & 0,2\% \\
+Caption & 1.543 & 2,32 & 14,6 & 16,3 & 7,2\% \\
+Footnote & 387 & 0,58 & 16,4 & 27,5 & 4,1\% \\
+Title & 335 & 0,50 & 18,0 & 15,1 & 0,6\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Số liệu ở Bảng~\ref{tab:class-geometry} giải thích trực tiếp các nút thắt hình học đã ghi nhận ở mục~\ref{sec:rel-challenges} và dẫn ra ba hệ quả cho thiết kế module phát hiện cùng hậu xử lý:
-\begin{enumerate}
-  \item \textbf{Tỉ lệ đối tượng nhỏ rất cao ở lề trang:} \textit{Page-footer} (53,1\%) và \textit{Page-header} (31,4\%) có diện tích nhỏ hơn $32^2\text{ px}^2$; nếu thu nhỏ ảnh đầu vào quá sâu hoặc thiếu bản đồ đặc trưng phân giải cao (như tầng $P_2$), các vùng này dễ bị bỏ sót hoặc lệch biên nghiêm trọng.
-  \item \textbf{Các vùng chữ  thấp và kéo dài sang ngang nhạy cảm với các sai số biên dọc:} nhiều lớp văn bản (\textit{Section-header}, \textit{Caption}, \textit{Footnote}, \textit{Title}) có chiều cao trung vị chỉ 13--20 px trong khi chiều rộng lớn gấp 10 đến 28 lần; vì chiều cao rất nhỏ nên chỉ cần lệch 1--2 px theo chiều dọc cũng kéo $\mathrm{IoU}$ tụt xuống quanh $0{,}87$, đòi hỏi theo dõi sát chỉ số \code{AP95} và áp dụng cơ chế tinh chỉnh biên.
-  \item \textbf{Hiện tượng bảng và hình ảnh chứa hoặc nằm sát các khối chữ nhỏ:} \textit{Table} (trung vị 10,49\% diện tích trang) và \textit{Picture} (4,41\%) thường bao quanh hoặc đặt sát \textit{Caption}, \textit{Text}. Nếu hậu xử lý chỉ dùng NMS theo $\mathrm{IoU}$ thì khó phát hiện hộp thừa bị nuốt gọn bên trong hộp lớn, còn lấy trung bình tọa độ lại dễ làm lệch cạnh; do đó cần kết hợp lọc bao hàm theo chỉ số $\mathrm{IoA}$.
-\end{enumerate}
+Số liệu ở Bảng~\ref{tab:class-geometry} kiểm chứng trực tiếp phân tích lý thuyết tại mục~\ref{sec:formal}:
+\begin{itemize}
+  \item \textit{Mất cân bằng lớp sâu:} \textit{Text} chiếm 45,00\% số hộp trên tập kiểm thử (gấp gần 90 lần \textit{Title} ở mức 0,50\% và 77 lần \textit{Footnote} ở mức 0,58\%; trên mẫu EDA mở rộng hệ số mất cân bằng lên tới 171:1), buộc phải theo dõi song song Macro-F1 và hiệu chuẩn điểm tin cậy theo từng lớp.
+  \item \textit{Biên độ hình học cực đoan:} trên 53\% hộp \textit{Page-footer} và 31\% hộp \textit{Page-header} thuộc nhóm đối tượng nhỏ ($<32^2\text{ px}^2$); đồng thời các lớp tiêu đề, chú thích và ghi chú có chiều cao trung vị chỉ 13,4--18,0 px với tỉ lệ $w/h$ tới 27,5, đúng vùng nhạy cảm cao theo công thức~\eqref{eq:iou-sensitivity}.
+\end{itemize}
 
-\subsection{Chất lượng ảnh và chiến lược tiền xử lý có điều kiện}
+\subsection{Chất lượng ảnh và nguyên tắc tiền xử lý có điều kiện}
 
-Trước khi quyết định có nên áp dụng các bộ lọc xoay chỉnh nghiêng (deskew) hay khử nhiễu (denoise) mặc định hay không, nhóm tiến hành đo định lượng chất lượng ảnh trên toàn bộ 4.999 trang DocLayNet test bằng các công thức ước lượng độ nghiêng~\eqref{eq:skew} và mức nhiễu~\eqref{eq:noise} (Chương~\ref{chap:theory}). Trong bước đo này, phép nhị phân hóa Otsu chỉ được dùng nội bộ để tính tỉ lệ mực và góc nghiêng, tuyệt đối \emph{không} đưa ảnh nhị phân vào bộ phát hiện nhằm tránh làm mất tín hiệu màu và đứt nét dấu chữ (mục~\ref{sec:rel-datasets}). Kết quả tổng hợp ở Bảng~\ref{tab:data-quality} và Hình~\ref{fig:dq-hist} cho thấy đại đa số trang tài liệu số vốn rất sạch (96,9\% có độ nghiêng $|\theta|<0{,}2^\circ$, nhiễu trung vị $\hat\sigma=2{,}12$), trong khi các trang có mức nhiễu cao hơn tập trung chủ yếu ở miền bằng sáng chế và một số tài liệu luật quét xám.
+Kiểm định định lượng trên 4.999 trang DocLayNet TEST bằng các chỉ báo độ nghiêng~\eqref{eq:skew} và mức nhiễu~\eqref{eq:noise} cho thấy toàn bộ ảnh đều ở độ phân giải đồng nhất $1025\times 1025\text{ px}$ và đại đa số trang PDF số rất sạch: 96,9\% trang có góc nghiêng $|\theta| < 0{,}2^\circ$, độ lệch chuẩn nhiễu trung vị chỉ $\hat\sigma = 2{,}12$ (chỉ 277 trang vượt ngưỡng 5, chủ yếu ở bằng sáng chế và văn bản luật quét xám) và 2,2\% trang có nền ảnh tối dễ gây báo động giả cho bộ ước lượng nghiêng. Do đó, hệ thống áp dụng nguyên tắc \textit{tiền xử lý OpenCV có điều kiện}: không áp dụng xoay chỉnh nghiêng, lọc nhiễu hay nhị phân hóa cưỡng bức trên ảnh số vốn sạch để bảo toàn nét chữ mảnh và 3 kênh màu RGB; các phép hiệu chỉnh hướng trang, deskew và denoise chỉ kích hoạt khi chỉ báo chất lượng ảnh đầu vào vượt ngưỡng ảnh sạch.
 
-\begin{table}[htbp]
-\centering
-\caption{Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}
-\label{tab:data-quality}
-\small
-\begin{tabularx}{\textwidth}{L{4.8cm}Y}
-\toprule
-\textbf{Chỉ số chất lượng} & \textbf{Kết quả đo đạc} \\ \midrule
-Độ phân giải ảnh & 100\% ảnh kích thước $1025\times 1025\text{ px}$ \\
-Tỉ lệ ảnh xám & 32,2\% toàn tập; cao nhất ở bằng sáng chế 99,1\% và luật 78,2\% \\
-Độ nghiêng $|\theta|$ trên trang văn bản & 96,9\% dưới $0{,}2^\circ$; 0,75\% từ $0{,}5^\circ$ trở lên; 0,19\% từ $1^\circ$ trở lên \\
-Trang nền tối sau Otsu & 112 trang, chiếm 2,2\%, có tỉ lệ mực từ 50\% trở lên \\
-Chỉ số nhiễu $\hat\sigma$ & Trung vị 2,12; phân vị 95 đạt 5,14; 277 trang vượt ngưỡng 5 \\
-Thành phần liên thông nhỏ $\le 4\text{ px}$ & Trung vị 270 vùng/trang; phân vị 95 đạt 1.532 vùng/trang \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{dq_hist.png}
-\caption{(a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat\sigma$ theo sáu miền tài liệu của DocLayNet test.}
-\label{fig:dq-hist}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{dq_outliers.png}
-\caption{Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat\sigma=6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng.}
-\label{fig:dq-outliers}
-\end{figure}
-
-Kiểm tra trực quan 16 trang ngoại lệ có $|\theta|\ge 1^\circ$ ghi nhận hai hiện tượng quan trọng: một phần là trang ảnh chụp toàn trang nền tối gây \emph{báo động giả} cho bộ ước lượng nghiêng; phần còn lại là trang quét xoay hẳn $90^\circ$ khổ ngang mà bộ ước lượng góc nhỏ không phát hiện được. Từ các căn cứ định lượng này, chiến lược tiền xử lý OpenCV có điều kiện được xác lập theo bốn nguyên tắc:
-\begin{enumerate}
-  \item Không áp dụng deskew, nhị phân hóa hay khử nhiễu cưỡng bức lên ảnh PDF số vốn sạch (96,9\% trang có $|\theta|<0{,}2^\circ$) để tránh làm mờ nét chữ mảnh và tăng độ trễ không cần thiết.
-  \item Kiểm tra và hiệu chỉnh hướng trang ($0^\circ/90^\circ/180^\circ/270^\circ$) trước khi ước lượng góc nghiêng nhỏ.
-  \item Chỉ kích hoạt deskew khi trang chủ yếu là văn bản (tỉ lệ mực dưới ngưỡng nền tối 50\%) và góc nghiêng vượt ngưỡng; chỉ kích hoạt denoise khi chỉ số nhiễu $\hat\sigma$ vượt ngưỡng ảnh sạch.
-  \item Bảo toàn đủ 3 kênh màu RGB và áp dụng đúng bước chuẩn hóa kích thước--cường độ điểm ảnh theo cấu hình tiền huấn luyện của từng bộ phát hiện.
-\end{enumerate}
-
-\section{Đặc tả yêu cầu hệ thống Pipeline}
+\section{Đặc tả yêu cầu và ràng buộc kỹ thuật của hệ thống Pipeline}
 \label{sec:requirements}
 
-Từ bài toán hình thức ở mục~\ref{sec:formal}, các đặc trưng định lượng của dữ liệu ở mục~\ref{sec:data} (mất cân bằng lớp 171:1, tỉ lệ hộp nhỏ cao ở \textit{Page-header}/\textit{Page-footer}, các vùng chữ rất mảnh có chiều cao chỉ 13--20 px và 96,9\% trang PDF số sạch) cùng mục tiêu xây dựng pipeline phân tích bố cục phục vụ OCR/IDP, Bảng~\ref{tab:requirements} tổng hợp các yêu cầu chức năng (FR1--FR5) và yêu cầu phi chức năng (NFR1--NFR4) của hệ thống pipeline.
+Từ mô hình hóa bài toán tại mục~\ref{sec:formal} cùng các bằng chứng định lượng trên dữ liệu chuẩn tại mục~\ref{sec:data}, mục này xác lập hệ thống yêu cầu kỹ thuật một cách khách quan và có thể kiểm chứng, chia thành ba trụ cột: yêu cầu chức năng theo chuỗi xử lý, yêu cầu phi chức năng về chất lượng -- hiệu năng -- kiến trúc, và các ràng buộc khoa học bảo đảm tính hợp lệ của toàn bộ quá trình thực nghiệm.
+
+\subsection{Yêu cầu chức năng theo chuỗi xử lý đầu-cuối}
+
+Bám sát phép hợp ba ánh xạ nối tiếp trong~\eqref{eq:pipeline}, hệ thống phải bảo đảm tính thông suốt và nhất quán dữ liệu xuyên suốt từ trang tài liệu đầu vào tới đầu ra có cấu trúc phục vụ các mô-đun hạ nguồn. Ở khâu tiếp nhận và tiền xử lý, pipeline cần xử lý đồng nhất cả hai kịch bản đầu vào thực tế là tài liệu PDF số có kèm lớp văn bản điện tử ($\mathcal{X}_i \neq \varnothing$) và ảnh quét hoặc chụp thuần thị giác ($\mathcal{X}_i = \varnothing$). Khâu này phải vận hành theo nguyên lý kiểm định có điều kiện: chỉ kích hoạt hiệu chỉnh hướng trang, xoay chỉnh nghiêng hoặc khử nhiễu khi chỉ báo chất lượng ảnh vượt ngưỡng ảnh sạch, đồng thời bảo toàn nguyên vẹn không gian màu RGB ba kênh nhằm tránh làm suy giảm tín hiệu thị giác của tiêu đề màu, bảng biểu và nét chữ mảnh.
+
+Ở khâu phát hiện và phân loại bố cục lõi, mô-đun cần định vị chính xác tọa độ hộp bao và gán nhãn ngữ nghĩa đầy đủ 11 lớp chuẩn đa miền, đáp ứng đồng thời hai thách thức hình học đã chứng minh tại mục~\ref{sec:formal} và~\ref{sec:data}: phát hiện ổn định các thành phần kích thước rất nhỏ tập trung ở vùng lề trang ($<32^2\text{ px}^2$) và giữ sai số biên dọc đủ nhỏ trên các khối chữ mảnh có tỉ lệ khung hình lớn để không vi phạm ngưỡng nhạy cảm $\mathrm{IoU}$ theo~\eqref{eq:iou-sensitivity}.
+
+Ở khâu hậu xử lý không gian và chuẩn hóa giao diện, hệ thống phải giải quyết trực diện bốn dạng lỗi cấu trúc đã phân tích: khử hộp trùng lặp mà không làm nhòe cạnh hộp, loại bỏ hộp văn bản thừa lồng bên trong vùng bảng hoặc hình ảnh theo tỉ lệ bao hàm $\mathrm{IoA}$, hạn chế tối đa lỗi gộp khối và tách mảnh, đồng thời tinh chỉnh độ khít biên khi có tín hiệu hỗ trợ. Đầu ra cuối cùng bắt buộc được chuẩn hóa về định dạng trao đổi trung tâm COCO JSON trên hệ tọa độ ảnh gốc (kèm khả năng quy đổi không mất mát sang Pascal VOC và YOLO theo~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}), tích hợp sẵn trường nhãn định tuyến vùng chuyên biệt (bảng biểu, công thức, văn bản, đầu/chân trang) và giao diện chỉ số thứ tự đọc cho các tác vụ OCR và trích xuất tri thức phía sau.
+
+\subsection{Yêu cầu phi chức năng về chất lượng, hiệu năng và kiến trúc}
+
+Về chất lượng dự đoán, do hệ số mất cân bằng lớp trên tài liệu đa miền rất lớn, hệ thống không được tối ưu phiến diện theo độ chính xác trung bình micro mà phải bảo đảm hiệu năng cân bằng giữa lớp phổ biến và các lớp thiểu số có vai trò cấu trúc cao như \textit{Title}, \textit{Footnote} và \textit{Caption} (kiểm chứng qua Macro-F1 và AP từng lớp), đi cùng độ khít biên chặt ở ngưỡng khắt khe ($\mathrm{AP}_{95}$) và khả năng bắt vùng nhỏ ($\mathrm{AP}_S$).
+
+Về hiệu năng vận hành, phù hợp với bài toán tối ưu có ràng buộc~\eqref{eq:multiobj}, hệ thống cần duy trì độ trễ trung bình $t_{\text{tb}}$ và thông lượng $\mathrm{FPS}$ khả thi cho xử lý tài liệu số hóa quy mô lớn, tránh nút thắt cổ chai ở tầng phát hiện bố cục. Thay vì áp đặt một cấu hình cứng duy nhất, kiến trúc phải làm rõ được đường đánh đổi khách quan giữa độ chính xác và tốc độ để đáp ứng linh hoạt từng kịch bản triển khai thực tế.
+
+Về kỹ nghệ kiến trúc, toàn bộ pipeline phải được mô-đun hóa thành ba khối độc lập giao tiếp qua chuẩn dữ liệu thống nhất. Thiết kế này cho phép cắm--rút linh hoạt nhiều bộ phát hiện thuộc các họ kiến trúc khác nhau (thuần thị giác, đa phương thức, đa tầng hoặc có ngữ cảnh liên trang) mà không làm thay đổi mã nguồn tiền xử lý hay hậu xử lý, đồng thời sẵn sàng ghép nối các mô-đun chuyên gia hạ nguồn như trích xuất cấu trúc bảng biểu hoặc mở rộng sang miền tài liệu tiếng Việt.
+
+\subsection{Ràng buộc khoa học và tiêu chuẩn kiểm chứng tính hợp lệ}
+
+Để mọi kết luận thực nghiệm và quyết định lựa chọn kiến trúc ở các chương sau mang tính khách quan, hệ thống phải tuân thủ ba ràng buộc khoa học nghiêm ngặt. Thứ nhất là ràng buộc chống rò rỉ dữ liệu tuyệt đối ở cấp tài liệu gốc: các tập huấn luyện, kiểm định và kiểm thử phải rời nhau hoàn toàn theo định danh tài liệu ($\mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{val}} = \mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{test}} = \mathcal{B}_{\text{val}} \cap \mathcal{B}_{\text{test}} = \varnothing$), và mọi cơ chế khai thác ngữ cảnh nhiều trang chỉ được phép tham chiếu tập $\mathcal{R}_i = \mathcal{B}(i)\setminus\{i\}$, tuyệt đối không sử dụng thông tin nhãn thật của trang đang suy luận.
+
+Thứ hai là ràng buộc về tính đồng nhất và khả năng tái lập của phép đo: toàn bộ các mô hình nền cũng như các pipeline đề xuất phải được đánh giá qua cùng một bộ chấm điểm thống nhất trên trọn vẹn một tập kiểm thử cố định, loại trừ hoàn toàn sai lệch do khác biệt công cụ tính toán hay quy ước lọc ngưỡng. Thứ ba là yêu cầu về độ ổn định đa miền và tính tất định: hệ thống phải duy trì chất lượng đồng đều xuyên suốt sáu miền tài liệu có mật độ chữ và phong cách dàn trang khác biệt, miễn nhiễm với báo động giả trên các trang nền tối hoặc trang giàu hình ảnh, và bảo đảm kết quả nhất quán giữa các lần chạy.
+
+Bảng~\ref{tab:requirements} tổng hợp ánh xạ gọn giữa các nhóm yêu cầu trên (FR1--FR5, NFR1--NFR4) với căn cứ kỹ thuật và phương thức kiểm chứng tương ứng.
 
 {\small
 \begin{longtable}{C{1.1cm}L{7.5cm}L{5.2cm}}
-\caption{Đặc tả yêu cầu chức năng và phi chức năng của pipeline phân tích bố cục ảnh tài liệu}\label{tab:requirements}\\
+\caption{Tổng hợp đặc tả yêu cầu chức năng và phi chức năng của hệ thống Pipeline}\label{tab:requirements}\\
 \toprule
-\textbf{Mã} & \textbf{Nội dung yêu cầu hệ thống} & \textbf{Căn cứ và cách đánh giá} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung yêu cầu cốt lõi} & \textbf{Căn cứ và chuẩn kiểm chứng} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Nội dung yêu cầu hệ thống} & \textbf{Căn cứ và cách đánh giá} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung yêu cầu cốt lõi} & \textbf{Căn cứ và chuẩn kiểm chứng} \\ \midrule
 \endhead
 \multicolumn{3}{l}{\textit{Yêu cầu chức năng (Functional Requirements)}} \\*
-FR1 & \textbf{Tiếp nhận đa nguồn và tiền xử lý ảnh có điều kiện:} nhận đầu vào là ảnh trang tài liệu (có hoặc không kèm \code{pdf\_cells}); kiểm tra hướng trang, độ nghiêng và mức nhiễu để chỉ kích hoạt deskew/denoise khi vượt ngưỡng, đồng thời bảo toàn đủ 3 kênh màu RGB. & Căn cứ từ Bảng~\ref{tab:data-quality} (96,9\% trang sạch, 2,2\% trang nền tối); kiểm chứng bằng phép đo chất lượng ảnh và độ suy giảm mAP khi bật/tắt tiền xử lý. \\
-FR2 & \textbf{Phát hiện và phân loại vùng bố cục đa miền:} định vị bounding box và phân loại chính xác các vùng thuộc 6 nhóm mục tiêu (quy chuẩn về 11 lớp DocLayNet), bao gồm các vùng nhỏ ở lề trang và khối văn bản mảnh. & Căn cứ từ Bảng~\ref{tab:label-mapping} và~\ref{tab:class-geometry}; đánh giá bằng \code{mAP@0,5}, \code{mAP@0,5:0,95} và \code{AP}/\code{F1} theo từng lớp trên tập kiểm thử chuẩn. \\
-FR3 & \textbf{Hậu xử lý hình học không gian:} khử hộp trùng lặp và hộp bao hàm thừa theo cả $\mathrm{IoU}$ và $\mathrm{IoA}$, tinh chỉnh độ khít biên bounding box và hạn chế lỗi gộp/tách khối văn bản. & Căn cứ từ phân tích lỗi cấu trúc ở Chương~\ref{chap:related}; đo bằng \code{AP95}, tỉ lệ lỗi \textit{Merge}/\textit{Split} và \textit{Perfect Page} trước--sau hậu xử lý. \\
-FR4 & \textbf{Khôi phục thứ tự đọc và định tuyến hạ nguồn:} gán chỉ số thứ tự đọc logic cho các vùng nội dung (kể cả bố cục nhiều cột) và phân luồng riêng vùng \textit{Table}, \textit{Formula}, khối văn bản và đầu/chân trang phục vụ OCR/IDP. & Căn cứ từ yêu cầu ứng dụng IDP (Chương~\ref{chap:intro}); định tuyến theo Bảng~\ref{tab:label-mapping} và đánh giá thứ tự đọc (Kendall $\tau$ / ARD) ở giai đoạn ĐATN. \\
-FR5 & \textbf{Chuẩn hóa định dạng trao đổi dữ liệu:} xuất kết quả thống nhất theo định dạng COCO JSON (tọa độ ảnh gốc, nhãn 11 lớp, điểm tin cậy, thứ tự đọc) và hỗ trợ quy đổi không mất mát sang Pascal VOC XML, YOLO TXT. & Căn cứ từ mục~\ref{sec:th-formats}; kiểm tra tính toàn vẹn tọa độ theo công thức~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo} và khả năng nạp trực tiếp vào bộ đánh giá chung. \\
+FR1 & Tiếp nhận ảnh đa nguồn và thực thi tiền xử lý có điều kiện, bảo toàn 3 kênh màu RGB. & Căn cứ mục~\ref{sec:data-quality} (96,9\% trang sạch); kiểm chứng ổn định đầu vào. \\
+FR2 & Phát hiện và phân loại chính xác 11 lớp đa miền, bao gồm vùng nhỏ lề trang và dòng chữ mảnh. & Căn cứ Bảng~\ref{tab:class-geometry}; đo bằng $\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_S$ và $\mathrm{AP}/\mathrm{F1}$ từng lớp. \\
+FR3 & Hậu xử lý hình học khử trùng lặp, lọc bao hàm $\mathrm{IoA}$, tinh chỉnh biên và giảm lỗi gộp/tách khối. & Căn cứ~\eqref{eq:iou-sensitivity}; đo bằng $\mathrm{AP}_{95}$, $\mathrm{Merge/Split\ rate}$ và $\mathrm{Perf\ rate}$. \\
+FR4 & Định tuyến vùng đầu ra theo vai trò ngữ nghĩa và chuẩn hóa giao diện chỉ số thứ tự đọc. & Căn cứ mục tiêu IDP (Chương~\ref{chap:intro}); kiểm chứng tính toàn vẹn cấu trúc đầu ra. \\
+FR5 & Xuất kết quả thống nhất COCO JSON và quy đổi không mất mát sang Pascal VOC, YOLO. & Căn cứ mục~\ref{sec:th-formats}; kiểm tra quy đổi theo~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}. \\
 \midrule
-\multicolumn{3}{l}{\textit{Yêu cầu phi chức năng (Non-Functional Requirements)}} \\*
-NFR1 & \textbf{Độ chính xác cân bằng theo lớp và độ khít biên chặt:} không để lớp chiếm ưu thế (\textit{Text}) che lấp sai sót trên lớp hiếm (\textit{Title}, \textit{Footnote}, \textit{Caption}) và kiểm soát sai lệch biên ở mức pixel. & Căn cứ từ mức mất cân bằng lớp 171:1 (Bảng~\ref{tab:class-dist}); đánh giá đồng thời \code{Macro-F1}, \code{AP} từng lớp và \code{AP95}. \\
-NFR2 & \textbf{Hiệu năng tính toán và tài nguyên phần cứng:} vận hành trong giới hạn \code{VRAM} của GPU phổ thông, đáp ứng phân hóa tốc độ/độ chính xác giữa kịch bản ảnh quét khối lượng lớn và PDF số đa miền. & Đo trực tiếp thông lượng (\code{FPS}), độ trễ (giây/trang) và \code{VRAM} đỉnh trên cùng cấu hình phần cứng khi đối chứng các mô hình. \\
-NFR3 & \textbf{Kiến trúc module hóa và khả năng mở rộng:} tách biệt ba module qua giao diện dữ liệu chuẩn để thay thế linh hoạt bộ phát hiện lõi, dễ dàng tích hợp nhánh chuyên gia bảng biểu (\textit{Table-Transformer}) và mở rộng tài liệu tiếng Việt. & Kiểm chứng qua thiết kế giao diện thống nhất giữa các phương án ở Chương~\ref{chap:solution} và lộ trình mở rộng ở Chương~\ref{chap:plan}. \\
-NFR4 & \textbf{Độ tin cậy và tính ổn định đa miền:} duy trì hiệu năng ổn định trên cả 6 miền tài liệu, tránh báo động giả ở trang nền tối/ảnh lớn và bảo đảm kết quả tất định giữa các lần suy luận. & Đánh giá phân rã theo từng miền của DocLayNet TEST và kiểm thử trên các mẫu ngoại lệ ở Hình~\ref{fig:dq-outliers}. \\
+\multicolumn{3}{l}{\textit{Yêu cầu phi chức năng và ràng buộc khoa học}} \\*
+NFR1 & Cân bằng độ chính xác giữa lớp phổ biến và lớp hiếm cùng độ khít biên mức dưới pixel. & Căn cứ mất cân bằng lớp (Bảng~\ref{tab:class-geometry}); theo dõi Macro-F1 và $\mathrm{AP}_{95}$. \\
+NFR2 & Bảo đảm hiệu năng suy luận khả thi cho xử lý hàng loạt và minh bạch đánh đổi tốc độ -- độ chính xác. & Căn cứ~\eqref{eq:multiobj}; đo độ trễ trung bình $t_{\text{tb}}$ và thông lượng $\mathrm{FPS}$. \\
+NFR3 & Kiến trúc mô-đun hóa ba giai đoạn cho phép cắm--rút bộ phát hiện và mở rộng chuyên gia hạ nguồn. & Kiểm chứng qua khung kiến trúc thống nhất ở Chương~\ref{chap:solution}. \\
+NFR4 & Chống rò rỉ dữ liệu tuyệt đối cấp tài liệu, bảo đảm tính tất định và ổn định xuyên suốt sáu miền. & Kiểm chứng chia tập cấp tài liệu và đánh giá trọn vẹn 4.999 trang TEST. \\
 \bottomrule
 \end{longtable}
 }
 
-Trong phân kỳ thực hiện giữa hai giai đoạn, giai đoạn ĐACN tập trung kiểm chứng định lượng các yêu cầu lõi về chuẩn hóa dữ liệu, phát hiện--phân loại 11 lớp, tinh chỉnh biên và đánh đổi hiệu năng (FR1--FR3, FR5, NFR1--NFR4); các yêu cầu mở rộng về kiểm thử độ bền ảnh quét/nhiễu thực tế, khôi phục thứ tự đọc hoàn chỉnh (FR4), tích hợp nhánh trích xuất cấu trúc bảng \textit{Table-Transformer} và chuyển miền văn bản hành chính tiếng Việt (Nghị định 30/2020/NĐ-CP) được thiết kế sẵn giao diện và triển khai hoàn thiện trong giai đoạn ĐATN. Toàn bộ đặc tả trên là cơ sở trực tiếp cho thiết kế kiến trúc pipeline và các phương án phát hiện lõi tại Chương~\ref{chap:solution}.
+Toàn bộ phân tích toán học, đặc trưng dữ liệu và hệ thống yêu cầu kỹ thuật trên là đầu vào trực tiếp để thiết kế khung kiến trúc tổng thể cùng năm pipeline lõi tại Chương~\ref{chap:solution}.
