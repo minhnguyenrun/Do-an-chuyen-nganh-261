@@ -29,7 +29,7 @@ Kiểm chứng bộ đo & Đưa nhãn thật của 4.999 trang test làm dự đ
 \subsection{Độ chồng lấn hình học không gian}
 \label{sec:eval-metrics-math}
 
-Trên mỗi trang tài liệu, mỗi hộp bao (bounding box) được biểu diễn bởi bộ bốn tọa độ góc trái--trên và phải--dưới $b = (x_1, y_1, x_2, y_2)$ với $x_2 \ge x_1$, $y_2 \ge y_1$. Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Diện tích của một hộp $b$, diện tích phần giao $|g \cap p|$ và phần hợp $|g \cup p|$ giữa cặp hộp $g = (x_1^g, y_1^g, x_2^g, y_2^g)$ và $p = (x_1^p, y_1^p, x_2^p, y_2^p)$ được xác định bởi:
+Trên mỗi trang tài liệu, mỗi bounding box được biểu diễn bởi bộ bốn tọa độ góc trái--trên và phải--dưới $b = (x_1, y_1, x_2, y_2)$ với $x_2 \ge x_1$, $y_2 \ge y_1$. Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Diện tích của một hộp $b$, diện tích phần giao $|g \cap p|$ và phần hợp $|g \cup p|$ giữa cặp hộp $g = (x_1^g, y_1^g, x_2^g, y_2^g)$ và $p = (x_1^p, y_1^p, x_2^p, y_2^p)$ được xác định bởi:
 \begin{align}
   |b| &= \max(0,\, x_2 - x_1)\cdot \max(0,\, y_2 - y_1), \\
   |g \cap p| &= \max\!\big(0,\, \min(x_2^g, x_2^p) - \max(x_1^g, x_1^p)\big)\cdot \max\!\big(0,\, \min(y_2^g, y_2^p) - \max(y_1^g, y_1^p)\big), \\
@@ -44,7 +44,7 @@ Từ đó, ba chỉ số đo độ chồng lấn hình học giữa $g$ và $p$ 
   \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|} \in [0, 1].
 \end{equation}
 
-\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ là thước đo đối xứng phản ánh mức độ trùng khít tổng thể giữa hai hộp bao, dùng làm điều kiện quyết định một cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ cho phép nhận diện hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách bạch được: khi một hộp dự đoán $p$ nhỏ nằm lọt bên trong nhãn thật $g$, ta có $\mathrm{IoA}_{pred}(g,p) \approx 1$ trong khi $\mathrm{IoU}$ nhỏ (dấu hiệu lỗi \emph{tách mảnh}); ngược lại, khi một hộp dự đoán $p$ quá lớn bao trùm trọn nhãn thật $g$, ta có $\mathrm{IoA}_{gt}(g,p) \approx 1$ (dấu hiệu lỗi \emph{gộp khối}).
+\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ là thước đo đối xứng phản ánh mức độ trùng khít tổng thể giữa hai bounding box, dùng làm điều kiện quyết định một cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ cho phép nhận diện hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách bạch được: khi một hộp dự đoán $p$ nhỏ nằm lọt bên trong nhãn thật $g$, ta có $\mathrm{IoA}_{pred}(g,p) \approx 1$ trong khi $\mathrm{IoU}$ nhỏ (dấu hiệu lỗi \emph{tách mảnh}); ngược lại, khi một hộp dự đoán $p$ quá lớn bao trùm trọn nhãn thật $g$, ta có $\mathrm{IoA}_{gt}(g,p) \approx 1$ (dấu hiệu lỗi \emph{gộp khối}).
 
 \subsection{Bộ chỉ số đánh giá tại ngưỡng cố định}
 

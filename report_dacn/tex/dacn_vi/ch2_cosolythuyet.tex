@@ -42,7 +42,7 @@ Page-footer & Thành phần định danh lặp lại cố định ở vùng lề
 \end{tabularx}
 \end{table}
 
-\subsection{Chuẩn biểu diễn hộp bao và quy đổi tọa độ}
+\subsection{Chuẩn biểu diễn bounding box và quy đổi tọa độ}
 Mỗi vùng bố cục trên ảnh kích thước $W\times H$ được biểu diễn bằng một hộp chữ nhật song song trục. Ba chuẩn tọa độ phổ biến trong các bộ dữ liệu và mô hình phát hiện vật thể gồm:
 \begin{itemize}
   \item \textbf{COCO JSON}~\cite{lin2014coco}: mỗi hộp có dạng $[x, y, w, h]$ theo pixel với $(x,y)$ là góc trên trái, kèm mã lớp, mã ảnh và điểm tin cậy (khi dự đoán).
@@ -86,7 +86,7 @@ Trước khi đưa vào mạng nơ-ron tích chập hoặc Transformer, ảnh t�
 \section{Các họ mô hình phát hiện và phân tích bố cục}
 \label{sec:th-detection}
 
-Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ (kèm thông tin bổ sung nếu có) sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ hộp bao, nhãn lớp và điểm tin cậy. Một mạng phát hiện hiện đại nhìn chung gồm ba khối: \textbf{Backbone} (như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp), \textbf{Neck} (như Feature Pyramid Network -- FPN~\cite{lin2017fpn} hợp nhất bản đồ đặc trưng đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel; trong đó tầng độ phân giải cao $P_2$ stride 4 đóng vai trò quan trọng trong việc bảo toàn chi tiết các vùng nhỏ như \textit{Footnote}, \textit{Page-header} và \textit{Caption}) và \textbf{Head} dự đoán hộp cùng lớp. Dưới đây là cơ sở lý thuyết của bốn nhóm mô hình tiêu biểu cho bài toán phân tích bố cục tài liệu.
+Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ (kèm thông tin bổ sung nếu có) sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ bounding box, nhãn lớp và điểm tin cậy. Một mạng phát hiện hiện đại nhìn chung gồm ba khối: \textbf{Backbone} (như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp), \textbf{Neck} (như Feature Pyramid Network -- FPN~\cite{lin2017fpn} hợp nhất bản đồ đặc trưng đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel; trong đó tầng độ phân giải cao $P_2$ stride 4 đóng vai trò quan trọng trong việc bảo toàn chi tiết các vùng nhỏ như \textit{Footnote}, \textit{Page-header} và \textit{Caption}) và \textbf{Head} dự đoán hộp cùng lớp. Dưới đây là cơ sở lý thuyết của bốn nhóm mô hình tiêu biểu cho bài toán phân tích bố cục tài liệu.
 
 \subsection{Mô hình phát hiện hai giai đoạn}
 Họ R-CNN tách bài toán phát hiện thành hai giai đoạn nối tiếp -- \emph{đề xuất vùng ứng viên} và \emph{phân loại, tinh chỉnh tọa độ} -- nhằm đạt độ chính xác định vị cao:
@@ -240,5 +240,5 @@ bảo đảm mô hình mở rộng khớp chính xác với mạng nền tại b
 \begin{itemize}
   \item \textbf{Khử trùng lặp, hợp nhất hộp (NMS / WBF) và lọc bao phủ theo IoA:} \textbf{NMS} loại bỏ hộp trùng dựa trên ngưỡng $\mathrm{IoU}$, nhưng trên tài liệu dễ gây mất hộp đúng khi các vùng lồng nhau hoặc khó kết hợp ưu điểm của nhiều bộ phát hiện. \textbf{Weighted Boxes Fusion (WBF)}~\cite{solovyev2021wbf} khắc phục bằng cách hợp nhất các cụm hộp trùng theo trung bình tọa độ có trọng số tin cậy. Ngoài ra, lọc bao phủ theo tỉ lệ diện tích giao trên diện tích hộp nhỏ hơn $\mathrm{IoA}(\mathbf{b}_1,\mathbf{b}_2) = \frac{|\mathbf{b}_1\cap \mathbf{b}_2|}{\min(|\mathbf{b}_1|,|\mathbf{b}_2|)}$ cho phép loại bỏ hộp thừa bị nuốt gọn mà vẫn bảo toàn cấu trúc lồng nhau hợp lệ giữa các vùng tài liệu.
   \item \textbf{Hiệu chỉnh xác suất đơn điệu (Isotonic Calibration):} Điểm tin cậy đầu ra từ mạng nơ-ron sâu thường bị lệch chuẩn (\emph{miscalibrated}) giữa các lớp có tần suất chênh lệch lớn. Hồi quy đơn điệu (\emph{Isotonic Regression})~\cite{zadrozny2002calibration} học một hàm ánh xạ đơn điệu tăng không tham số $\hat{p} = g_c(s)$ cho từng lớp $c$ sao cho tối thiểu hóa sai số bình phương với nhãn khớp thực tế, bảo đảm điểm tin cậy phản ánh trung thực xác suất đúng trước khi xếp hạng AP và hợp nhất hộp.
-  \item \textbf{Căn chỉnh biên hộp theo ô chữ điện tử:} Với tài liệu số có sẵn tọa độ các ô chữ trích từ PDF, biên của các hộp dự đoán thuộc nhóm lớp văn bản có thể được kéo khớp về bao lồi của các ô chữ nằm bên trong (thỏa ngưỡng chồng lấn diện tích $\mathrm{IoA}$). Kỹ thuật này giúp triệt tiêu sai lệch biên mức dưới pixel và giảm nguy cơ cắt cụt ký tự khi chuyển vùng cắt sang mô-đun OCR.
+  \item \textbf{Căn chỉnh biên hộp theo ô chữ điện tử:} Với tài liệu số có sẵn tọa độ các ô chữ trích từ PDF, biên của các hộp dự đoán thuộc nhóm lớp văn bản có thể được kéo khớp về bao lồi của các ô chữ nằm bên trong (thỏa ngưỡng chồng lấn diện tích $\mathrm{IoA}$). Kỹ thuật này giúp triệt tiêu sai lệch biên mức dưới pixel và giảm nguy cơ cắt cụt ký tự khi chuyển vùng cắt sang module OCR.
 \end{itemize}
