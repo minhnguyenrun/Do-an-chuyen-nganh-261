@@ -17,7 +17,7 @@ Chương này xác lập chuẩn đo lường thống nhất với hệ thống 
 \begin{tabularx}{\textwidth}{L{3.0cm}Y}
 \toprule
 \textbf{Thành phần} & \textbf{Nội dung} \\ \midrule
-Mục tiêu kiểm chứng & Trả lời RQ1 về đánh đổi giữa ba họ mô hình; RQ2 về nút thắt định vị hay phân loại; RQ3 về lựa chọn cấu hình tối ưu theo từng kịch bản. \\
+Mục tiêu kiểm chứng & Trả lời ba câu hỏi nghiên cứu ở mục~\ref{sec:objectives}: đánh đổi giữa các mô hình, bản chất sai số định vị--phân loại và lựa chọn cấu hình tối ưu theo từng kịch bản. \\
 Dữ liệu đánh giá & Đánh giá thống nhất trên trọn vẹn 4.999 trang DocLayNet TEST với 66.531 hộp; tập validation 6.489 trang dùng chọn ngưỡng và checkpoint. \\
 Phương pháp đối chứng & Chạy các mô hình nền ở cấu hình chính thức và đối chiếu trực tiếp năm pipeline đề xuất với \code{DINO+M2Doc} gốc trên cùng 4.999 trang. \\
 Bộ chỉ số chuẩn & Đo đồng bộ 5 nhóm chỉ số: chồng lấn không gian ($\mathrm{IoU}, \mathrm{IoA}$), F1 tại ngưỡng cố định (Strict Micro/Macro, Loose), bộ COCO $\mathrm{mAP}$, lỗi cấu trúc tài liệu và hiệu năng suy luận. \\
@@ -178,9 +178,11 @@ Do \code{PP-DocLayoutV2} khuyết lớp \textit{List-item}, các chỉ số chuy
   \item \textbf{Thông lượng triển khai ($\mathrm{FPS}$):} \textbf{P5} đạt \textbf{3,21 FPS} (nhanh gấp 1,63 lần \code{DINO+M2Doc} gốc ở 1,96 FPS), còn \textbf{P1--P4} ổn định ở mức 2,33--2,34 FPS.
 \end{itemize}
 
-\subsection{Phân tích theo 11 lớp bố cục và kiểm chứng tăng tiến}
+\subsection{Phân tích và đánh giá hiệu năng theo từng lớp}
 
-Để làm rõ nguồn gốc mức tăng hiệu năng ở cấp từng loại vùng tài liệu, Hình~\ref{fig:baseline-perclass} đối chiếu Strict F1 theo 11 lớp giữa bốn bộ phát hiện nền, Hình~\ref{fig:c35-ablation} kiểm chứng đóng góp tăng tiến qua ba tầng của kiến trúc \code{Cascade-3.5}, còn Hình~\ref{fig:pc-m30} và Hình~\ref{fig:pc-c35} phân tích chi tiết AP và Strict F1 theo 11 lớp của hai cấu hình dẫn đầu (\textbf{P4} ở chế độ có \code{cell-snap} và \textbf{P5} ở chế độ thuần mạng).
+Do dữ liệu DocLayNet mất cân bằng nghiêm trọng giữa các lớp (lớp \textit{Text} chiếm gần nửa tổng số vùng, Chương~\ref{chap:analysis}), các chỉ số trung bình tổng thể như $\mathrm{mAP}$ khó phản ánh đầy đủ chất lượng nhận diện trên những lớp thiểu số nhưng quan trọng như \textit{Title}, \textit{Footnote} hay \textit{Caption}. Vì vậy, phần này phân rã kết quả theo đủ 11 lớp bố cục để làm rõ điểm mạnh--yếu của nhóm mô hình nền và hai cấu hình dẫn đầu (\textbf{P4} và \textbf{P5}), đồng thời tách đo từng tầng của kiến trúc \code{Cascade-3.5} nhằm xác nhận đóng góp thực tế của mỗi thành phần.
+
+Trước hết, để so sánh sự khác biệt giữa hướng thuần thị giác và hướng đa phương thức trên từng loại vùng, Hình~\ref{fig:baseline-perclass} biểu diễn bản đồ nhiệt Strict F1 theo 11 lớp của bốn mô hình nền. Kết quả cho thấy lợi thế của việc kết hợp lớp văn bản trong \code{DINO+M2Doc} thể hiện rõ nhất ở các lớp phụ thuộc ngữ nghĩa và vị trí như \textit{Page-footer}, \textit{Title} và \textit{Footnote} --- những vùng mà bộ phát hiện thuần thị giác dễ nhầm nhãn hoặc bỏ sót.
 
 \begin{figure}[htbp]
   \centering
@@ -189,12 +191,7 @@ Do \code{PP-DocLayoutV2} khuyết lớp \textit{List-item}, các chỉ số chuy
   \label{fig:baseline-perclass}
 \end{figure}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{chart_ch6_c35_ablation.png}
-  \caption{Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code{Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner).}
-  \label{fig:c35-ablation}
-\end{figure}
+Tiếp theo, Hình~\ref{fig:pc-m30} và Hình~\ref{fig:pc-c35} đối chiếu chi tiết AP và Strict F1 theo 11 lớp của hai cấu hình dẫn đầu so với \code{DINO+M2Doc} gốc. Với \textbf{P4} (\code{BookTypo-DINO + cell-snap}, Hình~\ref{fig:pc-m30}), chuẩn hóa kiểu chữ toàn tài liệu kết hợp căn biên theo ô chữ giúp AP tăng mạnh trên toàn bộ các lớp chứa văn bản (nổi bật nhất là \textit{Page-footer}, \textit{Page-header} và \textit{Footnote}), trong khi lớp phi văn bản \textit{Picture} giữ nguyên mặt bằng gốc do không áp dụng \code{cell-snap}. Ở nhóm thuần mạng không phụ thuộc \code{cell-snap}, \textbf{P5} (\code{Cascade-3.5}, Hình~\ref{fig:pc-c35}) đạt mức cải thiện đồng đều hơn và vượt mô hình gốc trên 9/11 lớp ở cả AP lẫn Strict F1.
 
 \begin{figure}[htbp]
   \centering
@@ -210,7 +207,14 @@ Do \code{PP-DocLayoutV2} khuyết lớp \textit{List-item}, các chỉ số chuy
   \label{fig:pc-c35}
 \end{figure}
 
-\paragraph{Nhận xét cấp lớp và tăng tiến:} Trên bản đồ nhiệt nền (Hình~\ref{fig:baseline-perclass}), lợi thế của tín hiệu văn bản thể hiện rõ nhất ở các lớp giàu ngữ nghĩa như \textit{Page-footer}, \textit{Title} và \textit{Footnote}. Khi cải tiến lên P4 (Hình~\ref{fig:pc-m30}), chuẩn hóa kiểu chữ toàn sách kèm \code{cell-snap} đẩy AP tăng vọt trên toàn bộ các lớp chứa chữ (đặc biệt là \textit{Page-footer}, \textit{Page-header} và \textit{Footnote}), trong khi lớp ảnh \textit{Picture} giữ nguyên mặt bằng gốc. Ở nhóm thuần mạng không phụ thuộc \code{cell-snap}, Hình~\ref{fig:c35-ablation} xác nhận Tầng 0 tạo bước nhảy đột phá ngay từ 0 epoch và Tầng 2 siết sắc biên vùng nhỏ ($\mathrm{AP}_S, \mathrm{AP}_{95}$) mà không tăng độ trễ, giúp P5 vượt mô hình gốc trên 9/11 lớp ở cả AP lẫn Strict F1 (Hình~\ref{fig:pc-c35}).
+Cuối cùng, để kiểm chứng mỗi tầng trong kiến trúc ba tầng của \code{Cascade-3.5} đều mang lại giá trị thực tế thay vì làm phình độ phức tạp, Hình~\ref{fig:c35-ablation} trình bày kết quả đánh giá từng tầng (ablation) trên trọn vẹn 4.999 trang kiểm thử. Biểu đồ xác nhận Tầng 0 (SWBS + FP16 + hiệu chuẩn xác suất) tạo bước nhảy hiệu năng lớn ngay khi chưa huấn luyện thêm epoch nào, Tầng 1 củng cố độ chính xác phát hiện lõi, và Tầng 2 (tinh chỉnh biên trên tầng phân giải cao $P_2$) nâng rõ độ khít biên vùng nhỏ ($\mathrm{AP}_S$, $\mathrm{AP}_{95}$) mà không làm tăng độ trễ suy luận.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_c35_ablation.png}
+  \caption{Đánh giá đóng góp từng tầng (ablation) của Pipeline 5 (\code{Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner).}
+  \label{fig:c35-ablation}
+\end{figure}
 
 \section{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}
 \label{sec:overall}
@@ -240,11 +244,11 @@ Tài liệu dài lặp bố cục không dùng \code{cell-snap} & \textbf{Pipeli
 
 \subsection{Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}
 
-\paragraph{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}
+Đối chiếu với ba câu hỏi nghiên cứu dẫn dắt thực nghiệm đặt ra ở mục~\ref{sec:objectives}, các kết quả đo đạc trên 4.999 trang kiểm thử rút ra ba kết luận chính:
 \begin{itemize}
-  \item \textbf{RQ1 (Đánh đổi giữa các họ mô hình):} Giữa hai họ bộ phát hiện chính tồn tại sự đánh đổi rõ rệt về độ chính xác và tốc độ (Hình~\ref{fig:all12-f1-speed}): nhóm thuần thị giác đạt thông lượng rất cao (0,063--0,160 s/trang) nhưng dễ lệch hệ nhãn và tụt mạnh Macro-F1; trong khi nhóm đa phương thức đạt độ chính xác vượt trội nhờ kết hợp lớp văn bản và được tối ưu tốc độ mạnh qua năm pipeline đề xuất (nhanh nhất 0,312 s/trang ở \code{Cascade-3.5}).
-  \item \textbf{RQ2 (Bản chất sai số còn lại):} Phân tích lỗi xác nhận \emph{định vị dưới pixel} và \emph{lỗi gộp/tách khối} mới là nút thắt chính chứ không phải phân loại ($\mathrm{Cls\text{-}Acc}$ đạt 96,5--97,3\%). Hậu xử lý \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số, trong khi kiến trúc bảo toàn hình học ba tầng \code{Cascade-3.5} đẩy $\mathrm{AP}_{95}$ thuần mạng tăng mạnh mà không cần \code{cell-snap}.
-  \item \textbf{RQ3 (Lựa chọn cấu hình tối ưu cho Pipeline):} Toàn bộ năm pipeline đề xuất đều vượt trội mô hình nền trên 4.999 trang TEST. \textbf{Pipeline 5 (\code{Cascade-3.5})} được chọn làm cấu hình mặc định cân bằng toàn diện nhất, còn \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} được chọn cho chế độ biên siêu khít trên PDF số nhiều trang (Bảng~\ref{tab:decision-matrix}).
+  \item \textbf{Đánh đổi giữa các họ mô hình:} Giữa các bộ phát hiện chính tồn tại sự đánh đổi rõ rệt về độ chính xác và tốc độ (Hình~\ref{fig:all12-f1-speed}): nhóm thuần thị giác đạt thông lượng rất cao (0,063--0,160 s/trang) nhưng dễ lệch hệ nhãn và tụt mạnh Macro-F1; trong khi nhóm đa phương thức đạt độ chính xác vượt trội nhờ kết hợp lớp văn bản và được tối ưu tốc độ mạnh qua năm pipeline đề xuất (nhanh nhất 0,312 s/trang ở \code{Cascade-3.5}).
+  \item \textbf{Bản chất sai số còn lại:} Phân tích lỗi xác nhận \emph{định vị dưới pixel} và \emph{lỗi gộp/tách khối} mới là nút thắt chính chứ không phải phân loại ($\mathrm{Cls\text{-}Acc}$ đạt 96,5--97,3\%). Hậu xử lý \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số, trong khi kiến trúc bảo toàn hình học ba tầng \code{Cascade-3.5} đẩy $\mathrm{AP}_{95}$ thuần mạng tăng mạnh mà không cần \code{cell-snap}.
+  \item \textbf{Lựa chọn cấu hình tối ưu cho pipeline:} Toàn bộ năm pipeline đề xuất đều vượt trội mô hình nền trên 4.999 trang TEST. \textbf{Pipeline 5 (\code{Cascade-3.5})} được chọn làm cấu hình mặc định cân bằng toàn diện nhất, còn \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} được chọn cho chế độ biên siêu khít trên PDF số nhiều trang (Bảng~\ref{tab:decision-matrix}).
 \end{itemize}
 
 \paragraph{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}
