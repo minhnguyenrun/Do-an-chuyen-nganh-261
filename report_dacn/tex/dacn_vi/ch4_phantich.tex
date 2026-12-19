@@ -3,7 +3,7 @@
 
 Chương này chuyển hóa năm vấn đề thực tiễn (mục~\ref{sec:problem}) và các kết quả phân tích từ nghiên cứu tổng quan (mục~\ref{sec:rel-summary}) thành nền tảng định lượng cụ thể cho thiết kế pipeline: phát biểu hình thức bài toán và chuẩn hóa hệ nhãn--định dạng, phân tích dữ liệu chính DocLayNet cùng chất lượng ảnh đầu vào, và phát biểu đầy đủ các yêu cầu của đề tài.
 
-\section{Phát biểu bài toán và chuẩn hóa hệ nhãn -- định dạng}
+\section{Phát biểu bài toán và chuẩn hóa hệ nhãn}
 \label{sec:formal}
 
 \paragraph{Đầu vào và đầu ra.} Cho một tài liệu $D$ gồm các trang $\{p_1,\dots,p_N\}$, trong đó mỗi trang được biểu diễn bằng ảnh raster $I_i \in \{0,\dots,255\}^{H\times W\times 3}$. Tùy nguồn tài liệu, trang có thể đi kèm lớp văn bản trích từ PDF (\code{pdf\_cells}: tọa độ và nội dung từng cụm ký tự); tuy nhiên pipeline phải vận hành độc lập được ngay cả khi \emph{không} có lớp văn bản (ảnh quét/chụp).
@@ -19,7 +19,7 @@ trong đó $\mathcal{P}_{\text{pre}}$, $\mathcal{M}_{\text{det}}$ và $\mathcal{
 
 \paragraph{Chuẩn hóa hệ nhãn và định dạng dữ liệu.} Để vừa bám sát sáu loại vùng mục tiêu trong mô tả đề tài (\textit{Text Block, Title, Table, Figure, List, Formula}) vừa tương thích với chuẩn đánh giá đa miền 11 lớp của DocLayNet, nhóm thiết lập bảng ánh xạ hai cấp (Bảng~\ref{tab:label-mapping}). Mọi đầu ra của các mô hình có hệ nhãn khác nhau (như Docling 17 lớp, PP-DocLayoutV2 25 lớp) đều được quy về cùng hệ 11 lớp này và lưu dưới định dạng trao đổi trung tâm \textbf{COCO JSON}; khi huấn luyện hoặc đối chiếu trên các bộ dữ liệu khác, tọa độ được chuyển đổi nhất quán sang \textbf{YOLO TXT} và \textbf{Pascal VOC XML} theo công thức~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}
 \label{tab:label-mapping}
@@ -38,15 +38,15 @@ Thành phần cấu trúc phụ & \textit{Footnote}, \textit{Page-header}, \text
 \end{tabularx}
 \end{table}
 
-\section{Phân tích dữ liệu chuẩn DocLayNet và chất lượng ảnh}
+\section{Phân tích dữ liệu chuẩn và chất lượng ảnh}
 \label{sec:data}
 \label{sec:data-quality}
 
-\subsection{Quy mô, cách chia tập và phân bố mất cân bằng lớp}
+\subsection{Quy mô tập dữ liệu và phân bố lớp}
 
 DocLayNet~\cite{pfitzmann2022doclaynet} được chia chặt theo từng tài liệu gốc nên ba tập huấn luyện, xác thực và kiểm thử không có trang nào trùng tài liệu (Bảng~\ref{tab:splits}). Việc bảo toàn siêu dữ liệu định danh tài liệu (\code{original\_filename}) là điều kiện bắt buộc khi phân tích theo miền hoặc khai thác ngữ cảnh nhiều trang.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}
 \label{tab:splits}
@@ -63,7 +63,7 @@ Test & 4.999 & 196 & 66.531 & Đánh giá đối chứng thống nhất giữa m
 
 Phân tích khám phá (EDA) trên 15.603 trang (10.604 trang train mẫu và 4.999 trang test, tổng 198.817 hộp) cho thấy tình trạng \textbf{mất cân bằng lớp nghiêm trọng} (Bảng~\ref{tab:class-dist}): lớp \textit{Text} chiếm gần nửa tổng số hộp (49,13\%) và nhiều gấp \textbf{171 lần} lớp \textit{Title} (0,29\%). Mật độ trung bình là 12,77 hộp/trang (trung vị 11, phân vị 95 dưới 28 hộp). Tập test phủ đủ sáu miền: báo cáo tài chính (1.755 trang), bài báo khoa học (943), sách hướng dẫn (802), luật (784), bằng sáng chế (442) và hồ sơ mời thầu (273).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}
 \label{tab:class-dist}
@@ -88,12 +88,12 @@ Title & 572 & 0,29 & 170,8 & 357 \\
 
 \paragraph{Hệ quả thiết kế.} Vì lớp \textit{Text} chi phối mạnh chỉ số trung bình micro, bộ đánh giá bắt buộc phải báo cáo thêm \textbf{Macro-F1} và \textbf{AP/F1 theo từng lớp} để không che lấp sai sót trên các lớp hiếm nhưng quan trọng như \textit{Title}, \textit{Footnote} và \textit{Caption}.
 
-\subsection{Đặc thù hình học của 11 lớp vùng bố cục}
+\subsection{Đặc trưng hình học theo lớp}
 \label{sec:class-geometry}
 
 Thống kê hình học trên toàn bộ 4.999 trang kiểm thử (ảnh chuẩn hóa $1025\times 1025\text{ px}$) được tổng hợp ở Bảng~\ref{tab:class-geometry}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text{ px}$)}
 \label{tab:class-geometry}
@@ -119,11 +119,11 @@ Title & 335 & 0,67 & 18,0 & 15,1 & 0,6\% \\
 
 Ba hệ quả trực tiếp chi phối việc lựa chọn mô hình và thiết kế hậu xử lý: (i) \textit{Page-footer} (53,1\%) và \textit{Page-header} (31,4\%) chứa tỉ lệ lớn \emph{đối tượng nhỏ}, rất dễ bị suy giảm nếu thu nhỏ độ phân giải ảnh đầu vào quá sâu; (ii) nhiều lớp văn bản có hình dáng \emph{rất dẹt} ($w/h$ từ 10 đến 28, chiều cao chỉ 13--20 px), nên chỉ cần lệch 1 px theo chiều dọc cũng làm $\mathrm{IoU}$ tụt mạnh xuống khoảng $0{,}87$; (iii) \textit{Table} và \textit{Picture} là các vùng diện tích lớn, ít chịu ảnh hưởng bởi thu phóng ảnh.
 
-\subsection{Thống kê chất lượng ảnh và đề xuất chiến lược tiền xử lý}
+\subsection{Chất lượng ảnh và chiến lược tiền xử lý}
 
 Áp dụng các công thức ước lượng độ nghiêng~\eqref{eq:skew} và nhiễu~\eqref{eq:noise} (Chương~\ref{chap:theory}) lên toàn bộ 4.999 trang DocLayNet test thu được kết quả tại Bảng~\ref{tab:data-quality} và Hình~\ref{fig:dq-hist}--\ref{fig:dq-outliers}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}
 \label{tab:data-quality}
@@ -141,14 +141,14 @@ Thành phần liên thông nhỏ $\le 4\text{ px}$ & Trung vị 270 vùng/trang;
 \end{tabularx}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{dq_hist.png}
 \caption{(a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat\sigma$ theo sáu miền tài liệu của DocLayNet test.}
 \label{fig:dq-hist}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{dq_outliers.png}
 \caption{Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat\sigma=6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng.}
@@ -163,7 +163,7 @@ Kiểm tra trực quan 16 trang ngoại lệ có $|\theta|\ge 1^\circ$ cho thấ
   \item Giữ đúng bộ tiền xử lý chuẩn hóa kích thước (preprocessor) của từng bộ phát hiện.
 \end{enumerate}
 
-\section{Phát biểu yêu cầu của đề tài}
+\section{Phát biểu yêu cầu đề tài}
 \label{sec:requirements}
 
 Từ phân tích bài toán và dữ liệu trên, Bảng~\ref{tab:requirements} phát biểu chín yêu cầu chức năng và phi chức năng của giai đoạn ĐACN (bám sát ba nhóm yêu cầu đã đăng ký), gắn với mục tiêu MT1--MT3 và tiêu chí kiểm chứng cụ thể.

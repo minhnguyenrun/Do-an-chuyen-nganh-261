@@ -1,4 +1,4 @@
-\chapter{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}
+\chapter{Chi tiết chuỗi thử nghiệm mở rộng}
 \label{app:m15-31}
 \label{app:hparams}
 
@@ -25,7 +25,7 @@ Quy tắc ngữ cảnh & Áp dụng Leave-One-Out $\mathcal{R}_t = \mathcal{B}\s
 \end{tabularx}
 \end{table}
 
-\section{Nhóm cải tiến đơn trang (Method 15--25)}
+\section{Nhóm cải tiến đơn trang}
 
 \subsection{Method 15 -- Relation-DINO}
 Chèn thiên vị quan hệ hình học 2D (vector 8 chiều $\mathbf{g}_{ij}$) giữa 900 hộp tham chiếu qua MLP khởi tạo 0 vào tự chú ý của bộ giải mã (Hình~\ref{fig:arch-m15}):
@@ -128,7 +128,7 @@ Hợp nhất có chọn lọc bốn nhánh không xung đột ($P_2$-Dec, lướ
   \label{fig:arch-m22}
 \end{figure}
 
-\subsection{Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}
+\subsection{Method 23 -- DEIM-DFINE-DocLayout}
 Nhánh đối chứng thuần ảnh RGB $640\times 640$ (0\% văn bản) dùng D-FINE + MAL + đầu phụ thứ tự đọc, đạt tốc độ 47,5 trang/giây (Hình~\ref{fig:arch-m23}):
 \begin{equation}
   \mathcal{L}_{\text{M23}} = \mathcal{L}_{\text{MAL}} + \mathcal{L}_{\text{FDR/GO-LSD}} + \lambda_{\text{ro}}\,\mathcal{L}_{\text{reading-order}}.
@@ -164,7 +164,7 @@ Chèn chú ý dải trục ngang ($1\times W$) và dọc ($H\times 1$) khởi t�
   \label{fig:arch-m25}
 \end{figure}
 
-\section{Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}
+\section{Nhóm khai thác ngữ cảnh liên trang}
 
 \subsection{Method 26 -- BookMap-DINO}
 Bản đồ tiên nghiệm mật độ LOO 22 kênh $\mathbf{M}_t$ (11 kênh mật độ trung bình $M_{t,c}$ và 11 kênh làm sắc $M_{t,c}^2$) hòa trộn theo cổng Zero-Init vào 4 tầng neck (Hình~\ref{fig:arch-m26}):

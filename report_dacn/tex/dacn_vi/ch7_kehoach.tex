@@ -1,14 +1,14 @@
-\chapter{Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}
+\chapter{Quá trình thực hiện và Lộ trình triển khai}
 \label{chap:plan}
 
 Chương này tổng kết quá trình thực hiện giai đoạn Đồ án chuyên ngành (mục~\ref{sec:dacn-progress}), phân tích rõ các giới hạn kỹ thuật và rủi ro hiện hữu (mục~\ref{sec:limits-risks}), từ đó xây dựng lộ trình triển khai chi tiết 16 tuần cho giai đoạn Đồ án tốt nghiệp (mục~\ref{sec:next-plan}) theo đúng khoảng cách giữa trạng thái hiện tại và hệ thống pipeline hoàn chỉnh.
 
-\section{Quá trình thực hiện giai đoạn ĐACN}
+\section{Tiến độ thực hiện giai đoạn hiện tại}
 \label{sec:dacn-progress}
 
 Giai đoạn ĐACN được triển khai theo quy trình khép kín gồm bốn đợt công việc chính, quản lý mã nguồn tập trung qua Git và Pull Request. Bảng~\ref{tab:timeline} và Bảng~\ref{tab:roles} tóm tắt tiến độ thực hiện và phạm vi phụ trách thực tế của từng thành viên.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}
 \label{tab:timeline}
@@ -24,7 +24,7 @@ Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TE
 \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}
 \label{tab:roles}
@@ -53,7 +53,7 @@ Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TE
 
 Bảng~\ref{tab:risks} xác định các rủi ro kỹ thuật trọng yếu của giai đoạn ĐATN cùng phương án phòng ngừa.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}
 \label{tab:risks}
@@ -70,11 +70,11 @@ Rủi ro tiến độ trong giai đoạn thi cử & Trung bình & Phân công m�
 \end{tabularx}
 \end{table}
 
-\section{Roadmap triển khai giai đoạn ĐATN (16 tuần)}
+\section{Lộ trình triển khai giai đoạn tiếp theo}
 \label{sec:next-plan}
 \label{sec:eval-plan}
 
-\subsection{Mục tiêu giai đoạn ĐATN}
+\subsection{Mục tiêu triển khai}
 \begin{enumerate}[label=(G\arabic*)]
   \item \textbf{Hiện thực và kiểm chứng đủ 3 mô-đun của Pipeline đầu-cuối:} tiền xử lý OpenCV có điều kiện, bộ phát hiện bố cục hai chế độ (chính xác cao \& cân bằng) kèm nhánh chuyên dụng bảng Table-Transformer, và hậu xử lý không gian + sắp xếp thứ tự đọc.
   \item \textbf{Chứng minh định lượng giá trị từng mô-đun:} mọi bước tiền xử lý và hậu xử lý chỉ được đưa vào cấu hình mặc định khi chứng minh cải thiện thực tế theo tiêu chí ở Bảng~\ref{tab:eval-plan}.
@@ -82,7 +82,7 @@ Rủi ro tiến độ trong giai đoạn thi cử & Trung bình & Phân công m�
   \item \textbf{Đóng gói hệ thống và bản trình diễn (Demo):} cung cấp giao diện/CLI chạy đầu-cuối từ tệp PDF hoặc ảnh sang cấu trúc JSON chuẩn sẵn sàng kết nối OCR/IDP.
 \end{enumerate}
 
-\subsection{Các gói công việc và phân công nhân sự}
+\subsection{Gói công việc và phân công nhân sự}
 
 \begin{longtable}{C{0.9cm}L{5.2cm}C{1.2cm}L{2.4cm}L{3.7cm}}
 \caption{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}\label{tab:wp}\\
@@ -103,7 +103,7 @@ WP8 & \textbf{Báo cáo, slide và phát hành mã nguồn:} cập nhật toàn 
 \bottomrule
 \end{longtable}
 
-\subsection{Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}
+\subsection{Kế hoạch kiểm chứng các mô-đun}
 
 \begin{longtable}{L{2.8cm}L{5.8cm}L{5.2cm}}
 \caption{Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}\label{tab:eval-plan}\\
@@ -122,11 +122,11 @@ Pipeline đầu-cuối & Chạy liên hoàn cả ba mô-đun trên 1.000 trang t
 \bottomrule
 \end{longtable}
 
-\subsection{Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}
+\subsection{Lịch trình và cột mốc bàn giao}
 
 Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian nghỉ lễ), tiến độ song song hóa theo biểu đồ Gantt ở Hình~\ref{fig:gantt} và kiểm soát qua năm cột mốc bàn giao tại Bảng~\ref{tab:milestones}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
   \foreach \w in {1,...,16} {
@@ -157,7 +157,7 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 \label{fig:gantt}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}
 \label{tab:milestones}
