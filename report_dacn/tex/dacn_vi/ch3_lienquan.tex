@@ -83,20 +83,20 @@ Kho dữ liệu công khai cho phân tích và hiểu tài liệu được phân
 \label{tab:datasets}
 \small
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{L{2.8cm}rC{1.4cm}L{2.5cm}L{2.8cm}L{3.2cm}}
+\begin{tabular}{L{2.45cm}rC{1.35cm}L{2.55cm}L{2.45cm}L{1.85cm}L{3.25cm}}
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền / Nguồn ảnh} & \textbf{Vai trò trong đồ án} \\ \midrule
-PubLayNet~\cite{zhong2019publaynet} & 358.353 trang & 5 & Tự động (XML--PDF) & Bài báo y sinh (PubMed) & Pre-training trọng số nền; đánh giá chéo (ĐATN) \\
-DocBank~\cite{li2020docbank} & 500.000 trang & 13 token & Giám sát yếu (\LaTeX) & Bài báo arXiv (2014--2018) & Tham khảo mức token đa phương thức \\
-DocLayNet~\cite{pfitzmann2022doclaynet} & 80.863 trang & 11 & Thủ công + CCS bám \code{pdf\_cells} & 6 miền thực tế (tài chính, luật, kỹ thuật...) & \textbf{Chuẩn vàng benchmark chính} \\
-M6Doc~\cite{cheng2023m6doc} & 9.080 trang & 74 & Thủ công (237.116 vùng) & 7 loại song ngữ Anh--Trung (64\% PDF, 31\% scan, 5\% chụp) & Tham khảo hệ nhãn chi tiết \& ảnh chụp \\
-D4LA~\cite{da2023vgt} & 11.092 ảnh & 27 & Thủ công (8.868/2.224) & 12 loại tài liệu quét nhiễu (IIT-CDIP) & Thước đo độ bền trên ảnh quét \\
-RoDLA (DocLayNet-P)~\cite{chen2024rodla} & $\approx$450.000 ảnh & 11 & Tổng hợp 12 biến dạng & Kiểm định kháng nhiễu & Tham khảo kiểm thử ảnh scan/chụp \\
-IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13.000 trang & 5 đồ họa & Thủ công & Báo cáo thường niên (29 tập đoàn) & Kiểm thử lớp đồ họa (ĐATN) \\
-PubTables-1M~\cite{smock2022pubtables} & 575.305 trang; 947.642 bảng & 2 (TD); 6 (TSR) & Tự động khớp XML--PDF + chuẩn hóa & Bài báo y sinh (+ PubTables-v2 2025) & Nền cho mô-đun trích xuất bảng TATR \\
-FUNSD~\cite{jaume2019funsd} & 199 trang & 4 thực thể & Thủ công (9.707 thực thể) & Biểu mẫu quét nhiều nhiễu & Nguồn ảnh nhiễu kiểm thử tiền xử lý \\
-CORD~\cite{park2019cord} & 1.000 hóa đơn & 30 trường & Thủ công & Hóa đơn bán lẻ chụp thực tế & Ngoài phạm vi (tác vụ KIE hậu OCR) \\
-OmniDocBench~\cite{ouyang2025omnidocbench} & 981 trang & Đa cấp & Thủ công toàn trình & 9 loại tài liệu đa dạng & Tham khảo đánh giá toàn trình VLM \\
+\textbf{Bộ dữ liệu} & \textbf{Quy mô} & \textbf{Số lớp} & \textbf{Cách gán nhãn} & \textbf{Miền tài liệu} & \textbf{Nguồn ảnh} & \textbf{Vai trò trong đồ án} \\ \midrule
+PubLayNet~\cite{zhong2019publaynet} & 358.353 & 5 & Tự động từ XML--PDF & Bài báo y sinh & PDF số & Tiền huấn luyện trọng số nền \\
+DocBank~\cite{li2020docbank} & 500.000 & 13 & Tự động từ mã \LaTeX & Bài báo khoa học & PDF số & Tham khảo gán nhãn đa phương thức \\
+DocLayNet~\cite{pfitzmann2022doclaynet} & 80.863 & 11 & Thủ công theo ô chữ & Đa miền 6 loại & PDF số & \textbf{Huấn luyện và đánh giá chính} \\
+M6Doc~\cite{cheng2023m6doc} & 9.080 & 74 & Thủ công & Song ngữ 7 loại & PDF, scan, chụp & Tham khảo hệ nhãn chi tiết \\
+D4LA~\cite{da2023vgt} & 11.092 & 27 & Thủ công & Lưu trữ 12 loại & Ảnh quét & Tham khảo độ bền ảnh quét \\
+RoDLA~\cite{chen2024rodla} & 450.000 & 11 & Tổng hợp biến dạng & Đa miền 6 loại & Ảnh biến dạng & Tham khảo kiểm thử biến dạng \\
+IIIT-AR-13K~\cite{mondal2020iiitar13k} & 13.000 & 5 & Thủ công & Báo cáo thường niên & PDF số & Mở rộng kiểm thử lớp đồ họa \\
+PubTables-1M~\cite{smock2022pubtables} & 575.305 & 8 & Tự động từ XML--PDF & Bài báo y sinh & PDF số & Mở rộng trích xuất cấu trúc bảng \\
+FUNSD~\cite{jaume2019funsd} & 199 & 4 & Thủ công & Biểu mẫu hành chính & Ảnh quét & Mở rộng kiểm thử tiền xử lý nhiễu \\
+CORD~\cite{park2019cord} & 1.000 & 30 & Thủ công & Hóa đơn bán lẻ & Ảnh chụp & Ngoài phạm vi đồ án \\
+OmniDocBench~\cite{ouyang2025omnidocbench} & 981 & Đa cấp & Thủ công & Đa miền 9 loại & PDF, scan & Tham khảo đánh giá toàn trình VLM \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

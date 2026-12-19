@@ -5,32 +5,35 @@
 \contentsline {table}{\numberline {1.2}{\ignorespaces Ma trận truy vết xuyên suốt giữa vấn đề, mục tiêu, giải pháp và đánh giá}}{5}{table.caption.15}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {2.1}{\ignorespaces Định nghĩa tổng quát hệ nhãn bố cục 11 lớp chuẩn của DocLayNet}}{7}{table.caption.16}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Đối chiếu tổng quát cơ sở lý thuyết ba họ mô hình phát hiện trong bài toán DLA}}{13}{table.caption.20}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Đối chiếu các bộ dữ liệu chuẩn cho bài toán phân tích bố cục tài liệu}}{14}{table.caption.21}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Đối chiếu các nhóm giải pháp theo yêu cầu thiết kế Pipeline}}{16}{table.3.2}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Đối chiếu hệ sinh thái bộ dữ liệu chuẩn quốc tế cho bài toán phân tích bố cục tài liệu}}{19}{table.caption.23}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Tổng hợp các bộ dữ liệu tài liệu tiếng Việt và khoảng trống thực tiễn}}{20}{table.caption.24}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Đối chiếu ánh xạ và xung đột ngữ nghĩa giữa tập nhãn mục tiêu và các bộ dữ liệu chuẩn}}{21}{table.caption.25}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Tổng hợp đối chiếu các họ mô hình và giải pháp cho pipeline phân tích bố cục tài liệu}}{29}{table.3.4}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}}{20}{table.caption.27}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}}{20}{table.caption.28}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}}{21}{table.caption.29}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text { px}$)}}{22}{table.caption.31}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}}{22}{table.caption.32}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Phát biểu các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}}{24}{table.4.6}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}}{35}{table.caption.48}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}}{35}{table.caption.49}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}}{36}{table.caption.50}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text { px}$)}}{37}{table.caption.52}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}}{37}{table.caption.53}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Phát biểu các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}}{39}{table.4.6}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Kết quả kiểm chứng tăng tiến từng tầng của Pipeline 5 (\texttt {Cascade-3.5}) trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị: \%)}}{34}{table.caption.58}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces So sánh tổng quát năm Pipeline đề xuất với mô hình nền \texttt {DINO+M2Doc} trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị hiệu năng: \%)}}{35}{table.caption.59}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Kết quả kiểm chứng tăng tiến từng tầng của Pipeline 5 (\texttt {Cascade-3.5}) trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị: \%)}}{49}{table.caption.79}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces So sánh tổng quát năm Pipeline đề xuất với mô hình nền \texttt {DINO+M2Doc} trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị hiệu năng: \%)}}{50}{table.caption.80}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{38}{table.caption.62}%
-\contentsline {table}{\numberline {6.2}{\ignorespaces Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}}{40}{table.caption.68}%
-\contentsline {table}{\numberline {6.3}{\ignorespaces Bảng tổng kết đối chiếu chuỗi Method 15--31 với \texttt {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}}{45}{table.caption.83}%
-\contentsline {table}{\numberline {6.4}{\ignorespaces Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}}{45}{table.caption.84}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{53}{table.caption.83}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}}{55}{table.caption.89}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Bảng tổng kết đối chiếu chuỗi Method 15--31 với \texttt {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}}{60}{table.caption.104}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}}{60}{table.caption.105}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{48}{table.caption.87}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{48}{table.caption.88}%
-\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{49}{table.caption.91}%
-\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{50}{table.7.4}%
-\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}}{52}{table.7.5}%
-\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{53}{table.caption.93}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{63}{table.caption.108}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{63}{table.caption.109}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{64}{table.caption.112}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{65}{table.7.4}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}}{67}{table.7.5}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{68}{table.caption.114}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}}{61}{table.caption.96}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}}{77}{table.caption.117}%
 \addvspace {10\p@ }

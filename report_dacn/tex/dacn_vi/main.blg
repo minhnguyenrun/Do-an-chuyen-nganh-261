@@ -20,50 +20,50 @@ Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'field_info' (item size: 4) to 13960 items.
+Reallocating 'field_info' (item size: 4) to 15220 items.
 Database file #1: main-blx.bib
 Database file #2: refs/dacn.bib
 Biblatex version: 3.19
 Reallocating 'wiz_functions' (item size: 4) to 9000 items.
 Reallocating 'singl_function' (item size: 4) to 100 items.
-You've used 64 entries,
+You've used 73 entries,
             6399 wiz_defined-function locations,
-            1496 strings with 20431 characters,
-and the built_in function-call counts, 604934 in all, are:
-= -- 51619
-> -- 7339
-< -- 1451
-+ -- 21200
-- -- 3260
-* -- 42673
-:= -- 76250
+            1542 strings with 21940 characters,
+and the built_in function-call counts, 671320 in all, are:
+= -- 56981
+> -- 8238
+< -- 1631
++ -- 23360
+- -- 3604
+* -- 47197
+:= -- 84175
 add.period$ -- 0
-call.type$ -- 64
-change.case$ -- 476
+call.type$ -- 73
+change.case$ -- 539
 chr.to.int$ -- 42
-cite$ -- 126
-duplicate$ -- 68847
-empty$ -- 48813
-format.name$ -- 5243
-if$ -- 117208
+cite$ -- 144
+duplicate$ -- 76491
+empty$ -- 54437
+format.name$ -- 5869
+if$ -- 130272
 int.to.chr$ -- 0
-int.to.str$ -- 134
+int.to.str$ -- 151
 missing$ -- 0
-newline$ -- 2360
-num.names$ -- 2450
-pop$ -- 24851
+newline$ -- 2630
+num.names$ -- 2789
+pop$ -- 28174
 preamble$ -- 1
-purify$ -- 1039
+purify$ -- 1166
 quote$ -- 0
-skip$ -- 10497
+skip$ -- 11968
 stack$ -- 0
-substring$ -- 93473
-swap$ -- 9424
-text.length$ -- 1687
+substring$ -- 102877
+swap$ -- 10607
+text.length$ -- 1893
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 2164
+type$ -- 2470
 warning$ -- 0
-while$ -- 9945
+while$ -- 10982
 width$ -- 0
-write$ -- 2297
+write$ -- 2558
