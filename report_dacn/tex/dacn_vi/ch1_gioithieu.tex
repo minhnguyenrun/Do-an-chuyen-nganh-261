@@ -11,7 +11,7 @@ Nếu đưa thẳng trang tài liệu vào bộ nhận dạng ký tự quang h�
   thân văn bản, đọc xuyên qua ranh giới nhiều cột và phá vỡ hoàn toàn
 cấu trúc hàng--cột của bảng biểu.
 
-Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là module nền tảng đặt trước OCR nhằm giải quyết vấn đề trên: từ ảnh một trang tài liệu, DLA tự động phát hiện, định vị hộp bao (bounding box), phân loại vai trò ngữ nghĩa và cắt tách từng vùng không gian phục vụ các module hạ nguồn (Hình~\ref{fig:ch1-dla-demo}):
+Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là module nền tảng đặt trước OCR nhằm giải quyết vấn đề trên: từ ảnh một trang tài liệu, DLA tự động phát hiện, định vị bounding box, phân loại vai trò ngữ nghĩa và cắt tách từng vùng không gian phục vụ các module hạ nguồn (Hình~\ref{fig:ch1-dla-demo}):
 \begin{itemize}
   \item Vùng Table được chuyển sang phần trích xuất cấu trúc bảng chuyên dụng, vùng Formula sang bộ nhận dạng công thức, còn các khối văn bản sang bộ OCR;
   \item Các vùng phụ lặp lại (đầu trang, chân trang) được tách khỏi luồng nội dung chính và các khối nội dung còn lại được sắp xếp theo đúng thứ tự đọc tự nhiên;
@@ -21,7 +21,7 @@ Phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA) là m
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch1_dla_demo.png}
-  \caption{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn hộp bao các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn.}
+  \caption{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn bounding box các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn.}
   \label{fig:ch1-dla-demo}
 \end{figure}
 Thực nghiệm trên DocLayNet~\cite{pfitzmann2022doclaynet} cho thấy các mô hình huấn luyện trên miền hẹp (chẳng hạn chỉ bài báo khoa học) suy giảm rõ rệt khi gặp tài liệu đa miền có bố cục phức tạp. Do đó, việc xây dựng một \emph{pipeline phân tích bố cục ảnh tài liệu đầu-cuối} có cơ sở lý thuyết, chuẩn hóa dữ liệu bài bản và đánh giá đối chứng định lượng là yêu cầu cấp thiết.
@@ -90,7 +90,7 @@ Báo cáo được tổ chức thành tám chương đi theo mạch từ vấn �
   \item \textbf{Chương~\ref{chap:intro} (Giới thiệu):} trình bày bối cảnh, năm vấn đề thực tiễn, mục đích, mục tiêu, phạm vi và ma trận truy vết.
   \item \textbf{Chương~\ref{chap:theory} (Cơ sở lý thuyết):} hệ thống hóa các kiến thức nền tảng phục vụ ba khối của pipeline (ảnh tài liệu, hệ nhãn và định dạng, tiền xử lý OpenCV, các họ mô hình phát hiện/đa phương thức, hậu xử lý không gian và thứ tự đọc).
   \item \textbf{Chương~\ref{chap:related} (Nghiên cứu tổng quan):} khảo sát các bộ dữ liệu chuẩn, ba họ mô hình chính, bộ công cụ pipeline hiện có và tổng hợp khoảng trống nghiên cứu.
-  \item \textbf{Chương~\ref{chap:analysis} (Phân tích bài toán, dữ liệu và yêu cầu):} phát biểu hình thức bài toán, phân tích dữ liệu DocLayNet và chất lượng ảnh, chuẩn hóa nhãn/định dạng và phát biểu chi tiết chín yêu cầu của đề tài.
+  \item \textbf{Chương~\ref{chap:analysis} (Phân tích bài toán, dữ liệu và yêu cầu):} phát biểu hình thức bài toán, phân tích dữ liệu DocLayNet và chất lượng ảnh, chuẩn hóa nhãn/định dạng và đặc tả hệ thống yêu cầu chức năng, phi chức năng của pipeline.
   \item \textbf{Chương~\ref{chap:solution} (Thiết kế kiến trúc Pipeline và Giải pháp đề xuất):} thiết kế kiến trúc pipeline tổng thể 3 module nối tiếp, trình bày và biện luận lựa chọn các phương án cho module phát hiện, đồng thời phân định phần kế thừa và phần nhóm tự làm.
   \item \textbf{Chương~\ref{chap:eval} (Phương pháp đánh giá và Kết quả thực nghiệm tiền đề):} định nghĩa bộ chỉ số đánh giá thống nhất, trình bày kết quả POC của 3 họ mô hình, kết quả các phương án cải tiến trọng tâm và so sánh tổng hợp trade-off.
   \item \textbf{Chương~\ref{chap:plan} (Quá trình thực hiện và Roadmap giai đoạn ĐATN):} ghi nhận tiến độ ĐACN, giới hạn/rủi ro kỹ thuật và kế hoạch chi tiết 16 tuần cho ĐATN.

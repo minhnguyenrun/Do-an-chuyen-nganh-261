@@ -42,7 +42,7 @@ Page-footer & Thành phần định danh lặp lại cố định ở vùng lề
 \end{tabularx}
 \end{table}
 
-\subsection{Chuẩn biểu diễn hộp bao và quy đổi tọa độ}
+\subsection{Chuẩn biểu diễn bounding box và quy đổi tọa độ}
 Mỗi vùng bố cục trên ảnh kích thước $W\times H$ được biểu diễn bằng một hộp chữ nhật song song trục. Ba chuẩn tọa độ được sử dụng xuyên suốt trong dữ liệu chuẩn hóa, bộ huấn luyện/suy luận và bộ chấm điểm thống nhất của đề tài gồm:
 \begin{itemize}
   \item \textbf{COCO JSON}~\cite{lin2014coco} (\emph{định dạng lưu trữ trung tâm}): mỗi hộp có dạng $[x, y, w, h]$ theo pixel với $(x,y)$ là góc trên trái, kèm \code{category\_id}, \code{image\_id} và \code{score} (khi dự đoán).
@@ -88,7 +88,7 @@ Bước tiền xử lý được thực thi trực tiếp trong toàn bộ năm 
 \section{Các họ mô hình phát hiện và phân tích bố cục}
 \label{sec:th-detection}
 
-Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ (kèm thông tin bổ sung nếu có) sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ hộp bao, nhãn lớp và điểm tin cậy. Kiến trúc mạng phát hiện hiện đại nhìn chung gồm ba khối: \textbf{Backbone} (như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp), \textbf{Neck} (như Feature Pyramid Network -- FPN~\cite{lin2017fpn} hợp nhất bản đồ đặc trưng đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel; trong đó mức phân giải cao $P_2$ stride 4 đặc biệt quan trọng để bảo toàn chi tiết các vùng nhỏ như \textit{Footnote}, \textit{Page-header} và \textit{Caption}) và \textbf{Head} dự đoán hộp cùng lớp. Dưới đây là cơ sở lý thuyết chi tiết của bốn nhóm kiến trúc cốt lõi được khảo sát và thực nghiệm trong đề tài.
+Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ (kèm thông tin bổ sung nếu có) sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ bounding box, nhãn lớp và điểm tin cậy. Kiến trúc mạng phát hiện hiện đại nhìn chung gồm ba khối: \textbf{Backbone} (như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp), \textbf{Neck} (như Feature Pyramid Network -- FPN~\cite{lin2017fpn} hợp nhất bản đồ đặc trưng đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel; trong đó mức phân giải cao $P_2$ stride 4 đặc biệt quan trọng để bảo toàn chi tiết các vùng nhỏ như \textit{Footnote}, \textit{Page-header} và \textit{Caption}) và \textbf{Head} dự đoán hộp cùng lớp. Dưới đây là cơ sở lý thuyết chi tiết của bốn nhóm kiến trúc cốt lõi được khảo sát và thực nghiệm trong đề tài.
 
 \subsection{Mô hình phát hiện hai giai đoạn}
 Họ R-CNN tách bài toán phát hiện thành hai giai đoạn nối tiếp -- \emph{đề xuất vùng ứng viên} và \emph{phân loại, tinh chỉnh tọa độ} -- giúp đạt độ chính xác định vị cao ngay từ giai đoạn sớm của học sâu:

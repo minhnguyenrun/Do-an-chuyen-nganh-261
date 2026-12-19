@@ -40,7 +40,7 @@ Khác với bài toán phát hiện đối tượng trên ảnh tự nhiên (nh�
   % Tier 3: y center = -5.44
   \draw[tierpost] (-6.8,-6.52) rectangle (6.8,-4.36);
   \node[anchor=west, font=\footnotesize\bfseries] at (-6.55,-4.66) {3. Hậu xử lý hình học không gian \& Khôi phục thứ tự đọc};
-  \node[subboxwide] (t3a) at (-3.30,-5.66) {\textbf{Tinh chỉnh \& Lọc chồng lấn hộp bao}\\Soft-NMS, lọc bao hàm $\mathrm{IoA}$, tránh nhòe biên WBF};
+  \node[subboxwide] (t3a) at (-3.30,-5.66) {\textbf{Tinh chỉnh \& Lọc chồng lấn bounding box}\\Soft-NMS, lọc bao hàm $\mathrm{IoA}$, tránh nhòe biên WBF};
   \node[subboxwide] (t3b) at (3.30,-5.66) {\textbf{Khôi phục thứ tự đọc logic}\\Recursive XY-Cut, XY-Cut++, LayoutReader};
 
   % Tier 4: y center = -8.12
@@ -235,7 +235,7 @@ Kế thừa các mô hình OCR-free như Nougat~\cite{blecher2023nougat}, GOT-OC
 \subsection{Nhóm mô hình chuyên biệt trích xuất bảng}
 \label{sec:rel-table}
 
-Bộ phát hiện bố cục tổng quát mới chỉ dừng ở tác vụ \emph{Table Detection (TD)} --- định vị hộp bao chứa bảng trên trang. Để chuyển đổi bảng thành dữ liệu có cấu trúc phục vụ cơ sở dữ liệu hay phân tích tài chính, hệ thống cần giải hai tác vụ phức tạp hơn là \emph{Table Structure Recognition (TSR)} (xác định từng hàng, cột và ô gộp kể cả bảng không viền) và \emph{Table Functional Analysis (FA)} (phân tách ô tiêu đề).
+Bộ phát hiện bố cục tổng quát mới chỉ dừng ở tác vụ \emph{Table Detection (TD)} --- định vị bounding box chứa bảng trên trang. Để chuyển đổi bảng thành dữ liệu có cấu trúc phục vụ cơ sở dữ liệu hay phân tích tài chính, hệ thống cần giải hai tác vụ phức tạp hơn là \emph{Table Structure Recognition (TSR)} (xác định từng hàng, cột và ô gộp kể cả bảng không viền) và \emph{Table Functional Analysis (FA)} (phân tách ô tiêu đề).
 
 \paragraph{Nhánh CNN --- Tiêu biểu: CascadeTabNet.}
 \textbf{CascadeTabNet}~\cite{prasad2020cascadetabnet} kết hợp Cascade Mask R-CNN với backbone duy trì độ phân giải cao HRNetV2p để vừa phát hiện bảng vừa phân đoạn ô, tách riêng xử lý bảng có đường kẻ và không đường kẻ kết hợp Iterative Transfer Learning cùng phép biến đổi \emph{Dilation/Smudge} nhằm tận dụng tập dữ liệu nhỏ. Trên tập tiếng Việt UIT-DODV, CascadeTabNet đạt 73,40\% mAP và 80,05\% AP75~\cite{dieu2021uitdodv}, nhưng kiến trúc HRNet nặng nề và tính ổn định suy giảm rõ khi chuyển sang bảng đa miền phức tạp.
@@ -270,7 +270,7 @@ Các nền tảng mã nguồn mở giai đoạn 2024--2026 như \textbf{Docling}
 
 Đầu ra thô từ module phát hiện cần qua hai bước xử lý hình học không gian trước khi cấp cho OCR hoặc hệ thống lưu trữ:
 
-\paragraph{Tinh chỉnh và lọc chồng lấn hộp bao.}
+\paragraph{Tinh chỉnh và lọc chồng lấn bounding box.}
 Trên trang dày đặc chữ, Hard NMS dễ xóa nhầm hai dòng sát nhau khi điểm tin cậy và độ khớp biên bị lệch pha, trong khi \textbf{Soft-NMS}~\cite{bodla2017softnms} hạ mềm điểm tin cậy theo hàm Gaussian $s_i \leftarrow s_i \exp(-\mathrm{IoU}^2/\sigma)$ giúp bảo toàn các khối văn bản kề cận tốt hơn. Khi kết hợp nhiều bộ phát hiện bằng \textbf{WBF}~\cite{solovyev2021wbf}, phép trung bình hóa tọa độ dễ làm nhòe ranh giới sắc nét của hộp chữ ở ngưỡng $\mathrm{AP}_{95}$; do đó cần hiệu chuẩn thang xác suất~\cite{zadrozny2002calibration} rồi ưu tiên chọn cạnh sắc nét của mô hình chủ lực thay vì trung bình hóa thô. Đồng thời, do $\mathrm{IoU}$ truyền thống rất nhỏ khi một khối chữ nhỏ nằm lọt thỏm trong hộp \textit{Table} hoặc \textit{Picture} lớn, bắt buộc phải áp dụng \textbf{lọc hộp lồng nhau theo tỉ lệ bao hàm $\mathrm{IoA}$}:
 \begin{equation}
   \mathrm{IoA}(A,B) = \frac{\mathrm{Area}(A \cap B)}{\min\big(\mathrm{Area}(A),\, \mathrm{Area}(B)\big)}.
@@ -281,7 +281,7 @@ Khi $\mathrm{IoA}(A,B) \ge 0{,}8$, hệ thống ưu tiên giữ lại \textit{Ta
 \paragraph{Khôi phục thứ tự đọc logic.}
 Sắp xếp tọa độ cơ bản theo thứ tự Trái--Phải/Trên--Dưới chỉ đạt \textbf{69,74\% BLEU} (độ lệch vị trí trung bình $\mathrm{ARD} = 8{,}47$) trên 500.000 trang ReadingBank vì đọc xuyên qua ranh giới nhiều cột~\cite{wang2021layoutreader}. Ba phương pháp khắc phục tiêu biểu gồm:
 \begin{itemize}
-  \item \textbf{Recursive XY-Cut}~\cite{nagy1984xycut}: chiếu các hộp bao lên trục $X, Y$ và cắt đệ quy tại khoảng trắng lớn nhất; rất nhanh trên CPU thuần và chính xác với bố cục cột vuông vắn (Manhattan), nhưng thất bại trên bố cục chữ L hoặc hình/bảng cắt ngang hai cột.
+  \item \textbf{Recursive XY-Cut}~\cite{nagy1984xycut}: chiếu các bounding box lên trục $X, Y$ và cắt đệ quy tại khoảng trắng lớn nhất; rất nhanh trên CPU thuần và chính xác với bố cục cột vuông vắn (Manhattan), nhưng thất bại trên bố cục chữ L hoặc hình/bảng cắt ngang hai cột.
   \item \textbf{XY-Cut++} (2025): nâng cấp thành quy trình ba pha kết hợp nhãn ngữ nghĩa nông --- (1) \emph{Pre-Mask} tạm ẩn các phần tử gây nhiễu như hình, bảng, tiêu đề vắt ngang; (2) \emph{MGS} cắt đa mức thích ứng mật độ; và (3) \emph{Cross-Modal Matching} ghép lại các phần tử bị ẩn về đúng vùng neo gần nhất --- đạt \textbf{98,8\% BLEU} trên DocBench-100, giảm 93,5\% lỗi ARD ($0{,}139 \to 0{,}009$) với tốc độ tới 514 FPS trên CPU (Rust), dù có độ nhạy nhẹ theo chất lượng nhãn từ bộ phát hiện.
   \item \textbf{LayoutReader}~\cite{wang2021layoutreader}: mô hình Seq2Seq mã hóa văn bản và tọa độ 2D đạt \textbf{97,32\% BLEU} ($\mathrm{ARD} = 2{,}31$) khi chỉ dùng tọa độ hình học 2D (+27,58 điểm BLEU so với sắp xếp cơ bản) và \textbf{98,19\% BLEU} ($\mathrm{ARD} = 1{,}75$) khi kết hợp văn bản trên ReadingBank. Bằng chứng này khẳng định thông tin hình học không gian 2D đóng vai trò áp đảo, nhưng LayoutReader đòi hỏi GPU và khó chuyển thẳng từ mức từ sang mức khối/dòng.
 \end{itemize}
