@@ -37,9 +37,9 @@
 \citation{li2020docbank}
 \abx@aux@cite{0}{li2020docbank}
 \abx@aux@segm{0}{0}{li2020docbank}
-\@writefile{lof}{\contentsline {figure}{\numberline {1.1}{\ignorespaces Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn hộp bao các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn.}}{2}{figure.caption.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1.1}{\ignorespaces Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn bounding box các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn.}}{2}{figure.caption.8}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:ch1-dla-demo}{{1.1}{2}{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn hộp bao các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn}{figure.caption.8}{}}
+\newlabel{fig:ch1-dla-demo}{{1.1}{2}{Minh họa bài toán phân tích bố cục ảnh tài liệu: (a) ảnh trang tài liệu gốc, (b) phát hiện và gán nhãn bounding box các vùng bố cục, và (c) cắt tách từng vùng đầu ra định tuyến sang các module hạ nguồn}{figure.caption.8}{}}
 \newlabel{fig:ch1-dla-demo@cref}{{[figure][1][1]1.1}{[1][1][]2}}
 \@writefile{toc}{\contentsline {section}{\numberline {1.2}Đặt vấn đề}{2}{section.1.2}\protected@file@percent }
 \newlabel{sec:problem}{{1.2}{2}{Đặt vấn đề}{section.1.2}{}}
@@ -89,10 +89,10 @@
 \@writefile{lot}{\contentsline {table}{\numberline {2.1}{\ignorespaces Định nghĩa tổng quát hệ nhãn bố cục 11 lớp chuẩn của DocLayNet}}{7}{table.caption.17}\protected@file@percent }
 \newlabel{tab:doclaynet-classes}{{2.1}{7}{Định nghĩa tổng quát hệ nhãn bố cục 11 lớp chuẩn của DocLayNet}{table.caption.17}{}}
 \newlabel{tab:doclaynet-classes@cref}{{[table][1][2]2.1}{[1][7][]7}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.3}Chuẩn biểu diễn hộp bao và quy đổi tọa độ}{7}{subsection.2.1.3}\protected@file@percent }
-\newlabel{eq:coco2voc}{{2.1}{7}{Chuẩn biểu diễn hộp bao và quy đổi tọa độ}{equation.2.1.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1.3}Chuẩn biểu diễn bounding box và quy đổi tọa độ}{7}{subsection.2.1.3}\protected@file@percent }
+\newlabel{eq:coco2voc}{{2.1}{7}{Chuẩn biểu diễn bounding box và quy đổi tọa độ}{equation.2.1.1}{}}
 \newlabel{eq:coco2voc@cref}{{[equation][1][2]2.1}{[1][7][]7}}
-\newlabel{eq:coco2yolo}{{2.2}{7}{Chuẩn biểu diễn hộp bao và quy đổi tọa độ}{equation.2.1.2}{}}
+\newlabel{eq:coco2yolo}{{2.2}{7}{Chuẩn biểu diễn bounding box và quy đổi tọa độ}{equation.2.1.2}{}}
 \newlabel{eq:coco2yolo@cref}{{[equation][2][2]2.2}{[1][7][]7}}
 \citation{otsu1979}
 \abx@aux@cite{0}{otsu1979}
@@ -340,60 +340,34 @@
 \citation{dieu2021uitdodv}
 \abx@aux@cite{0}{dieu2021uitdodv}
 \abx@aux@segm{0}{0}{dieu2021uitdodv}
-\citation{oliveira2018dhsegment}
-\abx@aux@cite{0}{oliveira2018dhsegment}
-\abx@aux@segm{0}{0}{oliveira2018dhsegment}
-\citation{he2017mask}
-\abx@aux@cite{0}{he2017mask}
-\abx@aux@segm{0}{0}{he2017mask}
+\citation{ren2017faster}
+\abx@aux@cite{0}{ren2017faster}
+\abx@aux@segm{0}{0}{ren2017faster}
+\citation{cai2018cascade}
+\abx@aux@cite{0}{cai2018cascade}
+\abx@aux@segm{0}{0}{cai2018cascade}
+\citation{pfitzmann2022doclaynet}
+\abx@aux@cite{0}{pfitzmann2022doclaynet}
+\abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
 \@writefile{lof}{\contentsline {figure}{\numberline {3.4}{\ignorespaces Minh họa trang mẫu gốc và phân vùng bố cục của bộ dữ liệu FUNSD.}}{18}{figure.caption.25}\protected@file@percent }
 \newlabel{fig:ch3-ds-funsd}{{3.4}{18}{Minh họa trang mẫu gốc và phân vùng bố cục của bộ dữ liệu FUNSD}{figure.caption.25}{}}
 \newlabel{fig:ch3-ds-funsd@cref}{{[figure][4][3]3.4}{[1][17][]18}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {3.2.2}Bộ dữ liệu tài liệu tiếng Việt}{18}{subsection.3.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.3}Các nhóm mô hình giải pháp}{18}{section.3.3}\protected@file@percent }
-\newlabel{sec:rel-models}{{3.3}{18}{Các nhóm mô hình giải pháp}{section.3.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3.3}Các công trình phát hiện và phân tích bố cục liên quan}{18}{section.3.3}\protected@file@percent }
+\newlabel{sec:rel-models}{{3.3}{18}{Các công trình phát hiện và phân tích bố cục liên quan}{section.3.3}{}}
 \newlabel{sec:rel-models@cref}{{[section][3][3]3.3}{[1][18][]18}}
-\citation{ren2017faster}
-\abx@aux@cite{0}{ren2017faster}
-\abx@aux@segm{0}{0}{ren2017faster}
-\citation{pfitzmann2022doclaynet}
-\abx@aux@cite{0}{pfitzmann2022doclaynet}
-\abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
-\citation{cai2018cascade}
-\abx@aux@cite{0}{cai2018cascade}
-\abx@aux@segm{0}{0}{cai2018cascade}
-\citation{redmon2016yolo}
-\abx@aux@cite{0}{redmon2016yolo}
-\abx@aux@segm{0}{0}{redmon2016yolo}
 \citation{wang2024yolov10}
 \abx@aux@cite{0}{wang2024yolov10}
 \abx@aux@segm{0}{0}{wang2024yolov10}
-\citation{ultralytics2025yolo26}
-\abx@aux@cite{0}{ultralytics2025yolo26}
-\abx@aux@segm{0}{0}{ultralytics2025yolo26}
 \citation{zhao2024doclayoutyolo}
 \abx@aux@cite{0}{zhao2024doclayoutyolo}
 \abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
 \citation{zhao2024doclayoutyolo}
 \abx@aux@cite{0}{zhao2024doclayoutyolo}
 \abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
-\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Tổng hợp các bộ dữ liệu tài liệu tiếng Việt và khoảng trống thực tiễn}}{19}{table.caption.26}\protected@file@percent }
-\newlabel{tab:vn-datasets}{{3.2}{19}{Tổng hợp các bộ dữ liệu tài liệu tiếng Việt và khoảng trống thực tiễn}{table.caption.26}{}}
-\newlabel{tab:vn-datasets@cref}{{[table][2][3]3.2}{[1][18][]19}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Nhóm mô hình phát hiện thuần thị giác}{19}{subsection.3.3.1}\protected@file@percent }
-\newlabel{sec:rel-detectors}{{3.3.1}{19}{Nhóm mô hình phát hiện thuần thị giác}{subsection.3.3.1}{}}
-\newlabel{sec:rel-detectors@cref}{{[subsection][1][3,3]3.3.1}{[1][18][]19}}
-\@writefile{toc}{\contentsline {paragraph}{Nhánh Two-stage CNN --- Tiêu biểu: Faster R-CNN và Cascade R-CNN.}{19}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Nhánh One-stage CNN thời gian thực --- Tiêu biểu: DocLayout-YOLO (đối chiếu YOLO11/YOLO26).}{19}{section*.28}\protected@file@percent }
 \citation{zhao2024doclayoutyolo}
 \abx@aux@cite{0}{zhao2024doclayoutyolo}
 \abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
-\citation{zhao2024doclayoutyolo}
-\abx@aux@cite{0}{zhao2024doclayoutyolo}
-\abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
-\citation{carion2020detr}
-\abx@aux@cite{0}{carion2020detr}
-\abx@aux@segm{0}{0}{carion2020detr}
 \citation{zhu2021deformable}
 \abx@aux@cite{0}{zhu2021deformable}
 \abx@aux@segm{0}{0}{zhu2021deformable}
@@ -403,52 +377,25 @@
 \citation{chen2024rodla}
 \abx@aux@cite{0}{chen2024rodla}
 \abx@aux@segm{0}{0}{chen2024rodla}
-\citation{zhao2024rtdetr}
-\abx@aux@cite{0}{zhao2024rtdetr}
-\abx@aux@segm{0}{0}{zhao2024rtdetr}
-\citation{lv2024rtdetrv2}
-\abx@aux@cite{0}{lv2024rtdetrv2}
-\abx@aux@segm{0}{0}{lv2024rtdetrv2}
-\citation{livathinos2025heron}
-\abx@aux@cite{0}{livathinos2025heron}
-\abx@aux@segm{0}{0}{livathinos2025heron}
-\citation{sun2025ppdoclayout}
-\abx@aux@cite{0}{sun2025ppdoclayout}
-\abx@aux@segm{0}{0}{sun2025ppdoclayout}
-\citation{rtdoclayout2026}
-\abx@aux@cite{0}{rtdoclayout2026}
-\abx@aux@segm{0}{0}{rtdoclayout2026}
-\citation{cai2024aligndetr}
-\abx@aux@cite{0}{cai2024aligndetr}
-\abx@aux@segm{0}{0}{cai2024aligndetr}
-\citation{hou2024relationdetr}
-\abx@aux@cite{0}{hou2024relationdetr}
-\abx@aux@segm{0}{0}{hou2024relationdetr}
 \citation{peng2025dfine}
 \abx@aux@cite{0}{peng2025dfine}
 \abx@aux@segm{0}{0}{peng2025dfine}
 \citation{huang2025deim}
 \abx@aux@cite{0}{huang2025deim}
 \abx@aux@segm{0}{0}{huang2025deim}
-\citation{ma2023mpdiou}
-\abx@aux@cite{0}{ma2023mpdiou}
-\abx@aux@segm{0}{0}{ma2023mpdiou}
-\@writefile{lof}{\contentsline {figure}{\numberline {3.5}{\ignorespaces Cấu trúc module Controllable Receptive Module (CRM) dùng dilated convolution đa tỉ lệ trong DocLayout-YOLO (Nguồn:~\blx@tocontentsinit {0}\cite {zhao2024doclayoutyolo}).}}{20}{figure.caption.29}\protected@file@percent }
-\newlabel{fig:arch-doclayout-yolo}{{3.5}{20}{Cấu trúc module Controllable Receptive Module (CRM) dùng dilated convolution đa tỉ lệ trong DocLayout-YOLO (Nguồn:~\cite {zhao2024doclayoutyolo})}{figure.caption.29}{}}
-\newlabel{fig:arch-doclayout-yolo@cref}{{[figure][5][3]3.5}{[1][20][]20}}
-\@writefile{toc}{\contentsline {paragraph}{Nhánh Set-Prediction Transformer --- Tiêu biểu: Deformable DETR, DINO, RT-DETR và các tối ưu DETR hiện đại.}{20}{section*.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.2}{\ignorespaces Tổng hợp các bộ dữ liệu tài liệu tiếng Việt và khoảng trống thực tiễn}}{19}{table.caption.26}\protected@file@percent }
+\newlabel{tab:vn-datasets}{{3.2}{19}{Tổng hợp các bộ dữ liệu tài liệu tiếng Việt và khoảng trống thực tiễn}{table.caption.26}{}}
+\newlabel{tab:vn-datasets@cref}{{[table][2][3]3.2}{[1][18][]19}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.1}Cascade R-CNN}{19}{subsection.3.3.1}\protected@file@percent }
+\newlabel{sec:rel-detectors}{{3.3.1}{19}{Cascade R-CNN}{subsection.3.3.1}{}}
+\newlabel{sec:rel-detectors@cref}{{[subsection][1][3,3]3.3.1}{[1][18][]19}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}DocLayout-YOLO}{19}{subsection.3.3.2}\protected@file@percent }
 \citation{xu2020layoutlm}
 \abx@aux@cite{0}{xu2020layoutlm}
 \abx@aux@segm{0}{0}{xu2020layoutlm}
-\citation{devlin2019bert}
-\abx@aux@cite{0}{devlin2019bert}
-\abx@aux@segm{0}{0}{devlin2019bert}
 \citation{appalaraju2021docformer}
 \abx@aux@cite{0}{appalaraju2021docformer}
 \abx@aux@segm{0}{0}{appalaraju2021docformer}
-\citation{huang2022layoutlmv3}
-\abx@aux@cite{0}{huang2022layoutlmv3}
-\abx@aux@segm{0}{0}{huang2022layoutlmv3}
 \citation{huang2022layoutlmv3}
 \abx@aux@cite{0}{huang2022layoutlmv3}
 \abx@aux@segm{0}{0}{huang2022layoutlmv3}
@@ -464,69 +411,28 @@
 \citation{zhang2024m2doc}
 \abx@aux@cite{0}{zhang2024m2doc}
 \abx@aux@segm{0}{0}{zhang2024m2doc}
-\citation{devlin2019bert}
-\abx@aux@cite{0}{devlin2019bert}
-\abx@aux@segm{0}{0}{devlin2019bert}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.2}Nhóm mô hình đa phương thức và thị giác -- ngôn ngữ}{21}{subsection.3.3.2}\protected@file@percent }
-\newlabel{sec:rel-multimodal}{{3.3.2}{21}{Nhóm mô hình đa phương thức và thị giác -- ngôn ngữ}{subsection.3.3.2}{}}
-\newlabel{sec:rel-multimodal@cref}{{[subsection][2][3,3]3.3.2}{[1][21][]21}}
-\newlabel{sec:rel-vlm}{{3.3.2}{21}{Nhóm mô hình đa phương thức và thị giác -- ngôn ngữ}{subsection.3.3.2}{}}
-\newlabel{sec:rel-vlm@cref}{{[subsection][2][3,3]3.3.2}{[1][21][]21}}
-\@writefile{toc}{\contentsline {paragraph}{Thế hệ 1: Multimodal Document Pre-training cấp token --- Tiêu biểu: LayoutLMv3.}{21}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Thế hệ 2: 2D Textual Grid Fusion chuyên sâu cho DLA --- Tiêu biểu: M2Doc (và làm rõ khái niệm ``LayoutDINO'').}{21}{section*.32}\protected@file@percent }
-\citation{zhang2023dino}
-\abx@aux@cite{0}{zhang2023dino}
-\abx@aux@segm{0}{0}{zhang2023dino}
+\citation{zhang2024m2doc}
+\abx@aux@cite{0}{zhang2024m2doc}
+\abx@aux@segm{0}{0}{zhang2024m2doc}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.5}{\ignorespaces Luồng xử lý tổng hợp dữ liệu và phát hiện bố cục của DocLayout-YOLO (tổng hợp từ~\blx@tocontentsinit {0}\cite {zhao2024doclayoutyolo}).}}{20}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:pipe-doclayout-yolo}{{3.5}{20}{Luồng xử lý tổng hợp dữ liệu và phát hiện bố cục của DocLayout-YOLO (tổng hợp từ~\cite {zhao2024doclayoutyolo})}{figure.caption.27}{}}
+\newlabel{fig:pipe-doclayout-yolo@cref}{{[figure][5][3]3.5}{[1][19][]20}}
+\newlabel{fig:arch-doclayout-yolo}{{3.5}{20}{Luồng xử lý tổng hợp dữ liệu và phát hiện bố cục của DocLayout-YOLO (tổng hợp từ~\cite {zhao2024doclayoutyolo})}{figure.caption.27}{}}
+\newlabel{fig:arch-doclayout-yolo@cref}{{[figure][5][3]3.5}{[1][19][]20}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}DINO}{20}{subsection.3.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.4}LayoutLMv3}{20}{subsection.3.3.4}\protected@file@percent }
+\newlabel{sec:rel-multimodal}{{3.3.4}{20}{LayoutLMv3}{subsection.3.3.4}{}}
+\newlabel{sec:rel-multimodal@cref}{{[subsection][4][3,3]3.3.4}{[1][20][]20}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.5}M2Doc}{20}{subsection.3.3.5}\protected@file@percent }
 \citation{zhang2024m2doc}
 \abx@aux@cite{0}{zhang2024m2doc}
 \abx@aux@segm{0}{0}{zhang2024m2doc}
 \citation{zhang2024m2doc}
 \abx@aux@cite{0}{zhang2024m2doc}
 \abx@aux@segm{0}{0}{zhang2024m2doc}
-\citation{chen2024rodla}
-\abx@aux@cite{0}{chen2024rodla}
-\abx@aux@segm{0}{0}{chen2024rodla}
-\citation{blecher2023nougat}
-\abx@aux@cite{0}{blecher2023nougat}
-\abx@aux@segm{0}{0}{blecher2023nougat}
-\citation{wei2024got}
-\abx@aux@cite{0}{wei2024got}
-\abx@aux@segm{0}{0}{wei2024got}
-\citation{wang2024qwen2vl}
-\abx@aux@cite{0}{wang2024qwen2vl}
-\abx@aux@segm{0}{0}{wang2024qwen2vl}
-\citation{ouyang2025omnidocbench}
-\abx@aux@cite{0}{ouyang2025omnidocbench}
-\abx@aux@segm{0}{0}{ouyang2025omnidocbench}
-\citation{dotsocr2025}
-\abx@aux@cite{0}{dotsocr2025}
-\abx@aux@segm{0}{0}{dotsocr2025}
-\citation{chandra2025}
-\abx@aux@cite{0}{chandra2025}
-\abx@aux@segm{0}{0}{chandra2025}
-\citation{cui2025paddleocrvl}
-\abx@aux@cite{0}{cui2025paddleocrvl}
-\abx@aux@segm{0}{0}{cui2025paddleocrvl}
-\citation{glmocr2025}
-\abx@aux@cite{0}{glmocr2025}
-\abx@aux@segm{0}{0}{glmocr2025}
-\citation{niu2025mineru25}
-\abx@aux@cite{0}{niu2025mineru25}
-\abx@aux@segm{0}{0}{niu2025mineru25}
-\citation{rtdoclayout2026}
-\abx@aux@cite{0}{rtdoclayout2026}
-\abx@aux@segm{0}{0}{rtdoclayout2026}
 \citation{prasad2020cascadetabnet}
 \abx@aux@cite{0}{prasad2020cascadetabnet}
 \abx@aux@segm{0}{0}{prasad2020cascadetabnet}
-\citation{dieu2021uitdodv}
-\abx@aux@cite{0}{dieu2021uitdodv}
-\abx@aux@segm{0}{0}{dieu2021uitdodv}
-\@writefile{toc}{\contentsline {paragraph}{Thế hệ 3: Layout-VLM nguyên khối đối đầu Kiến trúc tách tầng.}{22}{section*.33}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.3}Nhóm mô hình chuyên biệt trích xuất bảng}{22}{subsection.3.3.3}\protected@file@percent }
-\newlabel{sec:rel-table}{{3.3.3}{22}{Nhóm mô hình chuyên biệt trích xuất bảng}{subsection.3.3.3}{}}
-\newlabel{sec:rel-table@cref}{{[subsection][3][3,3]3.3.3}{[1][22][]22}}
-\@writefile{toc}{\contentsline {paragraph}{Nhánh CNN --- Tiêu biểu: CascadeTabNet.}{22}{section*.34}\protected@file@percent }
 \citation{smock2022pubtables}
 \abx@aux@cite{0}{smock2022pubtables}
 \abx@aux@segm{0}{0}{smock2022pubtables}
@@ -536,445 +442,409 @@
 \citation{smock2022pubtables}
 \abx@aux@cite{0}{smock2022pubtables}
 \abx@aux@segm{0}{0}{smock2022pubtables}
-\citation{smock2022pubtables}
-\abx@aux@cite{0}{smock2022pubtables}
-\abx@aux@segm{0}{0}{smock2022pubtables}
-\citation{shen2021layoutparser}
-\abx@aux@cite{0}{shen2021layoutparser}
-\abx@aux@segm{0}{0}{shen2021layoutparser}
-\@writefile{toc}{\contentsline {paragraph}{Nhánh Transformer --- Tiêu biểu: Table-Transformer (TATR).}{23}{section*.35}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3.6}{\ignorespaces Mô hình hóa ba tác vụ Table Detection, Table Structure Recognition và Table Functional Analysis bằng phát hiện đối tượng trong Table-Transformer (TATR) trên PubTables-1M (Nguồn:~\blx@tocontentsinit {0}\cite {smock2022pubtables}).}}{23}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:arch-tatr}{{3.6}{23}{Mô hình hóa ba tác vụ Table Detection, Table Structure Recognition và Table Functional Analysis bằng phát hiện đối tượng trong Table-Transformer (TATR) trên PubTables-1M (Nguồn:~\cite {smock2022pubtables})}{figure.caption.36}{}}
-\newlabel{fig:arch-tatr@cref}{{[figure][6][3]3.6}{[1][23][]23}}
-\citation{auer2024docling}
-\abx@aux@cite{0}{auer2024docling}
-\abx@aux@segm{0}{0}{auer2024docling}
-\citation{wang2024mineru}
-\abx@aux@cite{0}{wang2024mineru}
-\abx@aux@segm{0}{0}{wang2024mineru}
 \citation{cui2025paddleocrvl}
 \abx@aux@cite{0}{cui2025paddleocrvl}
 \abx@aux@segm{0}{0}{cui2025paddleocrvl}
-\citation{bodla2017softnms}
-\abx@aux@cite{0}{bodla2017softnms}
-\abx@aux@segm{0}{0}{bodla2017softnms}
+\citation{niu2025mineru25}
+\abx@aux@cite{0}{niu2025mineru25}
+\abx@aux@segm{0}{0}{niu2025mineru25}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.6}{\ignorespaces Luồng hòa trộn đa phương thức Early Fusion và Late Fusion của M2Doc (tổng hợp từ~\blx@tocontentsinit {0}\cite {zhang2024m2doc}).}}{21}{figure.caption.28}\protected@file@percent }
+\newlabel{fig:pipe-m2doc}{{3.6}{21}{Luồng hòa trộn đa phương thức Early Fusion và Late Fusion của M2Doc (tổng hợp từ~\cite {zhang2024m2doc})}{figure.caption.28}{}}
+\newlabel{fig:pipe-m2doc@cref}{{[figure][6][3]3.6}{[1][21][]21}}
+\newlabel{fig:arch-m2doc}{{3.6}{21}{Luồng hòa trộn đa phương thức Early Fusion và Late Fusion của M2Doc (tổng hợp từ~\cite {zhang2024m2doc})}{figure.caption.28}{}}
+\newlabel{fig:arch-m2doc@cref}{{[figure][6][3]3.6}{[1][21][]21}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3.6}Table-Transformer}{21}{subsection.3.3.6}\protected@file@percent }
+\newlabel{sec:rel-table}{{3.3.6}{21}{Table-Transformer}{subsection.3.3.6}{}}
+\newlabel{sec:rel-table@cref}{{[subsection][6][3,3]3.3.6}{[1][21][]21}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.7}{\ignorespaces Luồng xử lý hai pha phát hiện bảng và nhận dạng cấu trúc của Table-Transformer (tổng hợp từ~\blx@tocontentsinit {0}\cite {smock2022pubtables}).}}{21}{figure.caption.29}\protected@file@percent }
+\newlabel{fig:pipe-tatr}{{3.7}{21}{Luồng xử lý hai pha phát hiện bảng và nhận dạng cấu trúc của Table-Transformer (tổng hợp từ~\cite {smock2022pubtables})}{figure.caption.29}{}}
+\newlabel{fig:pipe-tatr@cref}{{[figure][7][3]3.7}{[1][21][]21}}
+\newlabel{fig:arch-tatr}{{3.7}{21}{Luồng xử lý hai pha phát hiện bảng và nhận dạng cấu trúc của Table-Transformer (tổng hợp từ~\cite {smock2022pubtables})}{figure.caption.29}{}}
+\newlabel{fig:arch-tatr@cref}{{[figure][7][3]3.7}{[1][21][]21}}
+\citation{cui2025paddleocrvl}
+\abx@aux@cite{0}{cui2025paddleocrvl}
+\abx@aux@segm{0}{0}{cui2025paddleocrvl}
+\citation{niu2025mineru25}
+\abx@aux@cite{0}{niu2025mineru25}
+\abx@aux@segm{0}{0}{niu2025mineru25}
+\citation{cui2025paddleocrvl}
+\abx@aux@cite{0}{cui2025paddleocrvl}
+\abx@aux@segm{0}{0}{cui2025paddleocrvl}
+\citation{niu2025mineru25}
+\abx@aux@cite{0}{niu2025mineru25}
+\abx@aux@segm{0}{0}{niu2025mineru25}
 \citation{solovyev2021wbf}
 \abx@aux@cite{0}{solovyev2021wbf}
 \abx@aux@segm{0}{0}{solovyev2021wbf}
 \citation{zadrozny2002calibration}
 \abx@aux@cite{0}{zadrozny2002calibration}
 \abx@aux@segm{0}{0}{zadrozny2002calibration}
-\citation{wang2021layoutreader}
-\abx@aux@cite{0}{wang2021layoutreader}
-\abx@aux@segm{0}{0}{wang2021layoutreader}
-\@writefile{toc}{\contentsline {section}{\numberline {3.4}Công cụ tích hợp, hậu xử lý và đánh giá}{24}{section.3.4}\protected@file@percent }
-\newlabel{sec:rel-post-tools}{{3.4}{24}{Công cụ tích hợp, hậu xử lý và đánh giá}{section.3.4}{}}
-\newlabel{sec:rel-post-tools@cref}{{[section][4][3]3.4}{[1][23][]24}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}Khung phần mềm xây dựng Pipeline}{24}{subsection.3.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}Hậu xử lý không gian và thứ tự đọc}{24}{subsection.3.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Tinh chỉnh và lọc chồng lấn hộp bao.}{24}{section*.37}\protected@file@percent }
-\newlabel{eq:rel-ioa}{{3.1}{24}{Tinh chỉnh và lọc chồng lấn hộp bao}{equation.3.4.1}{}}
-\newlabel{eq:rel-ioa@cref}{{[equation][1][3]3.1}{[1][24][]24}}
 \citation{nagy1984xycut}
 \abx@aux@cite{0}{nagy1984xycut}
 \abx@aux@segm{0}{0}{nagy1984xycut}
 \citation{wang2021layoutreader}
 \abx@aux@cite{0}{wang2021layoutreader}
 \abx@aux@segm{0}{0}{wang2021layoutreader}
-\citation{bolya2020tide}
-\abx@aux@cite{0}{bolya2020tide}
-\abx@aux@segm{0}{0}{bolya2020tide}
-\citation{ultralytics2025yolo26}
-\abx@aux@cite{0}{ultralytics2025yolo26}
-\abx@aux@segm{0}{0}{ultralytics2025yolo26}
-\citation{zhao2024doclayoutyolo}
-\abx@aux@cite{0}{zhao2024doclayoutyolo}
-\abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
-\citation{ren2017faster}
-\abx@aux@cite{0}{ren2017faster}
-\abx@aux@segm{0}{0}{ren2017faster}
-\citation{cai2018cascade}
-\abx@aux@cite{0}{cai2018cascade}
-\abx@aux@segm{0}{0}{cai2018cascade}
-\citation{zhu2021deformable}
-\abx@aux@cite{0}{zhu2021deformable}
-\abx@aux@segm{0}{0}{zhu2021deformable}
-\citation{livathinos2025heron}
-\abx@aux@cite{0}{livathinos2025heron}
-\abx@aux@segm{0}{0}{livathinos2025heron}
-\citation{huang2022layoutlmv3}
-\abx@aux@cite{0}{huang2022layoutlmv3}
-\abx@aux@segm{0}{0}{huang2022layoutlmv3}
-\citation{appalaraju2021docformer}
-\abx@aux@cite{0}{appalaraju2021docformer}
-\abx@aux@segm{0}{0}{appalaraju2021docformer}
-\citation{da2023vgt}
-\abx@aux@cite{0}{da2023vgt}
-\abx@aux@segm{0}{0}{da2023vgt}
-\citation{zhang2024m2doc}
-\abx@aux@cite{0}{zhang2024m2doc}
-\abx@aux@segm{0}{0}{zhang2024m2doc}
-\citation{smock2022pubtables}
-\abx@aux@cite{0}{smock2022pubtables}
-\abx@aux@segm{0}{0}{smock2022pubtables}
-\citation{prasad2020cascadetabnet}
-\abx@aux@cite{0}{prasad2020cascadetabnet}
-\abx@aux@segm{0}{0}{prasad2020cascadetabnet}
-\citation{dotsocr2025}
-\abx@aux@cite{0}{dotsocr2025}
-\abx@aux@segm{0}{0}{dotsocr2025}
-\citation{cui2025paddleocrvl}
-\abx@aux@cite{0}{cui2025paddleocrvl}
-\abx@aux@segm{0}{0}{cui2025paddleocrvl}
-\@writefile{toc}{\contentsline {paragraph}{Khôi phục thứ tự đọc logic.}{25}{section*.38}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.3}Hệ thống chỉ số đánh giá}{25}{subsection.3.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3.5}Tổng hợp đối chiếu và khoảng trống nghiên cứu}{25}{section.3.5}\protected@file@percent }
-\newlabel{sec:rel-summary}{{3.5}{25}{Tổng hợp đối chiếu và khoảng trống nghiên cứu}{section.3.5}{}}
-\newlabel{sec:rel-summary@cref}{{[section][5][3]3.5}{[1][25][]25}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.1}Đối chiếu các họ mô hình}{25}{subsection.3.5.1}\protected@file@percent }
-\gdef \LT@iii {\LT@entry 
-    {1}{80.55461pt}\LT@entry 
-    {1}{83.39963pt}\LT@entry 
-    {1}{74.86414pt}\LT@entry 
-    {1}{60.63777pt}\LT@entry 
-    {1}{49.25641pt}\LT@entry 
-    {1}{83.39963pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Tổng hợp đối chiếu các họ mô hình và giải pháp cho pipeline phân tích bố cục tài liệu}}{26}{table.3.3}\protected@file@percent }
-\newlabel{tab:related-compare}{{3.3}{26}{Tổng hợp đối chiếu các họ mô hình và giải pháp cho pipeline phân tích bố cục tài liệu}{table.3.3}{}}
-\newlabel{tab:related-compare@cref}{{[table][3][3]3.3}{[1][25][]26}}
-\citation{pfitzmann2022doclaynet}
-\abx@aux@cite{0}{pfitzmann2022doclaynet}
-\abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
-\citation{zhao2024doclayoutyolo}
-\abx@aux@cite{0}{zhao2024doclayoutyolo}
-\abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
-\citation{chen2024rodla}
-\abx@aux@cite{0}{chen2024rodla}
-\abx@aux@segm{0}{0}{chen2024rodla}
-\citation{zhang2024m2doc}
-\abx@aux@cite{0}{zhang2024m2doc}
-\abx@aux@segm{0}{0}{zhang2024m2doc}
-\citation{chen2024rodla}
-\abx@aux@cite{0}{chen2024rodla}
-\abx@aux@segm{0}{0}{chen2024rodla}
+\@writefile{toc}{\contentsline {section}{\numberline {3.4}Các công trình tích hợp Pipeline, hậu xử lý và thứ tự đọc}{22}{section.3.4}\protected@file@percent }
+\newlabel{sec:rel-post-tools}{{3.4}{22}{Các công trình tích hợp Pipeline, hậu xử lý và thứ tự đọc}{section.3.4}{}}
+\newlabel{sec:rel-post-tools@cref}{{[section][4][3]3.4}{[1][21][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.1}PaddleOCR-VL và MinerU2.5}{22}{subsection.3.4.1}\protected@file@percent }
+\newlabel{sec:rel-vlm}{{3.4.1}{22}{PaddleOCR-VL và MinerU2.5}{subsection.3.4.1}{}}
+\newlabel{sec:rel-vlm@cref}{{[subsection][1][3,4]3.4.1}{[1][21][]22}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3.8}{\ignorespaces Luồng xử lý tách tầng hai giai đoạn từ thô đến tinh của PaddleOCR-VL và MinerU2.5 (tổng hợp từ~\blx@tocontentsinit {0}\cite {cui2025paddleocrvl,niu2025mineru25}).}}{22}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:pipe-decoupled-vlm}{{3.8}{22}{Luồng xử lý tách tầng hai giai đoạn từ thô đến tinh của PaddleOCR-VL và MinerU2.5 (tổng hợp từ~\cite {cui2025paddleocrvl,niu2025mineru25})}{figure.caption.30}{}}
+\newlabel{fig:pipe-decoupled-vlm@cref}{{[figure][8][3]3.8}{[1][22][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.2}Weighted Boxes Fusion và lọc bao hàm theo IoA}{22}{subsection.3.4.2}\protected@file@percent }
+\newlabel{eq:rel-ioa}{{3.4.2}{22}{Weighted Boxes Fusion và lọc bao hàm theo IoA}{subsection.3.4.2}{}}
+\newlabel{eq:rel-ioa@cref}{{[subsection][2][3,4]3.4.2}{[1][22][]22}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.3}Recursive XY-Cut và LayoutReader}{22}{subsection.3.4.3}\protected@file@percent }
+\citation{shen2021layoutparser}
+\abx@aux@cite{0}{shen2021layoutparser}
+\abx@aux@segm{0}{0}{shen2021layoutparser}
 \citation{auer2024docling}
 \abx@aux@cite{0}{auer2024docling}
 \abx@aux@segm{0}{0}{auer2024docling}
-\citation{sun2025ppdoclayout}
-\abx@aux@cite{0}{sun2025ppdoclayout}
-\abx@aux@segm{0}{0}{sun2025ppdoclayout}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.2}Hạn chế hiện trạng và khoảng trống nghiên cứu}{27}{subsection.3.5.2}\protected@file@percent }
-\newlabel{sec:rel-challenges}{{3.5.2}{27}{Hạn chế hiện trạng và khoảng trống nghiên cứu}{subsection.3.5.2}{}}
-\newlabel{sec:rel-challenges@cref}{{[subsection][2][3,5]3.5.2}{[1][26][]27}}
-\@writefile{toc}{\contentsline {paragraph}{Hạn chế nội tại đã được ghi nhận trong thực nghiệm.}{27}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Vướng mắc phát sinh từ điều kiện áp dụng thực tế.}{27}{section*.40}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Những khía cạnh chưa có đủ dữ liệu kiểm chứng.}{27}{section*.41}\protected@file@percent }
+\citation{cai2018cascade}
+\abx@aux@cite{0}{cai2018cascade}
+\abx@aux@segm{0}{0}{cai2018cascade}
+\citation{zhao2024doclayoutyolo}
+\abx@aux@cite{0}{zhao2024doclayoutyolo}
+\abx@aux@segm{0}{0}{zhao2024doclayoutyolo}
+\citation{zhang2023dino}
+\abx@aux@cite{0}{zhang2023dino}
+\abx@aux@segm{0}{0}{zhang2023dino}
+\citation{huang2022layoutlmv3}
+\abx@aux@cite{0}{huang2022layoutlmv3}
+\abx@aux@segm{0}{0}{huang2022layoutlmv3}
+\citation{zhang2024m2doc}
+\abx@aux@cite{0}{zhang2024m2doc}
+\abx@aux@segm{0}{0}{zhang2024m2doc}
+\citation{smock2022pubtables}
+\abx@aux@cite{0}{smock2022pubtables}
+\abx@aux@segm{0}{0}{smock2022pubtables}
+\citation{cui2025paddleocrvl}
+\abx@aux@cite{0}{cui2025paddleocrvl}
+\abx@aux@segm{0}{0}{cui2025paddleocrvl}
+\citation{niu2025mineru25}
+\abx@aux@cite{0}{niu2025mineru25}
+\abx@aux@segm{0}{0}{niu2025mineru25}
+\gdef \LT@iii {\LT@entry 
+    {1}{74.46414pt}\LT@entry 
+    {1}{95.80371pt}\LT@entry 
+    {1}{80.15462pt}\LT@entry 
+    {1}{48.85641pt}\LT@entry 
+    {1}{40.3205pt}\LT@entry 
+    {1}{95.80371pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4.4}LayoutParser và Docling}{23}{subsection.3.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3.5}Tổng hợp đối chiếu và khoảng trống nghiên cứu}{23}{section.3.5}\protected@file@percent }
+\newlabel{sec:rel-summary}{{3.5}{23}{Tổng hợp đối chiếu và khoảng trống nghiên cứu}{section.3.5}{}}
+\newlabel{sec:rel-summary@cref}{{[section][5][3]3.5}{[1][23][]23}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.1}Đối chiếu các mô hình tiêu biểu}{23}{subsection.3.5.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3.3}{\ignorespaces Đối chiếu tổng quát các mô hình và hệ thống tiêu biểu cho phân tích bố cục tài liệu}}{23}{table.3.3}\protected@file@percent }
+\newlabel{tab:related-compare}{{3.3}{23}{Đối chiếu tổng quát các mô hình và hệ thống tiêu biểu cho phân tích bố cục tài liệu}{table.3.3}{}}
+\newlabel{tab:related-compare@cref}{{[table][3][3]3.3}{[1][23][]23}}
 \citation{pfitzmann2022doclaynet}
 \abx@aux@cite{0}{pfitzmann2022doclaynet}
 \abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
 \citation{smock2022pubtables}
 \abx@aux@cite{0}{smock2022pubtables}
 \abx@aux@segm{0}{0}{smock2022pubtables}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng đề tài}{28}{subsection.3.5.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Chuẩn hóa hệ nhãn, định dạng trao đổi và hệ quy chiếu đối chứng thống nhất.}{28}{section*.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Thiết lập căn cứ định lượng cho tiền xử lý ảnh đầu vào.}{28}{section*.43}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Khép kín khoảng cách giữa dự đoán vùng thô và đầu ra phục vụ OCR/IDP.}{29}{section*.44}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Lựa chọn cấu hình theo kịch bản vận hành và lộ trình mở rộng bảng biểu, tiếng Việt.}{29}{section*.45}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {4}Phân tích bài toán, dữ liệu và yêu cầu}{30}{chapter.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.2}Hạn chế hiện trạng và khoảng trống nghiên cứu}{24}{subsection.3.5.2}\protected@file@percent }
+\newlabel{sec:rel-challenges}{{3.5.2}{24}{Hạn chế hiện trạng và khoảng trống nghiên cứu}{subsection.3.5.2}{}}
+\newlabel{sec:rel-challenges@cref}{{[subsection][2][3,5]3.5.2}{[1][24][]24}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng đề tài}{25}{subsection.3.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {4}Phân tích bài toán, dữ liệu và yêu cầu}{26}{chapter.4}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:analysis}{{4}{30}{Phân tích bài toán, dữ liệu và yêu cầu}{chapter.4}{}}
-\newlabel{chap:analysis@cref}{{[chapter][4][]4}{[1][30][]30}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.1}Phát biểu bài toán và chuẩn hóa hệ nhãn}{30}{section.4.1}\protected@file@percent }
-\newlabel{sec:formal}{{4.1}{30}{Phát biểu bài toán và chuẩn hóa hệ nhãn}{section.4.1}{}}
-\newlabel{sec:formal@cref}{{[section][1][4]4.1}{[1][30][]30}}
-\@writefile{toc}{\contentsline {paragraph}{Đầu vào và đầu ra.}{30}{section*.46}\protected@file@percent }
-\newlabel{eq:pipeline}{{4.1}{30}{Đầu vào và đầu ra}{equation.4.1.1}{}}
-\newlabel{eq:pipeline@cref}{{[equation][1][4]4.1}{[1][30][]30}}
-\@writefile{toc}{\contentsline {paragraph}{Ràng buộc và tiêu chí.}{30}{section*.47}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Chuẩn hóa hệ nhãn và định dạng dữ liệu.}{30}{section*.48}\protected@file@percent }
+\newlabel{chap:analysis}{{4}{26}{Phân tích bài toán, dữ liệu và yêu cầu}{chapter.4}{}}
+\newlabel{chap:analysis@cref}{{[chapter][4][]4}{[1][26][]26}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.1}Phát biểu bài toán và chuẩn hóa hệ nhãn -- định dạng}{26}{section.4.1}\protected@file@percent }
+\newlabel{sec:formal}{{4.1}{26}{Phát biểu bài toán và chuẩn hóa hệ nhãn -- định dạng}{section.4.1}{}}
+\newlabel{sec:formal@cref}{{[section][1][4]4.1}{[1][26][]26}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.1}Phát biểu hình thức bài toán}{26}{subsection.4.1.1}\protected@file@percent }
+\newlabel{eq:pipeline}{{4.1}{26}{Phát biểu hình thức bài toán}{equation.4.1.1}{}}
+\newlabel{eq:pipeline@cref}{{[equation][1][4]4.1}{[1][26][]26}}
 \citation{pfitzmann2022doclaynet}
 \abx@aux@cite{0}{pfitzmann2022doclaynet}
 \abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
-\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}}{31}{table.caption.49}\protected@file@percent }
-\newlabel{tab:label-mapping}{{4.1}{31}{Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}{table.caption.49}{}}
-\newlabel{tab:label-mapping@cref}{{[table][1][4]4.1}{[1][31][]31}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.2}Phân tích dữ liệu chuẩn và chất lượng ảnh}{31}{section.4.2}\protected@file@percent }
-\newlabel{sec:data}{{4.2}{31}{Phân tích dữ liệu chuẩn và chất lượng ảnh}{section.4.2}{}}
-\newlabel{sec:data@cref}{{[section][2][4]4.2}{[1][31][]31}}
-\newlabel{sec:data-quality}{{4.2}{31}{Phân tích dữ liệu chuẩn và chất lượng ảnh}{section.4.2}{}}
-\newlabel{sec:data-quality@cref}{{[section][2][4]4.2}{[1][31][]31}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Quy mô tập dữ liệu và phân bố lớp}{31}{subsection.4.2.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}}{31}{table.caption.50}\protected@file@percent }
-\newlabel{tab:splits}{{4.2}{31}{Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}{table.caption.50}{}}
-\newlabel{tab:splits@cref}{{[table][2][4]4.2}{[1][31][]31}}
-\@writefile{toc}{\contentsline {paragraph}{Hệ quả thiết kế.}{31}{section*.52}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}}{32}{table.caption.51}\protected@file@percent }
-\newlabel{tab:class-dist}{{4.3}{32}{Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}{table.caption.51}{}}
-\newlabel{tab:class-dist@cref}{{[table][3][4]4.3}{[1][31][]32}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Đặc trưng hình học theo lớp}{32}{subsection.4.2.2}\protected@file@percent }
-\newlabel{sec:class-geometry}{{4.2.2}{32}{Đặc trưng hình học theo lớp}{subsection.4.2.2}{}}
-\newlabel{sec:class-geometry@cref}{{[subsection][2][4,2]4.2.2}{[1][32][]32}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text  { px}$)}}{32}{table.caption.53}\protected@file@percent }
-\newlabel{tab:class-geometry}{{4.4}{32}{Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text { px}$)}{table.caption.53}{}}
-\newlabel{tab:class-geometry@cref}{{[table][4][4]4.4}{[1][32][]32}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}Chất lượng ảnh và chiến lược tiền xử lý}{33}{subsection.4.2.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}}{33}{table.caption.54}\protected@file@percent }
-\newlabel{tab:data-quality}{{4.5}{33}{Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}{table.caption.54}{}}
-\newlabel{tab:data-quality@cref}{{[table][5][4]4.5}{[1][32][]33}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat  \sigma $ theo sáu miền tài liệu của DocLayNet test.}}{33}{figure.caption.55}\protected@file@percent }
-\newlabel{fig:dq-hist}{{4.1}{33}{(a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat \sigma $ theo sáu miền tài liệu của DocLayNet test}{figure.caption.55}{}}
-\newlabel{fig:dq-hist@cref}{{[figure][1][4]4.1}{[1][33][]33}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat  \sigma =6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng.}}{33}{figure.caption.56}\protected@file@percent }
-\newlabel{fig:dq-outliers}{{4.2}{33}{Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat \sigma =6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng}{figure.caption.56}{}}
-\newlabel{fig:dq-outliers@cref}{{[figure][2][4]4.2}{[1][33][]33}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1.2}Chuẩn hóa hệ nhãn và định dạng dữ liệu}{27}{subsection.4.1.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.1}{\ignorespaces Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}}{27}{table.caption.31}\protected@file@percent }
+\newlabel{tab:label-mapping}{{4.1}{27}{Ánh xạ giữa tập nhãn mục tiêu của đề tài và hệ 11 lớp chuẩn DocLayNet}{table.caption.31}{}}
+\newlabel{tab:label-mapping@cref}{{[table][1][4]4.1}{[1][27][]27}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.2}Phân tích dữ liệu chuẩn và chất lượng ảnh}{28}{section.4.2}\protected@file@percent }
+\newlabel{sec:data}{{4.2}{28}{Phân tích dữ liệu chuẩn và chất lượng ảnh}{section.4.2}{}}
+\newlabel{sec:data@cref}{{[section][2][4]4.2}{[1][27][]28}}
+\newlabel{sec:data-quality}{{4.2}{28}{Phân tích dữ liệu chuẩn và chất lượng ảnh}{section.4.2}{}}
+\newlabel{sec:data-quality@cref}{{[section][2][4]4.2}{[1][27][]28}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.1}Lựa chọn bộ dữ liệu chuẩn, quy mô và phân bố lớp}{28}{subsection.4.2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.2}{\ignorespaces Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}}{28}{table.caption.32}\protected@file@percent }
+\newlabel{tab:splits}{{4.2}{28}{Quy mô bộ dữ liệu chính DocLayNet theo các tập chuẩn}{table.caption.32}{}}
+\newlabel{tab:splits@cref}{{[table][2][4]4.2}{[1][28][]28}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.3}{\ignorespaces Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}}{28}{table.caption.33}\protected@file@percent }
+\newlabel{tab:class-dist}{{4.3}{28}{Thống kê phân bố 11 lớp trên 15.603 trang DocLayNet (mất cân bằng lớp)}{table.caption.33}{}}
+\newlabel{tab:class-dist@cref}{{[table][3][4]4.3}{[1][28][]28}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.2}Đặc trưng hình học theo lớp}{29}{subsection.4.2.2}\protected@file@percent }
+\newlabel{sec:class-geometry}{{4.2.2}{29}{Đặc trưng hình học theo lớp}{subsection.4.2.2}{}}
+\newlabel{sec:class-geometry@cref}{{[subsection][2][4,2]4.2.2}{[1][29][]29}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.4}{\ignorespaces Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text  { px}$)}}{29}{table.caption.34}\protected@file@percent }
+\newlabel{tab:class-geometry}{{4.4}{29}{Đặc trưng hình học hộp nhãn theo từng lớp trên DocLayNet test ($1025\times 1025\text { px}$)}{table.caption.34}{}}
+\newlabel{tab:class-geometry@cref}{{[table][4][4]4.4}{[1][29][]29}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2.3}Chất lượng ảnh và chiến lược tiền xử lý có điều kiện}{30}{subsection.4.2.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4.5}{\ignorespaces Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}}{30}{table.caption.35}\protected@file@percent }
+\newlabel{tab:data-quality}{{4.5}{30}{Thống kê chất lượng ảnh trên 4.999 trang DocLayNet test}{table.caption.35}{}}
+\newlabel{tab:data-quality@cref}{{[table][5][4]4.5}{[1][30][]30}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat  \sigma $ theo sáu miền tài liệu của DocLayNet test.}}{30}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:dq-hist}{{4.1}{30}{(a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat \sigma $ theo sáu miền tài liệu của DocLayNet test}{figure.caption.36}{}}
+\newlabel{fig:dq-hist@cref}{{[figure][1][4]4.1}{[1][30][]30}}
 \gdef \LT@iv {\LT@entry 
-    {1}{33.6073pt}\LT@entry 
-    {1}{212.85974pt}\LT@entry 
-    {1}{44.98866pt}\LT@entry 
-    {1}{133.19194pt}}
-\@writefile{toc}{\contentsline {section}{\numberline {4.3}Phát biểu yêu cầu đề tài}{34}{section.4.3}\protected@file@percent }
-\newlabel{sec:requirements}{{4.3}{34}{Phát biểu yêu cầu đề tài}{section.4.3}{}}
-\newlabel{sec:requirements@cref}{{[section][3][4]4.3}{[1][34][]34}}
-\@writefile{lot}{\contentsline {table}{\numberline {4.6}{\ignorespaces Phát biểu các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}}{34}{table.4.6}\protected@file@percent }
-\newlabel{tab:requirements}{{4.6}{34}{Phát biểu các yêu cầu chính thức của giai đoạn ĐACN và trạng thái đáp ứng}{table.4.6}{}}
-\newlabel{tab:requirements@cref}{{[table][6][4]4.6}{[1][34][]34}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{36}{chapter.5}\protected@file@percent }
+    {1}{39.2982pt}\LT@entry 
+    {1}{221.39566pt}\LT@entry 
+    {1}{155.95424pt}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4.2}{\ignorespaces Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat  \sigma =6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng.}}{31}{figure.caption.37}\protected@file@percent }
+\newlabel{fig:dq-outliers}{{4.2}{31}{Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat \sigma =6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng}{figure.caption.37}{}}
+\newlabel{fig:dq-outliers@cref}{{[figure][2][4]4.2}{[1][30][]31}}
+\@writefile{toc}{\contentsline {section}{\numberline {4.3}Đặc tả yêu cầu hệ thống Pipeline}{31}{section.4.3}\protected@file@percent }
+\newlabel{sec:requirements}{{4.3}{31}{Đặc tả yêu cầu hệ thống Pipeline}{section.4.3}{}}
+\newlabel{sec:requirements@cref}{{[section][3][4]4.3}{[1][31][]31}}
+\@writefile{lot}{\contentsline {table}{\numberline {4.6}{\ignorespaces Đặc tả yêu cầu chức năng và phi chức năng của pipeline phân tích bố cục ảnh tài liệu}}{31}{table.4.6}\protected@file@percent }
+\newlabel{tab:requirements}{{4.6}{31}{Đặc tả yêu cầu chức năng và phi chức năng của pipeline phân tích bố cục ảnh tài liệu}{table.4.6}{}}
+\newlabel{tab:requirements@cref}{{[table][6][4]4.6}{[1][31][]31}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{34}{chapter.5}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:solution}{{5}{36}{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{chapter.5}{}}
-\newlabel{chap:solution@cref}{{[chapter][5][]5}{[1][36][]36}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.1}Khung kiến trúc Pipeline tổng thể}{36}{section.5.1}\protected@file@percent }
-\newlabel{sec:idea}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:idea@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\newlabel{sec:architecture}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:architecture@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\newlabel{sec:mod-preproc}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:mod-preproc@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\newlabel{sec:mod-detect}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:mod-detect@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\newlabel{sec:mod-post}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:mod-post@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\newlabel{sec:hypotheses}{{5.1}{36}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
-\newlabel{sec:hypotheses@cref}{{[section][1][5]5.1}{[1][36][]36}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ luồng xử lý tổng thể của khung Pipeline ba module có điều kiện.}}{36}{figure.caption.57}\protected@file@percent }
-\newlabel{fig:ch5-overall}{{5.1}{36}{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba module có điều kiện}{figure.caption.57}{}}
-\newlabel{fig:ch5-overall@cref}{{[figure][1][5]5.1}{[1][36][]36}}
+\newlabel{chap:solution}{{5}{34}{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{chapter.5}{}}
+\newlabel{chap:solution@cref}{{[chapter][5][]5}{[1][34][]34}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Khung kiến trúc Pipeline tổng thể}{34}{section.5.1}\protected@file@percent }
+\newlabel{sec:idea}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:idea@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\newlabel{sec:architecture}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:architecture@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\newlabel{sec:mod-preproc}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:mod-preproc@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\newlabel{sec:mod-detect}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:mod-detect@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\newlabel{sec:mod-post}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:mod-post@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\newlabel{sec:hypotheses}{{5.1}{34}{Khung kiến trúc Pipeline tổng thể}{section.5.1}{}}
+\newlabel{sec:hypotheses@cref}{{[section][1][5]5.1}{[1][34][]34}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ luồng xử lý tổng thể của khung Pipeline ba module có điều kiện.}}{34}{figure.caption.38}\protected@file@percent }
+\newlabel{fig:ch5-overall}{{5.1}{34}{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba module có điều kiện}{figure.caption.38}{}}
+\newlabel{fig:ch5-overall@cref}{{[figure][1][5]5.1}{[1][34][]34}}
 \citation{peng2025dfine}
 \abx@aux@cite{0}{peng2025dfine}
 \abx@aux@segm{0}{0}{peng2025dfine}
-\@writefile{toc}{\contentsline {paragraph}{Định hướng thiết kế năm Pipeline lõi.}{37}{section*.58}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.2}Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{37}{section.5.2}\protected@file@percent }
-\newlabel{sec:pipe1}{{5.2}{37}{Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{section.5.2}{}}
-\newlabel{sec:pipe1@cref}{{[section][2][5]5.2}{[1][37][]37}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Luồng xử lý của Pipeline 1 (\texttt  {DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR.}}{37}{figure.caption.59}\protected@file@percent }
-\newlabel{fig:ch5-pipe1}{{5.2}{37}{Luồng xử lý của Pipeline 1 (\code {DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR}{figure.caption.59}{}}
-\newlabel{fig:ch5-pipe1@cref}{{[figure][2][5]5.2}{[1][37][]37}}
-\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{37}{section*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Định hướng thiết kế năm Pipeline lõi.}{35}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{35}{section.5.2}\protected@file@percent }
+\newlabel{sec:pipe1}{{5.2}{35}{Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{section.5.2}{}}
+\newlabel{sec:pipe1@cref}{{[section][2][5]5.2}{[1][35][]35}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Luồng xử lý của Pipeline 1 (\texttt  {DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR.}}{35}{figure.caption.40}\protected@file@percent }
+\newlabel{fig:ch5-pipe1}{{5.2}{35}{Luồng xử lý của Pipeline 1 (\code {DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR}{figure.caption.40}{}}
+\newlabel{fig:ch5-pipe1@cref}{{[figure][2][5]5.2}{[1][35][]35}}
+\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{35}{section*.41}\protected@file@percent }
 \citation{huang2025deim}
 \abx@aux@cite{0}{huang2025deim}
 \abx@aux@segm{0}{0}{huang2025deim}
-\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{38}{section*.61}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.3}Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{38}{section.5.3}\protected@file@percent }
-\newlabel{sec:pipe2}{{5.3}{38}{Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{section.5.3}{}}
-\newlabel{sec:pipe2@cref}{{[section][3][5]5.3}{[1][38][]38}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Luồng xử lý của Pipeline 2 (\texttt  {DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS.}}{38}{figure.caption.62}\protected@file@percent }
-\newlabel{fig:ch5-pipe2}{{5.3}{38}{Luồng xử lý của Pipeline 2 (\code {DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS}{figure.caption.62}{}}
-\newlabel{fig:ch5-pipe2@cref}{{[figure][3][5]5.3}{[1][38][]38}}
-\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{38}{section*.63}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{39}{section*.64}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{39}{section.5.4}\protected@file@percent }
-\newlabel{sec:pipe3}{{5.4}{39}{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
-\newlabel{sec:pipe3@cref}{{[section][4][5]5.4}{[1][39][]39}}
-\newlabel{sec:bookctx}{{5.4}{39}{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
-\newlabel{sec:bookctx@cref}{{[section][4][5]5.4}{[1][39][]39}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Luồng xử lý của Pipeline 3 (\texttt  {BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh.}}{39}{figure.caption.65}\protected@file@percent }
-\newlabel{fig:ch5-pipe3}{{5.4}{39}{Luồng xử lý của Pipeline 3 (\code {BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh}{figure.caption.65}{}}
-\newlabel{fig:ch5-pipe3@cref}{{[figure][4][5]5.4}{[1][39][]39}}
-\@writefile{toc}{\contentsline {paragraph}{Cơ sở thiết kế ngữ cảnh tài liệu (Book-Context).}{39}{section*.66}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Minh họa tính lặp lại bố cục trong cùng một tài liệu (\texttt  {sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh).}}{40}{figure.caption.67}\protected@file@percent }
-\newlabel{fig:bookctx-repeat}{{5.5}{40}{Minh họa tính lặp lại bố cục trong cùng một tài liệu (\code {sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh)}{figure.caption.67}{}}
-\newlabel{fig:bookctx-repeat@cref}{{[figure][5][5]5.5}{[1][39][]40}}
-\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{40}{section*.68}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.5}Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{41}{section.5.5}\protected@file@percent }
-\newlabel{sec:pipe4}{{5.5}{41}{Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{section.5.5}{}}
-\newlabel{sec:pipe4@cref}{{[section][5][5]5.5}{[1][41][]41}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces Luồng xử lý của Pipeline 4 (\texttt  {BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \texttt  {cell-snap}.}}{41}{figure.caption.69}\protected@file@percent }
-\newlabel{fig:ch5-pipe4}{{5.6}{41}{Luồng xử lý của Pipeline 4 (\code {BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \code {cell-snap}}{figure.caption.69}{}}
-\newlabel{fig:ch5-pipe4@cref}{{[figure][6][5]5.6}{[1][41][]41}}
-\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{41}{section*.70}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{41}{section*.71}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.6}Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{42}{section.5.6}\protected@file@percent }
-\newlabel{sec:pipe5}{{5.6}{42}{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{section.5.6}{}}
-\newlabel{sec:pipe5@cref}{{[section][6][5]5.6}{[1][41][]42}}
-\newlabel{sec:method-uni}{{5.6}{42}{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{section.5.6}{}}
-\newlabel{sec:method-uni@cref}{{[section][6][5]5.6}{[1][41][]42}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.7}{\ignorespaces Luồng xử lý ba tầng của Pipeline 5 (\texttt  {Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS.}}{42}{figure.caption.72}\protected@file@percent }
-\newlabel{fig:ch5-pipe5}{{5.7}{42}{Luồng xử lý ba tầng của Pipeline 5 (\code {Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS}{figure.caption.72}{}}
-\newlabel{fig:ch5-pipe5@cref}{{[figure][7][5]5.7}{[1][41][]42}}
-\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{42}{section*.73}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Kiến trúc ba tầng và cơ chế hiện thực.}{42}{section*.74}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{36}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{36}{section.5.3}\protected@file@percent }
+\newlabel{sec:pipe2}{{5.3}{36}{Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{section.5.3}{}}
+\newlabel{sec:pipe2@cref}{{[section][3][5]5.3}{[1][36][]36}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Luồng xử lý của Pipeline 2 (\texttt  {DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS.}}{36}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:ch5-pipe2}{{5.3}{36}{Luồng xử lý của Pipeline 2 (\code {DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS}{figure.caption.43}{}}
+\newlabel{fig:ch5-pipe2@cref}{{[figure][3][5]5.3}{[1][36][]36}}
+\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{36}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{37}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{37}{section.5.4}\protected@file@percent }
+\newlabel{sec:pipe3}{{5.4}{37}{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
+\newlabel{sec:pipe3@cref}{{[section][4][5]5.4}{[1][37][]37}}
+\newlabel{sec:bookctx}{{5.4}{37}{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
+\newlabel{sec:bookctx@cref}{{[section][4][5]5.4}{[1][37][]37}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Luồng xử lý của Pipeline 3 (\texttt  {BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh.}}{37}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:ch5-pipe3}{{5.4}{37}{Luồng xử lý của Pipeline 3 (\code {BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh}{figure.caption.46}{}}
+\newlabel{fig:ch5-pipe3@cref}{{[figure][4][5]5.4}{[1][37][]37}}
+\@writefile{toc}{\contentsline {paragraph}{Cơ sở thiết kế ngữ cảnh tài liệu (Book-Context).}{37}{section*.47}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Minh họa tính lặp lại bố cục trong cùng một tài liệu (\texttt  {sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh).}}{38}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:bookctx-repeat}{{5.5}{38}{Minh họa tính lặp lại bố cục trong cùng một tài liệu (\code {sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh)}{figure.caption.48}{}}
+\newlabel{fig:bookctx-repeat@cref}{{[figure][5][5]5.5}{[1][37][]38}}
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{38}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{39}{section.5.5}\protected@file@percent }
+\newlabel{sec:pipe4}{{5.5}{39}{Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{section.5.5}{}}
+\newlabel{sec:pipe4@cref}{{[section][5][5]5.5}{[1][39][]39}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces Luồng xử lý của Pipeline 4 (\texttt  {BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \texttt  {cell-snap}.}}{39}{figure.caption.50}\protected@file@percent }
+\newlabel{fig:ch5-pipe4}{{5.6}{39}{Luồng xử lý của Pipeline 4 (\code {BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \code {cell-snap}}{figure.caption.50}{}}
+\newlabel{fig:ch5-pipe4@cref}{{[figure][6][5]5.6}{[1][39][]39}}
+\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{39}{section*.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế hiện thực.}{39}{section*.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.6}Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{40}{section.5.6}\protected@file@percent }
+\newlabel{sec:pipe5}{{5.6}{40}{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{section.5.6}{}}
+\newlabel{sec:pipe5@cref}{{[section][6][5]5.6}{[1][39][]40}}
+\newlabel{sec:method-uni}{{5.6}{40}{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{section.5.6}{}}
+\newlabel{sec:method-uni@cref}{{[section][6][5]5.6}{[1][39][]40}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.7}{\ignorespaces Luồng xử lý ba tầng của Pipeline 5 (\texttt  {Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS.}}{40}{figure.caption.53}\protected@file@percent }
+\newlabel{fig:ch5-pipe5}{{5.7}{40}{Luồng xử lý ba tầng của Pipeline 5 (\code {Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS}{figure.caption.53}{}}
+\newlabel{fig:ch5-pipe5@cref}{{[figure][7][5]5.7}{[1][39][]40}}
+\@writefile{toc}{\contentsline {paragraph}{Mục tiêu thiết kế.}{40}{section*.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc ba tầng và cơ chế hiện thực.}{40}{section*.55}\protected@file@percent }
 \citation{pfitzmann2022doclaynet}
 \abx@aux@cite{0}{pfitzmann2022doclaynet}
 \abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
-\@writefile{toc}{\contentsline {section}{\numberline {5.7}So sánh đặc tính kiến trúc và phần tự thiết kế}{43}{section.5.7}\protected@file@percent }
-\newlabel{sec:choice}{{5.7}{43}{So sánh đặc tính kiến trúc và phần tự thiết kế}{section.5.7}{}}
-\newlabel{sec:choice@cref}{{[section][7][5]5.7}{[1][43][]43}}
-\newlabel{sec:own-work}{{5.7}{43}{So sánh đặc tính kiến trúc và phần tự thiết kế}{section.5.7}{}}
-\newlabel{sec:own-work@cref}{{[section][7][5]5.7}{[1][43][]43}}
-\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}}{43}{table.caption.75}\protected@file@percent }
-\newlabel{tab:5pipelines-arch}{{5.1}{43}{Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}{table.caption.75}{}}
-\newlabel{tab:5pipelines-arch@cref}{{[table][1][5]5.1}{[1][43][]43}}
-\@writefile{toc}{\contentsline {paragraph}{Phân định phần kế thừa và phần nhóm tự thiết kế.}{43}{section*.76}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm}{44}{chapter.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.7}So sánh đặc tính kiến trúc và phần tự thiết kế}{41}{section.5.7}\protected@file@percent }
+\newlabel{sec:choice}{{5.7}{41}{So sánh đặc tính kiến trúc và phần tự thiết kế}{section.5.7}{}}
+\newlabel{sec:choice@cref}{{[section][7][5]5.7}{[1][41][]41}}
+\newlabel{sec:own-work}{{5.7}{41}{So sánh đặc tính kiến trúc và phần tự thiết kế}{section.5.7}{}}
+\newlabel{sec:own-work@cref}{{[section][7][5]5.7}{[1][41][]41}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}}{41}{table.caption.56}\protected@file@percent }
+\newlabel{tab:5pipelines-arch}{{5.1}{41}{Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}{table.caption.56}{}}
+\newlabel{tab:5pipelines-arch@cref}{{[table][1][5]5.1}{[1][41][]41}}
+\@writefile{toc}{\contentsline {paragraph}{Phân định phần kế thừa và phần nhóm tự thiết kế.}{41}{section*.57}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm}{42}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:eval}{{6}{44}{Phương pháp đánh giá và Kết quả thực nghiệm}{chapter.6}{}}
-\newlabel{chap:eval@cref}{{[chapter][6][]6}{[1][44][]44}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Giao thức thực nghiệm và hệ thống công thức đánh giá}{44}{section.6.1}\protected@file@percent }
-\newlabel{sec:eval-framework}{{6.1}{44}{Giao thức thực nghiệm và hệ thống công thức đánh giá}{section.6.1}{}}
-\newlabel{sec:eval-framework@cref}{{[section][1][6]6.1}{[1][44][]44}}
-\newlabel{sec:metrics}{{6.1}{44}{Giao thức thực nghiệm và hệ thống công thức đánh giá}{section.6.1}{}}
-\newlabel{sec:metrics@cref}{{[section][1][6]6.1}{[1][44][]44}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{44}{table.caption.77}\protected@file@percent }
-\newlabel{tab:protocol}{{6.1}{44}{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}{table.caption.77}{}}
-\newlabel{tab:protocol@cref}{{[table][1][6]6.1}{[1][44][]44}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Độ chồng lấn hình học không gian}{45}{subsection.6.1.1}\protected@file@percent }
-\newlabel{sec:eval-metrics-math}{{6.1.1}{45}{Độ chồng lấn hình học không gian}{subsection.6.1.1}{}}
-\newlabel{sec:eval-metrics-math@cref}{{[subsection][1][6,1]6.1.1}{[1][44][]45}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.2}Bộ chỉ số đánh giá tại ngưỡng cố định}{45}{subsection.6.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.3}Độ chính xác trung bình theo chuẩn COCO}{46}{subsection.6.1.3}\protected@file@percent }
+\newlabel{chap:eval}{{6}{42}{Phương pháp đánh giá và Kết quả thực nghiệm}{chapter.6}{}}
+\newlabel{chap:eval@cref}{{[chapter][6][]6}{[1][42][]42}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Giao thức thực nghiệm và hệ thống công thức đánh giá}{42}{section.6.1}\protected@file@percent }
+\newlabel{sec:eval-framework}{{6.1}{42}{Giao thức thực nghiệm và hệ thống công thức đánh giá}{section.6.1}{}}
+\newlabel{sec:eval-framework@cref}{{[section][1][6]6.1}{[1][42][]42}}
+\newlabel{sec:metrics}{{6.1}{42}{Giao thức thực nghiệm và hệ thống công thức đánh giá}{section.6.1}{}}
+\newlabel{sec:metrics@cref}{{[section][1][6]6.1}{[1][42][]42}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{42}{table.caption.58}\protected@file@percent }
+\newlabel{tab:protocol}{{6.1}{42}{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}{table.caption.58}{}}
+\newlabel{tab:protocol@cref}{{[table][1][6]6.1}{[1][42][]42}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Độ chồng lấn hình học không gian}{43}{subsection.6.1.1}\protected@file@percent }
+\newlabel{sec:eval-metrics-math}{{6.1.1}{43}{Độ chồng lấn hình học không gian}{subsection.6.1.1}{}}
+\newlabel{sec:eval-metrics-math@cref}{{[subsection][1][6,1]6.1.1}{[1][42][]43}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.2}Bộ chỉ số đánh giá tại ngưỡng cố định}{43}{subsection.6.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.3}Độ chính xác trung bình theo chuẩn COCO}{44}{subsection.6.1.3}\protected@file@percent }
 \citation{bolya2020tide}
 \abx@aux@cite{0}{bolya2020tide}
 \abx@aux@segm{0}{0}{bolya2020tide}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.4}Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{47}{subsection.6.1.4}\protected@file@percent }
-\newlabel{sec:error-analysis}{{6.1.4}{47}{Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{subsection.6.1.4}{}}
-\newlabel{sec:error-analysis@cref}{{[subsection][4][6,1]6.1.4}{[1][47][]47}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.5}Chỉ số hiệu năng và thông lượng triển khai}{47}{subsection.6.1.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Benchmark tổng thể trên toàn bộ các mô hình}{48}{section.6.2}\protected@file@percent }
-\newlabel{sec:res-baselines}{{6.2}{48}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
-\newlabel{sec:res-baselines@cref}{{[section][2][6]6.2}{[1][48][]48}}
-\newlabel{sec:res-maxeval}{{6.2}{48}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
-\newlabel{sec:res-maxeval@cref}{{[section][2][6]6.2}{[1][48][]48}}
-\newlabel{sec:res-bookctx-dino}{{6.2}{48}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
-\newlabel{sec:res-bookctx-dino@cref}{{[section][2][6]6.2}{[1][48][]48}}
-\newlabel{sec:res-key-methods}{{6.2}{48}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
-\newlabel{sec:res-key-methods@cref}{{[section][2][6]6.2}{[1][48][]48}}
-\newlabel{sec:res-method-uni}{{6.2}{48}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
-\newlabel{sec:res-method-uni@cref}{{[section][2][6]6.2}{[1][48][]48}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Đối chiếu F1 và độ trễ suy luận trên toàn bộ 9 mô hình}{48}{subsection.6.2.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \texttt  {DINO+M2Doc} gốc.}}{48}{figure.caption.78}\protected@file@percent }
-\newlabel{fig:all12-f1-speed}{{6.1}{48}{Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \code {DINO+M2Doc} gốc}{figure.caption.78}{}}
-\newlabel{fig:all12-f1-speed@cref}{{[figure][1][6]6.1}{[1][48][]48}}
-\newlabel{fig:baseline-overview}{{6.1}{48}{Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \code {DINO+M2Doc} gốc}{figure.caption.78}{}}
-\newlabel{fig:baseline-overview@cref}{{[figure][1][6]6.1}{[1][48][]48}}
-\@writefile{toc}{\contentsline {paragraph}{Nhận xét tổng hợp trên cả 9 mô hình:}{48}{section*.79}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{49}{subsection.6.2.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Phân tích theo từng nhóm chỉ số trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{49}{section*.82}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm  {mAP}$, $\mathrm  {AP}_{50}$, $\mathrm  {AP}_{75}$, $\mathrm  {AP}_{95}$, $\mathrm  {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \texttt  {DINO+M2Doc} trên 4.999 trang DocLayNet TEST.}}{50}{figure.caption.80}\protected@file@percent }
-\newlabel{fig:metrics-accuracy}{{6.2}{50}{Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm {mAP}$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$, $\mathrm {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \code {DINO+M2Doc} trên 4.999 trang DocLayNet TEST}{figure.caption.80}{}}
-\newlabel{fig:metrics-accuracy@cref}{{[figure][2][6]6.2}{[1][49][]50}}
-\newlabel{fig:5pipelines-compare}{{6.2}{50}{Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm {mAP}$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$, $\mathrm {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \code {DINO+M2Doc} trên 4.999 trang DocLayNet TEST}{figure.caption.80}{}}
-\newlabel{fig:5pipelines-compare@cref}{{[figure][2][6]6.2}{[1][49][]50}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Đối chiếu sáu chỉ số cân bằng lớp, lỗi cấu trúc và tốc độ (Macro F1, $\mathrm  {Perf\ rate}$, $\mathrm  {Merge\ rate}$, $\mathrm  {Split\ rate}$, $t_{\text  {tb}}$ và $\mathrm  {FPS}$) giữa năm Pipeline đề xuất và \texttt  {DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST.}}{50}{figure.caption.81}\protected@file@percent }
-\newlabel{fig:metrics-struct-speed}{{6.3}{50}{Đối chiếu sáu chỉ số cân bằng lớp, lỗi cấu trúc và tốc độ (Macro F1, $\mathrm {Perf\ rate}$, $\mathrm {Merge\ rate}$, $\mathrm {Split\ rate}$, $t_{\text {tb}}$ và $\mathrm {FPS}$) giữa năm Pipeline đề xuất và \code {DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST}{figure.caption.81}{}}
-\newlabel{fig:metrics-struct-speed@cref}{{[figure][3][6]6.3}{[1][49][]50}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Phân tích theo 11 lớp bố cục và kiểm chứng tăng tiến}{51}{subsection.6.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn bộ phát hiện nền trên trọn vẹn 4.999 trang DocLayNet TEST.}}{51}{figure.caption.83}\protected@file@percent }
-\newlabel{fig:baseline-perclass}{{6.4}{51}{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn bộ phát hiện nền trên trọn vẹn 4.999 trang DocLayNet TEST}{figure.caption.83}{}}
-\newlabel{fig:baseline-perclass@cref}{{[figure][4][6]6.4}{[1][51][]51}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\texttt  {Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner).}}{51}{figure.caption.84}\protected@file@percent }
-\newlabel{fig:c35-ablation}{{6.5}{51}{Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code {Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner)}{figure.caption.84}{}}
-\newlabel{fig:c35-ablation@cref}{{[figure][5][6]6.5}{[1][51][]51}}
-\@writefile{toc}{\contentsline {paragraph}{Nhận xét cấp lớp và tăng tiến:}{51}{section*.87}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm có \texttt  {cell-snap} --- Pipeline 4 (\texttt  {BookTypo-DINO + cell-snap}) so với \texttt  {DINO+M2Doc} gốc.}}{52}{figure.caption.85}\protected@file@percent }
-\newlabel{fig:pc-m30}{{6.6}{52}{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm có \code {cell-snap} --- Pipeline 4 (\code {BookTypo-DINO + cell-snap}) so với \code {DINO+M2Doc} gốc}{figure.caption.85}{}}
-\newlabel{fig:pc-m30@cref}{{[figure][6][6]6.6}{[1][51][]52}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm thuần mạng --- Pipeline 5 (\texttt  {Cascade-3.5}) so với \texttt  {DINO+M2Doc} gốc.}}{52}{figure.caption.86}\protected@file@percent }
-\newlabel{fig:pc-c35}{{6.7}{52}{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm thuần mạng --- Pipeline 5 (\code {Cascade-3.5}) so với \code {DINO+M2Doc} gốc}{figure.caption.86}{}}
-\newlabel{fig:pc-c35@cref}{{[figure][7][6]6.7}{[1][51][]52}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{52}{section.6.3}\protected@file@percent }
-\newlabel{sec:overall}{{6.3}{52}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
-\newlabel{sec:overall@cref}{{[section][3][6]6.3}{[1][51][]52}}
-\newlabel{sec:res-m15-31-summary}{{6.3}{52}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
-\newlabel{sec:res-m15-31-summary@cref}{{[section][3][6]6.3}{[1][51][]52}}
-\newlabel{sec:answers}{{6.3}{52}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
-\newlabel{sec:answers@cref}{{[section][3][6]6.3}{[1][51][]52}}
-\newlabel{sec:consistency}{{6.3}{52}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
-\newlabel{sec:consistency@cref}{{[section][3][6]6.3}{[1][51][]52}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{52}{subsection.6.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{52}{subsection.6.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{52}{section*.89}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}}{53}{table.caption.88}\protected@file@percent }
-\newlabel{tab:decision-matrix}{{6.2}{53}{Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}{table.caption.88}{}}
-\newlabel{tab:decision-matrix@cref}{{[table][2][6]6.2}{[1][51][]53}}
-\@writefile{toc}{\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{53}{section*.90}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{54}{chapter.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.4}Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{45}{subsection.6.1.4}\protected@file@percent }
+\newlabel{sec:error-analysis}{{6.1.4}{45}{Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{subsection.6.1.4}{}}
+\newlabel{sec:error-analysis@cref}{{[subsection][4][6,1]6.1.4}{[1][45][]45}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.5}Chỉ số hiệu năng và thông lượng triển khai}{45}{subsection.6.1.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Benchmark tổng thể trên toàn bộ các mô hình}{46}{section.6.2}\protected@file@percent }
+\newlabel{sec:res-baselines}{{6.2}{46}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
+\newlabel{sec:res-baselines@cref}{{[section][2][6]6.2}{[1][46][]46}}
+\newlabel{sec:res-maxeval}{{6.2}{46}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
+\newlabel{sec:res-maxeval@cref}{{[section][2][6]6.2}{[1][46][]46}}
+\newlabel{sec:res-bookctx-dino}{{6.2}{46}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
+\newlabel{sec:res-bookctx-dino@cref}{{[section][2][6]6.2}{[1][46][]46}}
+\newlabel{sec:res-key-methods}{{6.2}{46}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
+\newlabel{sec:res-key-methods@cref}{{[section][2][6]6.2}{[1][46][]46}}
+\newlabel{sec:res-method-uni}{{6.2}{46}{Benchmark tổng thể trên toàn bộ các mô hình}{section.6.2}{}}
+\newlabel{sec:res-method-uni@cref}{{[section][2][6]6.2}{[1][46][]46}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.1}Đối chiếu F1 và độ trễ suy luận trên toàn bộ 9 mô hình}{46}{subsection.6.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \texttt  {DINO+M2Doc} gốc.}}{46}{figure.caption.59}\protected@file@percent }
+\newlabel{fig:all12-f1-speed}{{6.1}{46}{Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \code {DINO+M2Doc} gốc}{figure.caption.59}{}}
+\newlabel{fig:all12-f1-speed@cref}{{[figure][1][6]6.1}{[1][46][]46}}
+\newlabel{fig:baseline-overview}{{6.1}{46}{Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \code {DINO+M2Doc} gốc}{figure.caption.59}{}}
+\newlabel{fig:baseline-overview@cref}{{[figure][1][6]6.1}{[1][46][]46}}
+\@writefile{toc}{\contentsline {paragraph}{Nhận xét tổng hợp trên cả 9 mô hình:}{46}{section*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{47}{subsection.6.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Phân tích theo từng nhóm chỉ số trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{47}{section*.63}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm  {mAP}$, $\mathrm  {AP}_{50}$, $\mathrm  {AP}_{75}$, $\mathrm  {AP}_{95}$, $\mathrm  {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \texttt  {DINO+M2Doc} trên 4.999 trang DocLayNet TEST.}}{48}{figure.caption.61}\protected@file@percent }
+\newlabel{fig:metrics-accuracy}{{6.2}{48}{Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm {mAP}$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$, $\mathrm {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \code {DINO+M2Doc} trên 4.999 trang DocLayNet TEST}{figure.caption.61}{}}
+\newlabel{fig:metrics-accuracy@cref}{{[figure][2][6]6.2}{[1][47][]48}}
+\newlabel{fig:5pipelines-compare}{{6.2}{48}{Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm {mAP}$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$, $\mathrm {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \code {DINO+M2Doc} trên 4.999 trang DocLayNet TEST}{figure.caption.61}{}}
+\newlabel{fig:5pipelines-compare@cref}{{[figure][2][6]6.2}{[1][47][]48}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Đối chiếu sáu chỉ số cân bằng lớp, lỗi cấu trúc và tốc độ (Macro F1, $\mathrm  {Perf\ rate}$, $\mathrm  {Merge\ rate}$, $\mathrm  {Split\ rate}$, $t_{\text  {tb}}$ và $\mathrm  {FPS}$) giữa năm Pipeline đề xuất và \texttt  {DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST.}}{48}{figure.caption.62}\protected@file@percent }
+\newlabel{fig:metrics-struct-speed}{{6.3}{48}{Đối chiếu sáu chỉ số cân bằng lớp, lỗi cấu trúc và tốc độ (Macro F1, $\mathrm {Perf\ rate}$, $\mathrm {Merge\ rate}$, $\mathrm {Split\ rate}$, $t_{\text {tb}}$ và $\mathrm {FPS}$) giữa năm Pipeline đề xuất và \code {DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST}{figure.caption.62}{}}
+\newlabel{fig:metrics-struct-speed@cref}{{[figure][3][6]6.3}{[1][47][]48}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2.3}Phân tích theo 11 lớp bố cục và kiểm chứng tăng tiến}{49}{subsection.6.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn bộ phát hiện nền trên trọn vẹn 4.999 trang DocLayNet TEST.}}{49}{figure.caption.64}\protected@file@percent }
+\newlabel{fig:baseline-perclass}{{6.4}{49}{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn bộ phát hiện nền trên trọn vẹn 4.999 trang DocLayNet TEST}{figure.caption.64}{}}
+\newlabel{fig:baseline-perclass@cref}{{[figure][4][6]6.4}{[1][49][]49}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\texttt  {Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner).}}{49}{figure.caption.65}\protected@file@percent }
+\newlabel{fig:c35-ablation}{{6.5}{49}{Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code {Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner)}{figure.caption.65}{}}
+\newlabel{fig:c35-ablation@cref}{{[figure][5][6]6.5}{[1][49][]49}}
+\@writefile{toc}{\contentsline {paragraph}{Nhận xét cấp lớp và tăng tiến:}{49}{section*.68}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm có \texttt  {cell-snap} --- Pipeline 4 (\texttt  {BookTypo-DINO + cell-snap}) so với \texttt  {DINO+M2Doc} gốc.}}{50}{figure.caption.66}\protected@file@percent }
+\newlabel{fig:pc-m30}{{6.6}{50}{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm có \code {cell-snap} --- Pipeline 4 (\code {BookTypo-DINO + cell-snap}) so với \code {DINO+M2Doc} gốc}{figure.caption.66}{}}
+\newlabel{fig:pc-m30@cref}{{[figure][6][6]6.6}{[1][49][]50}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm thuần mạng --- Pipeline 5 (\texttt  {Cascade-3.5}) so với \texttt  {DINO+M2Doc} gốc.}}{50}{figure.caption.67}\protected@file@percent }
+\newlabel{fig:pc-c35}{{6.7}{50}{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm thuần mạng --- Pipeline 5 (\code {Cascade-3.5}) so với \code {DINO+M2Doc} gốc}{figure.caption.67}{}}
+\newlabel{fig:pc-c35@cref}{{[figure][7][6]6.7}{[1][49][]50}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{50}{section.6.3}\protected@file@percent }
+\newlabel{sec:overall}{{6.3}{50}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
+\newlabel{sec:overall@cref}{{[section][3][6]6.3}{[1][49][]50}}
+\newlabel{sec:res-m15-31-summary}{{6.3}{50}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
+\newlabel{sec:res-m15-31-summary@cref}{{[section][3][6]6.3}{[1][49][]50}}
+\newlabel{sec:answers}{{6.3}{50}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
+\newlabel{sec:answers@cref}{{[section][3][6]6.3}{[1][49][]50}}
+\newlabel{sec:consistency}{{6.3}{50}{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{section.6.3}{}}
+\newlabel{sec:consistency@cref}{{[section][3][6]6.3}{[1][49][]50}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{50}{subsection.6.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{50}{subsection.6.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{50}{section*.70}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}}{51}{table.caption.69}\protected@file@percent }
+\newlabel{tab:decision-matrix}{{6.2}{51}{Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}{table.caption.69}{}}
+\newlabel{tab:decision-matrix@cref}{{[table][2][6]6.2}{[1][49][]51}}
+\@writefile{toc}{\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{51}{section*.71}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{52}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:plan}{{7}{54}{Quá trình thực hiện và Lộ trình triển khai}{chapter.7}{}}
-\newlabel{chap:plan@cref}{{[chapter][7][]7}{[1][54][]54}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{54}{section.7.1}\protected@file@percent }
-\newlabel{sec:dacn-progress}{{7.1}{54}{Tiến độ thực hiện giai đoạn hiện tại}{section.7.1}{}}
-\newlabel{sec:dacn-progress@cref}{{[section][1][7]7.1}{[1][54][]54}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{54}{table.caption.91}\protected@file@percent }
-\newlabel{tab:timeline}{{7.1}{54}{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}{table.caption.91}{}}
-\newlabel{tab:timeline@cref}{{[table][1][7]7.1}{[1][54][]54}}
-\@writefile{toc}{\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{54}{section*.93}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{55}{table.caption.92}\protected@file@percent }
-\newlabel{tab:roles}{{7.2}{55}{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}{table.caption.92}{}}
-\newlabel{tab:roles@cref}{{[table][2][7]7.2}{[1][54][]55}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{55}{section.7.2}\protected@file@percent }
-\newlabel{sec:limits-risks}{{7.2}{55}{Giới hạn bài toán và rủi ro kỹ thuật}{section.7.2}{}}
-\newlabel{sec:limits-risks@cref}{{[section][2][7]7.2}{[1][55][]55}}
-\@writefile{toc}{\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{55}{section*.94}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{55}{section.7.3}\protected@file@percent }
-\newlabel{sec:next-plan}{{7.3}{55}{Lộ trình triển khai giai đoạn tiếp theo}{section.7.3}{}}
-\newlabel{sec:next-plan@cref}{{[section][3][7]7.3}{[1][55][]55}}
-\newlabel{sec:eval-plan}{{7.3}{55}{Lộ trình triển khai giai đoạn tiếp theo}{section.7.3}{}}
-\newlabel{sec:eval-plan@cref}{{[section][3][7]7.3}{[1][55][]55}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{55}{subsection.7.3.1}\protected@file@percent }
+\newlabel{chap:plan}{{7}{52}{Quá trình thực hiện và Lộ trình triển khai}{chapter.7}{}}
+\newlabel{chap:plan@cref}{{[chapter][7][]7}{[1][52][]52}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{52}{section.7.1}\protected@file@percent }
+\newlabel{sec:dacn-progress}{{7.1}{52}{Tiến độ thực hiện giai đoạn hiện tại}{section.7.1}{}}
+\newlabel{sec:dacn-progress@cref}{{[section][1][7]7.1}{[1][52][]52}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{52}{table.caption.72}\protected@file@percent }
+\newlabel{tab:timeline}{{7.1}{52}{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}{table.caption.72}{}}
+\newlabel{tab:timeline@cref}{{[table][1][7]7.1}{[1][52][]52}}
+\@writefile{toc}{\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{52}{section*.74}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{53}{table.caption.73}\protected@file@percent }
+\newlabel{tab:roles}{{7.2}{53}{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}{table.caption.73}{}}
+\newlabel{tab:roles@cref}{{[table][2][7]7.2}{[1][52][]53}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{53}{section.7.2}\protected@file@percent }
+\newlabel{sec:limits-risks}{{7.2}{53}{Giới hạn bài toán và rủi ro kỹ thuật}{section.7.2}{}}
+\newlabel{sec:limits-risks@cref}{{[section][2][7]7.2}{[1][53][]53}}
+\@writefile{toc}{\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{53}{section*.75}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{53}{section.7.3}\protected@file@percent }
+\newlabel{sec:next-plan}{{7.3}{53}{Lộ trình triển khai giai đoạn tiếp theo}{section.7.3}{}}
+\newlabel{sec:next-plan@cref}{{[section][3][7]7.3}{[1][53][]53}}
+\newlabel{sec:eval-plan}{{7.3}{53}{Lộ trình triển khai giai đoạn tiếp theo}{section.7.3}{}}
+\newlabel{sec:eval-plan@cref}{{[section][3][7]7.3}{[1][53][]53}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{53}{subsection.7.3.1}\protected@file@percent }
 \gdef \LT@v {\LT@entry 
     {1}{33.6073pt}\LT@entry 
     {1}{155.95424pt}\LT@entry 
     {1}{42.14322pt}\LT@entry 
     {1}{76.28644pt}\LT@entry 
     {1}{113.2751pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{56}{table.caption.95}\protected@file@percent }
-\newlabel{tab:risks}{{7.3}{56}{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}{table.caption.95}{}}
-\newlabel{tab:risks@cref}{{[table][3][7]7.3}{[1][55][]56}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Gói công việc và phân công nhân sự}{56}{subsection.7.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{56}{table.7.4}\protected@file@percent }
-\newlabel{tab:wp}{{7.4}{56}{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}{table.7.4}{}}
-\newlabel{tab:wp@cref}{{[table][4][7]7.4}{[1][56][]56}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các module}{57}{subsection.7.3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{54}{table.caption.76}\protected@file@percent }
+\newlabel{tab:risks}{{7.3}{54}{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}{table.caption.76}{}}
+\newlabel{tab:risks@cref}{{[table][3][7]7.3}{[1][53][]54}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Gói công việc và phân công nhân sự}{54}{subsection.7.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{54}{table.7.4}\protected@file@percent }
+\newlabel{tab:wp}{{7.4}{54}{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}{table.7.4}{}}
+\newlabel{tab:wp@cref}{{[table][4][7]7.4}{[1][54][]54}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các module}{55}{subsection.7.3.3}\protected@file@percent }
 \gdef \LT@vi {\LT@entry 
     {1}{87.6678pt}\LT@entry 
     {1}{173.02606pt}\LT@entry 
     {1}{155.95424pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các module hoàn thiện ở giai đoạn ĐATN}}{58}{table.7.5}\protected@file@percent }
-\newlabel{tab:eval-plan}{{7.5}{58}{Thiết kế kiểm chứng cho các module hoàn thiện ở giai đoạn ĐATN}{table.7.5}{}}
-\newlabel{tab:eval-plan@cref}{{[table][5][7]7.5}{[1][57][]58}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{58}{subsection.7.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{58}{section*.98}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{59}{figure.caption.96}\protected@file@percent }
-\newlabel{fig:gantt}{{7.1}{59}{Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5}{figure.caption.96}{}}
-\newlabel{fig:gantt@cref}{{[figure][1][7]7.1}{[1][58][]59}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{59}{table.caption.97}\protected@file@percent }
-\newlabel{tab:milestones}{{7.6}{59}{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}{table.caption.97}{}}
-\newlabel{tab:milestones@cref}{{[table][6][7]7.6}{[1][58][]59}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Kết luận}{60}{chapter.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các module hoàn thiện ở giai đoạn ĐATN}}{56}{table.7.5}\protected@file@percent }
+\newlabel{tab:eval-plan}{{7.5}{56}{Thiết kế kiểm chứng cho các module hoàn thiện ở giai đoạn ĐATN}{table.7.5}{}}
+\newlabel{tab:eval-plan@cref}{{[table][5][7]7.5}{[1][55][]56}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{56}{subsection.7.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{56}{section*.79}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{57}{figure.caption.77}\protected@file@percent }
+\newlabel{fig:gantt}{{7.1}{57}{Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5}{figure.caption.77}{}}
+\newlabel{fig:gantt@cref}{{[figure][1][7]7.1}{[1][56][]57}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{57}{table.caption.78}\protected@file@percent }
+\newlabel{tab:milestones}{{7.6}{57}{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}{table.caption.78}{}}
+\newlabel{tab:milestones@cref}{{[table][6][7]7.6}{[1][56][]57}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Kết luận}{58}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:conclusion}{{8}{60}{Kết luận}{chapter.8}{}}
-\newlabel{chap:conclusion@cref}{{[chapter][8][]8}{[1][60][]60}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Kết quả đạt được}{60}{section.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{61}{section.8.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{61}{section.8.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{62}{chapter*.99}\protected@file@percent }
-\newlabel{LastPage}{{}{67}{}{page.67}{}}
-\xdef\lastpage@lastpage{67}
-\xdef\lastpage@lastpageHy{67}
+\newlabel{chap:conclusion}{{8}{58}{Kết luận}{chapter.8}{}}
+\newlabel{chap:conclusion@cref}{{[chapter][8][]8}{[1][58][]58}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Kết quả đạt được}{58}{section.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{59}{section.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{59}{section.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{60}{chapter*.80}\protected@file@percent }
+\newlabel{LastPage}{{}{65}{}{page.65}{}}
+\xdef\lastpage@lastpage{65}
+\xdef\lastpage@lastpageHy{65}
 \abx@aux@read@bbl@mdfivesum{55B21C194B4EC8603B1D7F175D85AE8D}
 \abx@aux@defaultrefcontext{0}{pfitzmann2022doclaynet}{none/global//global/global}
 \abx@aux@defaultrefcontext{0}{zhong2019publaynet}{none/global//global/global}
@@ -1120,4 +990,4 @@
 \abx@aux@defaultlabelprefix{0}{wang2021layoutreader}{}
 \abx@aux@defaultlabelprefix{0}{nagy1984xycut}{}
 \abx@aux@defaultlabelprefix{0}{bolya2020tide}{}
-\gdef \@abspage@last{80}
+\gdef \@abspage@last{78}
