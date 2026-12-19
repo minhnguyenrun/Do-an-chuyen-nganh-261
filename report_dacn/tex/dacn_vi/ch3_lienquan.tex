@@ -6,7 +6,7 @@ Chương này khảo sát có hệ thống hiện trạng nghiên cứu phục v
 \section{Tổng quan bài toán và các hướng nghiên cứu}
 \label{sec:rel-overview}
 
-Khác với bài toán phát hiện đối tượng trên ảnh tự nhiên (như bộ chuẩn COCO), trang tài liệu là cấu trúc hai chiều chịu chi phối đồng thời bởi hình thái thị giác, ngữ nghĩa văn bản, quy ước kiểu chữ và tính lặp dàn trang xuyên nhiều trang. Đầu ra của phân tích bố cục tài liệu (DLA) đóng vai trò tầng phân tách cấu trúc đầu vào cho nhận dạng chữ (OCR), trích xuất bảng biểu, khôi phục thứ tự đọc và các hệ thống xử lý tài liệu thông minh (IDP). Hình~\ref{fig:dla-survey-map} khái quát bức tranh tổng quan các hướng nghiên cứu hiện nay theo bốn tầng liên kết từ dữ liệu đến mô-đun hạ nguồn.
+Khác với bài toán phát hiện đối tượng trên ảnh tự nhiên (như bộ chuẩn COCO), trang tài liệu là cấu trúc hai chiều chịu chi phối đồng thời bởi hình thái thị giác, ngữ nghĩa văn bản, quy ước kiểu chữ và tính lặp dàn trang xuyên nhiều trang. Đầu ra của phân tích bố cục tài liệu (DLA) đóng vai trò tầng phân tách cấu trúc đầu vào cho nhận dạng chữ (OCR), trích xuất bảng biểu, khôi phục thứ tự đọc và các hệ thống xử lý tài liệu thông minh (IDP). Hình~\ref{fig:dla-survey-map} khái quát bức tranh tổng quan các hướng nghiên cứu hiện nay theo bốn tầng liên kết từ dữ liệu đến module hạ nguồn.
 
 \begin{figure}[htbp]
   \centering
@@ -20,7 +20,7 @@ Bốn tầng nghiên cứu ở Hình~\ref{fig:dla-survey-map} phản ánh các t
   \item \textbf{Tầng dữ liệu, chuẩn hóa và tiền xử lý ảnh:} chuyển dịch từ các tập bài báo sinh tự động quy mô lớn sang các chuẩn gán nhãn thủ công đa miền (bổ sung dữ liệu bảng biểu, biểu mẫu và tài liệu tiếng Việt), thống nhất chuẩn tọa độ COCO/VOC/YOLO và áp dụng tiền xử lý OpenCV có điều kiện dựa trên đo định lượng độ nghiêng, mức nhiễu.
   \item \textbf{Tầng mô hình phát hiện và phân tích bố cục:} tập trung vào ba họ chính là \emph{Vision-only Object Detection} (R-CNN hai giai đoạn, YOLO một giai đoạn, DETR/DINO dựa trên Transformer), \emph{Multimodal} (kết hợp thị giác với ngữ nghĩa chữ viết, kiểu chữ và ngữ cảnh liên trang) và \emph{Layout-VLM} (sinh cấu trúc trực tiếp hoặc kiến trúc tách tầng).
   \item \textbf{Tầng hậu xử lý không gian và thứ tự đọc:} hoàn thiện đầu ra thô thông qua lọc trùng khớp/bao hàm theo $\mathrm{IoU}$--$\mathrm{IoA}$, hợp nhất hộp bảo toàn biên, hiệu chỉnh xác suất, căn biên theo ô chữ điện tử và khôi phục thứ tự đọc logic.
-  \item \textbf{Tầng mô-đun chuyên gia hạ nguồn và bộ công cụ:} tích hợp nhánh trích xuất cấu trúc bảng chuyên sâu (\code{Table-Transformer}), bộ nhận dạng OCR/công thức trong các khung mã nguồn mở (\code{LayoutParser}, \code{Docling}) cùng hệ thước đo thống nhất về độ chính xác, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
+  \item \textbf{Tầng module chuyên gia hạ nguồn và bộ công cụ:} tích hợp nhánh trích xuất cấu trúc bảng chuyên sâu (\code{Table-Transformer}), bộ nhận dạng OCR/công thức trong các khung mã nguồn mở (\code{LayoutParser}, \code{Docling}) cùng hệ thước đo thống nhất về độ chính xác, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
 \end{itemize}
 
 Các mục~\ref{sec:rel-datasets}--\ref{sec:rel-post-tools} lần lượt đi sâu khảo sát và đối chiếu các công trình tiêu biểu ở từng tầng.
