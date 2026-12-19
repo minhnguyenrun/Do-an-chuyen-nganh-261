@@ -1,4 +1,4 @@
-\chapter{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}
+\chapter{Chi tiết chuỗi thử nghiệm mở rộng}
 \label{app:m15-31}
 \label{app:hparams}
 
@@ -13,19 +13,19 @@ Toàn bộ các biến thể Method 15--31 được tinh chỉnh từ trọng s�
 \caption{Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}
 \label{tab:hparams-m15-31}
 \small
-\begin{tabularx}{\textwidth}{L{4.4cm}Y}
+\begin{tabularx}{\textwidth}{L{4.0cm}Y}
 \toprule
 \textbf{Tham số} & \textbf{Thiết lập thực nghiệm} \\ \midrule
-Trọng số khởi tạo & \code{dino\_m2doc\_r50.pth} (riêng Method 23 thuần thị giác khởi tạo từ D-FINE-L) \\
-Dữ liệu tinh chỉnh & Lấy mẫu phân tầng theo 6 miền DocLayNet (1.600 trang cho M15--M25; 700 trang cho M26--M31); chọn checkpoint trên 300 trang validation cố định; đánh giá cuối trên toàn bộ 4.999 trang TEST \\
-Tốc độ học (AdamW) & Tham số Transformer cũ: $10^{-5}$; nhánh bổ sung mới: $2\times 10^{-4}$; lịch học warmup 10\% + cosine decay \\
-Độ chính xác tính toán & Huấn luyện: \code{bf16} kết hợp gradient checkpointing ở bộ mã hóa; suy luận \& đánh giá cuối: \code{fp32} \\
-Quy tắc ngữ cảnh (M26--M31) & Leave-One-Out (LOO): $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ trên kho \code{BookContextStore}, tuyệt đối không dùng nhãn thật trang đang xét \\
+Trọng số khởi tạo & Khởi tạo từ \code{dino\_m2doc\_r50.pth}; riêng Method 23 thuần thị giác khởi tạo từ D-FINE-L \\
+Dữ liệu tinh chỉnh & Lấy mẫu phân tầng theo 6 miền DocLayNet: 1.600 trang cho M15--M25 và 700 trang cho M26--M31; chọn checkpoint trên 300 trang validation cố định; đánh giá cuối trên 4.999 trang TEST \\
+Tốc độ học AdamW & Tham số Transformer cũ $10^{-5}$; nhánh bổ sung mới $2\times 10^{-4}$; lịch học warmup 10\% kèm cosine decay \\
+Độ chính xác tính toán & Huấn luyện dùng \code{bf16} kết hợp gradient checkpointing ở bộ mã hóa; suy luận và đánh giá cuối dùng \code{fp32} \\
+Quy tắc ngữ cảnh & Áp dụng Leave-One-Out $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ trên \code{BookContextStore} cho M26--M31, không dùng nhãn thật trang đang xét \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Nhóm cải tiến đơn trang (Method 15--25)}
+\section{Nhóm cải tiến đơn trang}
 
 \subsection{Method 15 -- Relation-DINO}
 Chèn thiên vị quan hệ hình học 2D (vector 8 chiều $\mathbf{g}_{ij}$) giữa 900 hộp tham chiếu qua MLP khởi tạo 0 vào tự chú ý của bộ giải mã (Hình~\ref{fig:arch-m15}):
@@ -128,7 +128,7 @@ Hợp nhất có chọn lọc bốn nhánh không xung đột ($P_2$-Dec, lướ
   \label{fig:arch-m22}
 \end{figure}
 
-\subsection{Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}
+\subsection{Method 23 -- DEIM-DFINE-DocLayout}
 Nhánh đối chứng thuần ảnh RGB $640\times 640$ (0\% văn bản) dùng D-FINE + MAL + đầu phụ thứ tự đọc, đạt tốc độ 47,5 trang/giây (Hình~\ref{fig:arch-m23}):
 \begin{equation}
   \mathcal{L}_{\text{M23}} = \mathcal{L}_{\text{MAL}} + \mathcal{L}_{\text{FDR/GO-LSD}} + \lambda_{\text{ro}}\,\mathcal{L}_{\text{reading-order}}.
@@ -164,7 +164,7 @@ Chèn chú ý dải trục ngang ($1\times W$) và dọc ($H\times 1$) khởi t�
   \label{fig:arch-m25}
 \end{figure}
 
-\section{Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}
+\section{Nhóm khai thác ngữ cảnh liên trang}
 
 \subsection{Method 26 -- BookMap-DINO}
 Bản đồ tiên nghiệm mật độ LOO 22 kênh $\mathbf{M}_t$ (11 kênh mật độ trung bình $M_{t,c}$ và 11 kênh làm sắc $M_{t,c}^2$) hòa trộn theo cổng Zero-Init vào 4 tầng neck (Hình~\ref{fig:arch-m26}):

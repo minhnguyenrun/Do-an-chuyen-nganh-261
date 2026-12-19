@@ -1,293 +1,254 @@
-\chapter{Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}
+\chapter{Phương pháp đánh giá và Kết quả thực nghiệm}
 \label{chap:eval}
 
-Chương này trình bày bộ chỉ số và giao thức kiểm chứng thống nhất (mục~\ref{sec:eval-framework}), kết quả thực nghiệm tiền đề (POC) đối chứng ba họ mô hình nền (mục~\ref{sec:res-baselines}), kết quả các cấu hình cải tiến trọng tâm cho mô-đun phát hiện (mục~\ref{sec:res-maxeval} và mục~\ref{sec:res-method-uni}), và cuối cùng là so sánh tổng hợp đánh đổi, trả lời các câu hỏi nghiên cứu cùng các giới hạn đánh giá (mục~\ref{sec:overall}). Xuyên suốt chương, nhóm phân biệt rõ hai mức bằng chứng: \emph{verification} (bộ đo và định dạng hoạt động đúng đặc tả, không rò rỉ tập) và \emph{evaluation} (mức độ đạt mục tiêu của từng phương án so với đối chứng).
+Chương này xác lập chuẩn đo lường thống nhất với hệ thống công thức toán học đầy đủ cho năm nhóm chỉ số (mục~\ref{sec:eval-framework}), sau đó tiến hành đánh giá benchmark đồng thời trên toàn bộ chín mô hình chính --- gồm bốn mô hình nền thuộc hai họ kiến trúc và năm pipeline đề xuất --- trên trọn vẹn tập kiểm thử DocLayNet TEST (mục~\ref{sec:res-baselines}), cuối cùng tổng kết quyết định lựa chọn kiến trúc, trả lời ba câu hỏi nghiên cứu và nêu giới hạn đánh giá (mục~\ref{sec:overall}).
 
-\section{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}
-\label{sec:protocol}
+\section{Giao thức thực nghiệm và hệ thống công thức đánh giá}
 \label{sec:eval-framework}
+\label{sec:metrics}
 
-Để bảo đảm mọi mô hình thuộc các họ khác nhau được so sánh công bằng trên cùng một mặt bằng, nhóm xây dựng giao thức đánh giá (Bảng~\ref{tab:protocol}) và bộ chấm điểm thống nhất trước khi tiến hành thực nghiệm. Toàn bộ các mô hình xuất dự đoán về chung định dạng COCO JSON; quy ước chia tập kiểm tra chặt mã ảnh nhằm từ chối mọi tổ hợp lẫn tập giữa train, validation và test.
+Để bảo đảm mọi mô hình thuộc các họ kiến trúc khác nhau được đánh giá công bằng trên cùng một mặt bằng, nhóm thiết lập giao thức thực nghiệm thống nhất tại Bảng~\ref{tab:protocol}. Toàn bộ dự đoán đều được chuẩn hóa về chung định dạng COCO JSON 11 lớp; bộ kiểm định chia tập đối chiếu chặt mã ảnh nhằm loại trừ hoàn toàn nguy cơ rò rỉ dữ liệu giữa các tập huấn luyện, kiểm định và kiểm thử.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}
 \label{tab:protocol}
 \small
-\begin{tabularx}{\textwidth}{L{2.8cm}Y}
+\begin{tabularx}{\textwidth}{L{3.0cm}Y}
 \toprule
 \textbf{Thành phần} & \textbf{Nội dung} \\ \midrule
-Mục tiêu kiểm chứng & RQ1: đánh đổi giữa ba họ mô hình (thuần thị giác, đa phương thức, VLM); RQ2: định vị hay phân loại là nút thắt chính; RQ3: lựa chọn cấu hình tối ưu cho pipeline theo từng kịch bản. \\
-Dữ liệu đánh giá & DocLayNet test 4.999 trang (66.531 hộp) cho toàn bộ bộ phát hiện; VLM toàn trang chạy trên 50--200 trang đầu do chi phí suy luận lớn. Validation 6.489 trang dùng chọn ngưỡng, ánh xạ nhãn và checkpoint. \\
-Đối chứng & Các mô hình nền có sẵn ở cấu hình chính thức; các cấu hình cải tiến trên nền \code{DINO+M2Doc} được đối chiếu trực tiếp với \code{DINO+M2Doc} gốc trên cùng 4.999 trang. \\
-Bộ chỉ số chuẩn & $\mathrm{IoU}/\mathrm{IoA}$; Strict/Loose Precision, Recall, F1 @IoU 0,50 (micro, macro, theo 11 lớp); COCO $\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$; phân tích lỗi hai giai đoạn ($\mathrm{Cls\text{-}Acc}$, tách/gộp); tốc độ (s/trang, FPS) và VRAM đỉnh. \\
-Kiểm chứng bộ đo (Verification) & Đưa chính nhãn thật của 4.999 trang test làm dự đoán đầu vào thu được Strict F1 = 1,000 ($\mathrm{TP}=66.531$, $\mathrm{FP}=\mathrm{FN}=0$), $\mathrm{mAP}=1{,}000$, tách/gộp 0\%, xác nhận bộ đo không tự sinh lỗi giả. \\
+Mục tiêu kiểm chứng & Trả lời RQ1 về đánh đổi giữa ba họ mô hình; RQ2 về nút thắt định vị hay phân loại; RQ3 về lựa chọn cấu hình tối ưu theo từng kịch bản. \\
+Dữ liệu đánh giá & Đánh giá thống nhất trên trọn vẹn 4.999 trang DocLayNet TEST với 66.531 hộp; tập validation 6.489 trang dùng chọn ngưỡng và checkpoint. \\
+Phương pháp đối chứng & Chạy các mô hình nền ở cấu hình chính thức và đối chiếu trực tiếp năm pipeline đề xuất với \code{DINO+M2Doc} gốc trên cùng 4.999 trang. \\
+Bộ chỉ số chuẩn & Đo đồng bộ 5 nhóm chỉ số: chồng lấn không gian ($\mathrm{IoU}, \mathrm{IoA}$), F1 tại ngưỡng cố định (Strict Micro/Macro, Loose), bộ COCO $\mathrm{mAP}$, lỗi cấu trúc tài liệu và hiệu năng suy luận. \\
+Kiểm chứng bộ đo & Đưa nhãn thật của 4.999 trang test làm dự đoán đầu vào thu được Strict F1 = 1,000, $\mathrm{mAP}=1{,}000$ và lỗi tách/gộp 0\%. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Các công thức đánh giá, vai trò và ý nghĩa}
+\subsection{Nhóm 1: Độ chồng lấn hình học không gian ($\mathrm{IoU}$, $\mathrm{IoA}_{gt}$, $\mathrm{IoA}_{pred}$)}
 \label{sec:eval-metrics-math}
 
-Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán trên một trang, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Hệ thống độ đo gồm bốn nhóm sau.
-
-\paragraph{1. Độ chồng lấn không gian ($\mathrm{IoU}$ và $\mathrm{IoA}$).}
-Với một cặp hộp nhãn thật $g$ và hộp dự đoán $p$, độ giao trên hợp ($\mathrm{IoU}$) cùng hai tỉ lệ bao phủ theo diện tích ($\mathrm{IoA}$) được xác định bởi:
+Trên mỗi trang tài liệu, mỗi hộp bao (bounding box) được biểu diễn bởi bộ bốn tọa độ góc trái--trên và phải--dưới $b = (x_1, y_1, x_2, y_2)$ với $x_2 \ge x_1$, $y_2 \ge y_1$. Gọi $G = \{g_1, \dots, g_n\}$ là tập hộp nhãn thật và $P = \{p_1, \dots, p_m\}$ là tập hộp dự đoán, với $C = 11$ lớp bố cục chuẩn của DocLayNet. Diện tích của một hộp $b$, diện tích phần giao $|g \cap p|$ và phần hợp $|g \cup p|$ giữa cặp hộp $g = (x_1^g, y_1^g, x_2^g, y_2^g)$ và $p = (x_1^p, y_1^p, x_2^p, y_2^p)$ được xác định bởi:
+\begin{align}
+  |b| &= \max(0,\, x_2 - x_1)\cdot \max(0,\, y_2 - y_1), \\
+  |g \cap p| &= \max\!\big(0,\, \min(x_2^g, x_2^p) - \max(x_1^g, x_1^p)\big)\cdot \max\!\big(0,\, \min(y_2^g, y_2^p) - \max(y_1^g, y_1^p)\big), \\
+  |g \cup p| &= |g| + |p| - |g \cap p|.
+\end{align}
+Từ đó, ba chỉ số đo độ chồng lấn hình học giữa $g$ và $p$ lần lượt là độ giao trên hợp ($\mathrm{IoU}$) và hai tỉ lệ bao phủ theo diện tích ($\mathrm{IoA}_{gt}$, $\mathrm{IoA}_{pred}$):
 \begin{equation}
-  \mathrm{IoU}(g, p) = \frac{|g \cap p|}{|g \cup p|}, \qquad
-  \mathrm{IoA}_{gt}(g, p) = \frac{|g \cap p|}{|g|}, \qquad
-  \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|}.
+  \mathrm{IoU}(g, p) = \frac{|g \cap p|}{|g \cup p|} \in [0, 1],
 \end{equation}
-\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ đo mức độ trùng khít hình học tổng thể để quyết định cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ chẩn đoán hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách biệt được: nhiều hộp dự đoán nhỏ nằm trong một nhãn thật ($\mathrm{IoA}_{pred}$ cao) là lỗi \emph{tách mảnh (split)}, còn một hộp dự đoán lớn bao trùm nhiều nhãn thật ($\mathrm{IoA}_{gt}$ cao) là lỗi \emph{gộp khối (merge)}.
+\begin{equation}
+  \mathrm{IoA}_{gt}(g, p) = \frac{|g \cap p|}{|g|} \in [0, 1], \qquad
+  \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|} \in [0, 1].
+\end{equation}
 
-\paragraph{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm{IoU}\ge 0{,}50$).}
-Hàm ghép một--một liệt kê mọi cặp $(g, p)$ có $\mathrm{IoU}(g,p)\ge 0{,}50$, sắp giảm dần theo $\mathrm{IoU}$ và đếm số lượng dự đoán đúng ($\mathrm{TP}_c$), dự đoán sai/thừa ($\mathrm{FP}_c$) và nhãn bị bỏ sót ($\mathrm{FN}_c$) cho từng lớp $c\in\{1,\dots,C\}$:
+\textit{Vai trò và ý nghĩa:} $\mathrm{IoU}$ là thước đo đối xứng phản ánh mức độ trùng khít tổng thể giữa hai hộp bao, dùng làm điều kiện quyết định một cặp hộp có khớp đúng tại ngưỡng $\tau$ hay không. Trong khi đó, cặp chỉ số bất đối xứng $\mathrm{IoA}_{gt}$ và $\mathrm{IoA}_{pred}$ cho phép nhận diện hai lỗi đặc thù của tài liệu mà $\mathrm{IoU}$ đơn thuần không tách bạch được: khi một hộp dự đoán $p$ nhỏ nằm lọt bên trong nhãn thật $g$, ta có $\mathrm{IoA}_{pred}(g,p) \approx 1$ trong khi $\mathrm{IoU}$ nhỏ (dấu hiệu lỗi \emph{tách mảnh}); ngược lại, khi một hộp dự đoán $p$ quá lớn bao trùm trọn nhãn thật $g$, ta có $\mathrm{IoA}_{gt}(g,p) \approx 1$ (dấu hiệu lỗi \emph{gộp khối}).
+
+\subsection{Nhóm 2: Bộ chỉ số tại ngưỡng cố định (Precision, Recall, Strict và Loose F1)}
+
+Tại ngưỡng chồng lấn cố định $\tau = 0{,}50$, các cặp ứng viên $(g, p) \in G \times P$ thỏa điều kiện $\mathrm{IoU}(g,p) \ge 0{,}50$ được ghép một--một theo thứ tự $\mathrm{IoU}$ giảm dần. Ở chế độ \textbf{Strict}, một cặp ghép hợp lệ đòi hỏi trùng cả nhãn lớp ($c_g = c_p$); với từng lớp $c \in \{1, \dots, C\}$, gọi $\mathrm{TP}_c$ là số cặp ghép đúng, $\mathrm{FP}_c$ là số hộp dự đoán lớp $c$ không ghép được (dự đoán thừa hoặc sai nhãn), và $\mathrm{FN}_c$ là số nhãn thật lớp $c$ bị bỏ sót. Các chỉ số theo từng lớp gồm:
 \begin{equation}
   \mathrm{P}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \qquad
   \mathrm{R}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}, \qquad
   \mathrm{F1}_c = \frac{2\,\mathrm{P}_c\,\mathrm{R}_c}{\mathrm{P}_c + \mathrm{R}_c}.
 \end{equation}
-Hai chỉ số tổng hợp trên toàn tập là \textbf{Micro-F1} và \textbf{Macro-F1}:
-\begin{equation}
-  \mathrm{F1}_{\text{micro}} = \frac{2\sum_{c=1}^{C}\mathrm{TP}_c}{2\sum_{c=1}^{C}\mathrm{TP}_c + \sum_{c=1}^{C}\mathrm{FP}_c + \sum_{c=1}^{C}\mathrm{FN}_c}, \qquad
-  \mathrm{F1}_{\text{macro}} = \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c.
-\end{equation}
-Bộ đánh giá tính ở hai chế độ: \textbf{Strict} (trùng cả vị trí lẫn nhãn lớp) và \textbf{Loose} (chỉ xét $\mathrm{IoU}\ge 0{,}50$, bỏ qua nhãn lớp).\\
-\textit{Vai trò và ý nghĩa:} \textbf{Strict Micro-F1} phản ánh hiệu năng tổng thể tại ngưỡng vận hành cố định; \textbf{Strict Macro-F1} đặt trọng số ngang nhau cho cả 11 lớp để tránh tình trạng lớp chiếm đa số (\textit{Text}) che lấp điểm yếu trên lớp hiếm (\textit{Title}, \textit{Footnote}, \textit{Caption}); còn hiệu số giữa \textbf{Loose F1} và \textbf{Strict F1} định lượng trực tiếp sai sót do gán nhầm nhãn hoặc lệch quy ước nhãn.
-
-\paragraph{3. Độ chính xác trung bình COCO ($\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$ và $\mathrm{AP}_S$).}
-Tại mỗi ngưỡng $\tau$, với đường cong Precision--Recall $P_c(r;\tau)$ của lớp $c$ khi quét điểm tin cậy giảm dần, diện tích nội suy 101 điểm và trung bình COCO được tính qua \code{pycocotools}:
-\begin{equation}
-  \mathrm{AP}_c(\tau) = \frac{1}{101}\sum_{r \in \{0,\,0{,}01,\,\dots,\,1\}} \max_{\tilde{r} \ge r} P_c(\tilde{r}; \tau), \qquad
-  \mathrm{mAP}@0{,}5{:}0{,}95 = \frac{1}{10\,C}\sum_{c=1}^{C}\sum_{\tau \in \{0{,}50,\,0{,}55,\,\dots,\,0{,}95\}} \mathrm{AP}_c(\tau).
-\end{equation}
-Báo cáo ghi nhận đồng thời $\mathrm{mAP}@0{,}5{:}0{,}95$ tổng quát và các lát cắt $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$ cùng $\mathrm{AP}_S$ (riêng cho vùng nhỏ hơn $32^2\text{ px}^2$).\\
-\textit{Vai trò và ý nghĩa:} Khác với F1 tại một ngưỡng tin cậy cố định, $\mathrm{mAP}$ đo cả năng lực xếp hạng điểm tin cậy lẫn độ khít biên hộp. $\mathrm{AP}_{50}$ kiểm tra định vị cơ bản; $\mathrm{AP}_{75}$ phản ánh độ chuẩn khung thực dụng; $\mathrm{AP}_{95}$ là thước đo quyết định độ khít biên dưới pixel (tránh cắt cụt ký tự khi chuyển sang OCR); còn $\mathrm{AP}_S$ kiểm chứng năng lực phát hiện các vùng rất nhỏ như số trang, chú thích và đầu/chân trang.
-
-\paragraph{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}
-\label{sec:error-analysis}
-Để trả lời trực tiếp RQ2 (lỗi nằm ở định vị hay phân loại), thuật toán phân tích lỗi hai giai đoạn dựa trên $\mathrm{IoA}$ (Thuật toán~\ref{alg:fate}, mở rộng từ hướng tiếp cận TIDE~\cite{bolya2020tide}) phân loại rành mạch từng hộp thật và dự đoán thành đúng, sai nhãn, lệch biên, tách mảnh, gộp khối, trùng lặp hoặc bỏ sót.
-
-\begin{figure}[H]
-\begin{algobox}
-\kw{Thuật toán 1.} Phân tích số phận nhãn thật và nguồn gốc dự đoán trên một trang\\[2pt]
-\kw{Vào:} nhãn thật $G=\{g_1,\dots,g_n\}$, dự đoán $P=\{p_1,\dots,p_m\}$, ngưỡng $\tau_e$, ngưỡng IoA $\alpha=0{,}8$.\\
-\kw{Ra:} số phận của mỗi nhãn thật, nguồn gốc của mỗi dự đoán.
-\begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
-  \item Tính ma trận $\mathrm{IoU}$, $\mathrm{IoA}_{gt}=|g\cap p|/|g|$, $\mathrm{IoA}_{pred}=|g\cap p|/|p|$ kích thước $n\times m$.
-  \item $\mathit{good}_i\leftarrow$ số dự đoán có $\mathrm{IoU}(g_i,p)\ge\tau_e$.
-  \item \kw{for} mỗi $g_i$ có $\mathit{good}_i=0$ \kw{do} \cmt{ứng viên bị tách}
-  \item \quad $F\leftarrow\{p_j:\ g_i$ là nhãn chứa $p_j$ nhiều nhất, $\mathrm{IoA}_{pred}[i,j]\ge\alpha\}$
-  \item \quad \kw{if} $|F|\ge2$ và $\sum_{j\in F}\mathrm{IoA}_{gt}[i,j]\ge0{,}5$ \kw{then} thêm cạnh $(g_i,p_j)$, $\forall p_j\in F$
-  \item \kw{for} mỗi $p_j$ \kw{do} \cmt{ứng viên hộp gộp}
-  \item \quad $I\leftarrow\{g_i:\ \mathrm{IoA}_{gt}[i,j]\ge\alpha$, không có dự đoán khác khớp tốt $g_i\}$
-  \item \quad \kw{if} $|I|\ge2$ \kw{then} thêm cạnh $(g_i,p_j)$, $\forall g_i\in I$
-  \item Gom cạnh bằng union-find; thành phần có 1 nhãn thật là \emph{tách}, có 1 dự đoán là \emph{gộp}, còn lại là \emph{phức tạp}.
-  \item Ghép Hungarian trên các hộp chưa có số phận, giữ cặp có $\mathrm{IoU}\ge\tau_e$: cùng nhãn $\to$ ``Đúng'', khác nhãn $\to$ ``Sai nhãn''.
-  \item Dự đoán còn lại chồng lên nhãn đã giải thích $\to$ ``Trùng''; $\mathrm{IoU}<0{,}1$ với mọi nhãn $\to$ ``Thừa''.
-  \item Nhãn còn lại: có dự đoán với $\mathrm{IoU}\in[0{,}5;\tau_e)$ $\to$ ``Lệch''; ngược lại $\to$ ``Bỏ sót''.
-\end{enumerate}
-\end{algobox}
-\caption{Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}
-\label{alg:fate}
-\end{figure}
-
-Từ đó xác định độ chính xác phân loại trên các hộp định vị đúng ($\mathrm{Cls\text{-}Acc}$), tỉ lệ gộp/tách và thông lượng triển khai:
+Để tổng hợp trên toàn bộ $C = 11$ lớp của tập dữ liệu, báo cáo tính đồng thời \textbf{Strict Micro-F1} (cộng dồn toàn bộ $\mathrm{TP}, \mathrm{FP}, \mathrm{FN}$ trước khi chia) và \textbf{Strict Macro-F1} (trung bình cộng có trọng số bằng nhau trên 11 lớp):
 \begin{align}
-  \mathrm{Cls\text{-}Acc} &= \frac{N_{\text{đúng vị trí \& nhãn}}}{N_{\text{định vị đúng}}}, \qquad
-  \mathrm{Merge\ rate} = \frac{N_{\text{GT bị gộp}}}{|G|}, \qquad
-  \mathrm{Split\ rate} = \frac{N_{\text{GT bị tách}}}{|G|}, \\
-  \mathrm{Perf\ rate} &= \frac{N_{\text{trang có }\mathrm{FP}=\mathrm{FN}=0}}{N_{\text{trang}}}, \qquad
-  \mathrm{FPS} = \frac{1}{t_{\text{tb}}}.
+  \mathrm{P}_{\text{micro}} &= \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FP}_c)}, \qquad
+  \mathrm{R}_{\text{micro}} = \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FN}_c)}, \\
+  \mathrm{F1}_{\text{micro}} &= \frac{2\,\mathrm{P}_{\text{micro}}\,\mathrm{R}_{\text{micro}}}{\mathrm{P}_{\text{micro}} + \mathrm{R}_{\text{micro}}}
+  = \frac{2\sum_{c=1}^{C}\mathrm{TP}_c}{2\sum_{c=1}^{C}\mathrm{TP}_c + \sum_{c=1}^{C}\mathrm{FP}_c + \sum_{c=1}^{C}\mathrm{FN}_c}, \\
+  \mathrm{F1}_{\text{macro}} &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c.
 \end{align}
-\textit{Vai trò và ý nghĩa:} $\mathrm{Cls\text{-}Acc}$ chỉ rõ cần tập trung cải thiện nhánh hồi quy tọa độ hay nhánh phân loại; tỉ lệ \emph{Merge/Split} đo trực tiếp lỗi làm hỏng thứ tự đọc và cấu trúc bảng; \emph{Perf rate} phản ánh tỉ lệ trang đạt chuẩn hoàn toàn; còn $t_{\text{tb}}$, $\mathrm{FPS}$ và VRAM đỉnh quyết định khả năng đóng gói vào pipeline thực tế.
+Ở chế độ \textbf{Loose} (bỏ qua nhãn lớp, chỉ xét ghép một--một khi $\mathrm{IoU}(g, p) \ge 0{,}50$), gọi $\mathrm{TP}_{\text{loose}}, \mathrm{FP}_{\text{loose}}, \mathrm{FN}_{\text{loose}}$ là các tổng tương ứng trên toàn tập; ta thu được $\mathrm{F1}_{\text{loose}}$ và độ lệch phân loại $\Delta_{\text{cls}}$:
+\begin{equation}
+  \mathrm{F1}_{\text{loose}} = \frac{2\,\mathrm{TP}_{\text{loose}}}{2\,\mathrm{TP}_{\text{loose}} + \mathrm{FP}_{\text{loose}} + \mathrm{FN}_{\text{loose}}}, \qquad
+  \Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}.
+\end{equation}
 
-\section{Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}
+\textit{Vai trò và ý nghĩa:} $\mathrm{P}_c$ đo mức độ sạch của dự đoán (ít hộp rác), $\mathrm{R}_c$ đo mức độ đầy đủ (ít bỏ sót vùng tài liệu), còn $\mathrm{F1}_c$ là trung bình điều hòa cân bằng giữa hai đại lượng này. \textbf{Strict Micro-F1} phản ánh chất lượng vận hành tổng thể ở ngưỡng tin cậy triển khai cố định; \textbf{Strict Macro-F1} ngăn các lớp chiếm tỉ trọng lớn như \textit{Text} che lấp yếu điểm ở các lớp hiếm như \textit{Title}, \textit{Footnote} hay \textit{Caption}; trong khi hiệu số $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ định lượng trực tiếp tỉ lệ sai sót phát sinh từ việc gán nhầm nhãn hoặc lệch quy ước nhãn giữa các bộ dữ liệu.
+
+\subsection{Nhóm 3: Độ chính xác trung bình theo chuẩn COCO ($\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$)}
+
+Khác với F1 chỉ đánh giá tại một ngưỡng tin cậy cứng, họ chỉ số COCO AP đánh giá toàn bộ phổ điểm tin cậy $s \in [0, 1]$ do mô hình xuất ra. Với mỗi lớp $c$ và mỗi ngưỡng chồng lấn $\tau$, toàn bộ dự đoán lớp $c$ trên tập kiểm thử được sắp xếp theo điểm tin cậy $s$ giảm dần; duyệt từ đầu danh sách thu được đường cong Precision--Recall $P_c(r; \tau)$ theo độ phủ $r \in [0, 1]$. Diện tích nội suy 101 điểm của lớp $c$ tại ngưỡng $\tau$ được tính theo chuẩn \code{pycocotools}:
+\begin{equation}
+  \mathrm{AP}_c(\tau) = \frac{1}{101}\sum_{r \in \{0,\, 0{,}01,\, 0{,}02,\, \dots,\, 1{,}00\}} \max_{\tilde{r} \ge r}\, P_c(\tilde{r}; \tau).
+\end{equation}
+Lấy trung bình trên cả $C = 11$ lớp tại từng ngưỡng $\tau$ cố định cho ta ba lát cắt đặc trưng $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, và lấy trung bình tiếp trên 10 ngưỡng $\mathcal{T} = \{0{,}50,\, 0{,}55,\, \dots,\, 0{,}95\}$ cho chỉ số chuẩn tổng quát $\mathrm{mAP}@0{,}5{:}0{,}95$:
+\begin{align}
+  \mathrm{AP}(\tau) &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{AP}_c(\tau)
+  \quad\Longrightarrow\quad
+  \mathrm{AP}_{50} = \mathrm{AP}(0{,}50),\quad
+  \mathrm{AP}_{75} = \mathrm{AP}(0{,}75),\quad
+  \mathrm{AP}_{95} = \mathrm{AP}(0{,}95), \\
+  \mathrm{mAP}@0{,}5{:}0{,}95 &= \frac{1}{10}\sum_{\tau \in \{0{,}50,\,0{,}55,\,\dots,\,0{,}95\}} \mathrm{AP}(\tau)
+  = \frac{1}{10\,C}\sum_{c=1}^{C}\sum_{\tau \in \mathcal{T}} \mathrm{AP}_c(\tau).
+\end{align}
+Ngoài ra, báo cáo theo dõi thêm hai chỉ số bổ trợ là độ chính xác trên vùng nhỏ $\mathrm{AP}_S$ (giới hạn tập nhãn thật về các vùng có diện tích $|g| < 32^2 = 1024\text{ px}^2$ trên ảnh chuẩn hóa) và mức tăng ròng $\Delta\mathrm{mAP}$ so với mô hình nền \code{DINO+M2Doc}:
+\begin{equation}
+  \mathrm{AP}_S = \mathrm{mAP}@0{,}5{:}0{,}95\big|_{|g| < 32^2\text{ px}^2}, \qquad
+  \Delta\mathrm{mAP} = \mathrm{mAP}_{\text{pipeline}} - \mathrm{mAP}_{\text{gốc}}.
+\end{equation}
+
+\textit{Vai trò và ý nghĩa:} $\mathrm{mAP}@0{,}5{:}0{,}95$ đánh giá đồng thời chất lượng xếp hạng điểm tin cậy lẫn độ chính xác tọa độ trên toàn dải ngưỡng. Trong đó, $\mathrm{AP}_{50}$ đo năng lực phát hiện sự tồn tại của vùng bố cục; $\mathrm{AP}_{75}$ phản ánh độ chuẩn khung ở mức thực dụng; $\mathrm{AP}_{95}$ là thước đo cực khắt khe (đòi hỏi $\mathrm{IoU} \ge 0{,}95$) quyết định hộp cắt có ôm sát ký tự dưới pixel để tránh cắt cụt chữ khi đưa vào OCR hay không; còn $\mathrm{AP}_S$ kiểm chứng khả năng bắt các thành phần mảnh và nhỏ như số trang, đầu trang, chân trang và chú thích.
+
+\subsection{Nhóm 4: Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu ($\mathrm{Cls\text{-}Acc}$, $\mathrm{Merge}$, $\mathrm{Split}$, $\mathrm{Perf\ rate}$)}
+\label{sec:error-analysis}
+
+Kế thừa khung phân tích lỗi TIDE~\cite{bolya2020tide}, bộ đo trên từng trang $i \in \{1, \dots, N_{\text{trang}}\}$ dùng ngưỡng bao phủ $\alpha = 0{,}8$ để nhận diện tường minh hai quan hệ cấu trúc nhiều--một (gộp khối) và một--nhiều (tách mảnh), rồi ghép Hungarian một--một trên phần còn lại:
+\begin{align}
+  G_{\text{merge}}^{(i)} &= \Big\{g \in G^{(i)} \;\Big|\; \exists\, p \in P^{(i)}:\; \mathrm{IoA}_{gt}(g, p) \ge 0{,}8 \;\land\; \big|\{g' \in G^{(i)} : \mathrm{IoA}_{gt}(g', p) \ge 0{,}8\}\big| \ge 2 \Big\}, \\
+  G_{\text{split}}^{(i)} &= \Big\{g \in G^{(i)} \;\Big|\; \big|\{p \in P^{(i)} : \mathrm{IoA}_{pred}(g, p) \ge 0{,}8\}\big| \ge 2 \Big\}.
+\end{align}
+Từ đó, bốn chỉ số chẩn đoán ở cấp toàn tập kiểm thử được định nghĩa bởi:
+\begin{align}
+  \mathrm{Merge\ rate} &= \frac{\sum_{i=1}^{N_{\text{trang}}} |G_{\text{merge}}^{(i)}|}{\sum_{i=1}^{N_{\text{trang}}} |G^{(i)}|}, &
+  \mathrm{Split\ rate} &= \frac{\sum_{i=1}^{N_{\text{trang}}} |G_{\text{split}}^{(i)}|}{\sum_{i=1}^{N_{\text{trang}}} |G^{(i)}|}, \\
+  \mathrm{Cls\text{-}Acc} &= \frac{N_{\text{đúng vị trí \& đúng nhãn}}}{N_{\text{định vị đúng}}}, &
+  \mathrm{Perf\ rate} &= \frac{1}{N_{\text{trang}}}\sum_{i=1}^{N_{\text{trang}}} \mathbb{I}\!\big[\mathrm{FP}^{(i)} = 0 \;\land\; \mathrm{FN}^{(i)} = 0\big],
+\end{align}
+trong đó $\mathbb{I}[\cdot]$ là hàm chỉ thị nhận giá trị $1$ khi điều kiện bên trong đúng và $0$ khi sai.
+
+\textit{Vai trò và ý nghĩa:} $\mathrm{Cls\text{-}Acc}$ phân định rõ nút thắt hiệu năng nằm ở nhánh hồi quy tọa độ hay nhánh phân loại lớp; $\mathrm{Merge\ rate}$ và $\mathrm{Split\ rate}$ đo trực tiếp hai dạng sai sót hình học làm hỏng thứ tự đọc và cấu trúc bảng/đoạn văn; còn $\mathrm{Perf\ rate}$ (tỉ lệ trang hoàn hảo) là thước đo khắc nghiệt nhất về độ tin cậy vận hành, cho biết có bao nhiêu phần trăm trang tài liệu không phát sinh bất kỳ lỗi thừa hay sót nào.
+
+\subsection{Nhóm 5: Chỉ số hiệu năng và thông lượng triển khai ($t_{\text{tb}}$, $\mathrm{FPS}$, $T_{10\text{k}}$)}
+
+Gọi $t_i$ (giây) là thời gian suy luận thực tế trên trang thứ $i$ của tập kiểm thử. Độ trễ trung bình mỗi trang $t_{\text{tb}}$, thông lượng xử lý $\mathrm{FPS}$ (trang/giây) và thời gian xử lý ước lượng cho lô tài liệu quy mô $N = 10.000$ trang được tính bởi:
+\begin{equation}
+  t_{\text{tb}} = \frac{1}{N_{\text{trang}}}\sum_{i=1}^{N_{\text{trang}}} t_i, \qquad
+  \mathrm{FPS} = \frac{1}{t_{\text{tb}}}, \qquad
+  T_{10\text{k}} = 10\,000 \times t_{\text{tb}}.
+\end{equation}
+
+\textit{Vai trò và ý nghĩa:} Nhóm chỉ số này đánh giá tính khả thi khi đóng gói mô hình vào pipeline số hóa tài liệu quy mô lớn: một mô hình có độ chính xác cao nhưng $t_{\text{tb}}$ kéo dài hàng chục giây/trang sẽ tạo nút thắt cổ chai nghiêm trọng khi xử lý hàng chục nghìn trang trong thực tế.
+
+\section{Benchmark tổng thể trên toàn bộ các mô hình}
 \label{sec:res-baselines}
-
-Bảng~\ref{tab:baseline-main} và Hình~\ref{fig:baseline-overview} tổng hợp kết quả đo đạc của bảy mô hình nền đại diện thuộc ba họ (thuần thị giác, đa phương thức và VLM toàn trang) trên tập DocLayNet TEST.
-
-\begin{table}[H]
-\centering
-\caption{Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}
-\label{tab:baseline-main}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrrrrrrr}
-\toprule
-\textbf{Họ mô hình} & \textbf{Mô hình} & \textbf{Trang} & \textbf{P} & \textbf{R} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Ls-F1} & \textbf{mAP} & \textbf{s/trang} & \textbf{VRAM (MB)} \\ \midrule
-\multirow{2}{*}{Thuần thị giác} & Docling (Heron) & 4.999 & 85,1 & 86,4 & 85,8 & 78,0 & 91,1 & 60,6 & 0,16 & \best{298} \\
- & PaddleOCR-VL (PP-DocLayoutV2) & 4.999 & 60,4 & 67,7 & 63,8 & 58,3 & 83,7 & -- & \best{0,06} & 377 \\ \midrule
-\multirow{2}{*}{Đa phương thức} & M2Doc (Cascade) & 4.999 & 82,3 & \best{92,4} & 87,1 & 85,1 & 89,5 & 76,6 & 0,28 & 3.117 \\
- & DINO+M2Doc & 4.999 & \best{87,5} & 92,3 & \best{89,8} & \best{88,1} & \best{92,0} & \best{78,7} & 0,51 & 2.470 \\ \midrule
-\multirow{3}{*}{VLM toàn trang} & dots.ocr & 150 & 84,9 & 86,5 & 85,7 & 70,1 & 90,2 & (43,3)$^*$ & 14,6 & 6.082 \\
- & dots.mocr & 200 & 85,4 & 87,3 & 86,3 & 73,4 & 91,1 & --$^*$ & 11,1 & 6.086 \\
- & Chandra (4-bit) & 50 & 60,3 & 61,2 & 60,8 & 35,5 & 64,7 & --$^*$ & 108,6 & 5.205 \\
-\bottomrule
-\multicolumn{11}{l}{\footnotesize $^*$ VLM không xuất điểm tin cậy xếp hạng theo từng hộp nên mAP không có ý nghĩa so sánh. Khi đánh giá không lọc ngưỡng điểm ở bộ đo thống nhất, \code{DINO+M2Doc} đạt 83,35\% mAP.}
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{baseline_overview.png}
-  \caption{So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}
-  \label{fig:baseline-overview}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{baseline_perclass_f1.png}
-  \caption{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}
-  \label{fig:baseline-perclass}
-\end{figure}
-
-\paragraph{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}
-\begin{enumerate}
-  \item \textbf{Nhóm đa phương thức dẫn đầu toàn diện về độ chính xác:} \code{DINO+M2Doc} dẫn đầu 10/11 lớp trên Hình~\ref{fig:baseline-perclass}, đặc biệt vượt trội ở các lớp giàu tín hiệu văn bản như \textit{Page-footer}, \textit{Title} và \textit{Footnote}; đổi lại cần lớp chữ đầu vào và chậm hơn nhóm thuần thị giác 3--8 lần.
-  \item \textbf{Nhóm thuần thị giác tối ưu tốc độ và bộ nhớ nhưng bị lệch hệ nhãn:} \code{Docling} tiêu tốn VRAM rất nhỏ và cân bằng tốt, song mất hoàn toàn lớp \textit{Title} (0,0\%, bị ánh xạ vào \textit{Section-header}); \code{PaddleOCR-VL} nhanh nhất toàn bảng nhưng khuyết lớp \textit{List-item} (0,0\%, khiến chênh lệch giữa Loose F1 và Strict F1 gần 20 điểm).
-  \item \textbf{Nhóm VLM toàn trang không khả thi cho mô-đun phát hiện quy mô lớn:} \code{dots.ocr} và \code{dots.mocr} chỉ đạt F1 tương đương \code{Docling} (và yếu ở lớp hiếm trên Macro F1) nhưng chậm hơn hàng chục lần và tiêu tốn VRAM cao nhất; \code{Chandra} (4-bit) chậm hơn hàng trăm lần.
-\end{enumerate}
-
-\section{Phân tích theo 11 lớp của năm Pipeline trọng tâm}
 \label{sec:res-maxeval}
 \label{sec:res-bookctx-dino}
 \label{sec:res-key-methods}
 \label{sec:res-method-uni}
 
-Mục này trình bày kết quả chi tiết theo từng lớp trong 11 lớp chuẩn DocLayNet trên trọn vẹn \textbf{4.999 trang DocLayNet TEST} của năm pipeline đề xuất ở Chương~\ref{chap:solution}, đối chiếu trực tiếp với mô hình nền \code{DINO+M2Doc} trên hai thang đo \textbf{AP (mAP@0,5:0,95)} và \textbf{Strict F1@0,50}.
+Để đặt mọi phương pháp trên cùng một hệ quy chiếu trực tiếp thay vì tách rời từng nhóm, thực nghiệm benchmark đối chiếu đồng thời \textbf{toàn bộ 9 mô hình chính} trên trọn vẹn bộ chuẩn DocLayNet TEST (4.999 trang, 66.531 hộp nhãn thật), gồm: hai mô hình thuần thị giác nền (\code{PP-DocLayoutV2}, \code{Docling Heron}), hai mô hình đa phương thức nền (\code{M2Doc Cascade}, \code{DINO+M2Doc}), và năm pipeline đề xuất ở Chương~\ref{chap:solution} (\textbf{P1: \code{DFINE-DINO}}, \textbf{P2: \code{DEIM-Align}}, \textbf{P3: \code{BookMap-DINO}}, \textbf{P4: \code{BookTypo+snap}}, \textbf{P5: \code{Cascade-3.5}}).
 
-\paragraph{1. Pipeline 1 -- \code{DFINE-DINO} (Đơn trang thuần mạng).}
-Cơ chế tinh chỉnh phân phối cạnh rời rạc (FDR + GO-LSD) trên nền đặc trưng độ phân giải cao $P_2$ mang lại mức cải thiện AP đồng đều trên hầu hết các lớp — nổi bật ở \textit{Title}, \textit{Page-header} và \textit{Section-header} — đồng thời giữ vững Strict F1 ổn định trên toàn bộ các lớp văn bản (Hình~\ref{fig:pc-m20}).
+\subsection{Đối chiếu F1 và độ trễ suy luận trên toàn bộ 9 mô hình}
 
-\begin{figure}[H]
+Hình~\ref{fig:all12-f1-speed} tổng hợp đồng thời ba chỉ số vận hành cốt lõi --- \textbf{Strict Micro-F1}, \textbf{Strict Macro-F1} và \textbf{độ trễ suy luận trung bình $t_{\text{tb}}$} --- của cả 9 mô hình trên cùng một biểu đồ đối chiếu.
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{perclass_method20.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 1 (\code{DFINE-DINO}) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m20}
+  \includegraphics[width=\linewidth]{chart_ch6_all9_f1_speed.png}
+  \caption{Benchmark tổng hợp 9 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \code{DINO+M2Doc} gốc.}
+  \label{fig:all12-f1-speed}
+  \label{fig:baseline-overview}
 \end{figure}
 
-\paragraph{2. Pipeline 2 -- \code{DEIM-Align-DINO} (Căn chỉnh MAL, 0-NMS).}
-Nhờ hàm MAL kết hợp ghép một--một và tăng cường Dense-O2O, mô hình không cần NMS lúc suy luận nhưng vẫn nâng rõ đồng thời cả AP lẫn Strict F1 ở \textit{Title} và \textit{Page-header}, chứng minh hiệu quả tách rõ các khối tiêu đề hay bị gộp ở mô hình gốc (Hình~\ref{fig:pc-m21}).
+\paragraph{Nhận xét tổng hợp trên cả 9 mô hình:}
+\begin{enumerate}
+  \item \textbf{Nhóm năm Pipeline đề xuất dẫn đầu toàn diện về chất lượng và cải thiện đồng thời tốc độ:} Toàn bộ P1--P5 đều vượt hoặc tiệm cận mốc nền mạnh nhất \code{DINO+M2Doc} (89,83\% Strict F1; 88,16\% Macro F1; 0,510 s/trang) đồng thời giảm độ trễ từ 16\% đến 39\%. Nổi bật nhất là \textbf{P5 (\code{Cascade-3.5})} đạt hạng 1 toàn bộ 9 mô hình ở cả \textbf{Strict Micro-F1 (90,17\%)} lẫn \textbf{Strict Macro-F1 (88,45\%)} với tốc độ nhanh nhất nhóm đa phương thức (\textbf{0,312 s/trang}, tương ứng 52 phút cho lô 10.000 trang).
+  \item \textbf{Nhóm đa phương thức nền vượt xa nhóm thuần thị giác:} \code{DINO+M2Doc} và \code{M2Doc Cascade} đạt 87,10--89,83\% Strict F1 và 85,10--88,16\% Macro F1 nhờ kết hợp trực tiếp thông tin ô chữ PDF, khẳng định tính đúng đắn khi chọn \code{DINO+M2Doc} làm nền tảng cải tiến.
+  \item \textbf{Nhóm thuần thị giác nhanh nhất nhưng tụt sâu về Macro-F1 do lệch hệ nhãn:} \code{PP-DocLayoutV2} (0,063 s/trang --- 10,5 phút cho 10.000 trang) và \code{Docling Heron} (0,160 s/trang --- 27 phút cho 10.000 trang) đạt thông lượng cao nhất, nhưng khuyết lớp \textit{List-item} hoặc \textit{Title} nên Strict Macro-F1 giảm xuống còn 58,30\% và 78,00\% (hiệu số $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ lên tới 5,3--19,9 điểm).
+\end{enumerate}
 
-\begin{figure}[H]
+\subsection{Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}
+
+Do \code{PP-DocLayoutV2} khuyết lớp \textit{List-item}, các chỉ số chuyên sâu thuộc chuẩn COCO ($\mathrm{mAP}@0{,}5{:}0{,}95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$), lỗi cấu trúc ($\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $\mathrm{Perf\ rate}$) và thông lượng $\mathrm{FPS}$ được đo đầy đủ trên toàn bộ nhóm bộ phát hiện 11 lớp trên trọn vẹn 4.999 trang DocLayNet TEST. Trong đó, ở tầng nền, \code{Docling Heron} đạt 60,60\% mAP, \code{M2Doc Cascade} đạt 76,60\% mAP và \code{DINO+M2Doc} đạt \textbf{83,35\% mAP}. Hình~\ref{fig:metrics-accuracy} và Hình~\ref{fig:metrics-struct-speed} trực quan hóa chi tiết từng chỉ số của năm pipeline đề xuất đối chiếu trực tiếp với mốc nền cao nhất \code{DINO+M2Doc}.
+
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{perclass_method21.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 2 (\code{DEIM-Align-DINO}, 0-NMS) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m21}
+  \includegraphics[width=\linewidth]{chart_ch6_metrics_accuracy.png}
+  \caption{Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \code{DINO+M2Doc} trên 4.999 trang DocLayNet TEST.}
+  \label{fig:metrics-accuracy}
+  \label{fig:5pipelines-compare}
 \end{figure}
 
-\paragraph{3. Pipeline 3 -- \code{BookMap-DINO} (Ngữ cảnh tài liệu liên trang LOO).}
-Bản đồ tiên nghiệm không gian 22 kênh theo tài liệu phát huy hiệu quả rõ nhất ở các lớp lặp theo khuôn mẫu trình bày như \textit{Section-header}, \textit{Title} và \textit{Caption}, đồng thời duy trì Strict F1 cân bằng trên mọi lớp (Hình~\ref{fig:pc-m26}).
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{perclass_method26.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 3 (\code{BookMap-DINO}) và \code{DINO+M2Doc} gốc.}
-  \label{fig:pc-m26}
+  \includegraphics[width=\linewidth]{chart_ch6_metrics_struct_speed.png}
+  \caption{Đối chiếu sáu chỉ số cân bằng lớp, lỗi cấu trúc và tốc độ (Macro F1, $\mathrm{Perf\ rate}$, $\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $t_{\text{tb}}$ và $\mathrm{FPS}$) giữa năm Pipeline đề xuất và \code{DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST.}
+  \label{fig:metrics-struct-speed}
 \end{figure}
 
-\paragraph{4. Pipeline 4 -- \code{BookTypo-DINO + cell-snap} (Lưới kiểu chữ toàn tài liệu \& căn biên).}
-Chuẩn hóa lưới kiểu chữ theo toàn tài liệu kèm kênh chẵn/lẻ và hậu xử lý \code{cell-snap} giúp mọi lớp có chứa chữ đều tăng AP vượt bậc — đặc biệt ở các lớp chữ dẹt, mảnh như \textit{Page-footer}, \textit{Page-header} và \textit{Footnote} — trong khi lớp hình ảnh \textit{Picture} giữ nguyên mặt bằng của mô hình gốc (Hình~\ref{fig:pc-m30}).
+\paragraph{Phân tích theo từng nhóm chỉ số trên Hình~\ref{fig:metrics-accuracy} và Hình~\ref{fig:metrics-struct-speed}:}
+\begin{itemize}
+  \item \textbf{Độ chính xác tổng quát và độ khít biên ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} Toàn bộ năm pipeline vượt rõ rệt mốc nền 83,35\% mAP. \textbf{P4 (\code{BookTypo+snap})} lập đỉnh tuyệt đối toàn dự án với \textbf{91,45\% mAP} (+8,10 điểm), \textbf{84,31\% AP95} (+50,68 điểm) và \textbf{79,72\% AP\textsubscript{S}} nhờ chuẩn hóa kiểu chữ toàn sách kèm hậu xử lý \code{cell-snap}. Trong nhóm thuần mạng không dùng \code{cell-snap}, \textbf{P5 (\code{Cascade-3.5})} dẫn đầu vượt trội với \textbf{87,10\% mAP} (+3,75 điểm), \textbf{58,78\% AP95} (+25,15 điểm) và \textbf{72,09\% AP\textsubscript{S}}, xếp trên \textbf{P3} (85,52\%), \textbf{P1} (85,13\%) và \textbf{P2} (84,60\%).
+  \item \textbf{Phát hiện cơ bản ($\mathrm{AP}_{50}$) và lỗi cấu trúc ($\mathrm{Merge}, \mathrm{Split}, \mathrm{Perf\ rate}$):} \textbf{P2 (\code{DEIM-Align}, 0-NMS)} lập đỉnh cao nhất ở \textbf{AP50 (93,87\%)} và triệt tiêu tốt nhất cả hai lỗi dính/vỡ khối với \textbf{Merge 3,53\%} và \textbf{Split 0,31\%}. Ở chiều độ hoàn hảo cấp trang, \textbf{P5 (\code{Cascade-3.5})} bứt phá mạnh nhất với \textbf{46,67\% trang hoàn hảo} (+3,38 điểm so với nền gốc).
+  \item \textbf{Thông lượng triển khai ($\mathrm{FPS}$):} \textbf{P5} đạt \textbf{3,21 FPS} (nhanh gấp 1,63 lần \code{DINO+M2Doc} gốc ở 1,96 FPS), còn \textbf{P1--P4} ổn định ở mức 2,33--2,34 FPS.
+\end{itemize}
 
-\begin{figure}[H]
+\subsection{Phân tích theo 11 lớp bố cục và kiểm chứng tăng tiến}
+
+Để làm rõ nguồn gốc mức tăng hiệu năng ở cấp từng loại vùng tài liệu, Hình~\ref{fig:baseline-perclass} đối chiếu Strict F1 theo 11 lớp giữa bốn bộ phát hiện nền, Hình~\ref{fig:c35-ablation} kiểm chứng đóng góp tăng tiến qua ba tầng của kiến trúc \code{Cascade-3.5}, còn Hình~\ref{fig:pc-m30} và Hình~\ref{fig:pc-c35} phân tích chi tiết AP và Strict F1 theo 11 lớp của hai cấu hình dẫn đầu (\textbf{P4} ở chế độ có \code{cell-snap} và \textbf{P5} ở chế độ thuần mạng).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{baseline_perclass_f1.png}
+  \caption{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn bộ phát hiện nền trên trọn vẹn 4.999 trang DocLayNet TEST.}
+  \label{fig:baseline-perclass}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_c35_ablation.png}
+  \caption{Kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code{Cascade-3.5}) trên 4.999 trang DocLayNet TEST: từ Mốc A YOLO qua Tầng 0 (SWBS + FP16 + Calib), Tầng 1 (Core) đến Tầng 2 (+ $P_2$ Refiner).}
+  \label{fig:c35-ablation}
+\end{figure}
+
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{perclass_method30.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 4 (\code{BookTypo-DINO + cell-snap}) và \code{DINO+M2Doc} gốc.}
+  \caption{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm có \code{cell-snap} --- Pipeline 4 (\code{BookTypo-DINO + cell-snap}) so với \code{DINO+M2Doc} gốc.}
   \label{fig:pc-m30}
 \end{figure}
 
-\paragraph{5. Pipeline 5 -- \code{Cascade-3.5} (Hợp nhất 3 tầng bảo toàn hình học, thuần mạng).}
-Không sử dụng \code{cell-snap}, \code{Cascade-3.5} vượt mô hình gốc trên 9/11 lớp về AP (nổi bật nhất ở \textit{Footnote}, \textit{Page-footer}, \textit{Page-header}, \textit{Section-header}, \textit{Caption} và \textit{Title}) và vượt trên 9/11 lớp về Strict F1 (đặc biệt ở \textit{List-item}, \textit{Page-footer}, \textit{Table} và \textit{Caption}), thiết lập mặt bằng đồng đều nhất trong toàn bộ nhóm thuần mạng (Hình~\ref{fig:pc-c35}).
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{perclass_cascade35.png}
-  \caption{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 5 (\code{Cascade-3.5}, thuần mạng) và \code{DINO+M2Doc} gốc.}
+  \caption{Kết quả AP (mAP) và Strict F1 theo 11 lớp của cấu hình dẫn đầu nhóm thuần mạng --- Pipeline 5 (\code{Cascade-3.5}) so với \code{DINO+M2Doc} gốc.}
   \label{fig:pc-c35}
 \end{figure}
 
-\section{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}
+\paragraph{Nhận xét cấp lớp và tăng tiến:} Trên bản đồ nhiệt nền (Hình~\ref{fig:baseline-perclass}), lợi thế của tín hiệu văn bản thể hiện rõ nhất ở các lớp giàu ngữ nghĩa như \textit{Page-footer}, \textit{Title} và \textit{Footnote}. Khi cải tiến lên P4 (Hình~\ref{fig:pc-m30}), chuẩn hóa kiểu chữ toàn sách kèm \code{cell-snap} đẩy AP tăng vọt trên toàn bộ các lớp chứa chữ (đặc biệt là \textit{Page-footer}, \textit{Page-header} và \textit{Footnote}), trong khi lớp ảnh \textit{Picture} giữ nguyên mặt bằng gốc. Ở nhóm thuần mạng không phụ thuộc \code{cell-snap}, Hình~\ref{fig:c35-ablation} xác nhận Tầng 0 tạo bước nhảy đột phá ngay từ 0 epoch và Tầng 2 siết sắc biên vùng nhỏ ($\mathrm{AP}_S, \mathrm{AP}_{95}$) mà không tăng độ trễ, giúp P5 vượt mô hình gốc trên 9/11 lớp ở cả AP lẫn Strict F1 (Hình~\ref{fig:pc-c35}).
+
+\section{Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}
 \label{sec:overall}
 \label{sec:res-m15-31-summary}
 \label{sec:answers}
 \label{sec:consistency}
 
-Hình~\ref{fig:tradeoff} trực quan hóa toàn cảnh xếp hạng độ chính xác và đánh đổi tốc độ -- độ chính xác trên cùng bộ đo thống nhất; Bảng~\ref{tab:overall-max20} tổng kết toàn bộ chuỗi thử nghiệm Method 15--31 so với \code{DINO+M2Doc} gốc trên 4.999 trang DocLayNet TEST; và Bảng~\ref{tab:deploy} ước tính thời gian triển khai thực tế cho lô 10.000 trang.
+\subsection{Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{overall_m15_31_comparison.png}
-  \caption{So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}
-  \label{fig:tradeoff}
-\end{figure}
+Tổng hợp toàn bộ bằng chứng định lượng từ benchmark trên toàn bộ các mô hình, Bảng~\ref{tab:decision-matrix} xác lập quyết định lựa chọn kiến trúc tối ưu cho từng kịch bản vận hành thực tế của hệ thống IDP.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code{DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}
-\label{tab:overall}
-\label{tab:overall-max20}
-\label{tab:bookctx-dino}
+\caption{Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}
+\label{tab:decision-matrix}
 \small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrrrrrrrr}
+\begin{tabularx}{\textwidth}{L{3.5cm}L{3.2cm}Y}
 \toprule
-\textbf{Mã} & \textbf{Phương pháp} & \textbf{mAP} & \textbf{$\Delta$mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{Spl$\downarrow$} \\ \midrule
-Gốc & DINO+M2Doc (Baseline) & 83,35 & 0,00 & 93,62 & 91,98 & 33,63 & 65,16 & 89,83 & 88,16 & 4,05 & 0,38 \\ \midrule
-M15 & Relation-DINO & 84,94 & +1,59 & 93,69 & 91,86 & 44,47 & 65,05 & 89,91 & 88,17 & 4,11 & 0,36 \\
-M16 & Align-DINO (+NMS) & 84,35 & +1,00 & 93,70 & 91,27 & 43,03 & 67,78 & 88,81 & 87,22 & 3,21 & \best{0,27} \\
-M17 & TypoOCR-DINO (+snap) & 91,41 & +8,06 & 93,70 & \best{92,20} & 84,19 & 77,48 & 89,91 & 88,19 & 3,99 & 0,37 \\
-M18 & HiRes5S-DINO ($P_2$-Dec) & 85,01 & +1,66 & 93,69 & 91,88 & 45,04 & 65,14 & \best{89,97} & 88,26 & 4,01 & 0,36 \\
-M19 & StructRel-DINO & 84,78 & +1,43 & 93,70 & 91,81 & 43,33 & 64,80 & 89,91 & 88,30 & 4,09 & 0,36 \\
-M20 & DFINE-DINO (thuần mạng) & 85,13 & +1,78 & 93,72 & 92,01 & 44,13 & 65,92 & 89,89 & \best{88,34} & 3,99 & 0,38 \\
-M21 & DEIM-Align-DINO (0 NMS) & 84,60 & +1,25 & \best{93,87} & 91,39 & 43,74 & 67,41 & 89,45 & 87,92 & 3,53 & 0,31 \\
-M22 & Synergy-DINO (+snap) & 91,41 & +8,06 & 93,71 & 92,17 & 84,14 & 77,30 & 89,79 & 88,19 & 3,95 & 0,36 \\
-M23 & DEIM-DFINE (thuần ảnh 640px) & 65,76 & $-17{,}59$ & 81,71 & 71,62 & 23,44 & 36,61 & 69,56 & 63,16 & \best{1,82} & 0,52 \\
-M24 & CellGraph-DINO (GAT) & 62,30 & $-21{,}05$ & 68,29 & 62,72 & 50,25 & 35,61 & 73,97 & 76,70 & 5,49 & 5,23 \\
-M25 & Axial-RoDLA-DINO & 84,84 & +1,49 & 93,68 & 91,88 & 44,08 & 64,79 & 89,88 & 88,16 & 4,08 & 0,36 \\ \midrule
-M26 & BookMap-DINO (Pipeline 3) & 85,52 & +2,17 & 93,76 & 91,84 & 46,75 & 67,51 & 89,71 & 88,07 & 3,80 & 0,40 \\
-M27 & BookProto-DINO & 85,19 & +1,84 & 93,73 & 91,72 & 45,36 & 67,68 & 89,76 & 88,08 & 3,86 & 0,39 \\
-M28 & BookFeat-DINO & 85,13 & +1,78 & 93,64 & 91,78 & 45,70 & 68,27 & 89,71 & 87,99 & 3,92 & 0,39 \\
-M29 & AnchorQuery-DINO & 85,28 & +1,93 & 93,73 & 91,72 & 45,86 & 67,66 & 89,71 & 87,99 & 3,86 & 0,38 \\
-M30 & \best{BookTypo-DINO (+snap, Pipeline 4)} & \best{91,45} & \best{+8,10} & 93,76 & 92,14 & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 3,84 & 0,39 \\
-M31 & BookConsist-DINO & 85,43 & +2,08 & 93,74 & 91,82 & 46,00 & 67,74 & 89,80 & 88,24 & 3,86 & 0,42 \\ \midrule
-C3.5 & \best{Cascade-3.5 (Pipeline 5, \#1 thuần mạng)} & 87,10 & +3,75 & 92,83 & 90,84 & 58,78 & 72,09 & \best{90,17} & \best{88,45} & 4,43 & 0,33 \\
+\textbf{Kịch bản triển khai} & \textbf{Cấu hình được chọn} & \textbf{Căn cứ định lượng từ thực nghiệm} \\ \midrule
+Mặc định cân bằng toàn diện & \textbf{Pipeline 5 \code{Cascade-3.5}} & Hạng 1 thuần mạng mAP 87,10\%, AP95 58,78\%, hạng 1 toàn dự án Strict F1 90,17\%, Macro F1 88,45\%, Perfect 46,67\%, tốc độ nhanh nhất nhóm 0,312 s/trang (3,21 FPS) và không phụ thuộc \code{cell-snap} \\
+PDF số nhiều trang cần biên tuyệt đối & \textbf{Pipeline 4 \code{BookTypo-DINO}} & Hạng 1 toàn dự án mAP 91,45\%, AP95 84,31\%, AP\textsubscript{S} 79,72\% mà không cần nhãn dự đoán trước, phù hợp khi có lớp \code{pdf\_cells} chuẩn \\
+Đơn trang một nhánh hoặc ưu tiên tách khối & \textbf{Pipeline 1 và Pipeline 2} & Kiến trúc một nhánh không cần chạy YOLO; \code{DFINE-DINO} đạt 85,13\% mAP đơn trang; \code{DEIM-Align-DINO} đạt AP50 93,87\%, Merge 3,53\% và Split 0,31\% với 0-NMS \\
+Tài liệu dài lặp bố cục không dùng \code{cell-snap} & \textbf{Pipeline 3 \code{BookMap-DINO}} & Hạng 1 nhóm ngữ cảnh sách thuần mạng với 85,52\% mAP, 46,75\% AP95 và giảm lỗi gộp xuống 3,80\% \\
 \bottomrule
-\end{tabular}
-\end{adjustbox}
+\end{tabularx}
 \end{table}
 
-\begin{table}[H]
-\centering
-\caption{Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}
-\label{tab:deploy}
-\small
-\begin{tabular}{lrrl}
-\toprule
-\textbf{Mô hình / Cấu hình} & \textbf{s/trang} & \textbf{10.000 trang} & \textbf{Ghi chú triển khai} \\ \midrule
-Method 23 (thuần ảnh 640px) & \best{0,021} & $\approx$ 3,5 phút & Thời gian thực, không cần văn bản \\
-PaddleOCR-VL (PP-DocLayoutV2) & 0,063 & $\approx$ 10,5 phút & Nhanh nhưng lệch quy ước 11 lớp \\
-Docling (Heron) & 0,160 & $\approx$ 27 phút & Gọn nhẹ, khuyết lớp \textit{Title} \\
-M2Doc (Cascade) & 0,280 & $\approx$ 46 phút & Đa phương thức, cần \code{pdf\_cells}/OCR \\
-\best{Cascade-3.5 (Pipeline 5)} & 0,312 & $\approx$ 52 phút & \#1 thuần mạng \& \#1 F1/Perfect, không cần \code{cell-snap} \\
-BookMap / BookTypo (Pipeline 3, 4) & 0,427 & $\approx$ 71 phút & Ngữ cảnh sách; Pipeline 4 đạt \#1 toàn bảng với \code{cell-snap} \\
-DINO+M2Doc (gốc) & 0,510 & $\approx$ 85 phút & Mô hình nền đa phương thức \\
-dots.mocr / dots.ocr & 11,1--14,6 & $\approx$ 31--41 giờ & VLM toàn trang \\
-Chandra (4-bit) & 108,6 & $\approx$ 12,6 ngày & VLM sinh HTML đầy đủ \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection{Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}
 
 \paragraph{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}
 \begin{itemize}
-  \item \textbf{RQ1 (Đánh đổi giữa ba họ mô hình):} Tốc độ xử lý giữa nhóm nhanh nhất và chậm nhất chênh nhau tới bốn bậc độ lớn (Bảng~\ref{tab:deploy}). Nhóm đa phương thức đạt độ chính xác cao nhất nhưng cần lớp văn bản; nhóm thuần thị giác đạt thông lượng rất cao nhưng dễ lệch hệ nhãn; VLM toàn trang quá chậm để làm mô-đun phát hiện quy mô lớn.
-  \item \textbf{RQ2 (Bản chất sai số còn lại):} Phân tích lỗi xác nhận \emph{định vị dưới pixel} và \emph{lỗi gộp/tách khối} mới là nút thắt chính chứ không phải phân loại ($\mathrm{Cls\text{-}Acc}$ đạt 96,5--97,3\%). Hậu xử lý \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số (nâng $\mathrm{AP}_{95}$ lên 84,31\% ở Pipeline 4), trong khi kiến trúc bảo toàn hình học 3 tầng \code{Cascade-3.5} nâng $\mathrm{AP}_{95}$ thuần mạng lên tới \textbf{58,78\%} (+25,15 điểm so với gốc).
-  \item \textbf{RQ3 (Lựa chọn cấu hình tối ưu cho Pipeline):} Toàn bộ năm pipeline đề xuất đều vượt trội mô hình nền trên 4.999 trang TEST. \textbf{Pipeline 5 (\code{Cascade-3.5})} là lựa chọn cân bằng toàn diện nhất cho chế độ mặc định thuần mạng (\textbf{87,10\% mAP}, \textbf{90,17\% Strict F1}, \textbf{88,45\% Macro F1}, \textbf{46,67\% Perfect}, \textbf{0,312 giây/trang}); còn \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} là lựa chọn số 1 khi đầu vào là PDF số đòi hỏi độ khít biên tuyệt đối (\textbf{91,45\% mAP}, \textbf{84,31\% AP95}).
+  \item \textbf{RQ1 (Đánh đổi giữa các họ mô hình):} Giữa hai họ bộ phát hiện chính tồn tại sự đánh đổi rõ rệt về độ chính xác và tốc độ (Hình~\ref{fig:all12-f1-speed}): nhóm thuần thị giác đạt thông lượng rất cao (0,063--0,160 s/trang) nhưng dễ lệch hệ nhãn và tụt mạnh Macro-F1; trong khi nhóm đa phương thức đạt độ chính xác vượt trội nhờ kết hợp lớp văn bản và được tối ưu tốc độ mạnh qua năm pipeline đề xuất (nhanh nhất 0,312 s/trang ở \code{Cascade-3.5}).
+  \item \textbf{RQ2 (Bản chất sai số còn lại):} Phân tích lỗi xác nhận \emph{định vị dưới pixel} và \emph{lỗi gộp/tách khối} mới là nút thắt chính chứ không phải phân loại ($\mathrm{Cls\text{-}Acc}$ đạt 96,5--97,3\%). Hậu xử lý \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số, trong khi kiến trúc bảo toàn hình học ba tầng \code{Cascade-3.5} đẩy $\mathrm{AP}_{95}$ thuần mạng tăng mạnh mà không cần \code{cell-snap}.
+  \item \textbf{RQ3 (Lựa chọn cấu hình tối ưu cho Pipeline):} Toàn bộ năm pipeline đề xuất đều vượt trội mô hình nền trên 4.999 trang TEST. \textbf{Pipeline 5 (\code{Cascade-3.5})} được chọn làm cấu hình mặc định cân bằng toàn diện nhất, còn \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} được chọn cho chế độ biên siêu khít trên PDF số nhiều trang (Bảng~\ref{tab:decision-matrix}).
 \end{itemize}
 
 \paragraph{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}
 \begin{itemize}
   \item \textbf{Tính nội tại:} mỗi cấu hình tự huấn luyện mới chạy một lần (chưa đo độ lệch chuẩn qua nhiều hạt giống ngẫu nhiên); thời gian suy luận giữa các họ đo ở cấu hình độ chính xác khác nhau nên so sánh theo bậc độ lớn.
-  \item \textbf{Tính ngoại suy:} mọi kết quả định lượng hiện tại mới kiểm chứng trên DocLayNet (chủ yếu PDF số tiếng Anh), còn VLM chỉ chạy trên 50--200 trang đầu; khả năng tổng quát hóa sang tài liệu tiếng Việt và ảnh quét/chụp nhiễu thực tế cần được đánh giá chuyên biệt ở giai đoạn ĐATN (Chương~\ref{chap:plan}).
+  \item \textbf{Tính ngoại suy:} mọi kết quả định lượng hiện tại mới kiểm chứng trên DocLayNet (chủ yếu PDF số tiếng Anh); khả năng tổng quát hóa sang tài liệu tiếng Việt và ảnh quét/chụp nhiễu thực tế cần được đánh giá chuyên biệt ở giai đoạn tiếp theo (Chương~\ref{chap:plan}).
 \end{itemize}

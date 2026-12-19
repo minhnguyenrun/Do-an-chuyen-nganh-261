@@ -1,9 +1,9 @@
 \chapter{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}
 \label{chap:solution}
 
-Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài liệu đầu-cuối, chương này trình bày theo cấu trúc từ tổng quan đến cụ thể: trước hết xác lập \textbf{khung pipeline tổng thể chung} gồm ba mô-đun nối tiếp cho toàn bộ hệ thống (mục~\ref{sec:architecture}); tiếp theo trình bày chi tiết \textbf{năm pipeline hoàn chỉnh đã được hiện thực và kiểm chứng trên trọn vẹn 4.999 trang DocLayNet TEST} đại diện cho năm hướng kiến trúc khác nhau (mục~\ref{sec:pipe1}--\ref{sec:pipe5}); cuối cùng là \textbf{so sánh tổng quát năm pipeline, biện luận lựa chọn giải pháp theo từng kịch bản triển khai và phân định phần kế thừa -- phần nhóm tự làm} (mục~\ref{sec:choice}). Toàn bộ 17 thử nghiệm mở rộng trong quá trình khảo sát được lưu trữ chi tiết tại Phụ lục~\ref{app:m15-31}.
+Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài liệu đầu-cuối, chương này trình bày trọn vẹn phần \textbf{thiết kế kỹ thuật và phương pháp hiện thực}: trước hết xác lập \textbf{khung kiến trúc pipeline tổng thể} gồm ba mô-đun nối tiếp dùng chung cho toàn hệ thống (mục~\ref{sec:architecture}); tiếp theo trình bày chi tiết cơ chế, kiến trúc, công thức toán học và quy trình hiện thực của \textbf{năm pipeline hoàn chỉnh} đại diện cho năm hướng tiếp cận khác nhau (mục~\ref{sec:pipe1}--\ref{sec:pipe5}); cuối cùng là \textbf{so sánh đặc tính kiến trúc giữa năm pipeline và phân định phần kế thừa -- phần nhóm tự thiết kế} (mục~\ref{sec:choice}). Toàn bộ kết quả benchmark định lượng và quyết định lựa chọn cấu hình theo từng kịch bản triển khai được trình bày tập trung tại Chương~\ref{chap:eval}.
 
-\section{Khung Pipeline tổng thể chung của hệ thống}
+\section{Khung kiến trúc Pipeline tổng thể}
 \label{sec:idea}
 \label{sec:architecture}
 \label{sec:mod-preproc}
@@ -11,245 +11,202 @@ Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài l
 \label{sec:mod-post}
 \label{sec:hypotheses}
 
-Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline mô-đun ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa (Hình~\ref{fig:pipeline-arch}). Nhờ tách biệt tiền xử lý, mô-đun phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi.
-
-\begin{figure}[H]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[
-  node distance=0.55cm and 0.45cm,
-  box/.style={rectangle, rounded corners=4pt, draw=hcmutdb, thick, fill=hl, text width=3.15cm, minimum height=1.55cm, align=center, font=\scriptsize},
-  io/.style={rectangle, rounded corners=3pt, draw=black!70, fill=gray!10, text width=2.2cm, minimum height=1.25cm, align=center, font=\scriptsize},
-  sub/.style={rectangle, dashed, rounded corners=3pt, draw=good, thick, fill=good!7, text width=3.15cm, minimum height=0.95cm, align=center, font=\scriptsize},
-  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=hcmutdb}
-]
-  \node[io] (in) {\textbf{Đầu vào}\\Ảnh trang / PDF\\{\tiny (+ \code{pdf\_cells} nếu có)}};
-  \node[box, right=of in] (pre) {\textbf{Mô-đun 1}\\Tiền xử lý ảnh\\(OpenCV có điều kiện)\\{\tiny Hướng trang, Deskew, Denoise}};
-  \node[box, right=of pre] (det) {\textbf{Mô-đun 2}\\Phát hiện \& Phân tích\\bố cục (5 Pipeline)\\{\tiny Hệ nhãn 11 lớp chuẩn}};
-  \node[box, right=of det] (post) {\textbf{Mô-đun 3}\\Hậu xử lý không gian\\{\tiny Tinh chỉnh biên \&\\Thứ tự đọc}};
-  \node[io, right=of post] (out) {\textbf{Đầu ra chuẩn}\\JSON vùng bố cục\\{\tiny $\to$ OCR / IDP /\\Lưu trữ}};
-  \node[sub, below=0.55cm of det] (tbl) {\textbf{Nhánh mở rộng (ĐATN)}\\Table-Transformer (TATR)\\{\tiny Phân tích hàng/cột vùng \textit{Table}}};
-
-  \draw[arr] (in) -- (pre);
-  \draw[arr] (pre) -- (det);
-  \draw[arr] (det) -- (post);
-  \draw[arr] (post) -- (out);
-  \draw[arr, dashed, draw=good] (det.south) -- (tbl.north);
-  \draw[arr, dashed, draw=good] (tbl.east) -| ([xshift=-0.2cm]out.south);
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Khung kiến trúc Pipeline phân tích bố cục ảnh tài liệu tổng thể dùng chung cho cả năm pipeline đề xuất.}
-\label{fig:pipeline-arch}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_overall.png}
+  \caption{Sơ đồ luồng xử lý tổng thể của khung Pipeline ba mô-đun có điều kiện.}
+  \label{fig:ch5-overall}
 \end{figure}
 
+Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống được tổ chức thành một \textbf{khung pipeline mô-đun ba giai đoạn nối tiếp} với giao diện trao đổi chuẩn hóa (Hình~\ref{fig:ch5-overall}). Nhờ tách biệt tiền xử lý, mô-đun phát hiện cắm rút (\emph{pluggable}) và hậu xử lý không gian, cả năm pipeline đề xuất ở các mục tiếp theo đều dùng chung một chuẩn đầu vào/đầu ra và chỉ khác nhau ở cơ chế xử lý lõi:
+
 \begin{itemize}
-  \item \textbf{Mô-đun 1 -- Tiền xử lý ảnh có điều kiện (OpenCV):} Dựa trên thống kê chất lượng ảnh ở mục~\ref{sec:data-quality} (96,9\% trang PDF số có $|\theta|<0{,}2^\circ$ và nhiễu thấp, nhưng tồn tại trang quét xoay $90^\circ$ và trang nền tối gây báo động giả), mô-đun chỉ kích hoạt xoay hướng, deskew (công thức~\eqref{eq:skew}) hoặc khử nhiễu giữ cạnh (công thức~\eqref{eq:noise}) khi vượt ngưỡng đo trên trang văn bản. Trên tập chuẩn DocLayNet (ảnh kết xuất từ PDF sạch), nhánh deskew/denoise không kích hoạt (bypass) để bảo toàn nét chữ mảnh, nên cả năm pipeline thực thi trực tiếp bước chuẩn hóa kích thước, không gian màu và tensor đầu vào đi kèm bộ phát hiện.
-  \item \textbf{Mô-đun 2 -- Phát hiện và phân tích bố cục (lõi của 5 Pipeline):} Nhận ảnh đã chuẩn hóa (kèm lớp chữ \code{pdf\_cells} hoặc ngữ cảnh tài liệu khi khả dụng) và xuất danh sách vùng thuộc đúng \textbf{11 lớp DocLayNet}. Nhánh mở rộng \textbf{Table-Transformer (TATR)} sẽ tiếp nhận trực tiếp các vùng \textit{Table} ở giai đoạn ĐATN để phân rã cấu trúc hàng--cột.
-  \item \textbf{Mô-đun 3 -- Hậu xử lý hình học không gian:} Thực hiện lọc ngưỡng theo lớp, khử hộp trùng/lồng nhau theo cả $\mathrm{IoU}$ lẫn $\mathrm{IoA}$, căn chỉnh biên hộp (như \code{cell-snap} hoặc tinh chỉnh biên học được tùy pipeline) và sắp xếp thứ tự đọc (XY-cut / đồ thị DAG), xuất kết quả cuối dưới định dạng COCO JSON mở rộng.
+  \item \textbf{Mô-đun 1 -- Tiền xử lý ảnh có điều kiện:} Dựa trên căn cứ chất lượng ảnh ở mục~\ref{sec:data-quality}, mô-đun thực hiện kiểm định chất lượng đầu vào (đo góc nghiêng theo~\eqref{eq:skew} và mức nhiễu theo~\eqref{eq:noise}) để chỉ kích hoạt hiệu chỉnh hướng trang, deskew hoặc lọc nhiễu trên ảnh quét/chụp vượt ngưỡng. Trên tập chuẩn DocLayNet (ảnh kết xuất từ PDF sạch), nhánh deskew/denoise được bỏ qua (\emph{bypass}) để bảo toàn nét chữ mảnh, và cả năm pipeline thực thi trực tiếp bước chuẩn hóa kích thước, không gian màu RGB và tensor đầu vào tương ứng với bộ phát hiện.
+  \item \textbf{Mô-đun 2 -- Phát hiện và phân tích bố cục:} Nhận ảnh đã chuẩn hóa (kèm lớp ô chữ \code{pdf\_cells} hoặc ngữ cảnh tài liệu khi khả dụng) và xuất danh sách vùng thuộc đúng \textbf{11 lớp DocLayNet}. Giao diện mô-đun cho phép cắm rút linh hoạt giữa năm pipeline hoàn chỉnh ở mục~\ref{sec:pipe1}--\ref{sec:pipe5}; đồng thời quy hoạch nhánh mở rộng \textbf{Table-Transformer (TATR)} tiếp nhận trực tiếp các vùng \textit{Table} ở giai đoạn tiếp theo để phân rã cấu trúc hàng--cột.
+  \item \textbf{Mô-đun 3 -- Hậu xử lý hình học không gian:} Thực hiện lọc ngưỡng theo lớp, khử hộp trùng hoặc bao hàm theo cả $\mathrm{IoU}$ lẫn $\mathrm{IoA}$, áp dụng cơ chế bảo toàn hình học hoặc căn chỉnh biên hộp (như \code{SWBS}, hiệu chỉnh xác suất đơn điệu hoặc \code{cell-snap} tùy pipeline), và xuất kết quả cuối dưới định dạng COCO JSON mở rộng sẵn sàng cho OCR và các hệ thống IDP.
 \end{itemize}
 
-\paragraph{Cơ sở lựa chọn hướng phát triển bộ phát hiện.} Kết quả đối chứng ba họ mô hình nền ở Chương~\ref{chap:eval} cho thấy nhóm VLM toàn trang (\code{dots.ocr}, \code{dots.mocr}, \code{Chandra}) chậm từ 11,1 đến 108,6 giây/trang (chậm hơn bộ phát hiện chuyên dụng 2--4 bậc độ lớn) và không xuất điểm tin cậy chuẩn hóa theo hộp, nên không khả thi làm mô-đun phát hiện quy mô lớn. Trong khi đó, các bộ phát hiện thuần thị giác có sẵn (\code{Docling Heron}, \code{PP-DocLayoutV2}) nhanh nhưng khuyết lớp \textit{Title} hoặc \textit{List-item}, còn mô hình đa phương thức \code{DINO+M2Doc} đạt độ chính xác cao nhất (83,35\% mAP, 89,83\% Strict F1) nhưng vẫn bị nghẽn ở độ khít biên siêu chặt ($\mathrm{AP}_{95}$ chỉ 33,63\%) và lỗi gộp khối (4,05\%). Năm pipeline hoàn chỉnh dưới đây lần lượt giải quyết trực diện các điểm nghẽn này theo năm hướng kiến trúc khác nhau.
+\paragraph{Định hướng thiết kế năm Pipeline lõi.} Xuất phát từ các hạn chế cốt lõi của mô hình đa phương thức chuẩn \code{DINO+M2Doc} --- gồm hồi quy tọa độ vô hướng ở đặc trưng thô thiếu $P_2$, lệch pha giữa điểm phân loại và độ khớp biên, xử lý độc lập từng trang bỏ qua tính lặp bố cục của cả tài liệu, và suy giảm độ khít biên trên các vùng phi văn bản --- nhóm thiết kế và hiện thực năm pipeline đại diện cho năm cơ chế giải quyết trực diện khác nhau, tất cả đều tuân thủ nguyên lý \emph{khởi tạo trung hòa bằng 0} (Zero-Init) để bảo toàn tuyệt đối trạng thái hội tụ của mô hình nền tại bước tối ưu đầu tiên.
 
 % =====================================================================
 % PIPELINE 1
 % =====================================================================
-\section{Pipeline 1: \code{DFINE-DINO} -- Tinh chỉnh biên đơn trang thuần mạng}
+\section{Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}
 \label{sec:pipe1}
 
-\paragraph{Ý tưởng giải quyết.} Các khối chữ mảnh trên trang tài liệu (\textit{Page-header}, \textit{Page-footer}, \textit{Section-header}, \textit{Caption}) có chiều cao trung vị chỉ 13--18 px; hồi quy tọa độ vô hướng tiêu chuẩn ở mức đặc trưng thô ($P_3$--$P_6$) dễ lệch 1--2 px làm suy giảm mạnh $\mathrm{AP}_{95}$. Pipeline 1 (\code{methods/method20/models/dfine\_dino.py}) giữ nguyên xử lý độc lập từng trang (không cần ngữ cảnh nhiều trang hay bước hậu xử lý \code{cell-snap}) và nâng cấp khả năng định vị biên ngay trong mạng bằng hai cơ chế: bổ sung đặc trưng độ phân giải cao $P_2$ (stride 4) cho bộ giải mã, và chuyển hồi quy biên sang dự đoán phân phối rời rạc theo tinh thần D-FINE~\cite{peng2025dfine}.
-
-\paragraph{Kiến trúc và cơ chế toán học.} Hình~\ref{fig:pipe1-arch} minh họa luồng xử lý của \code{DFINE-DINO}. Bộ giải mã tiếp nhận mức đặc trưng $P_2$ ở nhánh chú ý chéo (giữ nguyên 4 mức ở bộ mã hóa để tránh chi phí bậc hai). Tại mỗi tầng giải mã $\ell$, đầu \code{FDRDistributionHead} dự đoán phân phối xác suất trên $n+1=17$ mốc độ lệch phi đều $W_k$ (phân bố bậc hai dày đặc quanh 0 để tinh chỉnh mức dưới pixel) cho bốn cạnh hộp $e\in\{x_1, y_1, x_2, y_2\}$:
-\begin{equation}
-  \mathrm{pr}^{(\ell)}(e) = \mathrm{softmax}\!\Big(\mathrm{logits}^{(\ell)}(e)\Big), \qquad
-  \Delta e^{(\ell)} = s_{\text{fdr}} \sum_{k=0}^{16} W_k\,\mathrm{pr}_k^{(\ell)}(e),
-\end{equation}
-sau đó cập nhật biên tỉ lệ theo kích thước hộp (ví dụ $x_1' = x_1 + \Delta x_1 \cdot w$). Vì lớp chiếu tuyến tính cuối của đầu FDR được khởi tạo bằng 0 (Zero-Init) và các mốc $W_k$ đối xứng quanh 0, tại bước tối ưu $t=0$ ta có $\Delta e^{(0)} = 0$, bảo toàn tuyệt đối dự đoán ban đầu của \code{DINO+M2Doc}. Khi huấn luyện, hàm mất mát tự chưng cất \textbf{GO-LSD} truyền phân phối cạnh sắc nét nhất từ tầng cuối $L$ ngược về các tầng trung gian bằng phân kỳ KL có trọng số IoU (và bị tách bỏ hoàn toàn lúc suy luận nên độ trễ tăng thêm bằng 0):
-\begin{equation}
-  \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e} w_{\text{IoU}}\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}^{(L)}(e)\big) \,\big\|\, \mathrm{pr}^{(\ell)}(e)\Big).
-\end{equation}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{arch_method20.png}
-  \caption{Sơ đồ kiến trúc Pipeline 1 (\code{DFINE-DINO}): bổ sung $P_2$ ở bộ giải mã kết hợp tinh chỉnh phân phối cạnh rời rạc FDR và tự chưng cất GO-LSD.}
-  \label{fig:pipe1-arch}
+  \includegraphics[width=\linewidth]{fig_ch5_pipe1.png}
+  \caption{Luồng xử lý của Pipeline 1 (\code{DFINE-DINO}) với nhánh $P_2$ và đầu phân phối biên FDR.}
+  \label{fig:ch5-pipe1}
 \end{figure}
 
-\paragraph{Kết quả thu được và nhận xét.} Đánh giá trên toàn bộ 4.999 trang DocLayNet TEST bằng đầu ra trực tiếp của mạng (không dùng \code{cell-snap}), Pipeline 1 đạt \textbf{85,13\% mAP} (+1,78 điểm so với \code{DINO+M2Doc} gốc), \textbf{44,13\% AP95} (+10,50 điểm), \textbf{89,89\% Strict F1} và \textbf{88,34\% Macro F1} — dẫn đầu toàn bộ nhóm cải tiến đơn trang thuần mạng. Ưu điểm là kiến trúc gọn, không phụ thuộc tài liệu nhiều trang hay quy tắc hậu xử lý cứng; hạn chế là chưa khai thác cấu trúc lặp lại giữa các trang và tốc độ suy luận vẫn ở mức $\approx 0{,}43$ giây/trang.
+\paragraph{Mục tiêu thiết kế.} Các khối chữ mảnh trên trang tài liệu (\textit{Page-header}, \textit{Page-footer}, \textit{Section-header}, \textit{Caption}) có chiều cao trung vị rất nhỏ; hồi quy tọa độ vô hướng tiêu chuẩn ở mức đặc trưng thô ($P_3$--$P_6$) dễ lệch vài pixel theo chiều dọc. Pipeline 1 (\code{DFINE-DINO}, hiện thực tại \code{methods/method20/models/dfine\_dino.py}) giữ nguyên xử lý độc lập từng trang (không cần ngữ cảnh nhiều trang hay hậu xử lý \code{cell-snap}) và nâng cấp khả năng định vị biên ngay bên trong mạng bằng hai cơ chế: bổ sung đặc trưng độ phân giải cao $P_2$ (stride 4) cho bộ giải mã, và chuyển hồi quy biên sang dự đoán phân phối rời rạc theo tinh thần D-FINE~\cite{peng2025dfine}.
+
+\paragraph{Kiến trúc và cơ chế hiện thực.}
+\begin{itemize}
+  \item \textbf{Mở rộng đặc trưng $P_2$ cho bộ giải mã:} Giữ nguyên 4 mức đặc trưng ($P_3$--$P_6$) ở bộ mã hóa để tránh chi phí bậc hai, chỉ bổ sung tầng $P_2$ (stride 4) vào nhánh chú ý chéo biến dạng của bộ giải mã với trọng số chiếu khởi tạo bằng 0 ($\mathbf{W}_{P_2}^{(0)}=\mathbf{0}$).
+  \item \textbf{Tinh chỉnh phân phối biên rời rạc (FDR):} Tại mỗi tầng giải mã $\ell$, đầu \code{FDRDistributionHead} dự đoán phân phối xác suất trên $n+1=17$ mốc độ lệch phi đều $W_k$ (phân bố bậc hai dày đặc quanh 0 để tinh chỉnh mức dưới pixel) cho bốn cạnh hộp $e\in\{x_1, y_1, x_2, y_2\}$:
+  \begin{equation}
+    \mathrm{pr}^{(\ell)}(e) = \mathrm{softmax}\!\Big(\mathrm{logits}^{(\ell)}(e)\Big), \qquad
+    \Delta e^{(\ell)} = s_{\text{fdr}} \sum_{k=0}^{16} W_k\,\mathrm{pr}_k^{(\ell)}(e),
+  \end{equation}
+  sau đó cập nhật biên tỉ lệ theo kích thước hộp (ví dụ $x_1' = x_1 + \Delta x_1 \cdot w$). Do lớp chiếu cuối được khởi tạo bằng 0 và các mốc $W_k$ đối xứng quanh 0, tại bước tối ưu $t=0$ ta có $\Delta e^{(0)} = 0$, khớp chính xác trạng thái mô hình gốc.
+  \item \textbf{Tự chưng cất tầng sâu (GO-LSD):} Trong quá trình huấn luyện, hàm mất mát truyền phân phối cạnh sắc nét nhất từ tầng cuối $L$ ngược về các tầng trung gian bằng phân kỳ KL có trọng số IoU, và được tách bỏ hoàn toàn lúc suy luận nên không làm tăng độ trễ:
+  \begin{equation}
+    \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e} w_{\text{IoU}}\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}^{(L)}(e)\big) \,\big\|\, \mathrm{pr}^{(\ell)}(e)\Big).
+  \end{equation}
+\end{itemize}
 
 % =====================================================================
 % PIPELINE 2
 % =====================================================================
-\section{Pipeline 2: \code{DEIM-Align-DINO} -- Căn chỉnh phân loại--định vị và suy luận 0-NMS}
+\section{Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}
 \label{sec:pipe2}
 
-\paragraph{Ý tưởng giải quyết.} Một nguyên nhân lớn gây lỗi gộp khối (4,05\%) và sụt giảm độ chính xác xếp hạng trên \code{DINO+M2Doc} là sự lệch pha giữa điểm phân loại và chất lượng định vị IoU (hộp lỏng có thể mang điểm tin cậy cao hơn hộp khít), cùng hiện tượng ghép mẫu một--nhiều sinh hộp trùng lặp buộc phải hậu xử lý NMS. Pipeline 2 (\code{methods/method21/models/deim\_align\_dino.py}) giữ nguyên ghép một--một tuyệt đối (không cần NMS khi suy luận) và thay đổi cơ chế huấn luyện bằng ba thành phần theo hướng DEIM~\cite{huang2025deim}: hàm mất mát căn chỉnh \textbf{Matchability-Aware Loss (MAL)}, thành phần phạt lỗi gộp/tách theo $\mathrm{IoA}$ và tăng cường dữ liệu \textbf{Document Dense-O2O}.
-
-\paragraph{Kiến trúc và cơ chế toán học.} Hình~\ref{fig:pipe2-arch} mô tả quy trình huấn luyện và suy luận của \code{DEIM-Align-DINO}. Với mỗi truy vấn dương khớp một--một với nhãn thật có độ chồng lấn thực $q = \mathrm{IoU}(\hat{\mathbf{b}}, \mathbf{b})$, hàm \code{compute\_mal\_loss} thay mục tiêu nhị phân bằng mục tiêu lũy thừa $q^\gamma$ ($\gamma = 1{,}5$) nhằm truyền gradient mượt cho cả các hộp có IoU trung bình mà không làm phồng mẫu dương giả:
-\begin{equation}
-  \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^\gamma \log p - (1-q^\gamma)\log(1-p), & q>0, \\ -\alpha\, p^2 \log(1-p), & q=0, \end{cases}
-\end{equation}
-kết hợp thành phần phạt gộp/tách $\mathcal{L}_{\text{MS}}$ trên các bẫy gộp/tách tổng hợp ($\mathrm{IoA} > 0{,}35$). Song song đó, bộ tăng cường \code{DocumentDenseO2ODataset} ghép nửa trên trang A với nửa dưới trang B theo xác suất $0{,}35$ (bảo toàn cấu trúc dòng ngang và tỉ lệ trang), giúp tăng gấp đôi mật độ mẫu giám sát mỗi bước mà vẫn giữ ghép một--một thuần túy (0 ms chi phí suy luận).
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{arch_method21.png}
-  \caption{Sơ đồ kiến trúc Pipeline 2 (\code{DEIM-Align-DINO}): hàm mất mát MAL, tăng cường Document Dense-O2O, phạt gộp/tách và suy luận không cần NMS.}
-  \label{fig:pipe2-arch}
+  \includegraphics[width=\linewidth]{fig_ch5_pipe2.png}
+  \caption{Luồng xử lý của Pipeline 2 (\code{DEIM-Align-DINO}) với ghép một--một và suy luận 0-NMS.}
+  \label{fig:ch5-pipe2}
 \end{figure}
 
-\paragraph{Kết quả thu được và nhận xét.} Trên trọn bộ 4.999 trang DocLayNet TEST với cấu hình tắt hoàn toàn NMS, Pipeline 2 đạt \textbf{AP50 cao nhất toàn dự án (93,87\%)}, \textbf{84,60\% mAP} (+1,25 điểm), \textbf{43,74\% AP95} (+10,11 điểm), \textbf{67,41\% AP\textsubscript{S}} (+2,25 điểm), đồng thời cắt giảm mạnh lỗi gộp khối từ 4,05\% xuống còn \textbf{3,53\%} và lỗi tách mảnh xuống \textbf{0,31\%}. Điểm mạnh nhất là khả năng tách rõ các khối tiêu đề hay bị dính nhau mà không cần siêu tham số NMS; hạn chế là Strict F1 giảm nhẹ xuống 89,45\% do sự đánh đổi khi siết chặt lỗi gộp.
+\paragraph{Mục tiêu thiết kế.} Sự lệch pha giữa điểm phân loại và chất lượng định vị IoU khiến nhiều hộp lỏng mang điểm tin cậy cao hơn hộp khít, đồng thời phát sinh lỗi gộp khối và trùng lặp. Pipeline 2 (\code{DEIM-Align-DINO}, hiện thực tại \code{methods/method21/models/deim\_align\_dino.py}) giữ nguyên ghép một--một tuyệt đối để suy luận đầu-cuối không cần NMS, đồng thời tái thiết kế mục tiêu huấn luyện theo hướng DEIM~\cite{huang2025deim} gồm ba thành phần phối hợp.
+
+\paragraph{Kiến trúc và cơ chế hiện thực.}
+\begin{itemize}
+  \item \textbf{Hàm mất mát căn chỉnh chất lượng (MAL):} Với mỗi truy vấn dương khớp một--một với nhãn thật có độ chồng lấn thực $q = \mathrm{IoU}(\hat{\mathbf{b}}, \mathbf{b})$, hàm \code{compute\_mal\_loss} thay mục tiêu nhị phân bằng mục tiêu lũy thừa $q^\gamma$ ($\gamma = 1{,}5$) nhằm truyền gradient mượt cho cả hộp có IoU trung bình mà không gây phồng mẫu dương giả:
+  \begin{equation}
+    \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^\gamma \log p - (1-q^\gamma)\log(1-p), & q>0, \\ -\alpha\, p^2 \log(1-p), & q=0. \end{cases}
+  \end{equation}
+  \item \textbf{Phạt lỗi gộp và tách khối theo $\mathrm{IoA}$:} Thành phần $\mathcal{L}_{\text{MS}}$ chủ động phạt các hộp âm chồng lấn kiểu gộp nhiều vùng thật hoặc tách vụn một vùng thật khi $\mathrm{IoA} > 0{,}35$, buộc bộ giải mã tách rành mạch các khối tiêu đề và đoạn văn sát nhau.
+  \item \textbf{Tăng cường dữ liệu \code{DocumentDenseO2O}:} Ghép nửa trên trang A với nửa dưới trang B theo xác suất $0{,}35$ (giữ nguyên cấu trúc dòng ngang và tỉ lệ trang), giúp tăng mật độ mẫu giám sát mỗi bước mà vẫn bảo toàn cơ chế ghép một--một và không phát sinh chi phí lúc suy luận.
+\end{itemize}
 
 % =====================================================================
 % PIPELINE 3
 % =====================================================================
-\section{Pipeline 3: \code{BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}
+\section{Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}
 \label{sec:pipe3}
 \label{sec:bookctx}
 
-\paragraph{Ý tưởng và cơ sở khoa học của ngữ cảnh tài liệu (Book-Context).} Các bộ phát hiện truyền thống xử lý từng trang độc lập, bỏ phí một nguồn tín hiệu mạnh trong thực tế: các trang cùng một tài liệu (báo cáo tài chính, sách hướng dẫn, bài báo, văn bản luật) tuân theo chung một khuôn mẫu trình bày về vị trí đầu trang, chân trang, lề cột và phân cấp đề mục (Hình~\ref{fig:bookctx-repeat}). Khai thác ngữ cảnh liên trang giúp cung cấp tiên nghiệm không gian ổn định cho các vùng lặp cố định và điều chuẩn dự đoán trên các trang khó. Để chống rò rỉ dữ liệu tuyệt đối, toàn bộ ngữ cảnh được xây dựng theo nguyên tắc \textbf{Leave-One-Out (LOO)}: với trang $t$ thuộc tài liệu $\mathcal{B}$, tập trang tham chiếu luôn là $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.94\textwidth]{m10_layout_repeat.png}
-  \caption{Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu — cơ sở khoa học của Pipeline 3 và Pipeline 4.}
+  \includegraphics[width=\linewidth]{fig_ch5_pipe3.png}
+  \caption{Luồng xử lý của Pipeline 3 (\code{BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh.}
+  \label{fig:ch5-pipe3}
+\end{figure}
+
+\paragraph{Cơ sở thiết kế ngữ cảnh tài liệu (Book-Context).} Các trang trong cùng một tài liệu (báo cáo tài chính, sách hướng dẫn, bài báo, văn bản luật) chia sẻ chung khuôn mẫu trình bày về vị trí đầu trang, chân trang, lề cột và phân cấp đề mục (Hình~\ref{fig:bookctx-repeat}). Pipeline 3 (\code{BookMap-DINO}, hiện thực tại \code{methods/method26/models/book\_map\_dino.py}) đưa trực tiếp tiên nghiệm không gian của toàn bộ tài liệu vào bộ phát hiện mà vẫn đảm bảo chống rò rỉ dữ liệu tuyệt đối bằng nguyên tắc \textbf{Leave-One-Out (LOO)}: với trang $t$ thuộc tài liệu $\mathcal{B}$, tập trang tham chiếu luôn là $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{m10_layout_repeat.png}
+  \caption{Minh họa tính lặp lại bố cục trong cùng một tài liệu (\code{sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh).}
   \label{fig:bookctx-repeat}
 \end{figure}
 
-\paragraph{Kiến trúc và cơ chế toán học.} Pipeline 3 (\code{methods/method26/models/book\_map\_dino.py}, Hình~\ref{fig:pipe3-arch}) tổng hợp dự đoán LOO của các trang trong $\mathcal{R}_t$ thành bản đồ tiên nghiệm mật độ 22 kênh $\mathbf{M}_t\in\mathbb{R}^{22\times 80\times 80}$, gồm 11 kênh mật độ trung bình và 11 kênh làm sắc nhấn mạnh các vùng lặp cố định:
-\begin{equation}
-  M_{t,c}(u,v) = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], \qquad M_{t,c+11}(u,v) = \big(M_{t,c}(u,v)\big)^2.
-\end{equation}
-Nhánh phụ \code{BookHeatmapSidecarCNN} mã hóa $\mathbf{M}_t$ thành đặc trưng 256 chiều và hòa trộn vào bốn tầng neck $P_3$--$P_6$ của \code{DINO+M2Doc} thông qua cổng vô hướng khởi tạo 0 ($\alpha_s^{(0)}=0$, bảo toàn tuyệt đối bước 0):
-\begin{equation}
-  \tilde{\mathbf{F}}_s = \mathbf{F}_s + \alpha_s \cdot \mathrm{Conv}_{3\times 3}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{stem}}(\mathbf{M}_t))\big), \qquad \alpha_s^{(0)}=0.
-\end{equation}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\linewidth]{arch_method26.png}
-  \caption{Sơ đồ kiến trúc Pipeline 3 (\code{BookMap-DINO}): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn Zero-Init vào 4 tầng neck.}
-  \label{fig:pipe3-arch}
-\end{figure}
-
-\paragraph{Kết quả thu được và nhận xét.} Trên trọn bộ 4.999 trang DocLayNet TEST (suy luận thuần mạng, không dùng \code{cell-snap}), Pipeline 3 đạt \textbf{85,52\% mAP} (+2,17 điểm so với gốc), \textbf{46,75\% AP95} (+13,12 điểm), \textbf{67,51\% AP\textsubscript{S}} (+2,35 điểm), \textbf{89,71\% Strict F1} và giảm lỗi gộp xuống 3,80\% ở tốc độ \textbf{0,427 giây/trang} — dẫn đầu toàn bộ chuỗi ngữ cảnh sách thuần mạng (Method 26--31). Hạn chế là cần một lượt suy luận nền để xây bản đồ tiên nghiệm LOO cho các trang khác trong tài liệu.
+\paragraph{Kiến trúc và cơ chế hiện thực.}
+\begin{itemize}
+  \item \textbf{Xây dựng bản đồ tiên nghiệm LOO 22 kênh:} Tổng hợp dự đoán của các trang tham chiếu trong $\mathcal{R}_t$ (lưu trong kho \code{BookContextStore}) thành bản đồ mật độ $\mathbf{M}_t\in\mathbb{R}^{22\times 80\times 80}$, gồm 11 kênh mật độ trung bình theo lớp và 11 kênh bình phương làm sắc các vùng lặp cố định:
+  \begin{equation}
+    M_{t,c}(u,v) = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], \qquad M_{t,c+11}(u,v) = \big(M_{t,c}(u,v)\big)^2.
+  \end{equation}
+  \item \textbf{Hòa trộn Zero-Init vào 4 tầng neck:} Nhánh phụ \code{BookHeatmapSidecarCNN} mã hóa $\mathbf{M}_t$ thành đặc trưng 256 chiều rồi hòa trộn vào bốn mức đặc trưng $P_3$--$P_6$ của \code{DINO+M2Doc} qua cổng vô hướng khởi tạo bằng 0:
+  \begin{equation}
+    \tilde{\mathbf{F}}_s = \mathbf{F}_s + \alpha_s \cdot \mathrm{Conv}_{3\times 3}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{stem}}(\mathbf{M}_t))\big), \qquad \alpha_s^{(0)}=0.
+  \end{equation}
+\end{itemize}
 
 % =====================================================================
 % PIPELINE 4
 % =====================================================================
-\section{Pipeline 4: \code{BookTypo-DINO + cell-snap} -- Kiểu chữ toàn tài liệu và căn biên ô chữ}
+\section{Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}
 \label{sec:pipe4}
 
-\paragraph{Ý tưởng giải quyết.} Hai hạn chế lớn của các phương pháp trước là: (i) chuẩn hóa cỡ chữ trên một trang đơn lẻ dễ sai lệch ở các trang ít văn bản (ví dụ trang chỉ gồm tiêu đề và bảng lớn); và (ii) đầu ra hồi quy thuần mạng vẫn còn lệch biên vài pixel trên các dòng chữ mảnh. Pipeline 4 (\code{methods/method30/models/book\_typo\_dino.py}) khắc phục triệt để cả hai vấn đề mà \emph{không cần bất kỳ nhãn dự đoán trước nào của các trang khác}: chỉ sử dụng tọa độ ô chữ PDF không nhãn và chỉ số trang để xây lưới đặc trưng kiểu chữ chuẩn hóa toàn tài liệu, kết hợp bước hậu xử lý hình học \code{cell-snap} trong Mô-đun 3.
-
-\paragraph{Kiến trúc và cơ chế toán học.} Hình~\ref{fig:pipe4-arch} thể hiện kiến trúc của \code{BookTypo-DINO}. Lưới đầu vào $\mathbf{T}_t^{\text{book}}\in\mathbb{R}^{12\times 128\times 128}$ gồm: 8 kênh đặc trưng kiểu chữ chuẩn hóa theo trung vị ($f_{\text{med}}$) và phân vị 90 ($f_{90}$) cỡ chữ của toàn bộ tài liệu $\mathcal{B}$; 3 kênh khoảng cách Gauss tới vị trí đầu trang, chân trang và lề trái đặc trưng của tài liệu; và kênh thứ 11 mã hóa tính chẵn/lẻ của trang để nắm bắt lề đối xứng hai mặt:
-\begin{equation}
-  T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
-\end{equation}
-Nhánh \code{BookTypographySidecarCNN} hòa trộn lưới 12 kênh vào 4 tầng neck theo cổng Zero-Init ($\alpha_s^{(0)}=0$). Ở bước xuất kết quả (Mô-đun 3), mỗi hộp dự đoán $\hat{\mathbf{b}}$ được căn khít theo bao lồi các ô chữ PDF nằm bên trong ($\mathcal{C}(\hat{\mathbf{b}})=\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge\tau_{\text{snap}}\}$):
-\begin{equation}
-  \hat{\mathbf{b}}_{\text{snap}} = \Big(\min_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{1,c},\; \min_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{1,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{2,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{2,c}\Big).
-\end{equation}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{arch_method30.png}
-  \caption{Sơ đồ kiến trúc Pipeline 4 (\code{BookTypo-DINO + cell-snap}): lưới kiểu chữ 12 kênh chuẩn hóa toàn tài liệu và hậu xử lý căn biên ô chữ PDF.}
-  \label{fig:pipe4-arch}
+  \includegraphics[width=\linewidth]{fig_ch5_pipe4.png}
+  \caption{Luồng xử lý của Pipeline 4 (\code{BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \code{cell-snap}.}
+  \label{fig:ch5-pipe4}
 \end{figure}
 
-\paragraph{Kết quả thu được và nhận xét.} Pipeline 4 lập kỷ lục cao nhất toàn đề tài trên 4.999 trang DocLayNet TEST với \textbf{91,45\% mAP} (+8,10 điểm so với gốc), \textbf{84,31\% AP95} (+50,68 điểm) và \textbf{79,72\% AP\textsubscript{S}} (+14,56 điểm), cùng \textbf{89,73\% Strict F1} và tốc độ \textbf{0,427 giây/trang}. Đặc biệt, chuẩn hóa cỡ chữ theo toàn tài liệu giúp vượt phiên bản đơn trang tương ứng (Method 17, 77,48\% AP\textsubscript{S}) tới +2,24 điểm trên vùng nhỏ mà không cần lượt chạy dự đoán trước. Hạn chế duy nhất là phụ thuộc vào lớp chữ PDF sẵn có cho bước \code{cell-snap} (không phát huy trên vùng đồ họa \textit{Picture} hay ảnh quét chưa qua OCR).
+\paragraph{Mục tiêu thiết kế.} Chuẩn hóa cỡ chữ trên một trang đơn lẻ dễ sai lệch khi trang có ít văn bản (ví dụ trang chứa chủ yếu bảng hoặc hình), trong khi Pipeline 3 lại đòi hỏi một lượt suy luận trước để dựng bản đồ LOO. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, hiện thực tại \code{methods/method30/models/book\_typo\_dino.py}) loại bỏ hoàn toàn nhu cầu nhãn dự đoán trước bằng cách chỉ khai thác tọa độ ô chữ PDF không nhãn của cả tài liệu kết hợp chỉ số trang chẵn/lẻ, đi cùng bước hậu xử lý hình học \code{cell-snap} trong Mô-đun 3.
+
+\paragraph{Kiến trúc và cơ chế hiện thực.}
+\begin{itemize}
+  \item \textbf{Lưới kiểu chữ chuẩn hóa toàn tài liệu 12 kênh:} Lưới đầu vào $\mathbf{T}_t^{\text{book}}\in\mathbb{R}^{12\times 128\times 128}$ gồm: 8 kênh đặc trưng kiểu chữ chuẩn hóa theo trung vị ($f_{\text{med}}$) và phân vị 90 ($f_{90}$) cỡ chữ của toàn bộ tài liệu $\mathcal{B}$; 3 kênh khoảng cách Gauss tới vị trí đầu trang, chân trang và lề trái đặc trưng của tài liệu; cùng kênh thứ 11 mã hóa tính chẵn/lẻ của trang để nắm bắt lề đối xứng hai mặt:
+  \begin{equation}
+    T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
+  \end{equation}
+  Nhánh \code{BookTypographySidecarCNN} hòa trộn lưới 12 kênh vào 4 tầng neck của \code{DINO+M2Doc} qua cổng Zero-Init ($\alpha_s^{(0)}=0$).
+  \item \textbf{Hậu xử lý căn biên ô chữ (\code{cell-snap}):} Tại Mô-đun 3, mỗi hộp dự đoán thuộc nhóm lớp văn bản được kéo khớp về bao lồi của tập ô chữ PDF nằm bên trong ($\mathcal{C}(\hat{\mathbf{b}})=\{c \mid \mathrm{IoA}(c,\hat{\mathbf{b}})\ge\tau_{\text{snap}}\}$) nhằm triệt tiêu sai lệch biên mức dưới pixel:
+  \begin{equation}
+    \hat{\mathbf{b}}_{\text{snap}} = \Big(\min_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{1,c},\; \min_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{1,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} x_{2,c},\; \max_{c\in\mathcal{C}(\hat{\mathbf{b}})} y_{2,c}\Big).
+  \end{equation}
+\end{itemize}
 
 % =====================================================================
 % PIPELINE 5
 % =====================================================================
-\section{Pipeline 5: \code{Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}
+\section{Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}
 \label{sec:pipe5}
 \label{sec:method-uni}
 
-\paragraph{Ý tưởng và bài toán giải quyết.} Các thử nghiệm hợp nhất bộ phát hiện CNN (\code{DocLayout-YOLO}) và Transformer (\code{DINO+M2Doc}) bằng trung bình WBF truyền thống hoặc bộ tái xếp hạng đồ thị gặp bốn nút thắt làm tụt mạnh $\mathrm{AP}_{95}$: (i) trộn hộp của hai họ bằng WBF làm \emph{nhòe biên} các hộp nhỏ vốn sắc nét từ YOLO; (ii) sự lệch pha giữa phân loại và định vị trong DINO chuẩn; (iii) cổng hòa trộn văn bản cố định kéo lệch biên trên vùng phi văn bản (\textit{Picture}, \textit{Table}) do chữ bên trong biểu đồ/bảng; và (iv) làm tròn độ chính xác FP16 ở các phép nội suy \code{GridSample} / \code{inverse\_sigmoid}. Pipeline 5 (\code{method\_slice/Cascade\_3\_5\_M2Doc\_DINO\_EndToEnd.ipynb}) được thiết kế thành kiến trúc \textbf{Proposal-Guided, Geometry-Preserving M2Doc-DINO gồm ba tầng tích hợp} để giải quyết đồng thời cả bốn điểm nghẽn này mà \textbf{không cần \code{cell-snap}}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch5_pipe5.png}
+  \caption{Luồng xử lý ba tầng của Pipeline 5 (\code{Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS.}
+  \label{fig:ch5-pipe5}
+\end{figure}
 
-\paragraph{Kiến trúc ba tầng và cơ chế toán học.} Hình~\ref{fig:pipe5-arch} minh họa đầy đủ luồng dữ liệu ba tầng của \code{Cascade-3.5}, trong đó toàn bộ backbone ResNet-50, nhánh mBERT, Early Fusion và bộ mã hóa DINO được đóng băng hoàn toàn để giảm chi phí huấn luyện và giữ vững đặc trưng gốc:
+\paragraph{Mục tiêu thiết kế.} Khi kết hợp ưu thế tốc độ và biên hộp sắc nét của họ YOLO với khả năng phân loại ngữ cảnh mạnh của Transformer đa phương thức, phép trung bình hộp WBF truyền thống dễ làm \emph{nhòe biên} các hộp nhỏ; cổng văn bản cố định kéo lệch biên trên vùng phi văn bản (\textit{Picture}, \textit{Table}); và lượng tử hóa FP16 ở các phép nội suy \code{GridSample} / \code{inverse\_sigmoid} gây sai số tọa độ. Pipeline 5 (\code{Cascade-3.5}, hiện thực tại \code{method\_slice/Cascade\_3\_5\_M2Doc\_DINO\_EndToEnd.ipynb}) được thiết kế thành kiến trúc \textbf{Proposal-Guided, Geometry-Preserving M2Doc-DINO gồm ba tầng tích hợp} để giải quyết đồng thời các nút thắt trên mà \textbf{không cần \code{cell-snap}}.
+
+\paragraph{Kiến trúc ba tầng và cơ chế hiện thực.} Toàn bộ backbone ResNet-50, nhánh mBERT, Early Fusion và bộ mã hóa DINO được đóng băng để giữ vững đặc trưng gốc và tối ưu chi phí huấn luyện:
 \begin{enumerate}
-  \item \textbf{Tầng 1 (\code{Cascade-3.5 Core} -- Hợp nhất từ bên trong Bộ giải mã):} Thay vì 900 truy vấn khởi tạo ngẫu nhiên, mô-đun \code{ProposalGuidedQueryInjector} bơm trực tiếp top 100--150 hộp đề xuất sắc nét từ nhánh A (\code{DocLayout-YOLO} 11 lớp đóng băng) vào không gian tọa độ của 300 truy vấn bộ giải mã thông qua cổng \code{ZeroInitBoxDeltaGate} khởi tạo bằng 0 (đảm bảo sai lệch tọa độ tại bước 0 bằng đúng $0{,}0$):
+  \item \textbf{Tầng 1 (\code{Cascade-3.5 Core} -- Hợp nhất từ bên trong Bộ giải mã):} Mô-đun \code{ProposalGuidedQueryInjector} bơm trực tiếp top 100--150 hộp đề xuất từ nhánh \code{DocLayout-YOLO} 11 lớp (đóng băng) vào không gian tọa độ của 300 truy vấn bộ giải mã qua cổng \code{ZeroInitBoxDeltaGate} khởi tạo bằng 0 (bảo toàn sai lệch tọa độ tại bước 0 bằng đúng $0{,}0$):
   \begin{equation}
     \mathbf{b}^{(\ell)} = \sigma\!\Big(\sigma^{-1}(\mathbf{b}^{(\ell-1)}) + \tanh(g_\ell)\,\Delta\mathbf{b}^{(\ell)}\Big), \qquad g_\ell^{(0)} = 0.
   \end{equation}
-  Tại bước hòa trộn muộn, cổng phụ thuộc mật độ chữ \code{TextDensityModalityGate} sử dụng mật độ ký tự $\rho_{\text{text}}$ và đặc trưng hình học 4 chiều để tự động \emph{đóng cổng văn bản} trên \textit{Picture} và \textit{Table}:
+  Tại bước hòa trộn muộn, cổng phụ thuộc mật độ chữ \code{TextDensityModalityGate} dùng mật độ ký tự $\rho_{\text{text}}$ và vector hình học 4 chiều để tự động điều tiết trọng số giữa nhánh ảnh và nhánh chữ (đóng cổng văn bản trên \textit{Picture} và \textit{Table}):
   \begin{equation}
     g_{\text{mod}} = \sigma\!\Big(\mathrm{MLP}\big([\mathbf{h}_q \,\|\, \rho_{\text{text}} \,\|\, \mathbf{geo}_4]\big)\Big), \qquad \tilde{\mathbf{h}}_q = \mathbf{h}_q^{\text{vis}} + g_{\text{mod}} \odot \mathbf{h}_q^{\text{text}}.
   \end{equation}
-  Đầu ra kết hợp \code{IoUAwareScoreHead} ($s = p_{\text{cls}}^{1-\beta}\cdot \widehat{\mathrm{IoU}}^\beta$), huấn luyện bằng hàm \code{Cascade35AlignMPDIoULoss} (Align-DETR $k=4$ ở tầng giữa, ghép 1--1 ở tầng cuối, cộng $\mathcal{L}_1$ và $\mathcal{L}_{\text{MPDIoU}}$).
-  \item \textbf{Tầng 2 (\code{P2BoxAlignedRefiner} -- Tinh chỉnh biên độ phân giải stride 4):} Trích đặc trưng \code{RoIAlign} $7\times 7$ ở độ chính xác FP32 từ bản đồ $P_2$ (stride 4) của ResNet đóng băng chỉ cho \textbf{top-60 hộp cuối} rồi tinh chỉnh biên qua lớp \code{Linear(256$\to$4)} khởi tạo 0 — giúp giải cứu mạnh $\mathrm{AP}_S$ và $\mathrm{AP}_{95}$ với chi phí tính toán không đáng kể.
-  \item \textbf{Tầng 0 (Bảo toàn hình học và hiệu chuẩn 11 lớp -- 0 epoch):} Áp dụng \textbf{Selective FP16} (ép FP32 tuyệt đối cho \code{GridSample}, \code{inverse\_sigmoid} và nhánh hồi quy hộp); áp dụng \textbf{Sharp-Weighted Box Selection (SWBS 85/15)} giữ biên sắc nét của YOLO cho 5 lớp thiên thị giác (\textit{Picture, Table, Page-header, Title, List-item}) trong khi giữ nhãn và xác suất đã hiệu chuẩn từ 11 bộ \code{PerClassIsotonicCalibrator} trên tập validation; tách riêng đầu ra top-100 cho COCO mAP khỏi vector 11 ngưỡng $\tau_c$ tối ưu cho Strict F1; và áp dụng luật \textbf{Non-Merge DocLayNet} cấm gộp dọc \textit{List-item} và \textit{Section-header}.
+  Đầu ra kết hợp \code{IoUAwareScoreHead} ($s = p_{\text{cls}}^{1-\beta}\cdot \widehat{\mathrm{IoU}}^\beta$), huấn luyện bằng hàm \code{Cascade35AlignMPDIoULoss} (Align-DETR $k=4$ ở tầng giữa, ghép một--một ở tầng cuối, kết hợp $\mathcal{L}_1$ và $\mathcal{L}_{\text{MPDIoU}}$).
+  \item \textbf{Tầng 2 (\code{P2BoxAlignedRefiner} -- Tinh chỉnh biên độ phân giải stride 4):} Trích đặc trưng \code{RoIAlign} $7\times 7$ ở độ chính xác FP32 từ bản đồ $P_2$ (stride 4) của ResNet đóng băng cho riêng \textbf{top-60 hộp cuối} rồi tinh chỉnh biên qua lớp \code{Linear(256$\to$4)} khởi tạo bằng 0.
+  \item \textbf{Tầng 0 (Bảo toàn hình học và hiệu chuẩn xác suất 11 lớp):} Áp dụng \textbf{Selective FP16} (ép FP32 tuyệt đối cho \code{GridSample}, \code{inverse\_sigmoid} và nhánh hồi quy hộp); áp dụng \textbf{Sharp-Weighted Box Selection (SWBS 85/15)} ưu tiên biên sắc nét từ YOLO cho nhóm lớp thiên thị giác (\textit{Picture, Table, Page-header, Title, List-item}) trong khi giữ nhãn và xác suất đã hiệu chuẩn từ 11 bộ \code{PerClassIsotonicCalibrator} trên tập validation; tách riêng đầu ra top-100 cho xếp hạng COCO mAP khỏi vector 11 ngưỡng $\tau_c$ cho phân loại nhị phân; và áp dụng luật \textbf{Non-Merge} cấm gộp dọc \textit{List-item} và \textit{Section-header}.
 \end{enumerate}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{arch_cascade35.png}
-  \caption{Sơ đồ kiến trúc 3 tầng của Pipeline 5 (\code{Cascade-3.5}): hợp nhất đề xuất YOLO vào bộ giải mã M2Doc-DINO, tinh chỉnh $P_2$ và bảo toàn hình học Tầng 0.}
-  \label{fig:pipe5-arch}
-\end{figure}
-
-\paragraph{Kết quả thực nghiệm từng tầng và nhận xét.} Bảng~\ref{tab:c35-ablation} cho thấy đóng góp tăng tiến rõ rệt qua từng tầng trên toàn bộ \textbf{4.999 trang DocLayNet TEST}. Không cần \code{cell-snap}, \code{Cascade-3.5} (Tầng 2) đạt \textbf{87,10\% mAP} (+3,75 điểm so với \code{DINO+M2Doc} gốc — \textbf{hạng 1 toàn bộ nhóm thuần mạng}), \textbf{58,78\% AP95} (+25,15 điểm), \textbf{72,09\% AP\textsubscript{S}} (+6,93 điểm), đồng thời lập kỷ lục \textbf{cao nhất toàn dự án} ở cả \textbf{Strict F1 (90,17\%)}, \textbf{Macro F1 (88,45\%)} và \textbf{tỉ lệ trang hoàn hảo (46,67\%)} với tốc độ \textbf{0,312 giây/trang (3,21 FPS)} — nhanh hơn 39\% so với \code{DINO+M2Doc} gốc.
-
-\begin{table}[H]
-\centering
-\caption{Kết quả kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code{Cascade-3.5}) trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị: \%)}
-\label{tab:c35-ablation}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrrrrrrr}
-\toprule
-\textbf{Cấu hình / Mốc đánh giá} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
-Mốc A: \code{DocLayout-YOLO} (Đóng băng) & 74,56 & 88,41 & 79,28 & 39,32 & 61,02 & 79,14 & 74,99 & 14,02 & -- \\
-Tầng 0: SWBS + Selective FP16 + Calib & 86,91 & 92,54 & 90,53 & \best{58,82} & 71,55 & \best{90,17} & \best{88,45} & \best{46,67} & 0,312 \\
-Tầng 1: \code{Cascade-3.5 Core} (Align + MPDIoU) & 86,98 & \best{92,83} & 90,82 & 57,90 & 71,41 & \best{90,17} & \best{88,45} & \best{46,67} & 0,312 \\
-\best{Tầng 2: \code{Cascade-3.5} + $P_2$ Refiner} & \best{87,10} & \best{92,83} & \best{90,84} & 58,78 & \best{72,09} & \best{90,17} & \best{88,45} & \best{46,67} & \best{0,312} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
 % =====================================================================
-% SECTION 5.7: SO SÁNH TỔNG QUÁT 5 PIPELINE & BIỆN LUẬN LỰA CHỌN
+% SECTION 5.7: SO SÁNH ĐẶC TÍNH KIẾN TRÚC & PHẦN TỰ THIẾT KẾ
 % =====================================================================
-\section{So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}
+\section{So sánh đặc tính kiến trúc và phần tự thiết kế}
 \label{sec:choice}
 \label{sec:own-work}
 
-Bảng~\ref{tab:5pipelines-compare} đối chiếu trực tiếp cả năm pipeline hoàn chỉnh cùng mô hình nền \code{DINO+M2Doc} trên cùng trọn vẹn 4.999 trang DocLayNet TEST, làm cơ sở định lượng cho quyết định lựa chọn kiến trúc.
+Bảng~\ref{tab:5pipelines-arch} tổng hợp đối chiếu đặc tính kỹ thuật và yêu cầu đầu vào của năm pipeline đã thiết kế nhằm làm rõ vai trò kiến trúc của từng phương án trước khi đi vào đánh giá định lượng ở Chương~\ref{chap:eval}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{So sánh tổng quát năm Pipeline đề xuất với mô hình nền \code{DINO+M2Doc} trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị hiệu năng: \%)}
-\label{tab:5pipelines-compare}
+\caption{Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}
+\label{tab:5pipelines-arch}
 \small
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrrrrrrrr}
+\begin{tabular}{L{2.2cm}L{2.0cm}L{4.1cm}L{2.6cm}L{2.8cm}}
 \toprule
-\textbf{Pipeline} & \textbf{Cơ chế đặc trưng} & \textbf{mAP} & \textbf{AP50} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{Mrg$\downarrow$} & \textbf{Perf$\uparrow$} & \textbf{s/trang} \\ \midrule
-Baseline & \code{DINO+M2Doc} (Gốc) & 83,35 & 93,62 & 33,63 & 65,16 & 89,83 & 88,16 & 4,05 & 43,29 & 0,510 \\ \midrule
-\textbf{Pipeline 1} & \code{DFINE-DINO} ($P_2$ + FDR, đơn trang) & 85,13 & 93,72 & 44,13 & 65,92 & 89,89 & 88,34 & 3,99 & 42,85 & $\approx$0,43 \\
-\textbf{Pipeline 2} & \code{DEIM-Align-DINO} (MAL, 0-NMS) & 84,60 & \best{93,87} & 43,74 & 67,41 & 89,45 & 87,92 & \best{3,53} & 40,49 & $\approx$0,43 \\
-\textbf{Pipeline 3} & \code{BookMap-DINO} (LOO 22-ch, thuần mạng) & 85,52 & 93,76 & 46,75 & 67,51 & 89,71 & 88,07 & 3,80 & 42,67 & 0,427 \\
-\textbf{Pipeline 4} & \code{BookTypo-DINO} (+ \code{cell-snap}) & \best{91,45} & 93,76 & \best{84,31} & \best{79,72} & 89,73 & 88,00 & 3,84 & 42,99 & 0,427 \\
-\textbf{Pipeline 5} & \code{Cascade-3.5} (3 tầng thuần mạng) & 87,10 & 92,83 & 58,78 & 72,09 & \best{90,17} & \best{88,45} & 4,43 & \best{46,67} & \best{0,312} \\
+\textbf{Pipeline} & \textbf{Phạm vi xử lý} & \textbf{Cơ chế cải tiến lõi} & \textbf{Đầu vào bổ sung} & \textbf{Hậu xử lý đặc thù} \\ \midrule
+Pipeline 1 \code{DFINE-DINO} & Đơn trang & Tầng $P_2$ giải mã, phân phối biên FDR và tự chưng cất GO-LSD & Lớp chữ trang hiện tại & Đầu ra trực tiếp thuần mạng \\
+Pipeline 2 \code{DEIM-Align} & Đơn trang & Hàm mất mát MAL, Dense-O2O và phạt gộp/tách theo IoA & Lớp chữ trang hiện tại & Suy luận trực tiếp 0-NMS \\
+Pipeline 3 \code{BookMap} & Liên trang & Bản đồ tiên nghiệm LOO 22 kênh hòa trộn Zero-Init vào 4 tầng neck & Dự đoán nền các trang khác & Đầu ra trực tiếp thuần mạng \\
+Pipeline 4 \code{BookTypo} & Liên trang & Lưới kiểu chữ chuẩn hóa toàn sách 12 kênh và tính chẵn/lẻ trang & Tọa độ \code{pdf\_cells} cả sách & Căn biên bao lồi \code{cell-snap} \\
+Pipeline 5 \code{Cascade-3.5} & Đơn trang đa nhánh & Đề xuất YOLO tiêm truy vấn Zero-Init, cổng Ảnh--Chữ và $P_2$ Refiner & Lớp chữ trang hiện tại & Selective FP16, SWBS và 11 Isotonic Calib \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-\paragraph{Biện luận lựa chọn giải pháp cho từng kịch bản triển khai.}
-Từ Bảng~\ref{tab:5pipelines-compare}, cả năm pipeline đều vượt rõ rệt mô hình nền \code{DINO+M2Doc} ở cả mAP lẫn độ khít biên $\mathrm{AP}_{95}$, đồng thời mỗi pipeline giải quyết tối ưu một kịch bản thực tế khác nhau:
-\begin{enumerate}
-  \item \textbf{Chế độ mặc định cân bằng toàn diện (ưu tiên khuyến nghị cho Pipeline đầu-cuối): Chọn Pipeline 5 (\code{Cascade-3.5}).} Không cần bước hậu xử lý \code{cell-snap} phụ thuộc chặt vào tọa độ ô chữ PDF, \code{Cascade-3.5} đồng thời đạt \textbf{hạng 1 thuần mạng về mAP (87,10\%)}, \textbf{AP95 (58,78\%)}, \textbf{AP\textsubscript{S} (72,09\%)}, dẫn đầu toàn dự án về \textbf{Strict F1 (90,17\%)}, \textbf{Macro F1 (88,45\%)} và \textbf{tỉ lệ trang hoàn hảo (46,67\%)}, lại có tốc độ nhanh nhất nhóm (\textbf{0,312 giây/trang}, nhanh hơn 39\% so với mô hình gốc). Cơ chế \code{TextDensityModalityGate} cũng giúp mô hình ổn định trên các trang có nhiều hình ảnh/bảng biểu.
-  \item \textbf{Chế độ biên khít tuyệt đối cho tài liệu PDF số nhiều trang: Chọn Pipeline 4 (\code{BookTypo-DINO + cell-snap}).} Khi đầu vào đảm bảo là tệp PDF điện tử có lớp chữ gốc đầy đủ và yêu cầu độ khít biên mức dưới pixel tối đa cho OCR/trích xuất dữ liệu, Pipeline 4 lập đỉnh tuyệt đối (\textbf{91,45\% mAP}, \textbf{84,31\% AP95}, \textbf{79,72\% AP\textsubscript{S}}) mà không cần nhãn dự đoán trước.
-  \item \textbf{Chế độ đơn trang chuẩn hóa không phụ thuộc YOLO hoặc yêu cầu tách gộp 0-NMS:} Pipeline 1 (\code{DFINE-DINO}) và Pipeline 2 (\code{DEIM-Align-DINO}) phù hợp khi muốn giữ kiến trúc một nhánh duy nhất (không chạy thêm YOLO ở đầu vào) hoặc cần giảm thiểu lỗi gộp khối (3,53\%) và tối đa $\mathrm{AP}_{50}$ (93,87\%); trong khi Pipeline 3 (\code{BookMap-DINO}) là phương án bổ trợ tốt khi xử lý tài liệu dài có bố cục lặp cố định cao.
-\end{enumerate}
-
-\paragraph{Phân định rõ phần kế thừa và phần nhóm tự thiết kế.}
+\paragraph{Phân định phần kế thừa và phần nhóm tự thiết kế.}
 \begin{itemize}
-  \item \textbf{Phần kế thừa:} bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo COCO chuẩn (\code{pycocotools}), trọng số tiền huấn luyện công khai của \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, \code{PP-DocLayoutV2} cùng các nguyên lý đã công bố (Zero-Init, D-FINE, DEIM, Isotonic Calibration).
-  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 mô-đun có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế và cài đặt trọn vẹn năm pipeline hoàn chỉnh (\code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} cùng kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc 3 tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}).
+  \item \textbf{Phần kế thừa:} bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo COCO chuẩn (\code{pycocotools}), trọng số tiền huấn luyện công khai của \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, \code{PP-DocLayoutV2} cùng các nguyên lý đã công bố (Zero-Init, D-FINE, DEIM, Align-DETR, MPDIoU, Isotonic Calibration).
+  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 mô-đun có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế, lập trình và tích hợp trọn vẹn năm pipeline hoàn chỉnh gồm \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} kèm kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc ba tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}.
 \end{itemize}

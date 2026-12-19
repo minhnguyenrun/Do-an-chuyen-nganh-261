@@ -1,40 +1,40 @@
-\chapter{Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}
+\chapter{Quá trình thực hiện và Lộ trình triển khai}
 \label{chap:plan}
 
 Chương này tổng kết quá trình thực hiện giai đoạn Đồ án chuyên ngành (mục~\ref{sec:dacn-progress}), phân tích rõ các giới hạn kỹ thuật và rủi ro hiện hữu (mục~\ref{sec:limits-risks}), từ đó xây dựng lộ trình triển khai chi tiết 16 tuần cho giai đoạn Đồ án tốt nghiệp (mục~\ref{sec:next-plan}) theo đúng khoảng cách giữa trạng thái hiện tại và hệ thống pipeline hoàn chỉnh.
 
-\section{Quá trình thực hiện giai đoạn ĐACN}
+\section{Tiến độ thực hiện giai đoạn hiện tại}
 \label{sec:dacn-progress}
 
 Giai đoạn ĐACN được triển khai theo quy trình khép kín gồm bốn đợt công việc chính, quản lý mã nguồn tập trung qua Git và Pull Request. Bảng~\ref{tab:timeline} và Bảng~\ref{tab:roles} tóm tắt tiến độ thực hiện và phạm vi phụ trách thực tế của từng thành viên.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}
 \label{tab:timeline}
 \small
-\begin{tabularx}{\textwidth}{L{2.4cm}Y L{3.6cm}}
+\begin{tabularx}{\textwidth}{L{2.2cm}Y L{3.6cm}}
 \toprule
-\textbf{Giai đoạn} & \textbf{Nội dung chính đã hoàn thành} & \textbf{Phụ trách chính} \\ \midrule
-Đợt 1 (Tuần 1--3) & Khảo sát benchmark datasets; xây dựng bộ script tải dữ liệu, quy ước chia tập và phiên bản chuẩn bộ đánh giá thống nhất; chạy các mô hình nền thuần thị giác. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh \\
-Đợt 2 (Tuần 4--6) & Hoàn tất thực nghiệm tiền đề (POC) trên nhóm đa phương thức (\code{M2Doc}, \code{DINO+M2Doc}) và nhóm VLM toàn trang (\code{dots.ocr}, \code{dots.mocr}, \code{Chandra}); thống kê EDA \& chất lượng ảnh trên 4.999 trang test. & Cả nhóm \\
-Đợt 3 (Tuần 7--10) & Thiết kế khung pipeline 3 mô-đun; triển khai hoàn chỉnh năm pipeline phát hiện (\code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} và \code{Cascade-3.5}). & Nguyễn Thiện Minh, Nguyễn Vạn Xuân, Nguyễn Đặng Thế Hoàng \\
-Đợt 4 (Tuần 11--12) & Chạy đánh giá thống nhất trên trọn bộ 4.999 trang DocLayNet TEST; đối chiếu trade-off, rà soát tính nhất quán số liệu, hoàn thiện báo cáo và slide bảo vệ. & Cả nhóm \\
+\textbf{Thời gian} & \textbf{Nội dung chính đã hoàn thành} & \textbf{Phụ trách chính} \\ \midrule
+Tuần 1--3 & Khảo sát bộ dữ liệu chuẩn; xây dựng bộ tải dữ liệu, quy ước chia tập, bộ đánh giá thống nhất và chạy các mô hình nền thuần thị giác. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh \\
+Tuần 4--6 & Hoàn tất thực nghiệm trên nhóm đa phương thức \code{M2Doc}, \code{DINO+M2Doc} và nhóm VLM toàn trang; thống kê chất lượng ảnh trên 4.999 trang test. & Cả nhóm \\
+Tuần 7--10 & Thiết kế khung pipeline 3 mô-đun; triển khai hoàn chỉnh năm pipeline \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO} và \code{Cascade-3.5}. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân, Nguyễn Đặng Thế Hoàng \\
+Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TEST; đối chiếu đánh đổi hiệu năng, hoàn thiện báo cáo và slide bảo vệ. & Cả nhóm \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}
 \label{tab:roles}
 \small
-\begin{tabularx}{\textwidth}{L{3.5cm}Y}
+\begin{tabularx}{\textwidth}{L{3.5cm}C{1.8cm}Y}
 \toprule
-\textbf{Thành viên} & \textbf{Phạm vi đóng góp chính} \\ \midrule
-\textbf{Nguyễn Thiện Minh} (2312097) & Khảo sát các họ mô hình nền; thiết kế kiến trúc pipeline và chuỗi cải tiến trên nền \code{DINO+M2Doc} (Method 15--31, ngữ cảnh tài liệu); phân tích EDA và tổng hợp báo cáo. \\
-\textbf{Nguyễn Đặng Thế Hoàng} (2311051) & Xây dựng khung dữ liệu, quy ước chia tập, bộ đo thống nhất và đo hiệu năng; phân tích chất lượng ảnh; phụ trách huấn luyện và chạy đánh giá quy mô lớn trên 4.999 trang test. \\
-\textbf{Nguyễn Vạn Xuân} (2314019) & Thực nghiệm đối chứng VLM; phát triển kiến trúc hợp nhất bảo toàn hình học 3 tầng (\code{Cascade-3.5}); thiết kế hậu xử lý, tích hợp mã nguồn và chuẩn bị slide thuyết trình. \\
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{Phạm vi đóng góp chính} \\ \midrule
+\textbf{Nguyễn Thiện Minh} & 2312097 & Khảo sát các họ mô hình nền; thiết kế kiến trúc pipeline và chuỗi cải tiến Method 15--31 cùng ngữ cảnh tài liệu; phân tích EDA và tổng hợp báo cáo. \\
+\textbf{Nguyễn Đặng Thế Hoàng} & 2311051 & Xây dựng khung dữ liệu, quy ước chia tập, bộ đo thống nhất và đo hiệu năng; phân tích chất lượng ảnh; phụ trách huấn luyện và đánh giá trên 4.999 trang test. \\
+\textbf{Nguyễn Vạn Xuân} & 2314019 & Thực nghiệm đối chứng nhóm VLM; phát triển kiến trúc 3 tầng bảo toàn hình học \code{Cascade-3.5}; thiết kế hậu xử lý, tích hợp mã nguồn và chuẩn bị slide. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -53,28 +53,28 @@ Giai đoạn ĐACN được triển khai theo quy trình khép kín gồm bốn 
 
 Bảng~\ref{tab:risks} xác định các rủi ro kỹ thuật trọng yếu của giai đoạn ĐATN cùng phương án phòng ngừa.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}
 \label{tab:risks}
 \small
 \begin{tabularx}{\textwidth}{L{4.3cm}C{1.6cm}Y}
 \toprule
-\textbf{Rủi ro kỹ thuật} & \textbf{Mức độ} & \textbf{Phương án phòng ngừa / dự phòng} \\ \midrule
-Lỗi gộp khối hoặc giảm tốc độ khi ghép thêm nhánh bảng & Trung bình & Siết ngưỡng tách khối trong hậu xử lý không gian cho \code{Cascade-3.5}; chạy nhánh Table-Transformer có điều kiện chỉ trên các vùng \textit{Table} độ tin cậy cao. \\
-Tiền xử lý OpenCV làm giảm mAP trên ảnh sạch & Trung bình & Xây bộ kiểm tra độ bền có kiểm soát; chỉ kích hoạt deskew/denoise khi vượt ngưỡng đo trên ảnh quét, tắt mặc định trên PDF số sạch. \\
-Thiếu dữ liệu gán nhãn bố cục tiếng Việt & Cao & Tận dụng dự đoán từ mô hình mạnh nhất làm nhãn khởi tạo rồi hiệu chỉnh tay cho 150--200 trang đa miền (hành chính, hóa đơn, khoa học) kèm kiểm tra chéo đồng thuận. \\
-Xung đột phụ thuộc thư viện khi đóng gói pipeline & Cao & Đóng gói từng mô-đun với giao diện chuẩn hóa JSON hoặc chạy tách tiến trình con cho các mô-đun có bộ thư viện xung đột. \\
-Rủi ro tiến độ trong giai đoạn thi cử & Trung bình & Thiết kế mỗi gói công việc có 1 người phụ trách chính và 1 người hỗ trợ chéo; kiểm soát tiến độ theo 5 cột mốc kiểm tra định kỳ. \\
+\textbf{Rủi ro kỹ thuật} & \textbf{Mức độ} & \textbf{Phương án phòng ngừa} \\ \midrule
+Lỗi gộp khối hoặc giảm tốc độ khi ghép thêm nhánh bảng & Trung bình & Siết ngưỡng tách khối trong hậu xử lý không gian cho \code{Cascade-3.5} và chỉ kích hoạt nhánh bảng trên vùng \textit{Table} độ tin cậy cao. \\
+Tiền xử lý OpenCV làm giảm mAP trên ảnh sạch & Trung bình & Xây bộ kiểm tra độ bền có kiểm soát; chỉ kích hoạt deskew và denoise khi vượt ngưỡng đo trên ảnh quét, tắt mặc định trên PDF số sạch. \\
+Thiếu dữ liệu gán nhãn bố cục tiếng Việt & Cao & Dùng dự đoán từ mô hình mạnh nhất làm nhãn khởi tạo rồi hiệu chỉnh tay cho 150--200 trang đa miền kèm kiểm tra chéo đồng thuận. \\
+Xung đột phụ thuộc thư viện khi đóng gói pipeline & Cao & Đóng gói từng mô-đun qua giao diện JSON chuẩn hóa hoặc chạy tách tiến trình con cho các mô-đun xung đột thư viện. \\
+Rủi ro tiến độ trong giai đoạn thi cử & Trung bình & Phân công một người phụ trách chính và một người hỗ trợ chéo cho mỗi gói công việc; kiểm soát tiến độ qua năm cột mốc định kỳ. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Roadmap triển khai giai đoạn ĐATN (16 tuần)}
+\section{Lộ trình triển khai giai đoạn tiếp theo}
 \label{sec:next-plan}
 \label{sec:eval-plan}
 
-\subsection{Mục tiêu giai đoạn ĐATN}
+\subsection{Mục tiêu triển khai}
 \begin{enumerate}[label=(G\arabic*)]
   \item \textbf{Hiện thực và kiểm chứng đủ 3 mô-đun của Pipeline đầu-cuối:} tiền xử lý OpenCV có điều kiện, bộ phát hiện bố cục hai chế độ (chính xác cao \& cân bằng) kèm nhánh chuyên dụng bảng Table-Transformer, và hậu xử lý không gian + sắp xếp thứ tự đọc.
   \item \textbf{Chứng minh định lượng giá trị từng mô-đun:} mọi bước tiền xử lý và hậu xử lý chỉ được đưa vào cấu hình mặc định khi chứng minh cải thiện thực tế theo tiêu chí ở Bảng~\ref{tab:eval-plan}.
@@ -82,51 +82,51 @@ Rủi ro tiến độ trong giai đoạn thi cử & Trung bình & Thiết kế m
   \item \textbf{Đóng gói hệ thống và bản trình diễn (Demo):} cung cấp giao diện/CLI chạy đầu-cuối từ tệp PDF hoặc ảnh sang cấu trúc JSON chuẩn sẵn sàng kết nối OCR/IDP.
 \end{enumerate}
 
-\subsection{Các gói công việc và phân công nhân sự}
+\subsection{Gói công việc và phân công nhân sự}
 
-\begin{longtable}{C{0.9cm}L{5.1cm}C{1.2cm}L{2.4cm}L{3.8cm}}
+\begin{longtable}{C{0.9cm}L{5.2cm}C{1.2cm}L{2.4cm}L{3.7cm}}
 \caption{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}\label{tab:wp}\\
 \toprule
-\textbf{Mã} & \textbf{Nội dung công việc} & \textbf{Tuần} & \textbf{Phụ trách} & \textbf{Kết quả mong đợi (kiểm tra được)} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung công việc} & \textbf{Tuần} & \textbf{Phụ trách} & \textbf{Kết quả mong đợi} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mã} & \textbf{Nội dung công việc} & \textbf{Tuần} & \textbf{Phụ trách} & \textbf{Kết quả mong đợi (kiểm tra được)} \\ \midrule
+\textbf{Mã} & \textbf{Nội dung công việc} & \textbf{Tuần} & \textbf{Phụ trách} & \textbf{Kết quả mong đợi} \\ \midrule
 \endhead
-WP1 & \textbf{Chuẩn hóa định dạng \& kiểm thử tự động:} hoàn thiện bộ chuyển đổi khứ hồi COCO $\leftrightarrow$ Pascal VOC $\leftrightarrow$ YOLO và bộ kiểm thử đơn vị (pytest) cho bộ đánh giá. & 1--2 & Nguyễn Đặng Thế Hoàng & 100\% test khứ hồi không lệch tọa độ; pytest cho bộ đo đạt 100\%. \\
-WP2 & \textbf{Hoàn thiện Mô-đun 1 (Tiền xử lý OpenCV):} hiện thực phát hiện hướng trang ($0^\circ/90^\circ/180^\circ/270^\circ$), deskew/denoise có điều kiện và bộ kiểm tra độ bền ảnh nhiễu. & 2--6 & Nguyễn Đặng Thế Hoàng & Bảng suy giảm mAP theo mức xoay/nhiễu khi bật và tắt tiền xử lý. \\
-WP3 & \textbf{Hoàn thiện Mô-đun 2 (Tối ưu \code{Cascade-3.5} \& nhánh bảng):} tinh chỉnh giảm lỗi gộp cho \code{Cascade-3.5}, đóng gói chế độ hai cấu hình (\code{Cascade-3.5} mặc định \& \code{BookTypo-DINO + cell-snap} cho PDF số) và tích hợp Table-Transformer cho vùng \textit{Table}. & 3--8 & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Chốt 2 chế độ vận hành ổn định; demo trích cấu trúc hàng--cột bảng tích hợp. \\
-WP4 & \textbf{Hoàn thiện Mô-đun 3 (Hậu xử lý không gian):} tối ưu lọc ngưỡng theo lớp, khử trùng IoU/IoA, giảm lỗi gộp/tách và căn biên \code{cell-snap} tổng quát. & 5--9 & Nguyễn Vạn Xuân, Nguyễn Thiện Minh & Đo định lượng trước/sau từng bước hậu xử lý trên validation và xác nhận trên test. \\
-WP5 & \textbf{Thứ tự đọc (Reading Order Sorting):} xây tập 100 trang DocLayNet có nhãn thứ tự đọc đa miền; so sánh XY-cut, sắp tô-pô DAG và thứ hạng học được. & 7--10 & Nguyễn Vạn Xuân & Tập nhãn thứ tự đọc; bảng so sánh Kendall $\tau$ và tỉ lệ trang đúng hoàn toàn. \\
-WP6 & \textbf{Tổng quát hóa \& Tài liệu tiếng Việt:} đánh giá chéo PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV; xây và đánh giá trên 150--200 trang tài liệu tiếng Việt (hành chính, hóa đơn). & 8--12 & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh & Bảng mAP@0,5/F1 theo miền và bộ dữ liệu; tập mẫu tiếng Việt có nhãn chuẩn 11 lớp. \\
-WP7 & \textbf{Tích hợp Pipeline đầu-cuối \& Demo:} ghép nối hoàn chỉnh 3 mô-đun + nhánh bảng; đo độ chính xác và thông lượng toàn pipeline trên 1.000 trang; xây giao diện demo trực quan. & 10--14 & Nguyễn Vạn Xuân (chính), Cả nhóm & Pipeline chạy ổn định đầu-cuối; báo cáo thông lượng tổng, VRAM đỉnh và bản demo trực quan. \\
-WP8 & \textbf{Báo cáo ĐATN, slide và phát hành mã nguồn:} cập nhật toàn bộ kết quả thực nghiệm ĐATN, đối chiếu mục tiêu và hoàn thiện hồ sơ bảo vệ. & 13--16 & Cả nhóm & Báo cáo ĐATN, slide thuyết trình và bản phát hành mã nguồn tái lập được. \\
+WP1 & \textbf{Chuẩn hóa định dạng và kiểm thử tự động:} hoàn thiện bộ chuyển đổi khứ hồi COCO, Pascal VOC, YOLO và bộ kiểm thử pytest cho bộ đánh giá. & 1--2 & Nguyễn Đặng Thế Hoàng & 100\% phép chuyển khứ hồi không lệch tọa độ; pytest bộ đo đạt 100\%. \\
+WP2 & \textbf{Hoàn thiện Mô-đun 1 tiền xử lý OpenCV:} hiện thực phát hiện hướng trang, deskew, denoise có điều kiện và bộ kiểm tra độ bền ảnh nhiễu. & 2--6 & Nguyễn Đặng Thế Hoàng & Bảng suy giảm mAP theo mức xoay và nhiễu khi bật và tắt tiền xử lý. \\
+WP3 & \textbf{Hoàn thiện Mô-đun 2 và nhánh bảng:} giảm lỗi gộp cho \code{Cascade-3.5}, đóng gói hai chế độ vận hành và tích hợp Table-Transformer cho vùng \textit{Table}. & 3--8 & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Hai chế độ vận hành ổn định; demo trích cấu trúc hàng--cột bảng tích hợp. \\
+WP4 & \textbf{Hoàn thiện Mô-đun 3 hậu xử lý không gian:} tối ưu lọc ngưỡng theo lớp, khử trùng IoU/IoA, giảm lỗi gộp/tách và căn biên tổng quát. & 5--9 & Nguyễn Vạn Xuân, Nguyễn Thiện Minh & Báo cáo đo trước và sau từng bước hậu xử lý trên validation và test. \\
+WP5 & \textbf{Khôi phục thứ tự đọc:} xây tập 100 trang DocLayNet có nhãn thứ tự đọc đa miền; so sánh XY-cut, sắp tô-pô DAG và thứ hạng học được. & 7--10 & Nguyễn Vạn Xuân & Tập nhãn thứ tự đọc chuẩn; bảng so sánh Kendall $\tau$ và tỉ lệ trang đúng. \\
+WP6 & \textbf{Tổng quát hóa và tài liệu tiếng Việt:} đánh giá chéo trên PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và 150--200 trang tiếng Việt tự gán nhãn. & 8--12 & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh & Bảng mAP và F1 theo từng miền; tập mẫu tiếng Việt chuẩn 11 lớp. \\
+WP7 & \textbf{Tích hợp Pipeline đầu-cuối và Demo:} ghép nối hoàn chỉnh ba mô-đun kèm nhánh bảng; đo thông lượng trên 1.000 trang và xây giao diện demo. & 10--14 & Nguyễn Vạn Xuân, Cả nhóm & Pipeline chạy đầu-cuối ổn định; báo cáo thông lượng tổng và bản demo. \\
+WP8 & \textbf{Báo cáo, slide và phát hành mã nguồn:} cập nhật toàn bộ kết quả thực nghiệm, đối chiếu mục tiêu và hoàn thiện hồ sơ bảo vệ. & 13--16 & Cả nhóm & Báo cáo hoàn chỉnh, slide thuyết trình và mã nguồn tái lập đầy đủ. \\
 \bottomrule
 \end{longtable}
 
-\subsection{Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}
+\subsection{Kế hoạch kiểm chứng các mô-đun}
 
 \begin{longtable}{L{2.8cm}L{5.8cm}L{5.2cm}}
 \caption{Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}\label{tab:eval-plan}\\
 \toprule
-\textbf{Mô-đun / Khía cạnh} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Chỉ số \& tiêu chí chấp nhận} \\ \midrule
+\textbf{Mô-đun} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Mô-đun / Khía cạnh} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Chỉ số \& tiêu chí chấp nhận} \\ \midrule
+\textbf{Mô-đun} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
 \endhead
-Tiền xử lý OpenCV & Làm nhiễu có kiểm soát trên DocLayNet test (xoay $\pm 1, 2, 5^\circ$ và $90^\circ$, nhiễu Gauss, mờ, nén JPEG) kèm biến đổi nhãn; bổ sung ảnh quét thật FUNSD, UIT-DODV. & Giữ bước hiệu chỉnh nếu cải thiện rõ mAP trên ảnh nhiễu và không làm giảm quá 0,2 điểm mAP trên ảnh sạch. \\
-Hậu xử lý không gian & Chạy đo trước/sau từng bước khử trùng IoU/IoA, tách/gộp và căn biên trên validation, chốt tham số rồi xác nhận trên test. & Tăng Strict F1 và tỉ lệ trang hoàn hảo, giảm hộp trùng/gộp mà mAP không giảm quá 0,3 điểm. \\
-Thứ tự đọc & So sánh XY-cut, sắp xếp tô-pô DAG và thứ hạng học được trên 100 trang đa miền có nhãn thứ tự chuẩn. & Hệ số tương quan thứ hạng Kendall $\tau$ và tỉ lệ trang đúng thứ tự hoàn toàn. \\
-Nhánh bảng (TATR) & Đánh giá chất lượng nhận dạng hàng--cột trên các vùng \textit{Table} cắt ra từ đầu ra Mô-đun 2. & Độ chính xác cấu trúc bảng (TEDS / GriTS) trên tập mẫu kiểm thử. \\
-Tổng quát hóa tiếng Việt & Đánh giá trên 6 miền DocLayNet, PubLayNet, IIIT-AR-13K, UIT-DODV và tập tiếng Việt tự gán nhãn. & mAP@0,5, mAP@0,5:0,95 và F1 theo từng lớp và từng miền tài liệu. \\
-Pipeline đầu-cuối & Chạy liên hoàn cả 3 mô-đun trên 1.000 trang tài liệu hỗn hợp (PDF số và ảnh quét). & Độ chính xác cuối (mAP, F1), thông lượng tổng (FPS), VRAM đỉnh và tỉ lệ trang lỗi bằng 0\%. \\
+Tiền xử lý OpenCV & Làm nhiễu có kiểm soát trên DocLayNet test gồm xoay nghiêng, nhiễu Gauss, mờ và nén JPEG kèm ảnh quét FUNSD, UIT-DODV. & Cải thiện rõ mAP trên ảnh nhiễu và không giảm quá 0,2 điểm mAP trên ảnh sạch. \\
+Hậu xử lý không gian & Đo trước và sau từng bước khử trùng IoU/IoA, tách/gộp và căn biên trên validation rồi xác nhận trên test. & Tăng Strict F1 và tỉ lệ trang hoàn hảo; giảm lỗi gộp trong khi mAP không giảm quá 0,3 điểm. \\
+Thứ tự đọc & So sánh XY-cut, sắp xếp tô-pô DAG và thứ hạng học được trên 100 trang đa miền có nhãn thứ tự chuẩn. & Đánh giá bằng hệ số tương quan Kendall $\tau$ và tỉ lệ trang đúng thứ tự hoàn toàn. \\
+Nhánh bảng TATR & Đánh giá nhận dạng hàng--cột trên các vùng \textit{Table} cắt ra từ đầu ra Mô-đun 2. & Đánh giá bằng độ chính xác cấu trúc bảng TEDS và GriTS trên tập mẫu kiểm thử. \\
+Tổng quát hóa tiếng Việt & Đánh giá trên 6 miền DocLayNet, PubLayNet, IIIT-AR-13K, UIT-DODV và tập tiếng Việt tự gán nhãn. & Đánh giá bằng mAP@0,5, mAP@0,5:0,95 và F1 theo từng lớp và từng miền. \\
+Pipeline đầu-cuối & Chạy liên hoàn cả ba mô-đun trên 1.000 trang tài liệu hỗn hợp gồm PDF số và ảnh quét. & Đánh giá mAP, F1, thông lượng FPS, VRAM đỉnh và tỉ lệ trang lỗi bằng 0\%. \\
 \bottomrule
 \end{longtable}
 
-\subsection{Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}
+\subsection{Lịch trình và cột mốc bàn giao}
 
 Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian nghỉ lễ), tiến độ song song hóa theo biểu đồ Gantt ở Hình~\ref{fig:gantt} và kiểm soát qua năm cột mốc bàn giao tại Bảng~\ref{tab:milestones}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
   \foreach \w in {1,...,16} {
@@ -157,7 +157,7 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 \label{fig:gantt}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}
 \label{tab:milestones}
@@ -165,11 +165,11 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 \begin{tabularx}{\textwidth}{C{1cm}C{1.6cm}Y}
 \toprule
 \textbf{Mốc} & \textbf{Cuối tuần} & \textbf{Sản phẩm bàn giao và điều kiện kiểm tra} \\ \midrule
-M1 & 2 & Bộ chuyển đổi COCO/VOC/YOLO khứ hồi đạt 100\%; bộ kiểm thử tự động pytest cho bộ đánh giá. \\
-M2 & 6 & Mô-đun tiền xử lý OpenCV có điều kiện hoàn thiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu/nghiêng. \\
-M3 & 10 & Chốt bộ phát hiện lõi hai chế độ (kèm nhánh Table-Transformer), mô-đun hậu xử lý không gian và thuật toán thứ tự đọc. \\
+M1 & 2 & Bộ chuyển đổi COCO, VOC, YOLO khứ hồi đạt 100\% và bộ kiểm thử pytest cho bộ đánh giá. \\
+M2 & 6 & Mô-đun tiền xử lý OpenCV có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu và nghiêng. \\
+M3 & 10 & Bộ phát hiện lõi hai chế độ kèm nhánh Table-Transformer, mô-đun hậu xử lý không gian và thuật toán thứ tự đọc. \\
 M4 & 14 & Pipeline đầu-cuối chạy thực tế trên 1.000 trang, bảng tổng quát hóa tiếng Việt và bản demo trực quan. \\
-M5 & 16 & Hoàn thiện báo cáo ĐATN, slide bảo vệ và phát hành mã nguồn tái lập hoàn chỉnh. \\
+M5 & 16 & Báo cáo hoàn chỉnh, slide bảo vệ và bản phát hành mã nguồn tái lập đầy đủ. \\
 \bottomrule
 \end{tabularx}
 \end{table}
