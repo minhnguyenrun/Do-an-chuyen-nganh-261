@@ -545,318 +545,353 @@
 \@writefile{lot}{\addvspace {10\p@ }}
 \newlabel{chap:solution}{{5}{26}{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{chapter.5}{}}
 \newlabel{chap:solution@cref}{{[chapter][5][]5}{[1][26][]26}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.1}Kiến trúc Pipeline tổng thể đầu-cuối}{26}{section.5.1}\protected@file@percent }
-\newlabel{sec:idea}{{5.1}{26}{Kiến trúc Pipeline tổng thể đầu-cuối}{section.5.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5.1}Khung Pipeline tổng thể chung của hệ thống}{26}{section.5.1}\protected@file@percent }
+\newlabel{sec:idea}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
 \newlabel{sec:idea@cref}{{[section][1][5]5.1}{[1][26][]26}}
-\newlabel{sec:architecture}{{5.1}{26}{Kiến trúc Pipeline tổng thể đầu-cuối}{section.5.1}{}}
+\newlabel{sec:architecture}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
 \newlabel{sec:architecture@cref}{{[section][1][5]5.1}{[1][26][]26}}
-\newlabel{sec:mod-preproc}{{5.1}{26}{Kiến trúc Pipeline tổng thể đầu-cuối}{section.5.1}{}}
+\newlabel{sec:mod-preproc}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
 \newlabel{sec:mod-preproc@cref}{{[section][1][5]5.1}{[1][26][]26}}
-\newlabel{sec:mod-post}{{5.1}{26}{Kiến trúc Pipeline tổng thể đầu-cuối}{section.5.1}{}}
+\newlabel{sec:mod-detect}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
+\newlabel{sec:mod-detect@cref}{{[section][1][5]5.1}{[1][26][]26}}
+\newlabel{sec:mod-post}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
 \newlabel{sec:mod-post@cref}{{[section][1][5]5.1}{[1][26][]26}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ khối kiến trúc Pipeline phân tích bố cục ảnh tài liệu đầu-cuối gồm ba mô-đun nối tiếp và nhánh chuyên dụng bảng.}}{27}{figure.caption.35}\protected@file@percent }
-\newlabel{fig:pipeline-arch}{{5.1}{27}{Sơ đồ khối kiến trúc Pipeline phân tích bố cục ảnh tài liệu đầu-cuối gồm ba mô-đun nối tiếp và nhánh chuyên dụng bảng}{figure.caption.35}{}}
-\newlabel{fig:pipeline-arch@cref}{{[figure][1][5]5.1}{[1][26][]27}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1.1}Mô-đun 1: Tiền xử lý ảnh có điều kiện (Image Preprocessing -- OpenCV)}{27}{subsection.5.1.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1.2}Mô-đun 2: Phát hiện và phân tích bố cục (Layout Detection / Parsing)}{27}{subsection.5.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1.3}Mô-đun 3: Hậu xử lý hình học không gian (Spatial Post-processing)}{27}{subsection.5.1.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Đặc tả đầu ra chuẩn hóa.}{28}{section*.36}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.2}Các phương án kiến trúc cho Mô-đun Phát hiện}{28}{section.5.2}\protected@file@percent }
-\newlabel{sec:mod-detect}{{5.2}{28}{Các phương án kiến trúc cho Mô-đun Phát hiện}{section.5.2}{}}
-\newlabel{sec:mod-detect@cref}{{[section][2][5]5.2}{[1][28][]28}}
-\newlabel{sec:hypotheses}{{5.2}{28}{Các phương án kiến trúc cho Mô-đun Phát hiện}{section.5.2}{}}
-\newlabel{sec:hypotheses@cref}{{[section][2][5]5.2}{[1][28][]28}}
-\newlabel{sec:bookctx}{{5.2}{28}{Các phương án kiến trúc cho Mô-đun Phát hiện}{section.5.2}{}}
-\newlabel{sec:bookctx@cref}{{[section][2][5]5.2}{[1][28][]28}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.1}Vì sao loại trừ VLM toàn trang khỏi vai trò bộ phát hiện mặc định}{28}{subsection.5.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.2}Phương án A: Bộ phát hiện thuần thị giác tốc độ cao}{28}{subsection.5.2.2}\protected@file@percent }
+\newlabel{sec:hypotheses}{{5.1}{26}{Khung Pipeline tổng thể chung của hệ thống}{section.5.1}{}}
+\newlabel{sec:hypotheses@cref}{{[section][1][5]5.1}{[1][26][]26}}
 \citation{peng2025dfine}
 \abx@aux@cite{0}{peng2025dfine}
 \abx@aux@segm{0}{0}{peng2025dfine}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2.3}Phương án B: Bộ phát hiện đa phương thức cải tiến trên nền \texttt  {DINO+M2Doc}}{29}{subsection.5.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu (đầu trang, chân trang, lề cột và cấu trúc đề mục) — cơ sở khoa học cho hướng khai thác ngữ cảnh tài liệu.}}{29}{figure.caption.37}\protected@file@percent }
-\newlabel{fig:bookctx-repeat}{{5.2}{29}{Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu (đầu trang, chân trang, lề cột và cấu trúc đề mục) — cơ sở khoa học cho hướng khai thác ngữ cảnh tài liệu}{figure.caption.37}{}}
-\newlabel{fig:bookctx-repeat@cref}{{[figure][2][5]5.2}{[1][29][]29}}
-\@writefile{toc}{\contentsline {section}{\numberline {5.3}Hướng phát triển kiến trúc đa tầng độc lập}{30}{section.5.3}\protected@file@percent }
-\newlabel{sec:method-uni}{{5.3}{30}{Hướng phát triển kiến trúc đa tầng độc lập}{section.5.3}{}}
-\newlabel{sec:method-uni@cref}{{[section][3][5]5.3}{[1][29][]30}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.1}Giai đoạn 1: DualSkip-Layout}{30}{subsection.5.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.2}Giai đoạn 2: Cascaded-Layout}{30}{subsection.5.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3.3}Giai đoạn 3: GraphCascade-DINO}{31}{subsection.5.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5.4}Biện luận lựa chọn giải pháp và phân định phần tự làm}{31}{section.5.4}\protected@file@percent }
-\newlabel{sec:choice}{{5.4}{31}{Biện luận lựa chọn giải pháp và phân định phần tự làm}{section.5.4}{}}
-\newlabel{sec:choice@cref}{{[section][4][5]5.4}{[1][31][]31}}
-\newlabel{sec:own-work}{{5.4}{31}{Biện luận lựa chọn giải pháp và phân định phần tự làm}{section.5.4}{}}
-\newlabel{sec:own-work@cref}{{[section][4][5]5.4}{[1][31][]31}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.1}{\ignorespaces Khung kiến trúc Pipeline phân tích bố cục ảnh tài liệu tổng thể dùng chung cho cả năm pipeline đề xuất.}}{27}{figure.caption.35}\protected@file@percent }
+\newlabel{fig:pipeline-arch}{{5.1}{27}{Khung kiến trúc Pipeline phân tích bố cục ảnh tài liệu tổng thể dùng chung cho cả năm pipeline đề xuất}{figure.caption.35}{}}
+\newlabel{fig:pipeline-arch@cref}{{[figure][1][5]5.1}{[1][26][]27}}
+\@writefile{toc}{\contentsline {paragraph}{Cơ sở lựa chọn hướng phát triển bộ phát hiện.}{27}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.2}Pipeline 1: \texttt  {DFINE-DINO} -- Tinh chỉnh biên đơn trang thuần mạng}{28}{section.5.2}\protected@file@percent }
+\newlabel{sec:pipe1}{{5.2}{28}{Pipeline 1: \code {DFINE-DINO} -- Tinh chỉnh biên đơn trang thuần mạng}{section.5.2}{}}
+\newlabel{sec:pipe1@cref}{{[section][2][5]5.2}{[1][27][]28}}
+\@writefile{toc}{\contentsline {paragraph}{Ý tưởng giải quyết.}{28}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{28}{section*.38}\protected@file@percent }
+\citation{huang2025deim}
+\abx@aux@cite{0}{huang2025deim}
+\abx@aux@segm{0}{0}{huang2025deim}
+\@writefile{lof}{\contentsline {figure}{\numberline {5.2}{\ignorespaces Sơ đồ kiến trúc Pipeline 1 (\texttt  {DFINE-DINO}): bổ sung $P_2$ ở bộ giải mã kết hợp tinh chỉnh phân phối cạnh rời rạc FDR và tự chưng cất GO-LSD.}}{29}{figure.caption.39}\protected@file@percent }
+\newlabel{fig:pipe1-arch}{{5.2}{29}{Sơ đồ kiến trúc Pipeline 1 (\code {DFINE-DINO}): bổ sung $P_2$ ở bộ giải mã kết hợp tinh chỉnh phân phối cạnh rời rạc FDR và tự chưng cất GO-LSD}{figure.caption.39}{}}
+\newlabel{fig:pipe1-arch@cref}{{[figure][2][5]5.2}{[1][28][]29}}
+\@writefile{toc}{\contentsline {paragraph}{Kết quả thu được và nhận xét.}{29}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.3}Pipeline 2: \texttt  {DEIM-Align-DINO} -- Căn chỉnh phân loại--định vị và suy luận 0-NMS}{29}{section.5.3}\protected@file@percent }
+\newlabel{sec:pipe2}{{5.3}{29}{Pipeline 2: \code {DEIM-Align-DINO} -- Căn chỉnh phân loại--định vị và suy luận 0-NMS}{section.5.3}{}}
+\newlabel{sec:pipe2@cref}{{[section][3][5]5.3}{[1][29][]29}}
+\@writefile{toc}{\contentsline {paragraph}{Ý tưởng giải quyết.}{29}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{29}{section*.42}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.3}{\ignorespaces Sơ đồ kiến trúc Pipeline 2 (\texttt  {DEIM-Align-DINO}): hàm mất mát MAL, tăng cường Document Dense-O2O, phạt gộp/tách và suy luận không cần NMS.}}{30}{figure.caption.43}\protected@file@percent }
+\newlabel{fig:pipe2-arch}{{5.3}{30}{Sơ đồ kiến trúc Pipeline 2 (\code {DEIM-Align-DINO}): hàm mất mát MAL, tăng cường Document Dense-O2O, phạt gộp/tách và suy luận không cần NMS}{figure.caption.43}{}}
+\newlabel{fig:pipe2-arch@cref}{{[figure][3][5]5.3}{[1][30][]30}}
+\@writefile{toc}{\contentsline {paragraph}{Kết quả thu được và nhận xét.}{30}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.4}Pipeline 3: \texttt  {BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}{30}{section.5.4}\protected@file@percent }
+\newlabel{sec:pipe3}{{5.4}{30}{Pipeline 3: \code {BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
+\newlabel{sec:pipe3@cref}{{[section][4][5]5.4}{[1][30][]30}}
+\newlabel{sec:bookctx}{{5.4}{30}{Pipeline 3: \code {BookMap-DINO} -- Khai thác ngữ cảnh tài liệu liên trang}{section.5.4}{}}
+\newlabel{sec:bookctx@cref}{{[section][4][5]5.4}{[1][30][]30}}
+\@writefile{toc}{\contentsline {paragraph}{Ý tưởng và cơ sở khoa học của ngữ cảnh tài liệu (Book-Context).}{30}{section*.45}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.4}{\ignorespaces Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu — cơ sở khoa học của Pipeline 3 và Pipeline 4.}}{31}{figure.caption.46}\protected@file@percent }
+\newlabel{fig:bookctx-repeat}{{5.4}{31}{Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu — cơ sở khoa học của Pipeline 3 và Pipeline 4}{figure.caption.46}{}}
+\newlabel{fig:bookctx-repeat@cref}{{[figure][4][5]5.4}{[1][30][]31}}
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{31}{section*.47}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.5}{\ignorespaces Sơ đồ kiến trúc Pipeline 3 (\texttt  {BookMap-DINO}): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn Zero-Init vào 4 tầng neck.}}{31}{figure.caption.48}\protected@file@percent }
+\newlabel{fig:pipe3-arch}{{5.5}{31}{Sơ đồ kiến trúc Pipeline 3 (\code {BookMap-DINO}): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn Zero-Init vào 4 tầng neck}{figure.caption.48}{}}
+\newlabel{fig:pipe3-arch@cref}{{[figure][5][5]5.5}{[1][31][]31}}
+\@writefile{toc}{\contentsline {paragraph}{Kết quả thu được và nhận xét.}{31}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.5}Pipeline 4: \texttt  {BookTypo-DINO + cell-snap} -- Kiểu chữ toàn tài liệu và căn biên ô chữ}{32}{section.5.5}\protected@file@percent }
+\newlabel{sec:pipe4}{{5.5}{32}{Pipeline 4: \code {BookTypo-DINO + cell-snap} -- Kiểu chữ toàn tài liệu và căn biên ô chữ}{section.5.5}{}}
+\newlabel{sec:pipe4@cref}{{[section][5][5]5.5}{[1][31][]32}}
+\@writefile{toc}{\contentsline {paragraph}{Ý tưởng giải quyết.}{32}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc và cơ chế toán học.}{32}{section*.51}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.6}{\ignorespaces Sơ đồ kiến trúc Pipeline 4 (\texttt  {BookTypo-DINO + cell-snap}): lưới kiểu chữ 12 kênh chuẩn hóa toàn tài liệu và hậu xử lý căn biên ô chữ PDF.}}{32}{figure.caption.52}\protected@file@percent }
+\newlabel{fig:pipe4-arch}{{5.6}{32}{Sơ đồ kiến trúc Pipeline 4 (\code {BookTypo-DINO + cell-snap}): lưới kiểu chữ 12 kênh chuẩn hóa toàn tài liệu và hậu xử lý căn biên ô chữ PDF}{figure.caption.52}{}}
+\newlabel{fig:pipe4-arch@cref}{{[figure][6][5]5.6}{[1][32][]32}}
+\@writefile{toc}{\contentsline {paragraph}{Kết quả thu được và nhận xét.}{33}{section*.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.6}Pipeline 5: \texttt  {Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}{33}{section.5.6}\protected@file@percent }
+\newlabel{sec:pipe5}{{5.6}{33}{Pipeline 5: \code {Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}{section.5.6}{}}
+\newlabel{sec:pipe5@cref}{{[section][6][5]5.6}{[1][33][]33}}
+\newlabel{sec:method-uni}{{5.6}{33}{Pipeline 5: \code {Cascade-3.5} -- Hợp nhất Proposal-Guided bảo toàn hình học 3 tầng}{section.5.6}{}}
+\newlabel{sec:method-uni@cref}{{[section][6][5]5.6}{[1][33][]33}}
+\@writefile{toc}{\contentsline {paragraph}{Ý tưởng và bài toán giải quyết.}{33}{section*.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Kiến trúc ba tầng và cơ chế toán học.}{33}{section*.55}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5.7}{\ignorespaces Sơ đồ kiến trúc 3 tầng của Pipeline 5 (\texttt  {Cascade-3.5}): hợp nhất đề xuất YOLO vào bộ giải mã M2Doc-DINO, tinh chỉnh $P_2$ và bảo toàn hình học Tầng 0.}}{34}{figure.caption.56}\protected@file@percent }
+\newlabel{fig:pipe5-arch}{{5.7}{34}{Sơ đồ kiến trúc 3 tầng của Pipeline 5 (\code {Cascade-3.5}): hợp nhất đề xuất YOLO vào bộ giải mã M2Doc-DINO, tinh chỉnh $P_2$ và bảo toàn hình học Tầng 0}{figure.caption.56}{}}
+\newlabel{fig:pipe5-arch@cref}{{[figure][7][5]5.7}{[1][34][]34}}
+\@writefile{toc}{\contentsline {paragraph}{Kết quả thực nghiệm từng tầng và nhận xét.}{34}{section*.57}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Kết quả kiểm chứng tăng tiến từng tầng của Pipeline 5 (\texttt  {Cascade-3.5}) trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị: \%)}}{34}{table.caption.58}\protected@file@percent }
+\newlabel{tab:c35-ablation}{{5.1}{34}{Kết quả kiểm chứng tăng tiến từng tầng của Pipeline 5 (\code {Cascade-3.5}) trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.58}{}}
+\newlabel{tab:c35-ablation@cref}{{[table][1][5]5.1}{[1][34][]34}}
 \citation{pfitzmann2022doclaynet}
 \abx@aux@cite{0}{pfitzmann2022doclaynet}
 \abx@aux@segm{0}{0}{pfitzmann2022doclaynet}
-\@writefile{lot}{\contentsline {table}{\numberline {5.1}{\ignorespaces Đối chiếu và biện luận lựa chọn giữa các phương án kiến trúc cho Mô-đun Phát hiện}}{32}{table.caption.38}\protected@file@percent }
-\newlabel{tab:solution-tradeoff}{{5.1}{32}{Đối chiếu và biện luận lựa chọn giữa các phương án kiến trúc cho Mô-đun Phát hiện}{table.caption.38}{}}
-\newlabel{tab:solution-tradeoff@cref}{{[table][1][5]5.1}{[1][31][]32}}
-\@writefile{toc}{\contentsline {paragraph}{Quyết định thiết kế cho Pipeline.}{32}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Phân định rõ phần kế thừa và phần nhóm tự thiết kế.}{32}{section*.40}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{33}{chapter.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5.7}So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}{35}{section.5.7}\protected@file@percent }
+\newlabel{sec:choice}{{5.7}{35}{So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}{section.5.7}{}}
+\newlabel{sec:choice@cref}{{[section][7][5]5.7}{[1][34][]35}}
+\newlabel{sec:own-work}{{5.7}{35}{So sánh tổng quát năm Pipeline, biện luận lựa chọn và phần tự làm}{section.5.7}{}}
+\newlabel{sec:own-work@cref}{{[section][7][5]5.7}{[1][34][]35}}
+\@writefile{lot}{\contentsline {table}{\numberline {5.2}{\ignorespaces So sánh tổng quát năm Pipeline đề xuất với mô hình nền \texttt  {DINO+M2Doc} trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị hiệu năng: \%)}}{35}{table.caption.59}\protected@file@percent }
+\newlabel{tab:5pipelines-compare}{{5.2}{35}{So sánh tổng quát năm Pipeline đề xuất với mô hình nền \code {DINO+M2Doc} trên trọn bộ 4.999 trang DocLayNet TEST (đơn vị hiệu năng: \%)}{table.caption.59}{}}
+\newlabel{tab:5pipelines-compare@cref}{{[table][2][5]5.2}{[1][34][]35}}
+\@writefile{toc}{\contentsline {paragraph}{Biện luận lựa chọn giải pháp cho từng kịch bản triển khai.}{35}{section*.60}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Phân định rõ phần kế thừa và phần nhóm tự thiết kế.}{35}{section*.61}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{37}{chapter.6}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:eval}{{6}{33}{Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{chapter.6}{}}
-\newlabel{chap:eval@cref}{{[chapter][6][]6}{[1][33][]33}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.1}Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{33}{section.6.1}\protected@file@percent }
-\newlabel{sec:protocol}{{6.1}{33}{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{section.6.1}{}}
-\newlabel{sec:protocol@cref}{{[section][1][6]6.1}{[1][33][]33}}
-\newlabel{sec:eval-framework}{{6.1}{33}{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{section.6.1}{}}
-\newlabel{sec:eval-framework@cref}{{[section][1][6]6.1}{[1][33][]33}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{34}{table.caption.41}\protected@file@percent }
-\newlabel{tab:protocol}{{6.1}{34}{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}{table.caption.41}{}}
-\newlabel{tab:protocol@cref}{{[table][1][6]6.1}{[1][33][]34}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Các công thức đánh giá, vai trò và ý nghĩa}{34}{subsection.6.1.1}\protected@file@percent }
-\newlabel{sec:eval-metrics-math}{{6.1.1}{34}{Các công thức đánh giá, vai trò và ý nghĩa}{subsection.6.1.1}{}}
-\newlabel{sec:eval-metrics-math@cref}{{[subsection][1][6,1]6.1.1}{[1][34][]34}}
-\@writefile{toc}{\contentsline {paragraph}{1. Độ chồng lấn không gian ($\mathrm  {IoU}$ và $\mathrm  {IoA}$).}{34}{section*.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm  {IoU}\ge 0{,}50$).}{34}{section*.43}\protected@file@percent }
+\newlabel{chap:eval}{{6}{37}{Phương pháp đánh giá và Kết quả thực nghiệm tiền đề}{chapter.6}{}}
+\newlabel{chap:eval@cref}{{[chapter][6][]6}{[1][37][]37}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.1}Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{37}{section.6.1}\protected@file@percent }
+\newlabel{sec:protocol}{{6.1}{37}{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{section.6.1}{}}
+\newlabel{sec:protocol@cref}{{[section][1][6]6.1}{[1][37][]37}}
+\newlabel{sec:eval-framework}{{6.1}{37}{Bộ chỉ số đánh giá và giao thức thực nghiệm thống nhất}{section.6.1}{}}
+\newlabel{sec:eval-framework@cref}{{[section][1][6]6.1}{[1][37][]37}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{38}{table.caption.62}\protected@file@percent }
+\newlabel{tab:protocol}{{6.1}{38}{Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}{table.caption.62}{}}
+\newlabel{tab:protocol@cref}{{[table][1][6]6.1}{[1][37][]38}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1.1}Các công thức đánh giá, vai trò và ý nghĩa}{38}{subsection.6.1.1}\protected@file@percent }
+\newlabel{sec:eval-metrics-math}{{6.1.1}{38}{Các công thức đánh giá, vai trò và ý nghĩa}{subsection.6.1.1}{}}
+\newlabel{sec:eval-metrics-math@cref}{{[subsection][1][6,1]6.1.1}{[1][38][]38}}
+\@writefile{toc}{\contentsline {paragraph}{1. Độ chồng lấn không gian ($\mathrm  {IoU}$ và $\mathrm  {IoA}$).}{38}{section*.63}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{2. Precision, Recall và F1-score (Strict Micro, Macro và Loose @$\mathrm  {IoU}\ge 0{,}50$).}{38}{section*.64}\protected@file@percent }
 \citation{bolya2020tide}
 \abx@aux@cite{0}{bolya2020tide}
 \abx@aux@segm{0}{0}{bolya2020tide}
-\@writefile{toc}{\contentsline {paragraph}{3. Độ chính xác trung bình COCO ($\mathrm  {mAP}@0{,}5{:}0{,}95$, $\mathrm  {AP}_{50}$, $\mathrm  {AP}_{75}$, $\mathrm  {AP}_{95}$ và $\mathrm  {AP}_S$).}{35}{section*.44}\protected@file@percent }
-\newlabel{sec:error-analysis}{{6.1.1}{35}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai}{section*.45}{}}
-\newlabel{sec:error-analysis@cref}{{[subsection][1][6,1]6.1.1}{[1][35][]35}}
-\@writefile{toc}{\contentsline {paragraph}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}{35}{section*.45}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}}{36}{figure.caption.46}\protected@file@percent }
-\newlabel{alg:fate}{{6.1}{36}{Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu}{figure.caption.46}{}}
-\newlabel{alg:fate@cref}{{[figure][1][6]6.1}{[1][35][]36}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.2}Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{36}{section.6.2}\protected@file@percent }
-\newlabel{sec:res-baselines}{{6.2}{36}{Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{section.6.2}{}}
-\newlabel{sec:res-baselines@cref}{{[section][2][6]6.2}{[1][36][]36}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}}{36}{table.caption.47}\protected@file@percent }
-\newlabel{tab:baseline-main}{{6.2}{36}{Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}{table.caption.47}{}}
-\newlabel{tab:baseline-main@cref}{{[table][2][6]6.2}{[1][36][]36}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}}{37}{figure.caption.48}\protected@file@percent }
-\newlabel{fig:baseline-overview}{{6.2}{37}{So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM)}{figure.caption.48}{}}
-\newlabel{fig:baseline-overview@cref}{{[figure][2][6]6.2}{[1][36][]37}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}}{37}{figure.caption.49}\protected@file@percent }
-\newlabel{fig:baseline-perclass}{{6.3}{37}{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST}{figure.caption.49}{}}
-\newlabel{fig:baseline-perclass@cref}{{[figure][3][6]6.3}{[1][37][]37}}
-\@writefile{toc}{\contentsline {paragraph}{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}{37}{section*.50}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {6.3}Kết quả các cấu hình cải tiến tiêu biểu (Nhánh \texttt  {DINO+M2Doc})}{37}{section.6.3}\protected@file@percent }
-\newlabel{sec:res-maxeval}{{6.3}{37}{Kết quả các cấu hình cải tiến tiêu biểu (Nhánh \code {DINO+M2Doc})}{section.6.3}{}}
-\newlabel{sec:res-maxeval@cref}{{[section][3][6]6.3}{[1][37][]37}}
-\newlabel{sec:res-bookctx-dino}{{6.3}{37}{Kết quả các cấu hình cải tiến tiêu biểu (Nhánh \code {DINO+M2Doc})}{section.6.3}{}}
-\newlabel{sec:res-bookctx-dino@cref}{{[section][3][6]6.3}{[1][37][]37}}
-\newlabel{sec:res-key-methods}{{6.3}{37}{Kết quả các cấu hình cải tiến tiêu biểu (Nhánh \code {DINO+M2Doc})}{section.6.3}{}}
-\newlabel{sec:res-key-methods@cref}{{[section][3][6]6.3}{[1][37][]37}}
-\@writefile{toc}{\contentsline {paragraph}{1. \texttt  {DFINE-DINO} (Method 20 -- Đơn trang thuần mạng).}{38}{section*.51}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt  {DFINE-DINO} (Method 20, thuần mạng) và \texttt  {DINO+M2Doc} gốc.}}{38}{figure.caption.52}\protected@file@percent }
-\newlabel{fig:pc-m20}{{6.4}{38}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code {DFINE-DINO} (Method 20, thuần mạng) và \code {DINO+M2Doc} gốc}{figure.caption.52}{}}
-\newlabel{fig:pc-m20@cref}{{[figure][4][6]6.4}{[1][38][]38}}
-\@writefile{toc}{\contentsline {paragraph}{2. \texttt  {BookMap-DINO} (Method 26 -- Ngữ cảnh tài liệu, \#1 thuần mạng).}{38}{section*.53}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt  {BookMap-DINO} (Method 26, \#1 thuần mạng) và \texttt  {DINO+M2Doc} gốc.}}{38}{figure.caption.54}\protected@file@percent }
-\newlabel{fig:pc-m26}{{6.5}{38}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code {BookMap-DINO} (Method 26, \#1 thuần mạng) và \code {DINO+M2Doc} gốc}{figure.caption.54}{}}
-\newlabel{fig:pc-m26@cref}{{[figure][5][6]6.5}{[1][38][]38}}
-\@writefile{toc}{\contentsline {paragraph}{3. \texttt  {BookTypo-DINO + cell-snap} (Method 30 -- Lưới kiểu chữ toàn tài liệu \& căn biên, \#1 toàn bảng).}{38}{section*.55}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt  {BookTypo-DINO + cell-snap} (Method 30, \#1 toàn bảng) và \texttt  {DINO+M2Doc} gốc.}}{39}{figure.caption.56}\protected@file@percent }
-\newlabel{fig:pc-m30}{{6.6}{39}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code {BookTypo-DINO + cell-snap} (Method 30, \#1 toàn bảng) và \code {DINO+M2Doc} gốc}{figure.caption.56}{}}
-\newlabel{fig:pc-m30@cref}{{[figure][6][6]6.6}{[1][38][]39}}
-\@writefile{toc}{\contentsline {paragraph}{4. \texttt  {BookConsist-DINO} (Method 31 -- Kết hợp D-FINE và cửa sổ trang láng giềng).}{39}{section*.57}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt  {BookConsist-DINO} (Method 31) và \texttt  {DINO+M2Doc} gốc.}}{39}{figure.caption.58}\protected@file@percent }
-\newlabel{fig:pc-m31}{{6.7}{39}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \code {BookConsist-DINO} (Method 31) và \code {DINO+M2Doc} gốc}{figure.caption.58}{}}
-\newlabel{fig:pc-m31@cref}{{[figure][7][6]6.7}{[1][39][]39}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.4}Kết quả nhánh kiến trúc đa tầng độc lập (\texttt  {GraphCascade-DINO})}{39}{section.6.4}\protected@file@percent }
-\newlabel{sec:res-method-uni}{{6.4}{39}{Kết quả nhánh kiến trúc đa tầng độc lập (\code {GraphCascade-DINO})}{section.6.4}{}}
-\newlabel{sec:res-method-uni@cref}{{[section][4][6]6.4}{[1][39][]39}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.1}Kết quả hai giai đoạn tiền nhiệm}{40}{subsection.6.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4.2}Kết quả \texttt  {GraphCascade-DINO}}{40}{subsection.6.4.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Kết quả đánh giá 3 mốc của \texttt  {GraphCascade-DINO} (bản đa miền) trên 600 ảnh DocLayNet TEST phân tầng (\texttt  {tau\_keep\_coco}=0,05; đơn vị: \%)}}{40}{table.caption.59}\protected@file@percent }
-\newlabel{tab:uni-ablation}{{6.3}{40}{Kết quả đánh giá 3 mốc của \code {GraphCascade-DINO} (bản đa miền) trên 600 ảnh DocLayNet TEST phân tầng (\code {tau\_keep\_coco}=0,05; đơn vị: \%)}{table.caption.59}{}}
-\newlabel{tab:uni-ablation@cref}{{[table][3][6]6.3}{[1][40][]40}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces So sánh tiến bộ giữa hai phiên bản huấn luyện của \texttt  {GraphCascade-DINO} trên cùng 600 ảnh test phân tầng}}{41}{table.caption.60}\protected@file@percent }
-\newlabel{tab:uni-v1-v2}{{6.4}{41}{So sánh tiến bộ giữa hai phiên bản huấn luyện của \code {GraphCascade-DINO} trên cùng 600 ảnh test phân tầng}{table.caption.60}{}}
-\newlabel{tab:uni-v1-v2@cref}{{[table][4][6]6.4}{[1][40][]41}}
-\@writefile{toc}{\contentsline {section}{\numberline {6.5}So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{41}{section.6.5}\protected@file@percent }
-\newlabel{sec:overall}{{6.5}{41}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.5}{}}
-\newlabel{sec:overall@cref}{{[section][5][6]6.5}{[1][41][]41}}
-\newlabel{sec:res-m15-31-summary}{{6.5}{41}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.5}{}}
-\newlabel{sec:res-m15-31-summary@cref}{{[section][5][6]6.5}{[1][41][]41}}
-\newlabel{sec:answers}{{6.5}{41}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.5}{}}
-\newlabel{sec:answers@cref}{{[section][5][6]6.5}{[1][41][]41}}
-\newlabel{sec:consistency}{{6.5}{41}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.5}{}}
-\newlabel{sec:consistency@cref}{{[section][5][6]6.5}{[1][41][]41}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6.8}{\ignorespaces So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}}{42}{figure.caption.61}\protected@file@percent }
-\newlabel{fig:tradeoff}{{6.8}{42}{So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1}{figure.caption.61}{}}
-\newlabel{fig:tradeoff@cref}{{[figure][8][6]6.8}{[1][41][]42}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.5}{\ignorespaces Bảng tổng kết đối chiếu chuỗi Method 15--31 với \texttt  {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}}{42}{table.caption.62}\protected@file@percent }
-\newlabel{tab:overall}{{6.5}{42}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.62}{}}
-\newlabel{tab:overall@cref}{{[table][5][6]6.5}{[1][42][]42}}
-\newlabel{tab:overall-max20}{{6.5}{42}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.62}{}}
-\newlabel{tab:overall-max20@cref}{{[table][5][6]6.5}{[1][42][]42}}
-\newlabel{tab:bookctx-dino}{{6.5}{42}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.62}{}}
-\newlabel{tab:bookctx-dino@cref}{{[table][5][6]6.5}{[1][42][]42}}
-\@writefile{lot}{\contentsline {table}{\numberline {6.6}{\ignorespaces Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}}{43}{table.caption.63}\protected@file@percent }
-\newlabel{tab:deploy}{{6.6}{43}{Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}{table.caption.63}{}}
-\newlabel{tab:deploy@cref}{{[table][6][6]6.6}{[1][42][]43}}
-\@writefile{toc}{\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{43}{section*.64}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{43}{section*.65}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{44}{chapter.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{3. Độ chính xác trung bình COCO ($\mathrm  {mAP}@0{,}5{:}0{,}95$, $\mathrm  {AP}_{50}$, $\mathrm  {AP}_{75}$, $\mathrm  {AP}_{95}$ và $\mathrm  {AP}_S$).}{39}{section*.65}\protected@file@percent }
+\newlabel{sec:error-analysis}{{6.1.1}{39}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai}{section*.66}{}}
+\newlabel{sec:error-analysis@cref}{{[subsection][1][6,1]6.1.1}{[1][39][]39}}
+\@writefile{toc}{\contentsline {paragraph}{4. Phân tích lỗi hai giai đoạn và chỉ số hiệu năng triển khai.}{39}{section*.66}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}}{40}{figure.caption.67}\protected@file@percent }
+\newlabel{alg:fate}{{6.1}{40}{Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu}{figure.caption.67}{}}
+\newlabel{alg:fate@cref}{{[figure][1][6]6.1}{[1][39][]40}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.2}Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{40}{section.6.2}\protected@file@percent }
+\newlabel{sec:res-baselines}{{6.2}{40}{Kết quả thực nghiệm Baseline (POC) -- Đối chứng ba họ mô hình}{section.6.2}{}}
+\newlabel{sec:res-baselines@cref}{{[section][2][6]6.2}{[1][40][]40}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.2}{\ignorespaces Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}}{40}{table.caption.68}\protected@file@percent }
+\newlabel{tab:baseline-main}{{6.2}{40}{Kết quả thực nghiệm tiền đề (POC) của các mô hình nền có sẵn trên DocLayNet test (IoU 0,50; đơn vị P/R/F1/mAP: \%)}{table.caption.68}{}}
+\newlabel{tab:baseline-main@cref}{{[table][2][6]6.2}{[1][40][]40}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.2}{\ignorespaces So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}}{41}{figure.caption.69}\protected@file@percent }
+\newlabel{fig:baseline-overview}{{6.2}{41}{So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM)}{figure.caption.69}{}}
+\newlabel{fig:baseline-overview@cref}{{[figure][2][6]6.2}{[1][40][]41}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.3}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}}{41}{figure.caption.70}\protected@file@percent }
+\newlabel{fig:baseline-perclass}{{6.3}{41}{Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST}{figure.caption.70}{}}
+\newlabel{fig:baseline-perclass@cref}{{[figure][3][6]6.3}{[1][41][]41}}
+\@writefile{toc}{\contentsline {paragraph}{Nhận xét đánh đổi (trade-off) giữa ba họ mô hình:}{41}{section*.71}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6.3}Phân tích theo 11 lớp của năm Pipeline trọng tâm}{41}{section.6.3}\protected@file@percent }
+\newlabel{sec:res-maxeval}{{6.3}{41}{Phân tích theo 11 lớp của năm Pipeline trọng tâm}{section.6.3}{}}
+\newlabel{sec:res-maxeval@cref}{{[section][3][6]6.3}{[1][41][]41}}
+\newlabel{sec:res-bookctx-dino}{{6.3}{41}{Phân tích theo 11 lớp của năm Pipeline trọng tâm}{section.6.3}{}}
+\newlabel{sec:res-bookctx-dino@cref}{{[section][3][6]6.3}{[1][41][]41}}
+\newlabel{sec:res-key-methods}{{6.3}{41}{Phân tích theo 11 lớp của năm Pipeline trọng tâm}{section.6.3}{}}
+\newlabel{sec:res-key-methods@cref}{{[section][3][6]6.3}{[1][41][]41}}
+\newlabel{sec:res-method-uni}{{6.3}{41}{Phân tích theo 11 lớp của năm Pipeline trọng tâm}{section.6.3}{}}
+\newlabel{sec:res-method-uni@cref}{{[section][3][6]6.3}{[1][41][]41}}
+\@writefile{toc}{\contentsline {paragraph}{1. Pipeline 1 -- \texttt  {DFINE-DINO} (Đơn trang thuần mạng).}{42}{section*.72}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 1 (\texttt  {DFINE-DINO}) và \texttt  {DINO+M2Doc} gốc.}}{42}{figure.caption.73}\protected@file@percent }
+\newlabel{fig:pc-m20}{{6.4}{42}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 1 (\code {DFINE-DINO}) và \code {DINO+M2Doc} gốc}{figure.caption.73}{}}
+\newlabel{fig:pc-m20@cref}{{[figure][4][6]6.4}{[1][42][]42}}
+\@writefile{toc}{\contentsline {paragraph}{2. Pipeline 2 -- \texttt  {DEIM-Align-DINO} (Căn chỉnh MAL, 0-NMS).}{42}{section*.74}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 2 (\texttt  {DEIM-Align-DINO}, 0-NMS) và \texttt  {DINO+M2Doc} gốc.}}{42}{figure.caption.75}\protected@file@percent }
+\newlabel{fig:pc-m21}{{6.5}{42}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 2 (\code {DEIM-Align-DINO}, 0-NMS) và \code {DINO+M2Doc} gốc}{figure.caption.75}{}}
+\newlabel{fig:pc-m21@cref}{{[figure][5][6]6.5}{[1][42][]42}}
+\@writefile{toc}{\contentsline {paragraph}{3. Pipeline 3 -- \texttt  {BookMap-DINO} (Ngữ cảnh tài liệu liên trang LOO).}{42}{section*.76}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.6}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 3 (\texttt  {BookMap-DINO}) và \texttt  {DINO+M2Doc} gốc.}}{43}{figure.caption.77}\protected@file@percent }
+\newlabel{fig:pc-m26}{{6.6}{43}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 3 (\code {BookMap-DINO}) và \code {DINO+M2Doc} gốc}{figure.caption.77}{}}
+\newlabel{fig:pc-m26@cref}{{[figure][6][6]6.6}{[1][42][]43}}
+\@writefile{toc}{\contentsline {paragraph}{4. Pipeline 4 -- \texttt  {BookTypo-DINO + cell-snap} (Lưới kiểu chữ toàn tài liệu \& căn biên).}{43}{section*.78}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.7}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 4 (\texttt  {BookTypo-DINO + cell-snap}) và \texttt  {DINO+M2Doc} gốc.}}{43}{figure.caption.79}\protected@file@percent }
+\newlabel{fig:pc-m30}{{6.7}{43}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 4 (\code {BookTypo-DINO + cell-snap}) và \code {DINO+M2Doc} gốc}{figure.caption.79}{}}
+\newlabel{fig:pc-m30@cref}{{[figure][7][6]6.7}{[1][43][]43}}
+\@writefile{toc}{\contentsline {paragraph}{5. Pipeline 5 -- \texttt  {Cascade-3.5} (Hợp nhất 3 tầng bảo toàn hình học, thuần mạng).}{43}{section*.80}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6.8}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 5 (\texttt  {Cascade-3.5}, thuần mạng) và \texttt  {DINO+M2Doc} gốc.}}{44}{figure.caption.81}\protected@file@percent }
+\newlabel{fig:pc-c35}{{6.8}{44}{So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 5 (\code {Cascade-3.5}, thuần mạng) và \code {DINO+M2Doc} gốc}{figure.caption.81}{}}
+\newlabel{fig:pc-c35@cref}{{[figure][8][6]6.8}{[1][43][]44}}
+\@writefile{toc}{\contentsline {section}{\numberline {6.4}So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{44}{section.6.4}\protected@file@percent }
+\newlabel{sec:overall}{{6.4}{44}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.4}{}}
+\newlabel{sec:overall@cref}{{[section][4][6]6.4}{[1][44][]44}}
+\newlabel{sec:res-m15-31-summary}{{6.4}{44}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.4}{}}
+\newlabel{sec:res-m15-31-summary@cref}{{[section][4][6]6.4}{[1][44][]44}}
+\newlabel{sec:answers}{{6.4}{44}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.4}{}}
+\newlabel{sec:answers@cref}{{[section][4][6]6.4}{[1][44][]44}}
+\newlabel{sec:consistency}{{6.4}{44}{So sánh tổng hợp trade-off, trả lời RQ1--RQ3 và giới hạn đánh giá}{section.6.4}{}}
+\newlabel{sec:consistency@cref}{{[section][4][6]6.4}{[1][44][]44}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6.9}{\ignorespaces So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}}{44}{figure.caption.82}\protected@file@percent }
+\newlabel{fig:tradeoff}{{6.9}{44}{So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1}{figure.caption.82}{}}
+\newlabel{fig:tradeoff@cref}{{[figure][9][6]6.9}{[1][44][]44}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.3}{\ignorespaces Bảng tổng kết đối chiếu chuỗi Method 15--31 với \texttt  {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}}{45}{table.caption.83}\protected@file@percent }
+\newlabel{tab:overall}{{6.3}{45}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.83}{}}
+\newlabel{tab:overall@cref}{{[table][3][6]6.3}{[1][44][]45}}
+\newlabel{tab:overall-max20}{{6.3}{45}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.83}{}}
+\newlabel{tab:overall-max20@cref}{{[table][3][6]6.3}{[1][44][]45}}
+\newlabel{tab:bookctx-dino}{{6.3}{45}{Bảng tổng kết đối chiếu chuỗi Method 15--31 với \code {DINO+M2Doc} gốc trên trọn vẹn 4.999 trang DocLayNet TEST (đơn vị: \%)}{table.caption.83}{}}
+\newlabel{tab:bookctx-dino@cref}{{[table][3][6]6.3}{[1][44][]45}}
+\@writefile{lot}{\contentsline {table}{\numberline {6.4}{\ignorespaces Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}}{45}{table.caption.84}\protected@file@percent }
+\newlabel{tab:deploy}{{6.4}{45}{Ước tính thời gian xử lý bước phát hiện bố cục cho 10.000 trang từ phép đo thực nghiệm}{table.caption.84}{}}
+\newlabel{tab:deploy@cref}{{[table][4][6]6.4}{[1][45][]45}}
+\@writefile{toc}{\contentsline {paragraph}{Trả lời ba câu hỏi nghiên cứu (RQ1--RQ3):}{45}{section*.85}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{46}{section*.86}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{47}{chapter.7}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:plan}{{7}{44}{Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{chapter.7}{}}
-\newlabel{chap:plan@cref}{{[chapter][7][]7}{[1][44][]44}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.1}Quá trình thực hiện giai đoạn ĐACN}{44}{section.7.1}\protected@file@percent }
-\newlabel{sec:dacn-progress}{{7.1}{44}{Quá trình thực hiện giai đoạn ĐACN}{section.7.1}{}}
-\newlabel{sec:dacn-progress@cref}{{[section][1][7]7.1}{[1][44][]44}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{45}{table.caption.66}\protected@file@percent }
-\newlabel{tab:timeline}{{7.1}{45}{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}{table.caption.66}{}}
-\newlabel{tab:timeline@cref}{{[table][1][7]7.1}{[1][44][]45}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{45}{table.caption.67}\protected@file@percent }
-\newlabel{tab:roles}{{7.2}{45}{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}{table.caption.67}{}}
-\newlabel{tab:roles@cref}{{[table][2][7]7.2}{[1][45][]45}}
-\@writefile{toc}{\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{45}{section*.68}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{45}{section.7.2}\protected@file@percent }
-\newlabel{sec:limits-risks}{{7.2}{45}{Giới hạn bài toán và rủi ro kỹ thuật}{section.7.2}{}}
-\newlabel{sec:limits-risks@cref}{{[section][2][7]7.2}{[1][45][]45}}
-\@writefile{toc}{\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{45}{section*.69}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{46}{table.caption.70}\protected@file@percent }
-\newlabel{tab:risks}{{7.3}{46}{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}{table.caption.70}{}}
-\newlabel{tab:risks@cref}{{[table][3][7]7.3}{[1][46][]46}}
-\@writefile{toc}{\contentsline {section}{\numberline {7.3}Roadmap triển khai giai đoạn ĐATN (16 tuần)}{46}{section.7.3}\protected@file@percent }
-\newlabel{sec:next-plan}{{7.3}{46}{Roadmap triển khai giai đoạn ĐATN (16 tuần)}{section.7.3}{}}
-\newlabel{sec:next-plan@cref}{{[section][3][7]7.3}{[1][46][]46}}
-\newlabel{sec:eval-plan}{{7.3}{46}{Roadmap triển khai giai đoạn ĐATN (16 tuần)}{section.7.3}{}}
-\newlabel{sec:eval-plan@cref}{{[section][3][7]7.3}{[1][46][]46}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Mục tiêu giai đoạn ĐATN}{46}{subsection.7.3.1}\protected@file@percent }
+\newlabel{chap:plan}{{7}{47}{Quá trình thực hiện và Roadmap triển khai giai đoạn ĐATN}{chapter.7}{}}
+\newlabel{chap:plan@cref}{{[chapter][7][]7}{[1][47][]47}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.1}Quá trình thực hiện giai đoạn ĐACN}{47}{section.7.1}\protected@file@percent }
+\newlabel{sec:dacn-progress}{{7.1}{47}{Quá trình thực hiện giai đoạn ĐACN}{section.7.1}{}}
+\newlabel{sec:dacn-progress@cref}{{[section][1][7]7.1}{[1][47][]47}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.1}{\ignorespaces Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}}{48}{table.caption.87}\protected@file@percent }
+\newlabel{tab:timeline}{{7.1}{48}{Các đợt công việc chính đã hoàn thành trong giai đoạn ĐACN}{table.caption.87}{}}
+\newlabel{tab:timeline@cref}{{[table][1][7]7.1}{[1][47][]48}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.2}{\ignorespaces Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}}{48}{table.caption.88}\protected@file@percent }
+\newlabel{tab:roles}{{7.2}{48}{Phân công công việc thực tế của ba thành viên trong giai đoạn ĐACN}{table.caption.88}{}}
+\newlabel{tab:roles@cref}{{[table][2][7]7.2}{[1][48][]48}}
+\@writefile{toc}{\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{48}{section*.89}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{48}{section.7.2}\protected@file@percent }
+\newlabel{sec:limits-risks}{{7.2}{48}{Giới hạn bài toán và rủi ro kỹ thuật}{section.7.2}{}}
+\newlabel{sec:limits-risks@cref}{{[section][2][7]7.2}{[1][48][]48}}
+\@writefile{toc}{\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{48}{section*.90}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.3}{\ignorespaces Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}}{49}{table.caption.91}\protected@file@percent }
+\newlabel{tab:risks}{{7.3}{49}{Ma trận rủi ro kỹ thuật và phương án dự phòng cho giai đoạn ĐATN}{table.caption.91}{}}
+\newlabel{tab:risks@cref}{{[table][3][7]7.3}{[1][49][]49}}
+\@writefile{toc}{\contentsline {section}{\numberline {7.3}Roadmap triển khai giai đoạn ĐATN (16 tuần)}{49}{section.7.3}\protected@file@percent }
+\newlabel{sec:next-plan}{{7.3}{49}{Roadmap triển khai giai đoạn ĐATN (16 tuần)}{section.7.3}{}}
+\newlabel{sec:next-plan@cref}{{[section][3][7]7.3}{[1][49][]49}}
+\newlabel{sec:eval-plan}{{7.3}{49}{Roadmap triển khai giai đoạn ĐATN (16 tuần)}{section.7.3}{}}
+\newlabel{sec:eval-plan@cref}{{[section][3][7]7.3}{[1][49][]49}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.1}Mục tiêu giai đoạn ĐATN}{49}{subsection.7.3.1}\protected@file@percent }
 \gdef \LT@iv {\LT@entry 
     {1}{33.6073pt}\LT@entry 
     {1}{153.10922pt}\LT@entry 
     {1}{42.14322pt}\LT@entry 
     {1}{76.28644pt}\LT@entry 
     {1}{116.12054pt}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Các gói công việc và phân công nhân sự}{47}{subsection.7.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{47}{table.7.4}\protected@file@percent }
-\newlabel{tab:wp}{{7.4}{47}{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}{table.7.4}{}}
-\newlabel{tab:wp@cref}{{[table][4][7]7.4}{[1][47][]47}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.3}Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}{48}{subsection.7.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.2}Các gói công việc và phân công nhân sự}{50}{subsection.7.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.4}{\ignorespaces Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}}{50}{table.7.4}\protected@file@percent }
+\newlabel{tab:wp}{{7.4}{50}{Các gói công việc giai đoạn ĐATN: nội dung, thời gian, nhân sự và kết quả mong đợi}{table.7.4}{}}
+\newlabel{tab:wp@cref}{{[table][4][7]7.4}{[1][50][]50}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.3}Kế hoạch đánh giá cho các mô-đun triển khai ở ĐATN}{51}{subsection.7.3.3}\protected@file@percent }
 \gdef \LT@v {\LT@entry 
     {1}{87.6678pt}\LT@entry 
     {1}{173.02606pt}\LT@entry 
     {1}{155.95424pt}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}}{49}{table.7.5}\protected@file@percent }
-\newlabel{tab:eval-plan}{{7.5}{49}{Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}{table.7.5}{}}
-\newlabel{tab:eval-plan@cref}{{[table][5][7]7.5}{[1][48][]49}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.4}Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}{49}{subsection.7.3.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{50}{figure.caption.71}\protected@file@percent }
-\newlabel{fig:gantt}{{7.1}{50}{Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5}{figure.caption.71}{}}
-\newlabel{fig:gantt@cref}{{[figure][1][7]7.1}{[1][49][]50}}
-\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{50}{table.caption.72}\protected@file@percent }
-\newlabel{tab:milestones}{{7.6}{50}{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}{table.caption.72}{}}
-\newlabel{tab:milestones@cref}{{[table][6][7]7.6}{[1][50][]50}}
-\@writefile{toc}{\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{50}{section*.73}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {8}Kết luận}{51}{chapter.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7.5}{\ignorespaces Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}}{52}{table.7.5}\protected@file@percent }
+\newlabel{tab:eval-plan}{{7.5}{52}{Thiết kế kiểm chứng cho các mô-đun hoàn thiện ở giai đoạn ĐATN}{table.7.5}{}}
+\newlabel{tab:eval-plan@cref}{{[table][5][7]7.5}{[1][51][]52}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3.4}Lịch trình 16 tuần, cột mốc và quản lý nguồn lực}{52}{subsection.7.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{53}{figure.caption.92}\protected@file@percent }
+\newlabel{fig:gantt}{{7.1}{53}{Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5}{figure.caption.92}{}}
+\newlabel{fig:gantt@cref}{{[figure][1][7]7.1}{[1][52][]53}}
+\@writefile{lot}{\contentsline {table}{\numberline {7.6}{\ignorespaces Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}}{53}{table.caption.93}\protected@file@percent }
+\newlabel{tab:milestones}{{7.6}{53}{Các cột mốc kiểm tra và sản phẩm bàn giao giai đoạn ĐATN}{table.caption.93}{}}
+\newlabel{tab:milestones@cref}{{[table][6][7]7.6}{[1][53][]53}}
+\@writefile{toc}{\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{53}{section*.94}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {8}Kết luận}{54}{chapter.8}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{chap:conclusion}{{8}{51}{Kết luận}{chapter.8}{}}
-\newlabel{chap:conclusion@cref}{{[chapter][8][]8}{[1][51][]51}}
-\@writefile{toc}{\contentsline {section}{\numberline {8.1}Những nền móng giai đoạn ĐACN đã xác lập}{51}{section.8.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{52}{section.8.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {8.3}Định hướng giai đoạn ĐATN}{52}{section.8.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{53}{chapter*.74}\protected@file@percent }
-\@writefile{toc}{\contentsline {chapter}{\numberline {A}Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{58}{appendix.A}\protected@file@percent }
+\newlabel{chap:conclusion}{{8}{54}{Kết luận}{chapter.8}{}}
+\newlabel{chap:conclusion@cref}{{[chapter][8][]8}{[1][54][]54}}
+\@writefile{toc}{\contentsline {section}{\numberline {8.1}Những nền móng giai đoạn ĐACN đã xác lập}{54}{section.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{55}{section.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8.3}Định hướng giai đoạn ĐATN}{55}{section.8.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{Tài liệu tham khảo}{56}{chapter*.95}\protected@file@percent }
+\@writefile{toc}{\contentsline {chapter}{\numberline {A}Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{61}{appendix.A}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:m15-31}{{A}{58}{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{appendix.A}{}}
-\newlabel{app:m15-31@cref}{{[appendix][1][2147483647]A}{[1][58][]58}}
-\newlabel{app:hparams}{{A}{58}{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{appendix.A}{}}
-\newlabel{app:hparams@cref}{{[appendix][1][2147483647]A}{[1][58][]58}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.1}Siêu tham số huấn luyện chung}{58}{section.A.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}}{58}{table.caption.75}\protected@file@percent }
-\newlabel{tab:hparams-m15-31}{{A.1}{58}{Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}{table.caption.75}{}}
-\newlabel{tab:hparams-m15-31@cref}{{[table][1][2147483647,1]A.1}{[1][58][]58}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.2}Nhóm cải tiến đơn trang (Method 15--25)}{59}{section.A.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.1}Method 15 -- Relation-DINO}{59}{subsection.A.2.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.1}{\ignorespaces Sơ đồ kiến trúc Method 15 (Relation-DINO).}}{59}{figure.caption.76}\protected@file@percent }
-\newlabel{fig:arch-m15}{{A.1}{59}{Sơ đồ kiến trúc Method 15 (Relation-DINO)}{figure.caption.76}{}}
-\newlabel{fig:arch-m15@cref}{{[figure][1][2147483647,1]A.1}{[1][59][]59}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.2}Method 16 -- Align-DINO}{59}{subsection.A.2.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.2}{\ignorespaces Sơ đồ kiến trúc Method 16 (Align-DINO).}}{60}{figure.caption.77}\protected@file@percent }
-\newlabel{fig:arch-m16}{{A.2}{60}{Sơ đồ kiến trúc Method 16 (Align-DINO)}{figure.caption.77}{}}
-\newlabel{fig:arch-m16@cref}{{[figure][2][2147483647,1]A.2}{[1][59][]60}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.3}Method 17 -- TypoOCR-DINO}{60}{subsection.A.2.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.3}{\ignorespaces Sơ đồ kiến trúc Method 17 (TypoOCR-DINO).}}{60}{figure.caption.78}\protected@file@percent }
-\newlabel{fig:arch-m17}{{A.3}{60}{Sơ đồ kiến trúc Method 17 (TypoOCR-DINO)}{figure.caption.78}{}}
-\newlabel{fig:arch-m17@cref}{{[figure][3][2147483647,1]A.3}{[1][60][]60}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.4}Method 18 -- HiRes5S-DINO}{60}{subsection.A.2.4}\protected@file@percent }
+\newlabel{app:m15-31}{{A}{61}{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{appendix.A}{}}
+\newlabel{app:m15-31@cref}{{[appendix][1][2147483647]A}{[1][61][]61}}
+\newlabel{app:hparams}{{A}{61}{Chi tiết chuỗi thử nghiệm mở rộng Method 15--31}{appendix.A}{}}
+\newlabel{app:hparams@cref}{{[appendix][1][2147483647]A}{[1][61][]61}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.1}Siêu tham số huấn luyện chung}{61}{section.A.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}}{61}{table.caption.96}\protected@file@percent }
+\newlabel{tab:hparams-m15-31}{{A.1}{61}{Cấu hình siêu tham số huấn luyện chung cho chuỗi thử nghiệm Method 15--31}{table.caption.96}{}}
+\newlabel{tab:hparams-m15-31@cref}{{[table][1][2147483647,1]A.1}{[1][61][]61}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.2}Nhóm cải tiến đơn trang (Method 15--25)}{62}{section.A.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.1}Method 15 -- Relation-DINO}{62}{subsection.A.2.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.1}{\ignorespaces Sơ đồ kiến trúc Method 15 (Relation-DINO).}}{62}{figure.caption.97}\protected@file@percent }
+\newlabel{fig:arch-m15}{{A.1}{62}{Sơ đồ kiến trúc Method 15 (Relation-DINO)}{figure.caption.97}{}}
+\newlabel{fig:arch-m15@cref}{{[figure][1][2147483647,1]A.1}{[1][62][]62}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.2}Method 16 -- Align-DINO}{62}{subsection.A.2.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.2}{\ignorespaces Sơ đồ kiến trúc Method 16 (Align-DINO).}}{63}{figure.caption.98}\protected@file@percent }
+\newlabel{fig:arch-m16}{{A.2}{63}{Sơ đồ kiến trúc Method 16 (Align-DINO)}{figure.caption.98}{}}
+\newlabel{fig:arch-m16@cref}{{[figure][2][2147483647,1]A.2}{[1][62][]63}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.3}Method 17 -- TypoOCR-DINO}{63}{subsection.A.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.3}{\ignorespaces Sơ đồ kiến trúc Method 17 (TypoOCR-DINO).}}{63}{figure.caption.99}\protected@file@percent }
+\newlabel{fig:arch-m17}{{A.3}{63}{Sơ đồ kiến trúc Method 17 (TypoOCR-DINO)}{figure.caption.99}{}}
+\newlabel{fig:arch-m17@cref}{{[figure][3][2147483647,1]A.3}{[1][63][]63}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.4}Method 18 -- HiRes5S-DINO}{63}{subsection.A.2.4}\protected@file@percent }
 \citation{peng2025dfine}
 \abx@aux@cite{0}{peng2025dfine}
 \abx@aux@segm{0}{0}{peng2025dfine}
-\@writefile{lof}{\contentsline {figure}{\numberline {A.4}{\ignorespaces Sơ đồ kiến trúc Method 18 (HiRes5S-DINO).}}{61}{figure.caption.79}\protected@file@percent }
-\newlabel{fig:arch-m18}{{A.4}{61}{Sơ đồ kiến trúc Method 18 (HiRes5S-DINO)}{figure.caption.79}{}}
-\newlabel{fig:arch-m18@cref}{{[figure][4][2147483647,1]A.4}{[1][60][]61}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.5}Method 19 -- StructRel-DINO}{61}{subsection.A.2.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.5}{\ignorespaces Sơ đồ kiến trúc Method 19 (StructRel-DINO).}}{61}{figure.caption.80}\protected@file@percent }
-\newlabel{fig:arch-m19}{{A.5}{61}{Sơ đồ kiến trúc Method 19 (StructRel-DINO)}{figure.caption.80}{}}
-\newlabel{fig:arch-m19@cref}{{[figure][5][2147483647,1]A.5}{[1][61][]61}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.6}Method 20 -- DFINE-DINO}{61}{subsection.A.2.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.4}{\ignorespaces Sơ đồ kiến trúc Method 18 (HiRes5S-DINO).}}{64}{figure.caption.100}\protected@file@percent }
+\newlabel{fig:arch-m18}{{A.4}{64}{Sơ đồ kiến trúc Method 18 (HiRes5S-DINO)}{figure.caption.100}{}}
+\newlabel{fig:arch-m18@cref}{{[figure][4][2147483647,1]A.4}{[1][63][]64}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.5}Method 19 -- StructRel-DINO}{64}{subsection.A.2.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.5}{\ignorespaces Sơ đồ kiến trúc Method 19 (StructRel-DINO).}}{64}{figure.caption.101}\protected@file@percent }
+\newlabel{fig:arch-m19}{{A.5}{64}{Sơ đồ kiến trúc Method 19 (StructRel-DINO)}{figure.caption.101}{}}
+\newlabel{fig:arch-m19@cref}{{[figure][5][2147483647,1]A.5}{[1][64][]64}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.6}Method 20 -- DFINE-DINO}{64}{subsection.A.2.6}\protected@file@percent }
 \citation{huang2025deim}
 \abx@aux@cite{0}{huang2025deim}
 \abx@aux@segm{0}{0}{huang2025deim}
-\@writefile{lof}{\contentsline {figure}{\numberline {A.6}{\ignorespaces Sơ đồ kiến trúc Method 20 (DFINE-DINO).}}{62}{figure.caption.81}\protected@file@percent }
-\newlabel{fig:arch-m20}{{A.6}{62}{Sơ đồ kiến trúc Method 20 (DFINE-DINO)}{figure.caption.81}{}}
-\newlabel{fig:arch-m20@cref}{{[figure][6][2147483647,1]A.6}{[1][61][]62}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.7}Method 21 -- DEIM-Align-DINO}{62}{subsection.A.2.7}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.7}{\ignorespaces Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO).}}{62}{figure.caption.82}\protected@file@percent }
-\newlabel{fig:arch-m21}{{A.7}{62}{Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO)}{figure.caption.82}{}}
-\newlabel{fig:arch-m21@cref}{{[figure][7][2147483647,1]A.7}{[1][62][]62}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.8}Method 22 -- Synergy-DINO}{62}{subsection.A.2.8}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.8}{\ignorespaces Sơ đồ kiến trúc Method 22 (Synergy-DINO).}}{63}{figure.caption.83}\protected@file@percent }
-\newlabel{fig:arch-m22}{{A.8}{63}{Sơ đồ kiến trúc Method 22 (Synergy-DINO)}{figure.caption.83}{}}
-\newlabel{fig:arch-m22@cref}{{[figure][8][2147483647,1]A.8}{[1][62][]63}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.9}Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}{63}{subsection.A.2.9}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.9}{\ignorespaces Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout).}}{63}{figure.caption.84}\protected@file@percent }
-\newlabel{fig:arch-m23}{{A.9}{63}{Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout)}{figure.caption.84}{}}
-\newlabel{fig:arch-m23@cref}{{[figure][9][2147483647,1]A.9}{[1][63][]63}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.10}Method 24 -- CellGraph-DINO}{63}{subsection.A.2.10}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.6}{\ignorespaces Sơ đồ kiến trúc Method 20 (DFINE-DINO).}}{65}{figure.caption.102}\protected@file@percent }
+\newlabel{fig:arch-m20}{{A.6}{65}{Sơ đồ kiến trúc Method 20 (DFINE-DINO)}{figure.caption.102}{}}
+\newlabel{fig:arch-m20@cref}{{[figure][6][2147483647,1]A.6}{[1][64][]65}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.7}Method 21 -- DEIM-Align-DINO}{65}{subsection.A.2.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.7}{\ignorespaces Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO).}}{65}{figure.caption.103}\protected@file@percent }
+\newlabel{fig:arch-m21}{{A.7}{65}{Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO)}{figure.caption.103}{}}
+\newlabel{fig:arch-m21@cref}{{[figure][7][2147483647,1]A.7}{[1][65][]65}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.8}Method 22 -- Synergy-DINO}{65}{subsection.A.2.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.8}{\ignorespaces Sơ đồ kiến trúc Method 22 (Synergy-DINO).}}{66}{figure.caption.104}\protected@file@percent }
+\newlabel{fig:arch-m22}{{A.8}{66}{Sơ đồ kiến trúc Method 22 (Synergy-DINO)}{figure.caption.104}{}}
+\newlabel{fig:arch-m22@cref}{{[figure][8][2147483647,1]A.8}{[1][65][]66}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.9}Method 23 -- DEIM-DFINE-DocLayout (Thuần thị giác 640px)}{66}{subsection.A.2.9}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.9}{\ignorespaces Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout).}}{66}{figure.caption.105}\protected@file@percent }
+\newlabel{fig:arch-m23}{{A.9}{66}{Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout)}{figure.caption.105}{}}
+\newlabel{fig:arch-m23@cref}{{[figure][9][2147483647,1]A.9}{[1][66][]66}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.10}Method 24 -- CellGraph-DINO}{66}{subsection.A.2.10}\protected@file@percent }
 \citation{chen2024rodla}
 \abx@aux@cite{0}{chen2024rodla}
 \abx@aux@segm{0}{0}{chen2024rodla}
-\@writefile{lof}{\contentsline {figure}{\numberline {A.10}{\ignorespaces Sơ đồ kiến trúc Method 24 (CellGraph-DINO).}}{64}{figure.caption.85}\protected@file@percent }
-\newlabel{fig:arch-m24}{{A.10}{64}{Sơ đồ kiến trúc Method 24 (CellGraph-DINO)}{figure.caption.85}{}}
-\newlabel{fig:arch-m24@cref}{{[figure][10][2147483647,1]A.10}{[1][63][]64}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.11}Method 25 -- Axial-RoDLA-DINO}{64}{subsection.A.2.11}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.11}{\ignorespaces Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO).}}{64}{figure.caption.86}\protected@file@percent }
-\newlabel{fig:arch-m25}{{A.11}{64}{Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO)}{figure.caption.86}{}}
-\newlabel{fig:arch-m25@cref}{{[figure][11][2147483647,1]A.11}{[1][64][]64}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.3}Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}{65}{section.A.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.1}Method 26 -- BookMap-DINO}{65}{subsection.A.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.12}{\ignorespaces Sơ đồ kiến trúc Method 26 (BookMap-DINO).}}{65}{figure.caption.87}\protected@file@percent }
-\newlabel{fig:arch-m26}{{A.12}{65}{Sơ đồ kiến trúc Method 26 (BookMap-DINO)}{figure.caption.87}{}}
-\newlabel{fig:arch-m26@cref}{{[figure][12][2147483647,1]A.12}{[1][65][]65}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.2}Method 27 -- BookProto-DINO}{65}{subsection.A.3.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.13}{\ignorespaces Sơ đồ kiến trúc Method 27 (BookProto-DINO).}}{66}{figure.caption.88}\protected@file@percent }
-\newlabel{fig:arch-m27}{{A.13}{66}{Sơ đồ kiến trúc Method 27 (BookProto-DINO)}{figure.caption.88}{}}
-\newlabel{fig:arch-m27@cref}{{[figure][13][2147483647,1]A.13}{[1][65][]66}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.3}Method 28 -- BookFeat-DINO}{66}{subsection.A.3.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.14}{\ignorespaces Sơ đồ kiến trúc Method 28 (BookFeat-DINO).}}{66}{figure.caption.89}\protected@file@percent }
-\newlabel{fig:arch-m28}{{A.14}{66}{Sơ đồ kiến trúc Method 28 (BookFeat-DINO)}{figure.caption.89}{}}
-\newlabel{fig:arch-m28@cref}{{[figure][14][2147483647,1]A.14}{[1][66][]66}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.4}Method 29 -- AnchorQuery-DINO}{66}{subsection.A.3.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.15}{\ignorespaces Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO).}}{67}{figure.caption.90}\protected@file@percent }
-\newlabel{fig:arch-m29}{{A.15}{67}{Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO)}{figure.caption.90}{}}
-\newlabel{fig:arch-m29@cref}{{[figure][15][2147483647,1]A.15}{[1][66][]67}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.5}Method 30 -- BookTypo-DINO}{67}{subsection.A.3.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.16}{\ignorespaces Sơ đồ kiến trúc Method 30 (BookTypo-DINO).}}{67}{figure.caption.91}\protected@file@percent }
-\newlabel{fig:arch-m30}{{A.16}{67}{Sơ đồ kiến trúc Method 30 (BookTypo-DINO)}{figure.caption.91}{}}
-\newlabel{fig:arch-m30@cref}{{[figure][16][2147483647,1]A.16}{[1][67][]67}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.6}Method 31 -- BookConsist-DINO}{67}{subsection.A.3.6}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {A.17}{\ignorespaces Sơ đồ kiến trúc Method 31 (BookConsist-DINO).}}{68}{figure.caption.92}\protected@file@percent }
-\newlabel{fig:arch-m31}{{A.17}{68}{Sơ đồ kiến trúc Method 31 (BookConsist-DINO)}{figure.caption.92}{}}
-\newlabel{fig:arch-m31@cref}{{[figure][17][2147483647,1]A.17}{[1][67][]68}}
-\@writefile{toc}{\contentsline {chapter}{\numberline {B}Cấu trúc kho mã nguồn và hướng dẫn tái lập}{69}{appendix.B}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.10}{\ignorespaces Sơ đồ kiến trúc Method 24 (CellGraph-DINO).}}{67}{figure.caption.106}\protected@file@percent }
+\newlabel{fig:arch-m24}{{A.10}{67}{Sơ đồ kiến trúc Method 24 (CellGraph-DINO)}{figure.caption.106}{}}
+\newlabel{fig:arch-m24@cref}{{[figure][10][2147483647,1]A.10}{[1][66][]67}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2.11}Method 25 -- Axial-RoDLA-DINO}{67}{subsection.A.2.11}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.11}{\ignorespaces Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO).}}{67}{figure.caption.107}\protected@file@percent }
+\newlabel{fig:arch-m25}{{A.11}{67}{Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO)}{figure.caption.107}{}}
+\newlabel{fig:arch-m25@cref}{{[figure][11][2147483647,1]A.11}{[1][67][]67}}
+\@writefile{toc}{\contentsline {section}{\numberline {A.3}Nhóm khai thác ngữ cảnh tài liệu liên trang (Method 26--31)}{68}{section.A.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.1}Method 26 -- BookMap-DINO}{68}{subsection.A.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.12}{\ignorespaces Sơ đồ kiến trúc Method 26 (BookMap-DINO).}}{68}{figure.caption.108}\protected@file@percent }
+\newlabel{fig:arch-m26}{{A.12}{68}{Sơ đồ kiến trúc Method 26 (BookMap-DINO)}{figure.caption.108}{}}
+\newlabel{fig:arch-m26@cref}{{[figure][12][2147483647,1]A.12}{[1][68][]68}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.2}Method 27 -- BookProto-DINO}{68}{subsection.A.3.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.13}{\ignorespaces Sơ đồ kiến trúc Method 27 (BookProto-DINO).}}{69}{figure.caption.109}\protected@file@percent }
+\newlabel{fig:arch-m27}{{A.13}{69}{Sơ đồ kiến trúc Method 27 (BookProto-DINO)}{figure.caption.109}{}}
+\newlabel{fig:arch-m27@cref}{{[figure][13][2147483647,1]A.13}{[1][68][]69}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.3}Method 28 -- BookFeat-DINO}{69}{subsection.A.3.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.14}{\ignorespaces Sơ đồ kiến trúc Method 28 (BookFeat-DINO).}}{69}{figure.caption.110}\protected@file@percent }
+\newlabel{fig:arch-m28}{{A.14}{69}{Sơ đồ kiến trúc Method 28 (BookFeat-DINO)}{figure.caption.110}{}}
+\newlabel{fig:arch-m28@cref}{{[figure][14][2147483647,1]A.14}{[1][69][]69}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.4}Method 29 -- AnchorQuery-DINO}{69}{subsection.A.3.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.15}{\ignorespaces Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO).}}{70}{figure.caption.111}\protected@file@percent }
+\newlabel{fig:arch-m29}{{A.15}{70}{Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO)}{figure.caption.111}{}}
+\newlabel{fig:arch-m29@cref}{{[figure][15][2147483647,1]A.15}{[1][69][]70}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.5}Method 30 -- BookTypo-DINO}{70}{subsection.A.3.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.16}{\ignorespaces Sơ đồ kiến trúc Method 30 (BookTypo-DINO).}}{70}{figure.caption.112}\protected@file@percent }
+\newlabel{fig:arch-m30}{{A.16}{70}{Sơ đồ kiến trúc Method 30 (BookTypo-DINO)}{figure.caption.112}{}}
+\newlabel{fig:arch-m30@cref}{{[figure][16][2147483647,1]A.16}{[1][70][]70}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3.6}Method 31 -- BookConsist-DINO}{70}{subsection.A.3.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {A.17}{\ignorespaces Sơ đồ kiến trúc Method 31 (BookConsist-DINO).}}{71}{figure.caption.113}\protected@file@percent }
+\newlabel{fig:arch-m31}{{A.17}{71}{Sơ đồ kiến trúc Method 31 (BookConsist-DINO)}{figure.caption.113}{}}
+\newlabel{fig:arch-m31@cref}{{[figure][17][2147483647,1]A.17}{[1][70][]71}}
+\@writefile{toc}{\contentsline {chapter}{\numberline {B}Cấu trúc kho mã nguồn và hướng dẫn tái lập}{72}{appendix.B}\protected@file@percent }
 \@writefile{lof}{\addvspace {10\p@ }}
 \@writefile{lot}{\addvspace {10\p@ }}
-\newlabel{app:repo}{{B}{69}{Cấu trúc kho mã nguồn và hướng dẫn tái lập}{appendix.B}{}}
-\newlabel{app:repo@cref}{{[appendix][2][2147483647]B}{[1][69][]69}}
-\@writefile{toc}{\contentsline {paragraph}{Các lệnh tái lập chính:}{69}{lstlisting.B.-2}\protected@file@percent }
-\newlabel{LastPage}{{}{70}{}{page.70}{}}
-\xdef\lastpage@lastpage{70}
-\xdef\lastpage@lastpageHy{70}
+\newlabel{app:repo}{{B}{72}{Cấu trúc kho mã nguồn và hướng dẫn tái lập}{appendix.B}{}}
+\newlabel{app:repo@cref}{{[appendix][2][2147483647]B}{[1][72][]72}}
+\@writefile{toc}{\contentsline {paragraph}{Các lệnh tái lập chính:}{72}{lstlisting.B.-2}\protected@file@percent }
+\newlabel{LastPage}{{}{73}{}{page.73}{}}
+\xdef\lastpage@lastpage{73}
+\xdef\lastpage@lastpageHy{73}
 \abx@aux@read@bbl@mdfivesum{32D4909272EAC4287D30ADDE06F0430E}
 \abx@aux@defaultrefcontext{0}{pfitzmann2022doclaynet}{none/global//global/global}
 \abx@aux@defaultrefcontext{0}{zhong2019publaynet}{none/global//global/global}
@@ -984,4 +1019,4 @@
 \abx@aux@defaultlabelprefix{0}{chen2024rodla}{}
 \abx@aux@defaultlabelprefix{0}{wang2024comphrdoc}{}
 \abx@aux@defaultlabelprefix{0}{bolya2020tide}{}
-\gdef \@abspage@last{84}
+\gdef \@abspage@last{87}

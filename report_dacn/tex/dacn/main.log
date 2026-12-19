@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  16 DEC 2026 12:56
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  18 DEC 2026 16:48
  restricted system commands enabled.
 **tex/dacn/main.tex
 (./tex/dacn/main.tex
@@ -1608,32 +1608,32 @@ Package csquotes Info: Redefining alias 'default' -> 'english'.
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.aux)
 \openout1 = main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 99.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 98.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 9
-9.
+8.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 99.
-LaTeX Font Info:    ... okay on input line 99.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 98.
+LaTeX Font Info:    ... okay on input line 98.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -1672,13 +1672,13 @@ LaTeX Font Info:    ... okay on input line 99.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen331
 \MT@vwid@rightmargin=\dimen332
-LaTeX Info: Redefining \microtypecontext on input line 99.
-Package microtype Info: Applying patch `item' on input line 99.
-Package microtype Info: Applying patch `toc' on input line 99.
-Package microtype Info: Applying patch `eqnum' on input line 99.
-Package microtype Info: Applying patch `footnote' on input line 99.
-Package microtype Info: Applying patch `verbatim' on input line 99.
-LaTeX Info: Redefining \microtypesetup on input line 99.
+LaTeX Info: Redefining \microtypecontext on input line 98.
+Package microtype Info: Applying patch `item' on input line 98.
+Package microtype Info: Applying patch `toc' on input line 98.
+Package microtype Info: Applying patch `eqnum' on input line 98.
+Package microtype Info: Applying patch `footnote' on input line 98.
+Package microtype Info: Applying patch `verbatim' on input line 98.
+LaTeX Info: Redefining \microtypesetup on input line 98.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1764,9 +1764,9 @@ Package biblatex Info: Data encoding 'utf8' specified.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
  (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.bbl)
-Package biblatex Info: Reference section=0 on input line 99.
-Package biblatex Info: Reference segment=0 on input line 99.
-Package hyperref Info: Link coloring ON on input line 99.
+Package biblatex Info: Reference section=0 on input line 98.
+Package biblatex Info: Reference segment=0 on input line 98.
+Package hyperref Info: Link coloring ON on input line 98.
 
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.out)
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.out)
@@ -1776,10 +1776,10 @@ Package hyperref Info: Link coloring ON on input line 99.
 <media/logo/hcmut.png, id=474, 291.0072pt x 293.898pt>
 File: media/logo/hcmut.png Graphic file (type png)
 <use media/logo/hcmut.png>
-Package luatex.def Info: media/logo/hcmut.png  used on input line 100.
+Package luatex.def Info: media/logo/hcmut.png  used on input line 99.
 (luatex.def)             Requested size: 86.70337pt x 87.56465pt.
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
-00.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
+9.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1788,32 +1788,32 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmr' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
-00.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
+9.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-100.
+99.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-100.
+99.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 100.
+(Font)              <10> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 100.
+(Font)              <7> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 100.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 100
-.
+(Font)              <5> on input line 99.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 99.
+
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
@@ -1821,8 +1821,8 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 100
-.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 99.
+
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -1831,13 +1831,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <24.88> on input line 100.
+(Font)              <24.88> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.74> on input line 100.
+(Font)              <20.74> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 100.
+(Font)              <17.28> on input line 99.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 100.
+(Font)              <14.4> on input line 99.
 
 [1
 
@@ -1856,7 +1856,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
 (Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 11
-1.
+0.
 
 [4] (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn/main.toc
 [5
@@ -2214,12 +2214,12 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
 Here is how much of LuaTeX's memory you used:
  53528 strings out of 476497
- 596197,2373549 words of node,token memory allocated
+ 596202,2373549 words of node,token memory allocated
  1565 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 3 glyph, 24
 5 attribute, 75 glue_spec, 124 attribute_list, 3 write, 31 pdf_action nodes
-   avail lists: 1:5,2:8051,3:2250,4:13584,5:11355,6:380,7:14825,8:99,9:28450,10:
-49,11:1096
+   avail lists: 1:13,2:8051,3:2248,4:13584,5:11355,6:380,7:14827,8:98,9:28450,10
+:49,11:1096
  73698 multiletter control sequences out of 65536+600000
  148 fonts using 43971439 bytes
  99i,17n,102p,1913b,2219s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -2267,7 +2267,7 @@ l/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData/Local/
 Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pr
 ograms/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (119 pages, 13899833 bytes).
+Output written on main.pdf (119 pages, 13896702 bytes).
 
 PDF statistics: 2346 PDF objects out of 2487 (max. 8388607)
  605 named destinations out of 1000 (max. 131072)

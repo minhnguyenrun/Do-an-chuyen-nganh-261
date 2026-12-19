@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  18 DEC 2026 16:31
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  19 DEC 2026 09:27
  restricted system commands enabled.
 **tex/dacn_vi/main.tex
 (./tex/dacn_vi/main.tex
@@ -1633,32 +1633,32 @@ Package csquotes Info: Redefining alias 'default' -> 'english'.
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.aux)
 \openout1 = main.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 95.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 94.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 9
-5.
+4.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
 File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 95.
-LaTeX Font Info:    ... okay on input line 95.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 94.
+LaTeX Font Info:    ... okay on input line 94.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -1697,13 +1697,13 @@ LaTeX Font Info:    ... okay on input line 95.
 Package microtype Info: Patching varwidth to enable character protrusion.
 \MT@vwid@leftmargin=\dimen331
 \MT@vwid@rightmargin=\dimen332
-LaTeX Info: Redefining \microtypecontext on input line 95.
-Package microtype Info: Applying patch `item' on input line 95.
-Package microtype Info: Applying patch `toc' on input line 95.
-Package microtype Info: Applying patch `eqnum' on input line 95.
-Package microtype Info: Applying patch `footnote' on input line 95.
-Package microtype Info: Applying patch `verbatim' on input line 95.
-LaTeX Info: Redefining \microtypesetup on input line 95.
+LaTeX Info: Redefining \microtypecontext on input line 94.
+Package microtype Info: Applying patch `item' on input line 94.
+Package microtype Info: Applying patch `toc' on input line 94.
+Package microtype Info: Applying patch `eqnum' on input line 94.
+Package microtype Info: Applying patch `footnote' on input line 94.
+Package microtype Info: Applying patch `verbatim' on input line 94.
+LaTeX Info: Redefining \microtypesetup on input line 94.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1781,7 +1781,7 @@ Package biblatex Info: ... file 'vietnamese.lbx' not found.
 
 
 Package biblatex Warning: Language 'vietnamese' not supported.
-(biblatex)                Using dummy definitions on input line 95.
+(biblatex)                Using dummy definitions on input line 94.
 
 Package biblatex Info: LuaTeX detected.
 (biblatex)             Assuming input encoding 'utf8'.
@@ -1796,22 +1796,22 @@ Package biblatex Info: Data encoding 'utf8' specified.
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.bbl)
-Package biblatex Info: Reference section=0 on input line 95.
-Package biblatex Info: Reference segment=0 on input line 95.
-Package hyperref Info: Link coloring ON on input line 95.
+Package biblatex Info: Reference section=0 on input line 94.
+Package biblatex Info: Reference segment=0 on input line 94.
+Package hyperref Info: Link coloring ON on input line 94.
 
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.out)
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.out)
 \@outlinefile=\write5
 
 \openout5 = main.out
-<media/logo/hcmut.png, id=422, 291.0072pt x 293.898pt>
+<media/logo/hcmut.png, id=386, 291.0072pt x 293.898pt>
 File: media/logo/hcmut.png Graphic file (type png)
 <use media/logo/hcmut.png>
-Package luatex.def Info: media/logo/hcmut.png  used on input line 96.
+Package luatex.def Info: media/logo/hcmut.png  used on input line 95.
 (luatex.def)             Requested size: 86.70337pt x 87.56465pt.
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 9
-6.
+5.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -1821,30 +1821,30 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 9
-6.
+5.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-96.
+95.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-96.
+95.
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 96.
+(Font)              <10> on input line 95.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 96.
+(Font)              <7> on input line 95.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 96.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 96.
+(Font)              <5> on input line 95.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 95.
 
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
@@ -1853,7 +1853,7 @@ File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 96.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 95.
 
 
 (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
@@ -1863,13 +1863,13 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <24.88> on input line 96.
+(Font)              <24.88> on input line 95.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <20.74> on input line 96.
+(Font)              <20.74> on input line 95.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <17.28> on input line 96.
+(Font)              <17.28> on input line 95.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 96.
+(Font)              <14.4> on input line 95.
 
 [1
 
@@ -1884,6 +1884,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 8.
 ) [4
 
 ]
@@ -1893,7 +1895,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 ]
 
 LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
-(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 76
+(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 91
 .
 
 [6] [7])
@@ -1954,13 +1956,13 @@ Chương 4.
 [19
 
 ] [20] [21]
-<media/figures/dq_hist.png, id=1167, 794.97pt x 274.626pt>
+<media/figures/dq_hist.png, id=1139, 794.97pt x 274.626pt>
 File: media/figures/dq_hist.png Graphic file (type png)
 <use media/figures/dq_hist.png>
 Package luatex.def Info: media/figures/dq_hist.png  used on input line 146.
 (luatex.def)             Requested size: 452.9679pt x 156.48396pt.
  [22]
-<media/figures/dq_outliers.png, id=1178, 982.872pt x 296.00587pt>
+<media/figures/dq_outliers.png, id=1150, 982.872pt x 296.00587pt>
 File: media/figures/dq_outliers.png Graphic file (type png)
 <use media/figures/dq_outliers.png>
 Package luatex.def Info: media/figures/dq_outliers.png  used on input line 153.
@@ -1971,107 +1973,150 @@ x/dacn_vi/ch5_giaiphap.tex [25]
 Chương 5.
 [26
 
-] [27]
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <12> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 79.
- [28]
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 84.
-<media/figures/m10_layout_repeat.png, id=1262, 1806.75pt x 426.393pt>
+]
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 56.
+ [27]
+<media/figures/arch_method20.png, id=1218, 1076.4945pt x 442.161pt>
+File: media/figures/arch_method20.png Graphic file (type png)
+<use media/figures/arch_method20.png>
+Package luatex.def Info: media/figures/arch_method20.png  used on input line 73
+.
+(luatex.def)             Requested size: 430.31812pt x 176.74657pt.
+ [28] [29<./media/figures/arch_method20.png>]
+<media/figures/arch_method21.png, id=1243, 1076.4945pt x 442.161pt>
+File: media/figures/arch_method21.png Graphic file (type png)
+<use media/figures/arch_method21.png>
+Package luatex.def Info: media/figures/arch_method21.png  used on input line 96
+.
+(luatex.def)             Requested size: 430.31812pt x 176.74657pt.
+<media/figures/m10_layout_repeat.png, id=1245, 1806.75pt x 426.393pt>
 File: media/figures/m10_layout_repeat.png Graphic file (type png)
 <use media/figures/m10_layout_repeat.png>
 Package luatex.def Info: media/figures/m10_layout_repeat.png  used on input lin
-e 91.
-(luatex.def)             Requested size: 434.85222pt x 102.62268pt.
- [29<./media/figures/m10_layout_repeat.png>] [30] [31])
-(./tex/dacn_vi/ch6_danhgia.tex [32]
-Chương 6.
-[33
+e 114.
+(luatex.def)             Requested size: 425.79092pt x 100.48213pt.
+ [30<./media/figures/arch_method21.png>]
+<media/figures/arch_method26.png, id=1256, 1016.0505pt x 442.161pt>
+File: media/figures/arch_method26.png Graphic file (type png)
+<use media/figures/arch_method26.png>
+Package luatex.def Info: media/figures/arch_method26.png  used on input line 13
+0.
+(luatex.def)             Requested size: 430.31812pt x 187.26486pt.
+ [31<./media/figures/m10_layout_repeat.png><./media/figures/arch_method26.png>]
+<media/figures/arch_method30.png, id=1271, 1016.0505pt x 442.161pt>
+File: media/figures/arch_method30.png Graphic file (type png)
+<use media/figures/arch_method30.png>
+Package luatex.def Info: media/figures/arch_method30.png  used on input line 15
+6.
+(luatex.def)             Requested size: 430.31812pt x 187.26486pt.
+ [32<./media/figures/arch_method30.png>]
+Overfull \hbox (21.1015pt too wide) in paragraph at lines 181--183
+\TU/LatinModernRoman(0)/m/sc/10 Đầu ra kết hợp \TU/lmtt/m/n/10 IoUAwareSc
+oreHead \TU/LatinModernRoman(0)/m/sc/10 ($\OML/lmm/m/it/10 s \OT1/lmr/m/n/10 = 
+\OML/lmm/m/it/10 p[] \OMS/lmsy/m/n/10  [][]$\TU/LatinModernRoman(0)/m/sc/10 ), hu
+ấn luyện bằng hàm \TU/lmtt/m/n/10 Cascade35AlignMPDIoULoss
+ []
 
-] [34] [35]
+[33]
+<media/figures/arch_cascade35.png, id=1296, 975.3165pt x 389.9295pt>
+File: media/figures/arch_cascade35.png Graphic file (type png)
+<use media/figures/arch_cascade35.png>
+Package luatex.def Info: media/figures/arch_cascade35.png  used on input line 1
+89.
+(luatex.def)             Requested size: 452.9679pt x 181.0952pt.
+LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 208.
+ [34<./media/figures/arch_cascade35.png>] [35])
+(./tex/dacn_vi/ch6_danhgia.tex [36]
+Chương 6.
+[37
+
+] [38] [39]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 127.
-<media/figures/baseline_overview.png, id=1338, 1040.688pt x 361.35pt>
+<media/figures/baseline_overview.png, id=1368, 1040.688pt x 361.35pt>
 File: media/figures/baseline_overview.png Graphic file (type png)
 <use media/figures/baseline_overview.png>
 Package luatex.def Info: media/figures/baseline_overview.png  used on input lin
 e 134.
 (luatex.def)             Requested size: 452.9679pt x 157.27971pt.
- [36]
-<media/figures/baseline_perclass_f1.png, id=1361, 1026.234pt x 295.9785pt>
+ [40]
+<media/figures/baseline_perclass_f1.png, id=1391, 1026.234pt x 295.9785pt>
 File: media/figures/baseline_perclass_f1.png Graphic file (type png)
 <use media/figures/baseline_perclass_f1.png>
 Package luatex.def Info: media/figures/baseline_perclass_f1.png  used on input 
 line 141.
 (luatex.def)             Requested size: 452.9679pt x 130.6419pt.
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <14.4> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 153.
- [37<./media/figures/baseline_overview.png><./media/figures/baseline_perclass_f1
+ [41<./media/figures/baseline_overview.png><./media/figures/baseline_perclass_f1
 .png>]
-<media/figures/perclass_method20.png, id=1380, 1026.234pt x 354.123pt>
+<media/figures/perclass_method20.png, id=1407, 1026.234pt x 354.123pt>
 File: media/figures/perclass_method20.png Graphic file (type png)
 <use media/figures/perclass_method20.png>
 Package luatex.def Info: media/figures/perclass_method20.png  used on input lin
-e 165.
+e 166.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
-<media/figures/perclass_method26.png, id=1382, 1026.234pt x 354.123pt>
+<media/figures/perclass_method21.png, id=1409, 1026.234pt x 354.123pt>
+File: media/figures/perclass_method21.png Graphic file (type png)
+<use media/figures/perclass_method21.png>
+Package luatex.def Info: media/figures/perclass_method21.png  used on input lin
+e 176.
+(luatex.def)             Requested size: 452.9679pt x 156.3063pt.
+<media/figures/perclass_method26.png, id=1411, 1026.234pt x 354.123pt>
 File: media/figures/perclass_method26.png Graphic file (type png)
 <use media/figures/perclass_method26.png>
 Package luatex.def Info: media/figures/perclass_method26.png  used on input lin
-e 175.
+e 186.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
-<media/figures/perclass_method30.png, id=1384, 1026.234pt x 354.123pt>
+ [42<./media/figures/perclass_method20.png><./media/figures/perclass_method21.pn
+g>]
+<media/figures/perclass_method30.png, id=1424, 1026.234pt x 354.123pt>
 File: media/figures/perclass_method30.png Graphic file (type png)
 <use media/figures/perclass_method30.png>
 Package luatex.def Info: media/figures/perclass_method30.png  used on input lin
-e 185.
+e 196.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
- [38<./media/figures/perclass_method20.png><./media/figures/perclass_method26.pn
-g>]
-<media/figures/perclass_method31.png, id=1397, 1026.234pt x 354.123pt>
-File: media/figures/perclass_method31.png Graphic file (type png)
-<use media/figures/perclass_method31.png>
-Package luatex.def Info: media/figures/perclass_method31.png  used on input lin
-e 195.
+<media/figures/perclass_cascade35.png, id=1426, 1026.234pt x 354.123pt>
+File: media/figures/perclass_cascade35.png Graphic file (type png)
+<use media/figures/perclass_cascade35.png>
+Package luatex.def Info: media/figures/perclass_cascade35.png  used on input li
+ne 206.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
- [39<./media/figures/perclass_method30.png><./media/figures/perclass_method31.pn
+ [43<./media/figures/perclass_method26.png><./media/figures/perclass_method30.pn
 g>]
-LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <9> not available
-(Font)              Font shape `TU/lmtt/b/n' tried instead on input line 239.
- [40]
-<media/figures/overall_m15_31_comparison.png, id=1421, 1084.05pt x 520.344pt>
+<media/figures/overall_m15_31_comparison.png, id=1440, 1098.504pt x 534.798pt>
 File: media/figures/overall_m15_31_comparison.png Graphic file (type png)
 <use media/figures/overall_m15_31_comparison.png>
 Package luatex.def Info: media/figures/overall_m15_31_comparison.png  used on i
-nput line 265.
-(luatex.def)             Requested size: 452.9679pt x 217.42346pt.
- [41]
-Overfull \hbox (1.76265pt too wide) in paragraph at lines 309--323
+nput line 221.
+(luatex.def)             Requested size: 452.9679pt x 220.51714pt.
+ [44<./media/figures/perclass_cascade35.png><./media/figures/overall_m15_31_comp
+arison.png>]
+Overfull \hbox (69.36176pt too wide) in paragraph at lines 266--280
  [][] 
  []
 
-[42<./media/figures/overall_m15_31_comparison.png>])
-(./tex/dacn_vi/ch7_kehoach.tex [43]
+[45]) (./tex/dacn_vi/ch7_kehoach.tex [46]
 Chương 7.
-[44
+[47
 
-] [45] [46] [47] [48]
+] [48] [49] [50] [51]
 Overfull \hbox (34.32468pt too wide) in paragraph at lines 155--156
  [][] 
  []
 
-[49]) (./tex/dacn_vi/ch8_ketluan.tex [50]
+[52]) (./tex/dacn_vi/ch8_ketluan.tex [53]
 Chương 8.
-[51
+[54
 
-]) [52] [53
+]) [55] [56
 
-] [54] [55] [56] (./tex/dacn_vi/appendix.tex [57]
+] [57] [58] [59] (./tex/dacn_vi/appendix.tex [60]
 Phụ lục A.
-[58
+[61
 
 ]
-<media/figures/arch_method15.png, id=1576, 1076.4945pt x 442.161pt>
+<media/figures/arch_method15.png, id=1594, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method15.png Graphic file (type png)
 <use media/figures/arch_method15.png>
 Package luatex.def Info: media/figures/arch_method15.png  used on input line 40
@@ -2089,99 +2134,95 @@ mm/m/it/10 ;\OT1/lmr/m/n/10 35[] \OMS/lmsy/m/n/10  \U/msb/m/n/10 I\OT1/lmr/m/n
 /10 [[]]\OML/lmm/m/it/10 :
  []
 
-<media/figures/arch_method16.png, id=1578, 1076.4945pt x 442.161pt>
+<media/figures/arch_method16.png, id=1596, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method16.png Graphic file (type png)
 <use media/figures/arch_method16.png>
 Package luatex.def Info: media/figures/arch_method16.png  used on input line 53
 .
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
-[59<./media/figures/arch_method15.png>]
-<media/figures/arch_method17.png, id=1590, 1076.4945pt x 442.161pt>
+[62<./media/figures/arch_method15.png>]
+<media/figures/arch_method17.png, id=1608, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method17.png Graphic file (type png)
 <use media/figures/arch_method17.png>
 Package luatex.def Info: media/figures/arch_method17.png  used on input line 65
 .
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
-<media/figures/arch_method18.png, id=1592, 1076.4945pt x 442.161pt>
+<media/figures/arch_method18.png, id=1610, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method18.png Graphic file (type png)
 <use media/figures/arch_method18.png>
 Package luatex.def Info: media/figures/arch_method18.png  used on input line 77
 .
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
- [60<./media/figures/arch_method16.png><./media/figures/arch_method17.png>]
-<media/figures/arch_method19.png, id=1604, 1076.4945pt x 442.161pt>
+ [63<./media/figures/arch_method16.png><./media/figures/arch_method17.png>]
+<media/figures/arch_method19.png, id=1622, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method19.png Graphic file (type png)
 <use media/figures/arch_method19.png>
 Package luatex.def Info: media/figures/arch_method19.png  used on input line 89
 .
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
-<media/figures/arch_method20.png, id=1607, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method20.png Graphic file (type png)
 <use media/figures/arch_method20.png>
 Package luatex.def Info: media/figures/arch_method20.png  used on input line 10
 2.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
- [61<./media/figures/arch_method18.png><./media/figures/arch_method19.png>]
-<media/figures/arch_method21.png, id=1620, 1076.4945pt x 442.161pt>
+ [64<./media/figures/arch_method18.png><./media/figures/arch_method19.png>]
 File: media/figures/arch_method21.png Graphic file (type png)
 <use media/figures/arch_method21.png>
 Package luatex.def Info: media/figures/arch_method21.png  used on input line 11
 4.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
-<media/figures/arch_method22.png, id=1622, 1076.4945pt x 442.161pt>
+<media/figures/arch_method22.png, id=1638, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method22.png Graphic file (type png)
 <use media/figures/arch_method22.png>
 Package luatex.def Info: media/figures/arch_method22.png  used on input line 12
 6.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
- [62<./media/figures/arch_method20.png><./media/figures/arch_method21.png>]
-<media/figures/arch_method23.png, id=1634, 1076.4945pt x 442.161pt>
+ [65]
+<media/figures/arch_method23.png, id=1648, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method23.png Graphic file (type png)
 <use media/figures/arch_method23.png>
 Package luatex.def Info: media/figures/arch_method23.png  used on input line 13
 8.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
-<media/figures/arch_method24.png, id=1636, 1076.4945pt x 442.161pt>
+<media/figures/arch_method24.png, id=1650, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method24.png Graphic file (type png)
 <use media/figures/arch_method24.png>
 Package luatex.def Info: media/figures/arch_method24.png  used on input line 15
 0.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
- [63<./media/figures/arch_method22.png><./media/figures/arch_method23.png>]
-<media/figures/arch_method25.png, id=1649, 1076.4945pt x 442.161pt>
+ [66<./media/figures/arch_method22.png><./media/figures/arch_method23.png>]
+<media/figures/arch_method25.png, id=1663, 1076.4945pt x 442.161pt>
 File: media/figures/arch_method25.png Graphic file (type png)
 <use media/figures/arch_method25.png>
 Package luatex.def Info: media/figures/arch_method25.png  used on input line 16
 2.
 (luatex.def)             Requested size: 416.72963pt x 171.16693pt.
- [64<./media/figures/arch_method24.png><./media/figures/arch_method25.png>]
-<media/figures/arch_method26.png, id=1660, 1016.0505pt x 442.161pt>
+ [67<./media/figures/arch_method24.png><./media/figures/arch_method25.png>]
 File: media/figures/arch_method26.png Graphic file (type png)
 <use media/figures/arch_method26.png>
 Package luatex.def Info: media/figures/arch_method26.png  used on input line 17
 7.
 (luatex.def)             Requested size: 416.72963pt x 181.3479pt.
-<media/figures/arch_method27.png, id=1662, 1016.0505pt x 442.161pt>
+<media/figures/arch_method27.png, id=1676, 1016.0505pt x 442.161pt>
 File: media/figures/arch_method27.png Graphic file (type png)
 <use media/figures/arch_method27.png>
 Package luatex.def Info: media/figures/arch_method27.png  used on input line 18
 9.
 (luatex.def)             Requested size: 416.72963pt x 181.3479pt.
- [65<./media/figures/arch_method26.png>]
-<media/figures/arch_method28.png, id=1673, 1016.0505pt x 442.161pt>
+ [68]
+<media/figures/arch_method28.png, id=1686, 1016.0505pt x 442.161pt>
 File: media/figures/arch_method28.png Graphic file (type png)
 <use media/figures/arch_method28.png>
 Package luatex.def Info: media/figures/arch_method28.png  used on input line 20
 1.
 (luatex.def)             Requested size: 416.72963pt x 181.3479pt.
-<media/figures/arch_method29.png, id=1675, 1016.0505pt x 442.161pt>
+<media/figures/arch_method29.png, id=1688, 1016.0505pt x 442.161pt>
 File: media/figures/arch_method29.png Graphic file (type png)
 <use media/figures/arch_method29.png>
 Package luatex.def Info: media/figures/arch_method29.png  used on input line 21
 3.
 (luatex.def)             Requested size: 416.72963pt x 181.3479pt.
- [66<./media/figures/arch_method27.png><./media/figures/arch_method28.png>]
-<media/figures/arch_method30.png, id=1687, 1016.0505pt x 442.161pt>
+ [69<./media/figures/arch_method27.png><./media/figures/arch_method28.png>]
 File: media/figures/arch_method30.png Graphic file (type png)
 <use media/figures/arch_method30.png>
 Package luatex.def Info: media/figures/arch_method30.png  used on input line 22
@@ -2198,20 +2239,19 @@ m/n/10 L[] \OT1/lmr/m/n/10 = \OMS/lmsy/m/n/10 L[] \OT1/lmr/m/n/10 + \OMS/lmsy/m
 lmr/bx/n/10 p[] \OMS/lmsy/m/n/10 k [][]\OML/lmm/m/it/10 :
  []
 
-<media/figures/arch_method31.png, id=1689, 1016.0505pt x 442.161pt>
+<media/figures/arch_method31.png, id=1701, 1016.0505pt x 442.161pt>
 File: media/figures/arch_method31.png Graphic file (type png)
 <use media/figures/arch_method31.png>
 Package luatex.def Info: media/figures/arch_method31.png  used on input line 23
 8.
 (luatex.def)             Requested size: 416.72963pt x 181.3479pt.
-[67<./media/figures/arch_method29.png><./media/figures/arch_method30.png>]
-[68<./media/figures/arch_method31.png>]
+[70<./media/figures/arch_method29.png>] [71<./media/figures/arch_method31.png>]
 Phụ lục B.
-[69
+[72
 
 ]) 
 AED: lastpage setting LastPage
-[70]
+[73]
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -2225,7 +2265,7 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 127E733685041AD23E02D3B5FE8D4E75;30120.
+(rerunfilecheck)             Checksum: F3064FE8D20335715AD470C96C187781;27591.
 
 Package biblatex Warning: Please (re)run BibTeX on the file(s):
 (biblatex)                main
@@ -2237,36 +2277,36 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53275 strings out of 476497
- 596187,2373549 words of node,token memory allocated
- 1714 words of node memory still in use:
+ 53340 strings out of 476497
+ 596196,2373549 words of node,token memory allocated
+ 2032 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 4 kern, 1 penalty, 1 margin_ke
-rn, 3 glyph, 325 attribute, 75 glue_spec, 164 attribute_list, 3 write, 16 pdf_ac
+rn, 3 glyph, 419 attribute, 75 glue_spec, 211 attribute_list, 3 write, 22 pdf_ac
 tion nodes
-   avail lists: 1:5,2:8579,3:1231,4:15126,5:12654,6:305,7:11441,8:118,9:31614,10
-:47,11:1206
- 73576 multiletter control sequences out of 65536+600000
- 155 fonts using 44871879 bytes
+   avail lists: 1:6,2:8582,3:1231,4:15124,5:12650,6:304,7:12569,8:119,9:31614,10
+:47,11:1208
+ 73602 multiletter control sequences out of 65536+600000
+ 154 fonts using 44745471 bytes
  99i,19n,102p,1961b,2223s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman8-
-bold.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/
-lmroman6-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/openty
-pe/public/lm/lmroman8-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/
-fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts
-/enc/dvips/lm/lm-mathit.enc}<//?/c:/users/thien/appdata/local/programs/miktex/fo
-nts/opentype/public/lm/lmmono9-regular.otf><//?/c:/users/thien/appdata/local/pro
-grams/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf><C:/Users/thien/AppDat
-a/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-italic.otf>{C:/Users/t
-hien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}<//?/c:/user
-s/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono8-regular.o
-tf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lm
-roman5-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/
-public/lm/lmroman7-bold.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/
-opentype/public/lm/lmroman9-italic.otf><//?/c:/users/thien/appdata/local/program
-s/miktex/fonts/opentype/public/lm/lmroman7-regular.otf>{C:/Users/thien/AppData/L
-ocal/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}<//?/c:/users/thien/appdat
-a/local/programs/miktex/fonts/opentype/public/lm/lmroman9-regular.otf><C:/Users/
-thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-bold.otf><
+bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
+/lm/lmroman8-regular.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc
+/dvips/lm/lm-rm.enc}{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvip
+s/lm/lm-mathit.enc}<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/
+public/lm/lmroman6-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fo
+nts/opentype/public/lm/lmmono9-regular.otf><C:/Users/thien/AppData/Local/Program
+s/MiKTeX/fonts/opentype/public/lm/lmroman7-italic.otf>{C:/Users/thien/AppData/Lo
+cal/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}<//?/c:/users/thien/appdata
+/local/programs/miktex/fonts/opentype/public/lm/lmmono8-regular.otf><//?/c:/user
+s/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman5-regular.
+otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmrom
+an7-bold.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public
+/lm/lmroman9-italic.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/
+opentype/public/lm/lmroman7-regular.otf>{C:/Users/thien/AppData/Local/Programs/M
+iKTeX/fonts/enc/dvips/lm/lm-mathex.enc}<//?/c:/users/thien/appdata/local/program
+s/miktex/fonts/opentype/public/lm/lmroman9-regular.otf><C:/Users/thien/AppData/L
+ocal/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-bold.otf><//?/c:/users/th
+ien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmonolt10-bold.otf><
 //?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono
 10-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/publ
 ic/lm/lmroman10-italic.otf><//?/c:/users/thien/appdata/local/programs/miktex/fon
@@ -2295,9 +2335,9 @@ ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Users/thien/AppData
 /Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/L
 ocal/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Loc
 al/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (84 pages, 9057150 bytes).
+Output written on main.pdf (87 pages, 9480338 bytes).
 
-PDF statistics: 1955 PDF objects out of 2073 (max. 8388607)
- 457 named destinations out of 1000 (max. 131072)
- 848 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 1965 PDF objects out of 2073 (max. 8388607)
+ 478 named destinations out of 1000 (max. 131072)
+ 776 words of extra memory for PDF output out of 10000 (max. 100000000)
 

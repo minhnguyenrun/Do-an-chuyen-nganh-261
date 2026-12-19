@@ -7,36 +7,42 @@
 \contentsline {figure}{\numberline {4.1}{\ignorespaces (a) Phân bố độ nghiêng ước lượng trên các trang văn bản; (b) phân bố chỉ số nhiễu $\hat \sigma $ theo sáu miền tài liệu của DocLayNet test.}}{23}{figure.caption.33}%
 \contentsline {figure}{\numberline {4.2}{\ignorespaces Bốn mẫu trang đại diện từ DocLayNet test: (a) báo cáo tài chính số sạch, (b) bài báo khoa học hai cột, (c) bằng sáng chế quét xám có nhiễu cao hơn ($\hat \sigma =6{,}24$) và (d) trang ảnh nền tối gây báo động giả cho bộ ước lượng nghiêng.}}{23}{figure.caption.34}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces Sơ đồ khối kiến trúc Pipeline phân tích bố cục ảnh tài liệu đầu-cuối gồm ba mô-đun nối tiếp và nhánh chuyên dụng bảng.}}{27}{figure.caption.35}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu (đầu trang, chân trang, lề cột và cấu trúc đề mục) — cơ sở khoa học cho hướng khai thác ngữ cảnh tài liệu.}}{29}{figure.caption.37}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Khung kiến trúc Pipeline phân tích bố cục ảnh tài liệu tổng thể dùng chung cho cả năm pipeline đề xuất.}}{27}{figure.caption.35}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Sơ đồ kiến trúc Pipeline 1 (\texttt {DFINE-DINO}): bổ sung $P_2$ ở bộ giải mã kết hợp tinh chỉnh phân phối cạnh rời rạc FDR và tự chưng cất GO-LSD.}}{29}{figure.caption.39}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Sơ đồ kiến trúc Pipeline 2 (\texttt {DEIM-Align-DINO}): hàm mất mát MAL, tăng cường Document Dense-O2O, phạt gộp/tách và suy luận không cần NMS.}}{30}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Minh họa tính lặp lại bố cục giữa các trang cùng một tài liệu — cơ sở khoa học của Pipeline 3 và Pipeline 4.}}{31}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Sơ đồ kiến trúc Pipeline 3 (\texttt {BookMap-DINO}): nhánh phụ bản đồ tiên nghiệm LOO 22 kênh hòa trộn Zero-Init vào 4 tầng neck.}}{31}{figure.caption.48}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Sơ đồ kiến trúc Pipeline 4 (\texttt {BookTypo-DINO + cell-snap}): lưới kiểu chữ 12 kênh chuẩn hóa toàn tài liệu và hậu xử lý căn biên ô chữ PDF.}}{32}{figure.caption.52}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Sơ đồ kiến trúc 3 tầng của Pipeline 5 (\texttt {Cascade-3.5}): hợp nhất đề xuất YOLO vào bộ giải mã M2Doc-DINO, tinh chỉnh $P_2$ và bảo toàn hình học Tầng 0.}}{34}{figure.caption.56}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}}{36}{figure.caption.46}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}}{37}{figure.caption.48}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}}{37}{figure.caption.49}%
-\contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt {DFINE-DINO} (Method 20, thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{38}{figure.caption.52}%
-\contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt {BookMap-DINO} (Method 26, \#1 thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{38}{figure.caption.54}%
-\contentsline {figure}{\numberline {6.6}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt {BookTypo-DINO + cell-snap} (Method 30, \#1 toàn bảng) và \texttt {DINO+M2Doc} gốc.}}{39}{figure.caption.56}%
-\contentsline {figure}{\numberline {6.7}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa \texttt {BookConsist-DINO} (Method 31) và \texttt {DINO+M2Doc} gốc.}}{39}{figure.caption.58}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}}{42}{figure.caption.61}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Giả mã phân tích lỗi hai giai đoạn theo IoA trên một trang tài liệu.}}{40}{figure.caption.67}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces So sánh trực quan độ chính xác (Strict/Macro/Loose F1) và thời gian suy luận (thang log) của 7 mô hình có sẵn trên DocLayNet TEST ($^*$chạy trên 50--200 trang do chi phí VLM).}}{41}{figure.caption.69}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Bản đồ nhiệt Strict F1 (\%) theo 11 lớp cùng Micro/Macro F1 của bốn mô hình có sẵn trên trọn vẹn 4.999 trang DocLayNet TEST.}}{41}{figure.caption.70}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 1 (\texttt {DFINE-DINO}) và \texttt {DINO+M2Doc} gốc.}}{42}{figure.caption.73}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 2 (\texttt {DEIM-Align-DINO}, 0-NMS) và \texttt {DINO+M2Doc} gốc.}}{42}{figure.caption.75}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 3 (\texttt {BookMap-DINO}) và \texttt {DINO+M2Doc} gốc.}}{43}{figure.caption.77}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 4 (\texttt {BookTypo-DINO + cell-snap}) và \texttt {DINO+M2Doc} gốc.}}{43}{figure.caption.79}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces So sánh AP (mAP) và Strict F1 theo 11 lớp giữa Pipeline 5 (\texttt {Cascade-3.5}, thuần mạng) và \texttt {DINO+M2Doc} gốc.}}{44}{figure.caption.81}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces So sánh tổng thể các mô hình gốc và chuỗi Method 15--31 trên 4.999 trang DocLayNet TEST: (a) xếp hạng mAP@0,5:0,95 kèm điểm Strict F1; (b) đánh đổi tốc độ suy luận (thang log) và Strict F1.}}{44}{figure.caption.82}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{50}{figure.caption.71}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với 5 cột mốc kiểm tra M1--M5.}}{53}{figure.caption.92}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {A.1}{\ignorespaces Sơ đồ kiến trúc Method 15 (Relation-DINO).}}{59}{figure.caption.76}%
-\contentsline {figure}{\numberline {A.2}{\ignorespaces Sơ đồ kiến trúc Method 16 (Align-DINO).}}{60}{figure.caption.77}%
-\contentsline {figure}{\numberline {A.3}{\ignorespaces Sơ đồ kiến trúc Method 17 (TypoOCR-DINO).}}{60}{figure.caption.78}%
-\contentsline {figure}{\numberline {A.4}{\ignorespaces Sơ đồ kiến trúc Method 18 (HiRes5S-DINO).}}{61}{figure.caption.79}%
-\contentsline {figure}{\numberline {A.5}{\ignorespaces Sơ đồ kiến trúc Method 19 (StructRel-DINO).}}{61}{figure.caption.80}%
-\contentsline {figure}{\numberline {A.6}{\ignorespaces Sơ đồ kiến trúc Method 20 (DFINE-DINO).}}{62}{figure.caption.81}%
-\contentsline {figure}{\numberline {A.7}{\ignorespaces Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO).}}{62}{figure.caption.82}%
-\contentsline {figure}{\numberline {A.8}{\ignorespaces Sơ đồ kiến trúc Method 22 (Synergy-DINO).}}{63}{figure.caption.83}%
-\contentsline {figure}{\numberline {A.9}{\ignorespaces Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout).}}{63}{figure.caption.84}%
-\contentsline {figure}{\numberline {A.10}{\ignorespaces Sơ đồ kiến trúc Method 24 (CellGraph-DINO).}}{64}{figure.caption.85}%
-\contentsline {figure}{\numberline {A.11}{\ignorespaces Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO).}}{64}{figure.caption.86}%
-\contentsline {figure}{\numberline {A.12}{\ignorespaces Sơ đồ kiến trúc Method 26 (BookMap-DINO).}}{65}{figure.caption.87}%
-\contentsline {figure}{\numberline {A.13}{\ignorespaces Sơ đồ kiến trúc Method 27 (BookProto-DINO).}}{66}{figure.caption.88}%
-\contentsline {figure}{\numberline {A.14}{\ignorespaces Sơ đồ kiến trúc Method 28 (BookFeat-DINO).}}{66}{figure.caption.89}%
-\contentsline {figure}{\numberline {A.15}{\ignorespaces Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO).}}{67}{figure.caption.90}%
-\contentsline {figure}{\numberline {A.16}{\ignorespaces Sơ đồ kiến trúc Method 30 (BookTypo-DINO).}}{67}{figure.caption.91}%
-\contentsline {figure}{\numberline {A.17}{\ignorespaces Sơ đồ kiến trúc Method 31 (BookConsist-DINO).}}{68}{figure.caption.92}%
+\contentsline {figure}{\numberline {A.1}{\ignorespaces Sơ đồ kiến trúc Method 15 (Relation-DINO).}}{62}{figure.caption.97}%
+\contentsline {figure}{\numberline {A.2}{\ignorespaces Sơ đồ kiến trúc Method 16 (Align-DINO).}}{63}{figure.caption.98}%
+\contentsline {figure}{\numberline {A.3}{\ignorespaces Sơ đồ kiến trúc Method 17 (TypoOCR-DINO).}}{63}{figure.caption.99}%
+\contentsline {figure}{\numberline {A.4}{\ignorespaces Sơ đồ kiến trúc Method 18 (HiRes5S-DINO).}}{64}{figure.caption.100}%
+\contentsline {figure}{\numberline {A.5}{\ignorespaces Sơ đồ kiến trúc Method 19 (StructRel-DINO).}}{64}{figure.caption.101}%
+\contentsline {figure}{\numberline {A.6}{\ignorespaces Sơ đồ kiến trúc Method 20 (DFINE-DINO).}}{65}{figure.caption.102}%
+\contentsline {figure}{\numberline {A.7}{\ignorespaces Sơ đồ kiến trúc Method 21 (DEIM-Align-DINO).}}{65}{figure.caption.103}%
+\contentsline {figure}{\numberline {A.8}{\ignorespaces Sơ đồ kiến trúc Method 22 (Synergy-DINO).}}{66}{figure.caption.104}%
+\contentsline {figure}{\numberline {A.9}{\ignorespaces Sơ đồ kiến trúc Method 23 (DEIM-DFINE-DocLayout).}}{66}{figure.caption.105}%
+\contentsline {figure}{\numberline {A.10}{\ignorespaces Sơ đồ kiến trúc Method 24 (CellGraph-DINO).}}{67}{figure.caption.106}%
+\contentsline {figure}{\numberline {A.11}{\ignorespaces Sơ đồ kiến trúc Method 25 (Axial-RoDLA-DINO).}}{67}{figure.caption.107}%
+\contentsline {figure}{\numberline {A.12}{\ignorespaces Sơ đồ kiến trúc Method 26 (BookMap-DINO).}}{68}{figure.caption.108}%
+\contentsline {figure}{\numberline {A.13}{\ignorespaces Sơ đồ kiến trúc Method 27 (BookProto-DINO).}}{69}{figure.caption.109}%
+\contentsline {figure}{\numberline {A.14}{\ignorespaces Sơ đồ kiến trúc Method 28 (BookFeat-DINO).}}{69}{figure.caption.110}%
+\contentsline {figure}{\numberline {A.15}{\ignorespaces Sơ đồ kiến trúc Method 29 (AnchorQuery-DINO).}}{70}{figure.caption.111}%
+\contentsline {figure}{\numberline {A.16}{\ignorespaces Sơ đồ kiến trúc Method 30 (BookTypo-DINO).}}{70}{figure.caption.112}%
+\contentsline {figure}{\numberline {A.17}{\ignorespaces Sơ đồ kiến trúc Method 31 (BookConsist-DINO).}}{71}{figure.caption.113}%
 \addvspace {10\p@ }

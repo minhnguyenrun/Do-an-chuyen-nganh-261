@@ -243,7 +243,7 @@ Kết hợp D-FINE (FDR + GO-LSD), chú ý chéo tới cửa sổ trang láng gi
 \chapter{Cấu trúc kho mã nguồn và hướng dẫn tái lập}
 \label{app:repo}
 
-Toàn bộ mã nguồn tải dữ liệu, phân tích chất lượng ảnh, bộ đánh giá thống nhất, các mô hình nền, chuỗi cải tiến và nhánh kiến trúc độc lập được tổ chức theo cấu trúc mô-đun sau:
+Toàn bộ mã nguồn tải dữ liệu, phân tích chất lượng ảnh, bộ đánh giá thống nhất, các mô hình nền và 5 pipeline hoàn thiện được tổ chức theo cấu trúc mô-đun sau:
 
 \begin{lstlisting}
 DO-AN-261/
@@ -261,7 +261,7 @@ DO-AN-261/
 |   |-- dots_ocr/ dots_mocr/ chandra/   # Cac mo hinh nen doi chung (POC)
 |   |-- dino_common/                    # Khung huan luyen va BookContextStore
 |   `-- method15/ ... method31/         # Chuoi thu nghiem cai tien DINO+M2Doc
-|-- method_uni/                 # Nhanh kien truc da tang doc lap GraphCascade-DINO
+|-- method_slice/               # Pipeline 5 Cascade-3.5 (3 tang bao toan hinh hoc)
 |-- benchmarks/overall_max_eval/# Dong co cham diem thong nhat 4.999 trang TEST
 |-- visualization/scripts/      # Truc quan hoa hop bao va phan tich loi
 `-- report_dacn/                # Ma nguon bao cao LaTeX (Tieng Viet & Tieng Anh)
