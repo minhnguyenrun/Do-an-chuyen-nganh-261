@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.5)  20 DEC 2026 20:20
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.5)  20 DEC 2026 23:37
  restricted system commands enabled.
 **slides.tex
 (./slides.tex
@@ -1650,14 +1650,14 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 Here is how much of LuaTeX's memory you used:
  35258 strings out of 475466
  125240,1648299 words of node,token memory allocated
- 14873 words of node memory still in use:
-   137 hlist, 15 vlist, 4 rule, 2 disc, 16 local_par, 10 dir, 14 math, 422 glue, 43 kern, 52 penalty, 10 margin_kern, 710 glyph, 1118 attribute, 63 glue_spec, 560 attribute_list, 4 write, 253 pdf_literal, 90 pdf_colorstack nodes
-   avail lists: 1:2,2:3220,3:1521,4:344,5:235,6:77,7:3447,8:94,9:733,10:28,11:44,12:1
+ 15339 words of node memory still in use:
+   138 hlist, 15 vlist, 4 rule, 5 disc, 16 local_par, 10 dir, 14 math, 433 glue, 48 kern, 53 penalty, 11 margin_kern, 755 glyph, 1118 attribute, 63 glue_spec, 560 attribute_list, 4 write, 253 pdf_literal, 90 pdf_colorstack nodes
+   avail lists: 1:2,2:3220,3:1520,4:343,5:230,6:77,7:3391,8:94,9:732,10:28,11:41,12:1
  57343 multiletter control sequences out of 65536+600000
- 123 fonts using 30036091 bytes
+ 123 fonts using 30036159 bytes
  101i,14n,114p,1002b,2938s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Bold.otf>
-Output written on slides.pdf (29 pages, 5656773 bytes).
+Output written on slides.pdf (29 pages, 5656765 bytes).
 
 PDF statistics: 303 PDF objects out of 1000 (max. 8388607)
  187 compressed objects within 2 object streams

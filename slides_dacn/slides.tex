@@ -715,10 +715,10 @@ Tài liệu dài không snap & \textbf{P3 \code{BookMap}} & 85,52\% mAP, 46,75\%
 \toprule
 \textbf{Mốc thời gian} & \textbf{Sản phẩm bàn giao \& Điều kiện kiểm tra giai đoạn ĐATN (Chương 7)} \\ \midrule
 \textbf{Cuối tuần 2} & Hoàn thiện chuyển đổi khứ hồi COCO, Pascal VOC, YOLO đạt 100\% và bộ kiểm thử tự động cho bộ đánh giá. \\
-\textbf{Cuối tuần 6} & Hoàn thiện Module 1 tiền xử lý OpenCV có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu/nghiêng. \\
-\textbf{Cuối tuần 10} & Chốt kiến trúc bộ phát hiện lõi (detector đa tầng hoặc VLM phù hợp) kèm nhánh trích xuất cấu trúc bảng, module hậu xử lý không gian và cơ chế khôi phục thứ tự đọc. \\
-\textbf{Cuối tuần 14} & Pipeline đầu-cuối chạy thực tế trên 1.000 trang, đánh giá tổng quát tiếng Việt (UIT-DODV + 150--200 trang hành chính/hóa đơn) và bản Demo trực quan. \\
-\textbf{Cuối tuần 16} & Báo cáo hoàn chỉnh, slide bảo vệ và phát hành mã nguồn tái lập đầy đủ. \\
+\textbf{Cuối tuần 6} & Hoàn thiện tiền xử lý có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu và nghiêng. \\
+\textbf{Cuối tuần 10} & Chốt kiến trúc lõi (detector đa tầng kèm nhánh bảng hoặc VLM end-to-end), hoàn thiện hậu xử lý và khôi phục thứ tự đọc. \\
+\textbf{Cuối tuần 14} & End-to-end pipeline chạy thực tế trên 1.000 trang, kết quả đánh giá trên các bộ dữ liệu (kèm tiếng Việt) và bản Demo trực quan. \\
+\textbf{Cuối tuần 16} & Hoàn thiện báo cáo, slide và mã nguồn tái lập đầy đủ. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -877,19 +877,19 @@ Title & 335 & 0,67 & 18,0 & 15,1 & 0,6\% \\
 \begin{column}{0.485\textwidth}
   \begin{accentcardeq}[AlertCrimson]{Giới hạn hiện tại}{5.80cm}
     \begin{itemize}\setlength\itemsep{10pt}
-      \item Chưa ghép nối đo thông lượng đầu-cuối cả 3 module cùng nhánh trích xuất cấu trúc bảng và khôi phục thứ tự đọc.
+      \item Chưa tích hợp hoàn chỉnh end-to-end pipeline từ tiền xử lý ảnh, trích xuất cấu trúc bảng đến hậu xử lý và khôi phục thứ tự đọc.
       \item Số liệu mới kiểm chứng trên DocLayNet (PDF số tiếng Anh), chưa đánh giá trên ảnh quét nhiễu và tài liệu tiếng Việt.
-      \item Tỉ lệ lỗi gộp của \code{Cascade-3.5} (4,43\%) còn dư địa tối ưu; kiến trúc lõi giữ giao diện mở cho cả detector lẫn VLM gọn nhẹ/tách tầng.
+      \item Tỉ lệ lỗi gộp của \code{Cascade-3.5} (4,43\%) còn dư địa tối ưu; kiến trúc lõi giữ thiết kế mở cho cả detector đa tầng lẫn VLM end-to-end.
     \end{itemize}
   \end{accentcardeq}
 \end{column}
 \begin{column}{0.485\textwidth}
   \begin{accentcardeq}[BrandNavy]{Rủi ro trọng yếu \& Phòng ngừa}{5.80cm}
     \begin{itemize}\setlength\itemsep{5.5pt}
-      \item \hl{Giảm tốc khi ghép nhánh bảng:} chỉ kích hoạt nhánh bảng trên vùng \textit{Table} có độ tin cậy cao.
+      \item \hl{Giảm tốc khi mở rộng bảng/VLM:} kích hoạt nhánh bảng trên vùng \textit{Table} tin cậy cao, hoặc lượng tử hóa nếu chuyển sang VLM.
       \item \hl{Tiền xử lý làm mờ ảnh sạch:} tắt mặc định trên PDF số, chỉ bật khi vượt ngưỡng đo trên ảnh quét.
       \item \hl{Thiếu dữ liệu tiếng Việt:} dùng dự đoán mô hình mạnh làm nhãn khởi tạo rồi hiệu chỉnh tay 150--200 trang.
-      \item \hl{Xung đột thư viện:} đóng gói từng module qua giao diện JSON chuẩn hoặc tiến trình con độc lập.
+      \item \hl{Xung đột thư viện:} đóng gói từng thành phần qua giao diện JSON chuẩn hoặc tiến trình con độc lập.
     \end{itemize}
   \end{accentcardeq}
 \end{column}

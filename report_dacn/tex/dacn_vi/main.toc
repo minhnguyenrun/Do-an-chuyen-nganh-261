@@ -124,7 +124,7 @@
 \contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{55}{section.7.3}%
 \contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{55}{subsection.7.3.1}%
 \contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{55}{subsection.7.3.2}%
-\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các module}{57}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các thành phần}{57}{subsection.7.3.3}%
 \contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{58}{subsection.7.3.4}%
 \contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{59}{section*.59}%
 \contentsline {chapter}{\numberline {8}Kết luận}{60}{chapter.8}%
