@@ -1,27 +1,22 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  5 DEC 2026 22:08
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.5)  20 DEC 2026 20:20
  restricted system commands enabled.
 **slides.tex
 (./slides.tex
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-04>
-Lua module: luaotfload 2023-08-31 3.26 Lua based OpenType font support
-Lua module: lualibs 2023-07-13 2.76 ConTeXt Lua standard libraries.
-Lua module: lualibs-extended 2023-07-13 2.76 ConTeXt Lua libraries -- extended c
-ollection.
-luaotfload | conf : Root cache directory is "C:/Users/thien/AppData/Local/MiKTeX
-/luatex-cache/generic/names".
-luaotfload | init : Loading fontloader "fontloader-2023-08-19.lua" from kpse-res
-olved path "C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/luatex/luaotfload/f
-ontloader-2023-08-19.lua".
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
+Lua module: luaotfload 2024-12-03 v3.29 Lua based OpenType font support
+Lua module: lualibs 2023-07-13 v2.76 ConTeXt Lua standard libraries.
+Lua module: lualibs-extended 2023-07-13 v2.76 ConTeXt Lua libraries -- extended collection.
+luaotfload | conf : Root cache directory is "C:/Users/ACER/AppData/Local/TinyTeX/texmf-var/luatex-cache/generic/names".
+luaotfload | init : Loading fontloader "fontloader-2023-12-28.lua" from kpse-resolved path "c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/luatex/luaotfload/fontloader-2023-12-28.lua".
 Lua-only attribute luaotfload@noligature = 1
-luaotfload | init : Context OpenType loader version 3.133
+luaotfload | init : Context OpenType loader version 3.134
 Inserting `luaotfload.node_processor' in `pre_linebreak_filter'.
 Inserting `luaotfload.node_processor' in `hpack_filter'.
 Inserting `luaotfload.glyph_stream' in `glyph_stream_provider'.
 Inserting `luaotfload.define_font' in `define_font'.
 Lua-only attribute luaotfload_color_attribute = 2
-luaotfload | conf : Root cache directory is "C:/Users/thien/AppData/Local/MiKTeX
-/luatex-cache/generic/names".
+luaotfload | conf : Root cache directory is "C:/Users/ACER/AppData/Local/TinyTeX/texmf-var/luatex-cache/generic/names".
 Inserting `luaotfload.harf.strip_prefix' in `find_opentype_file'.
 Inserting `luaotfload.harf.strip_prefix' in `find_truetype_file'.
 Removing  `luaotfload.glyph_stream' from `glyph_stream_provider'.
@@ -39,539 +34,367 @@ Inserting `luaotfload.aux.fixup_fontdata' in `luaotfload.patch_font_unsafe'.
 Inserting `luaotfload.aux.set_capheight' in `luaotfload.patch_font'.
 Inserting `luaotfload.aux.set_xheight' in `luaotfload.patch_font'.
 Inserting `luaotfload.rewrite_fontname' in `luaotfload.patch_font'.
-Inserting `tracingstacklevels' in `input_level_string'. (C:/Users/thien/AppData
-/Local/Programs/MiKTeX/tex/latex/beamer/beamer.cls
+Inserting `tracingstacklevels' in `input_level_string'. (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamer.cls
 Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasemodes.
-sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/etoolbox/etoolbox.sty
-Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count185
+(c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemodes.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count274
 )
-\beamer@tempbox=\box51
-\beamer@tempcount=\count186
-\c@beamerpauses=\count187
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasedecode
-.sty
-\beamer@slideinframe=\count188
-\beamer@minimum=\count189
-\beamer@decode@box=\box52
+\beamer@tempbox=\box53
+\beamer@tempcount=\count275
+\c@beamerpauses=\count276
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasedecode.sty
+\beamer@slideinframe=\count277
+\beamer@minimum=\count278
+\beamer@decode@box=\box54
 )
-\beamer@commentbox=\box53
-\beamer@modecount=\count190
+\beamer@commentbox=\box55
+\beamer@modecount=\count279
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2026/11/17 v1.0h TeX engine tests
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/iftex/iftex.sty
-Package: iftex 2022/02/03 v1.0f TeX engine tests
-)
-\headdp=\dimen139
-\footheight=\dimen140
-\sidebarheight=\dimen141
-\beamer@tempdim=\dimen142
-\beamer@finalheight=\dimen143
-\beamer@animht=\dimen144
-\beamer@animdp=\dimen145
-\beamer@animwd=\dimen146
-\beamer@leftmargin=\dimen147
-\beamer@rightmargin=\dimen148
-\beamer@leftsidebar=\dimen149
-\beamer@rightsidebar=\dimen150
-\beamer@boxsize=\dimen151
-\beamer@vboxoffset=\dimen152
-\beamer@descdefault=\dimen153
-\beamer@descriptionwidth=\dimen154
-\beamer@lastskip=\skip48
-\beamer@areabox=\box54
-\beamer@animcurrent=\box55
-\beamer@animshowbox=\box56
-\beamer@sectionbox=\box57
-\beamer@logobox=\box58
-\beamer@linebox=\box59
-\beamer@sectioncount=\count191
-\beamer@subsubsectionmax=\count192
-\beamer@subsectionmax=\count193
-\beamer@sectionmax=\count194
-\beamer@totalheads=\count195
-\beamer@headcounter=\count196
-\beamer@partstartpage=\count197
-\beamer@sectionstartpage=\count198
-\beamer@subsectionstartpage=\count199
-\beamer@animationtempa=\count266
-\beamer@animationtempb=\count267
-\beamer@xpos=\count268
-\beamer@ypos=\count269
-\beamer@ypos@offset=\count270
-\beamer@showpartnumber=\count271
-\beamer@currentsubsection=\count272
-\beamer@coveringdepth=\count273
-\beamer@sectionadjust=\count274
-\beamer@toclastsection=\count275
-\beamer@tocsectionnumber=\count276
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseoption
-s.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/keyval.sty
-Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\headdp=\dimen149
+\footheight=\dimen150
+\sidebarheight=\dimen151
+\beamer@tempdim=\dimen152
+\beamer@finalheight=\dimen153
+\beamer@animht=\dimen154
+\beamer@animdp=\dimen155
+\beamer@animwd=\dimen156
+\beamer@leftmargin=\dimen157
+\beamer@rightmargin=\dimen158
+\beamer@leftsidebar=\dimen159
+\beamer@rightsidebar=\dimen160
+\beamer@boxsize=\dimen161
+\beamer@vboxoffset=\dimen162
+\beamer@descdefault=\dimen163
+\beamer@descriptionwidth=\dimen164
+\beamer@lastskip=\skip49
+\beamer@areabox=\box56
+\beamer@animcurrent=\box57
+\beamer@animshowbox=\box58
+\beamer@sectionbox=\box59
+\beamer@logobox=\box60
+\beamer@linebox=\box61
+\beamer@sectioncount=\count280
+\beamer@subsubsectionmax=\count281
+\beamer@subsectionmax=\count282
+\beamer@sectionmax=\count283
+\beamer@totalheads=\count284
+\beamer@headcounter=\count285
+\beamer@partstartpage=\count286
+\beamer@sectionstartpage=\count287
+\beamer@subsectionstartpage=\count288
+\beamer@animationtempa=\count289
+\beamer@animationtempb=\count290
+\beamer@xpos=\count291
+\beamer@ypos=\count292
+\beamer@ypos@offset=\count293
+\beamer@showpartnumber=\count294
+\beamer@currentsubsection=\count295
+\beamer@coveringdepth=\count296
+\beamer@sectionadjust=\count297
+\beamer@toclastsection=\count298
+\beamer@tocsectionnumber=\count299
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
 ))
-\beamer@paperwidth=\skip49
-\beamer@paperheight=\skip50
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.sty
-Package: geometry 2020/01/02 v5.9 Page Geometry
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/iftex/ifvtex.sty
-Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+\beamer@paperwidth=\skip50
+\beamer@paperheight=\skip51
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/11/24 v6.3a Page Geometry
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
 )
-\Gm@cnth=\count277
-\Gm@cntv=\count278
-\c@Gm@tempcnt=\count279
-\Gm@bindingoffset=\dimen155
-\Gm@wd@mp=\dimen156
-\Gm@odd@mp=\dimen157
-\Gm@even@mp=\dimen158
-\Gm@layoutwidth=\dimen159
-\Gm@layoutheight=\dimen160
-\Gm@layouthoffset=\dimen161
-\Gm@layoutvoffset=\dimen162
+\Gm@cnth=\count300
+\Gm@cntv=\count301
+\c@Gm@tempcnt=\count302
+\Gm@bindingoffset=\dimen165
+\Gm@wd@mp=\dimen166
+\Gm@odd@mp=\dimen167
+\Gm@even@mp=\dimen168
+\Gm@layoutwidth=\dimen169
+\Gm@layoutheight=\dimen170
+\Gm@layouthoffset=\dimen171
+\Gm@layoutvoffset=\dimen172
 \Gm@dimlist=\toks18
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/geometry/geometry.cfg)) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/math/pgfmath.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfrcs.st
-y
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
--common.tex
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/math/pgfmath.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
 \pgfutil@everybye=\toks19
-\pgfutil@tempdima=\dimen163
-\pgfutil@tempdimb=\dimen164
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfutil
--latex.def
-\pgfutil@abb=\box60
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfrcs.
-code.tex
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/pgf.revision.tex)
-Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgfkeys.s
-ty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
-.code.tex
+\pgfutil@tempdima=\dimen173
+\pgfutil@tempdimb=\dimen174
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box62
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
 \pgfkeys@pathtoks=\toks20
 \pgfkeys@temptoks=\toks21
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgfkeys
-libraryfiltered.code.tex
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
 \pgfkeys@tmptoks=\toks22
-)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmath.code
-.tex
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathutil.
-code.tex
-\pgf@x=\dimen165
-\pgf@xa=\dimen166
-\pgf@xb=\dimen167
-\pgf@xc=\dimen168
-\pgf@y=\dimen169
-\pgf@ya=\dimen170
-\pgf@yb=\dimen171
-\pgf@yc=\dimen172
-\c@pgf@counta=\count280
-\c@pgf@countb=\count281
-\c@pgf@countc=\count282
-\c@pgf@countd=\count283
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathparse
-r.code.tex
-\pgfmath@dimen=\dimen173
-\pgfmath@count=\count284
-\pgfmath@box=\box61
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex
+\pgf@x=\dimen175
+\pgf@xa=\dimen176
+\pgf@xb=\dimen177
+\pgf@xc=\dimen178
+\pgf@y=\dimen179
+\pgf@ya=\dimen180
+\pgf@yb=\dimen181
+\pgf@yc=\dimen182
+\c@pgf@counta=\count303
+\c@pgf@countb=\count304
+\c@pgf@countc=\count305
+\c@pgf@countd=\count306
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen183
+\pgfmath@count=\count307
+\pgfmath@box=\box63
 \pgfmath@toks=\toks23
 \pgfmath@stack@operand=\toks24
 \pgfmath@stack@operation=\toks25
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.basic.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.trigonometric.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.random.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.comparison.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.base.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.round.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.misc.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfunct
-ions.integerarithmetics.code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathcalc.
-code.tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfmathfloat
-.code.tex
-\c@pgfmathroundto@lastzeros=\count285
-)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/size10.clo
-File: size10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
-luaotfload | db : Font names database loaded from C:/Users/thien/AppData/Local/M
-iKTeX/luatex-cache/generic/names/luaotfload-names.luc.gz)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgfcore.
-sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphicx.sty
-Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/graphics.sty
-Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/trig.sty
-Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/graphics.c
-fg
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count308
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+luaotfload | db : Font names database loaded from C:/Users/ACER/AppData/Local/TinyTeX/texmf-var/luatex-cache/generic/names/luaotfload-names.luc.gz) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
-Package graphics Info: Driver file: luatex.def on input line 107.
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-def/luatex.def
-File: luatex.def 2022/09/22 v1.2d Graphics/color driver for luatex
+Package graphics Info: Driver file: luatex.def on input line 106.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics-def/luatex.def
+File: luatex.def 2025/09/29 v1.2f Graphics/color driver for luatex
 ))
-\Gin@req@height=\dimen174
-\Gin@req@width=\dimen175
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/systemlayer/pgfsys.
-sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
-s.code.tex
-Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
-\pgf@x=\dimen176
-\pgf@y=\dimen177
-\pgf@xa=\dimen178
-\pgf@ya=\dimen179
-\pgf@xb=\dimen180
-\pgf@yb=\dimen181
-\pgf@xc=\dimen182
-\pgf@yc=\dimen183
-\pgf@xd=\dimen184
-\pgf@yd=\dimen185
+\Gin@req@height=\dimen184
+\Gin@req@width=\dimen185
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
+\pgf@x=\dimen186
+\pgf@y=\dimen187
+\pgf@xa=\dimen188
+\pgf@ya=\dimen189
+\pgf@xb=\dimen190
+\pgf@yb=\dimen191
+\pgf@xc=\dimen192
+\pgf@yc=\dimen193
+\pgf@xd=\dimen194
+\pgf@yd=\dimen195
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count286
-\c@pgf@countb=\count287
-\c@pgf@countc=\count288
-\c@pgf@countd=\count289
+\c@pgf@counta=\count309
+\c@pgf@countb=\count310
+\c@pgf@countc=\count311
+\c@pgf@countd=\count312
 \t@pgf@toka=\toks26
 \t@pgf@tokb=\toks27
 \t@pgf@tokc=\toks28
-\pgf@sys@id@count=\count290
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgf.c
-fg
-File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+\pgf@sys@id@count=\count313
+Lua function pgfsys@strcmp = 31 (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
 )
 Driver file for pgf: pgfsys-luatex.def
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
-s-luatex.def
-File: pgfsys-luatex.def 2023-01-15 v3.1.10 (3.1.10)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
-s-common-pdf.def
-File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
-)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
-ssoftpath.code.tex
-File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count291
-\pgfsyssoftpath@bigbuffer@items=\count292
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/systemlayer/pgfsy
-sprotocol.code.tex
-File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty
-Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics-cfg/color.cfg
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+File: pgfsys-luatex.def 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfsyssoftpath@smallbuffer@items=\count314
+\pgfsyssoftpath@bigbuffer@items=\count315
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: luatex.def on input line 274.
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/graphics/mathcolor.ltx)
-Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
-Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
-Package xcolor Info: Model `RGB' extended on input line 1366.
-Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
-Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
-Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
-Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
-Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
-Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-e.code.tex
-Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/math/pgfint.code.
-tex)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-epoints.code.tex
-File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@picminx=\dimen186
-\pgf@picmaxx=\dimen187
-\pgf@picminy=\dimen188
-\pgf@picmaxy=\dimen189
-\pgf@pathminx=\dimen190
-\pgf@pathmaxx=\dimen191
-\pgf@pathminy=\dimen192
-\pgf@pathmaxy=\dimen193
-\pgf@xx=\dimen194
-\pgf@xy=\dimen195
-\pgf@yx=\dimen196
-\pgf@yy=\dimen197
-\pgf@zx=\dimen198
-\pgf@zy=\dimen199
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-epathconstruct.code.tex
-File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@path@lastx=\dimen256
-\pgf@path@lasty=\dimen257
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-epathusage.code.tex
-File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@shorten@end@additional=\dimen258
-\pgf@shorten@start@additional=\dimen259
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-escopes.code.tex
-File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfpic=\box62
-\pgf@hbox=\box63
-\pgf@layerbox@main=\box64
-\pgf@picture@serial@count=\count293
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-egraphicstate.code.tex
-File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgflinewidth=\dimen260
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-etransformations.code.tex
-File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@pt@x=\dimen261
-\pgf@pt@y=\dimen262
-\pgf@pt@temp=\dimen263
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-equick.code.tex
-File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-eobjects.code.tex
-File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-epathprocessing.code.tex
-File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-earrows.code.tex
-File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowsep=\dimen264
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-eshade.code.tex
-File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@max=\dimen265
-\pgf@sys@shading@range@num=\count294
-\pgf@shadingcount=\count295
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-eimage.code.tex
-File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-eexternal.code.tex
-File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfexternal@startupbox=\box65
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-elayers.code.tex
-File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-etransparency.code.tex
-File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-epatterns.code.tex
-File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/basiclayer/pgfcor
-erdf.code.tex
-File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/xxcolor.s
-ty
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picminx=\dimen196
+\pgf@picmaxx=\dimen197
+\pgf@picminy=\dimen198
+\pgf@picmaxy=\dimen199
+\pgf@pathminx=\dimen256
+\pgf@pathmaxx=\dimen257
+\pgf@pathminy=\dimen258
+\pgf@pathmaxy=\dimen259
+\pgf@xx=\dimen260
+\pgf@xy=\dimen261
+\pgf@yx=\dimen262
+\pgf@yy=\dimen263
+\pgf@zx=\dimen264
+\pgf@zy=\dimen265
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@path@lastx=\dimen266
+\pgf@path@lasty=\dimen267
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@shorten@end@additional=\dimen268
+\pgf@shorten@start@additional=\dimen269
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfpic=\box64
+\pgf@hbox=\box65
+\pgf@layerbox@main=\box66
+\pgf@picture@serial@count=\count316
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgflinewidth=\dimen270
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@pt@x=\dimen271
+\pgf@pt@y=\dimen272
+\pgf@pt@temp=\dimen273
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowsep=\dimen274
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@max=\dimen275
+\pgf@sys@shading@range@num=\count317
+\pgf@shadingcount=\count318
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfexternal@startupbox=\box67
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty
 Package: xxcolor 2003/10/24 ver 0.1
-\XC@nummixins=\count296
-\XC@countmixins=\count297
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/atbegshi-ltx.sty
+\XC@nummixins=\count319
+\XC@countmixins=\count320
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/base/atbegshi-ltx.sty
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hyperref.sty
-Package: hyperref 2023-11-26 v7.01g Hypertext links for LaTeX
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/infwarerr/infwarerr.s
-ty
-Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/kvsetkeys/kvsetkeys.sty
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-11-03 v7.01t Hypertext links for LaTeX
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/kvdefinekeys/kvdefine
-keys.sty
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pdfescape/pdfescape.s
-ty
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/ltxcmds/ltxcmds.sty
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pdftexcmds/pdftexcmds
-.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
 \pdftexcmds@toks=\toks29
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hycolor/hycolor.sty
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/letltxmacro/letltxmacro
-.sty
-Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/auxhook/auxhook.sty
-Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/nameref.sty
-Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/refcount/refcount.sty
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty
+Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/gettitlestring/gettit
-lestring.sty
-Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/kvoptions/kvoptions.sty
-Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
 ))
-\c@section@level=\count298
+\c@section@level=\count321
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
-\@linkdim=\dimen266
-\Hy@linkcounter=\count299
-\Hy@pagecounter=\count300
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/pd1enc.def
-File: pd1enc.def 2023-11-26 v7.01g Hyperref: PDFDocEncoding definition (HO)
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/intcalc/intcalc.sty
+\@linkdim=\dimen276
+\Hy@linkcounter=\count322
+\Hy@pagecounter=\count323
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-11-03 v7.01t Hyperref: PDFDocEncoding definition (HO)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count301
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/puenc.def
-File: puenc.def 2023-11-26 v7.01g Hyperref: PDF Unicode definition (HO)
+\Hy@SavedSpaceFactor=\count324
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-11-03 v7.01t Hyperref: PDF Unicode definition (HO)
 )
-Package hyperref Info: Option `bookmarks' set `true' on input line 4064.
-Package hyperref Info: Option `bookmarksopen' set `true' on input line 4064.
-Package hyperref Info: Option `implicit' set `false' on input line 4064.
-Package hyperref Info: Hyper figures OFF on input line 4181.
-Package hyperref Info: Link nesting OFF on input line 4186.
-Package hyperref Info: Hyper index ON on input line 4189.
-Package hyperref Info: Plain pages OFF on input line 4196.
-Package hyperref Info: Backreferencing OFF on input line 4201.
+Package hyperref Info: Option `bookmarks' set `true' on input line 4070.
+Package hyperref Info: Option `bookmarksopen' set `true' on input line 4070.
+Package hyperref Info: Option `implicit' set `false' on input line 4070.
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
 Package hyperref Info: Implicit mode OFF; no redefinition of LaTeX internals.
-Package hyperref Info: Bookmarks ON on input line 4448.
-\c@Hy@tempcnt=\count302
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty
-\Urlmuskip=\muskip16
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count325
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4786.
-\XeTeXLinkMargin=\dimen267
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/bitset/bitset.sty
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen277
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/bigintcalc/bigintcalc
-.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-\Fld@menulength=\count303
-\Field@Width=\dimen268
-\Fld@charsize=\dimen269
-Package hyperref Info: Hyper figures OFF on input line 6065.
-Package hyperref Info: Link nesting OFF on input line 6070.
-Package hyperref Info: Hyper index ON on input line 6073.
-Package hyperref Info: backreferencing OFF on input line 6080.
-Package hyperref Info: Link coloring OFF on input line 6085.
-Package hyperref Info: Link coloring with OCG OFF on input line 6090.
-Package hyperref Info: PDF/A mode OFF on input line 6095.
-\Hy@abspage=\count304
+\Fld@menulength=\count326
+\Field@Width=\dimen278
+\Fld@charsize=\dimen279
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring OFF on input line 6111.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count327
 
 
 Package hyperref Message: Stopped early.
 
 )
 Package hyperref Info: Driver (autodetected): hluatex.
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/hyperref/hluatex.def
-File: hluatex.def 2023-11-26 v7.01g Hyperref driver for luaTeX
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/stringenc/stringenc.s
-ty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
-)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/atveryend-ltx.sty
-Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
-kage
-with kernel methods
-)
-\Fld@listcount=\count305
-\c@bookmark@seq@number=\count306
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfil
-echeck.sty
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/hyperref/hluatex.def
+File: hluatex.def 2026-11-03 v7.01t Hyperref driver for luaTeX
+\Fld@listcount=\count328
+\c@bookmark@seq@number=\count329
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/uniquecounter/uniquec
-ounter.sty
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-84.
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaserequir
-es.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasecompat
-ibility.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasefont.s
-ty (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amssymb.sty
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaserequires.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasefont.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/amsfonts.sty
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \@emptytoks=\toks30
 \symAMSa=\mathgroup4
@@ -579,674 +402,920 @@ Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/sansmathaccent/sansmath
-accent.sty
-Package: sansmathaccent 2020/01/31
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlfile.st
-y
-Package: scrlfile 2026/10/19 v3.49.3 KOMA-Script package (file load hooks)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlfile-ho
-ok.sty
-Package: scrlfile-hook 2026/10/19 v3.49.3 KOMA-Script package (using LaTeX hook
-s)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/koma-script/scrlogo.sty
-Package: scrlogo 2026/10/19 v3.49.3 KOMA-Script package (logo)
-)))))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetransl
-ator.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator.s
-ty
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator.sty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasemisc.s
-ty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetwoscr
-eens.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseoverla
-y.sty
-\beamer@argscount=\count307
-\beamer@lastskipcover=\skip51
-\beamer@trivlistdepth=\count308
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetitle.
-sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasesectio
-n.sty
-\c@lecture=\count309
-\c@part=\count310
-\c@section=\count311
-\c@subsection=\count312
-\c@subsubsection=\count313
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframe.
-sty
-\beamer@framebox=\box66
-\beamer@frametitlebox=\box67
-\beamer@zoombox=\box68
-\beamer@zoomcount=\count314
-\beamer@zoomframecount=\count315
-\beamer@frametextheight=\dimen270
-\c@subsectionslide=\count316
-\beamer@frametopskip=\skip52
-\beamer@framebottomskip=\skip53
-\beamer@frametopskipautobreak=\skip54
-\beamer@framebottomskipautobreak=\skip55
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemisc.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty
+\beamer@argscount=\count330
+\beamer@lastskipcover=\skip52
+\beamer@trivlistdepth=\count331
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetitle.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasesection.sty
+\c@lecture=\count332
+\c@part=\count333
+\c@section=\count334
+\c@subsection=\count335
+\c@subsubsection=\count336
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframe.sty
+\beamer@framebox=\box68
+\beamer@frametitlebox=\box69
+\beamer@zoombox=\box70
+\beamer@zoomcount=\count337
+\beamer@zoomframecount=\count338
+\beamer@frametextheight=\dimen280
+\c@subsectionslide=\count339
+\beamer@frametopskip=\skip53
+\beamer@framebottomskip=\skip54
+\beamer@frametopskipautobreak=\skip55
+\beamer@framebottomskipautobreak=\skip56
 \beamer@envbody=\toks31
-\framewidth=\dimen271
-\c@framenumber=\count317
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseverbat
-im.sty
+\framewidth=\dimen281
+\c@framenumber=\count340
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty
 \beamer@verbatimfileout=\write4
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframes
-ize.sty
-\beamer@splitbox=\box69
-\beamer@autobreakcount=\count318
-\beamer@autobreaklastheight=\dimen272
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty
+\beamer@splitbox=\box71
+\beamer@autobreakcount=\count341
+\beamer@autobreaklastheight=\dimen282
 \beamer@frametitletoks=\toks32
 \beamer@framesubtitletoks=\toks33
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseframec
-omponents.sty
-\beamer@colheight=\skip56
-\beamer@footins=\box70
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasecolor.
-sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenotes.
-sty
-\beamer@frameboxcopy=\box71
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetoc.st
-y)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetempla
-tes.sty
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty
+\beamer@colheight=\skip57
+\beamer@footins=\box72
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecolor.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenotes.sty
+\beamer@frameboxcopy=\box73
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetoc.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
 \beamer@sbttoks=\toks34
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseauxtem
-plates.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaseboxes.
-sty
-\bmb@box=\box72
-\bmb@colorbox=\box73
-\bmb@boxwidth=\dimen273
-\bmb@boxheight=\dimen274
-\bmb@prevheight=\dimen275
-\bmb@temp=\dimen276
-\bmb@dima=\dimen277
-\bmb@dimb=\dimen278
-\bmb@prevheight=\dimen279
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty
+\bmb@box=\box74
+\bmb@colorbox=\box75
+\bmb@boxwidth=\dimen283
+\bmb@boxheight=\dimen284
+\bmb@prevheight=\dimen285
+\bmb@temp=\dimen286
+\bmb@dima=\dimen287
+\bmb@dimb=\dimen288
+\bmb@prevheight=\dimen289
 )
-\beamer@blockheadheight=\dimen280
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbaselocals
-tructure.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/enumerate.sty
-Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\beamer@blockheadheight=\dimen290
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/tools/enumerate.sty
+Package: enumerate 2026-06-01 v3.00 enumerate extensions (DPC)
 \@enLab=\toks35
 )
-\beamer@bibiconwidth=\skip57
-\c@figure=\count319
-\c@table=\count320
-\abovecaptionskip=\skip58
-\belowcaptionskip=\skip59
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenaviga
-tion.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasenaviga
-tionsymbols.tex)
-\beamer@section@min@dim=\dimen281
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasetheore
-ms.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsmath.sty
-Package: amsmath 2023/05/13 v2.17o AMS math features
-\@mathmargin=\skip60
+\beamer@bibiconwidth=\skip58
+\c@figure=\count342
+\c@table=\count343
+\abovecaptionskip=\skip59
+\belowcaptionskip=\skip60
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex)
+\beamer@section@min@dim=\dimen291
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026-08-26 v2.18e AMS math features
+\@mathmargin=\skip61
 
 For additional information on amsmath, use the `?' option.
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amstext.sty
-Package: amstext 2021/08/26 v2.01 AMS text
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsgen.sty
+(c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2026/06/26 v2.01 AMS text
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks36
-\ex@=\dimen282
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsbsy.sty
+\ex@=\dimen292
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen283
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsmath/amsopn.sty
+\pmbraise@=\dimen293
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count321
-LaTeX Info: Redefining \frac on input line 236.
-\uproot@=\count322
-\leftroot@=\count323
-LaTeX Info: Redefining \overline on input line 399.
-LaTeX Info: Redefining \colon on input line 410.
-\classnum@=\count324
-\DOTSCASE@=\count325
-LaTeX Info: Redefining \ldots on input line 496.
-LaTeX Info: Redefining \dots on input line 499.
-LaTeX Info: Redefining \cdots on input line 620.
-\Mathstrutbox@=\box74
-\strutbox@=\box75
-LaTeX Info: Redefining \big on input line 722.
-LaTeX Info: Redefining \Big on input line 723.
-LaTeX Info: Redefining \bigg on input line 724.
-LaTeX Info: Redefining \Bigg on input line 725.
-\big@size=\dimen284
-LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
-LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
-\macc@depth=\count326
-LaTeX Info: Redefining \bmod on input line 905.
-LaTeX Info: Redefining \pmod on input line 910.
-LaTeX Info: Redefining \smash on input line 940.
-LaTeX Info: Redefining \relbar on input line 970.
-LaTeX Info: Redefining \Relbar on input line 971.
-\c@MaxMatrixCols=\count327
-\dotsspace@=\muskip17
-\c@parentequation=\count328
-\dspbrk@lvl=\count329
+\inf@bad=\count344
+LaTeX Info: Redefining \frac on input line 235.
+\uproot@=\count345
+\leftroot@=\count346
+LaTeX Info: Redefining \overline on input line 370.
+LaTeX Info: Redefining \colon on input line 381.
+\classnum@=\count347
+\DOTSCASE@=\count348
+LaTeX Info: Redefining \ldots on input line 467.
+LaTeX Info: Redefining \dots on input line 470.
+LaTeX Info: Redefining \cdots on input line 591.
+\Mathstrutbox@=\box76
+\strutbox@=\box77
+LaTeX Info: Redefining \big on input line 693.
+LaTeX Info: Redefining \Big on input line 694.
+LaTeX Info: Redefining \bigg on input line 695.
+LaTeX Info: Redefining \Bigg on input line 696.
+\big@size=\dimen294
+LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
+\macc@depth=\count349
+LaTeX Info: Redefining \bmod on input line 876.
+LaTeX Info: Redefining \pmod on input line 881.
+LaTeX Info: Redefining \smash on input line 911.
+LaTeX Info: Redefining \relbar on input line 941.
+LaTeX Info: Redefining \Relbar on input line 942.
+\c@MaxMatrixCols=\count350
+\dotsspace@=\muskip18
+\c@parentequation=\count351
+\dspbrk@lvl=\count352
 \tag@help=\toks37
-\row@=\count330
-\column@=\count331
-\maxfields@=\count332
+\row@=\count353
+\column@=\count354
+\maxfields@=\count355
 \andhelp@=\toks38
-\eqnshift@=\dimen285
-\alignsep@=\dimen286
-\tagshift@=\dimen287
-\tagwidth@=\dimen288
-\totwidth@=\dimen289
-\lineht@=\dimen290
+\eqnshift@=\dimen295
+\alignsep@=\dimen296
+\tagshift@=\dimen297
+\tagwidth@=\dimen298
+\totwidth@=\dimen299
+\lineht@=\dimen300
 \@envbody=\toks39
-\multlinegap=\skip61
-\multlinetaggap=\skip62
+\multlinegap=\skip62
+\multlinetaggap=\skip63
 \mathdisplay@stack=\toks40
-LaTeX Info: Redefining \[ on input line 2953.
-LaTeX Info: Redefining \] on input line 2954.
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amscls/amsthm.sty
+LaTeX Info: Redefining \[ on input line 2937.
+LaTeX Info: Redefining \] on input line 2938.
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks41
 \thm@bodyfont=\toks42
 \thm@headfont=\toks43
 \thm@notefont=\toks44
 \thm@headpunct=\toks45
-\thm@preskip=\skip63
-\thm@postskip=\skip64
-\thm@headsep=\skip65
+\thm@preskip=\skip64
+\thm@postskip=\skip65
+\thm@headsep=\skip66
 \dth@everypar=\toks46
 )
-\c@theorem=\count333
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerbasethemes
-.sty))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerthemedefau
-lt.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerfontthemed
-efault.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamercolortheme
-default.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerinnertheme
-default.sty
-\beamer@dima=\dimen291
-\beamer@dimb=\dimen292
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beameroutertheme
-default.sty)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3packages/xparse/xpars
-e.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3kernel/expl3.sty
-Package: expl3 2024-01-04 L3 programming layer (loader) 
+\c@theorem=\count356
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasethemes.sty)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerthemedefault.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty
+\beamer@dima=\dimen301
+\beamer@dimb=\dimen302
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.sty
+Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
+Lua module: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+Package: fontspec-luatex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
+\l__fontspec_script_int=\count357
+\l__fontspec_language_int=\count358
+\l__fontspec_strnum_int=\count359
+\l__fontspec_tmp_int=\count360
+\l__fontspec_tmpa_int=\count361
+\l__fontspec_tmpb_int=\count362
+\l__fontspec_tmpc_int=\count363
+\l__fontspec_em_int=\count364
+\l__fontspec_emdef_int=\count365
+\l__fontspec_strong_int=\count366
+\l__fontspec_strongdef_int=\count367
+\l__fontspec_tmpa_dim=\dimen303
+\l__fontspec_tmpb_dim=\dimen304
+\l__fontspec_tmpc_dim=\dimen305
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-11-16 L3 programming layer (loader) 
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def
+File: l3backend-luatex.def 2026-11-16 L3 backend support: PDF output (LuaTeX)
+\l__color_backend_stack_int=\count368
+Inserting `l3color' in `luaotfload.parse_color'.))
+Package: unicode-math 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-luatex.sty
+Package: unicode-math-luatex 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/base/fix-cm.sty
+Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/base/ts1enc.def
+File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
+LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
+LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1) on input line 49.
+LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) on input line 52.
+LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) on input line 55.
+LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) on input line 56.
+LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding TS1) on input line 57.
+LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) on input line 58.
+LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1) on input line 59.
+LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding TS1) on input line 60.
+LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on input line 61.
+LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) on input line 62.
+LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) on input line 63.
+LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) on input line 64.
+LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS1) on input line 65.
+LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input line 66.
+LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on input line 67.
+LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on input line 68.
+LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) on input line 69.
+LaTeX Encoding Info:    Redeclaring text symbol \textcapitalcompwordmark (encoding TS1) on input line 70.
+LaTeX Encoding Info:    Redeclaring text symbol \textascendercompwordmark (encoding TS1) on input line 71.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightbase (encoding TS1) on input line 72.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightdblbase (encoding TS1) on input line 73.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwelveudash (encoding TS1) on input line 74.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreequartersemdash (encoding TS1) on input line 75.
+LaTeX Encoding Info:    Redeclaring text symbol \textleftarrow (encoding TS1) on input line 76.
+LaTeX Encoding Info:    Redeclaring text symbol \textrightarrow (encoding TS1) on input line 77.
+LaTeX Encoding Info:    Redeclaring text symbol \textblank (encoding TS1) on input line 78.
+LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding TS1) on input line 79.
+LaTeX Encoding Info:    Redeclaring text symbol \textquotesingle (encoding TS1) on input line 80.
+LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encoding TS1) on input line 81.
+LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphen (encoding TS1) on input line 92.
+LaTeX Encoding Info:    Redeclaring text symbol \textfractionsolidus (encoding TS1) on input line 93.
+LaTeX Encoding Info:    Redeclaring text symbol \textzerooldstyle (encoding TS1) on input line 94.
+LaTeX Encoding Info:    Redeclaring text symbol \textoneoldstyle (encoding TS1) on input line 95.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwooldstyle (encoding TS1) on input line 96.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreeoldstyle (encoding TS1) on input line 97.
+LaTeX Encoding Info:    Redeclaring text symbol \textfouroldstyle (encoding TS1) on input line 98.
+LaTeX Encoding Info:    Redeclaring text symbol \textfiveoldstyle (encoding TS1) on input line 99.
+LaTeX Encoding Info:    Redeclaring text symbol \textsixoldstyle (encoding TS1) on input line 100.
+LaTeX Encoding Info:    Redeclaring text symbol \textsevenoldstyle (encoding TS1) on input line 101.
+LaTeX Encoding Info:    Redeclaring text symbol \texteightoldstyle (encoding TS1) on input line 102.
+LaTeX Encoding Info:    Redeclaring text symbol \textnineoldstyle (encoding TS1) on input line 103.
+LaTeX Encoding Info:    Redeclaring text symbol \textlangle (encoding TS1) on input line 104.
+LaTeX Encoding Info:    Redeclaring text symbol \textminus (encoding TS1) on input line 105.
+LaTeX Encoding Info:    Redeclaring text symbol \textrangle (encoding TS1) on input line 106.
+LaTeX Encoding Info:    Redeclaring text symbol \textmho (encoding TS1) on input line 107.
+LaTeX Encoding Info:    Redeclaring text symbol \textbigcircle (encoding TS1) on input line 108.
+LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on input line 109.
+LaTeX Encoding Info:    Redeclaring text symbol \textohm (encoding TS1) on input line 115.
+LaTeX Encoding Info:    Redeclaring text symbol \textlbrackdbl (encoding TS1) on input line 116.
+LaTeX Encoding Info:    Redeclaring text symbol \textrbrackdbl (encoding TS1) on input line 117.
+LaTeX Encoding Info:    Redeclaring text symbol \textuparrow (encoding TS1) on input line 118.
+LaTeX Encoding Info:    Redeclaring text symbol \textdownarrow (encoding TS1) on input line 119.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciigrave (encoding TS1) on input line 120.
+LaTeX Encoding Info:    Redeclaring text symbol \textborn (encoding TS1) on input line 121.
+LaTeX Encoding Info:    Redeclaring text symbol \textdivorced (encoding TS1) on input line 122.
+LaTeX Encoding Info:    Redeclaring text symbol \textdied (encoding TS1) on input line 123.
+LaTeX Encoding Info:    Redeclaring text symbol \textleaf (encoding TS1) on input line 124.
+LaTeX Encoding Info:    Redeclaring text symbol \textmarried (encoding TS1) on input line 125.
+LaTeX Encoding Info:    Redeclaring text symbol \textmusicalnote (encoding TS1) on input line 126.
+LaTeX Encoding Info:    Redeclaring text symbol \texttildelow (encoding TS1) on input line 127.
+LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphenchar (encoding TS1) on input line 128.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciibreve (encoding TS1) on input line 129.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciicaron (encoding TS1) on input line 130.
+LaTeX Encoding Info:    Redeclaring text symbol \textacutedbl (encoding TS1) on input line 131.
+LaTeX Encoding Info:    Redeclaring text symbol \textgravedbl (encoding TS1) on input line 132.
+LaTeX Encoding Info:    Redeclaring text symbol \textdagger (encoding TS1) on input line 133.
+LaTeX Encoding Info:    Redeclaring text symbol \textdaggerdbl (encoding TS1) on input line 134.
+LaTeX Encoding Info:    Redeclaring text symbol \textbardbl (encoding TS1) on input line 135.
+LaTeX Encoding Info:    Redeclaring text symbol \textperthousand (encoding TS1) on input line 136.
+LaTeX Encoding Info:    Redeclaring text symbol \textbullet (encoding TS1) on input line 137.
+LaTeX Encoding Info:    Redeclaring text symbol \textcelsius (encoding TS1) on input line 138.
+LaTeX Encoding Info:    Redeclaring text symbol \textdollaroldstyle (encoding TS1) on input line 139.
+LaTeX Encoding Info:    Redeclaring text symbol \textcentoldstyle (encoding TS1) on input line 140.
+LaTeX Encoding Info:    Redeclaring text symbol \textflorin (encoding TS1) on input line 141.
+LaTeX Encoding Info:    Redeclaring text symbol \textcolonmonetary (encoding TS1) on input line 142.
+LaTeX Encoding Info:    Redeclaring text symbol \textwon (encoding TS1) on input line 143.
+LaTeX Encoding Info:    Redeclaring text symbol \textnaira (encoding TS1) on input line 144.
+LaTeX Encoding Info:    Redeclaring text symbol \textguarani (encoding TS1) on input line 145.
+LaTeX Encoding Info:    Redeclaring text symbol \textpeso (encoding TS1) on input line 146.
+LaTeX Encoding Info:    Redeclaring text symbol \textlira (encoding TS1) on input line 147.
+LaTeX Encoding Info:    Redeclaring text symbol \textrecipe (encoding TS1) on input line 148.
+LaTeX Encoding Info:    Redeclaring text symbol \textinterrobang (encoding TS1) on input line 149.
+LaTeX Encoding Info:    Redeclaring text symbol \textinterrobangdown (encoding TS1) on input line 150.
+LaTeX Encoding Info:    Redeclaring text symbol \textdong (encoding TS1) on input line 151.
+LaTeX Encoding Info:    Redeclaring text symbol \texttrademark (encoding TS1) on input line 152.
+LaTeX Encoding Info:    Redeclaring text symbol \textpertenthousand (encoding TS1) on input line 153.
+LaTeX Encoding Info:    Redeclaring text symbol \textpilcrow (encoding TS1) on input line 154.
+LaTeX Encoding Info:    Redeclaring text symbol \textbaht (encoding TS1) on input line 155.
+LaTeX Encoding Info:    Redeclaring text symbol \textnumero (encoding TS1) on input line 156.
+LaTeX Encoding Info:    Redeclaring text symbol \textdiscount (encoding TS1) on input line 157.
+LaTeX Encoding Info:    Redeclaring text symbol \textestimated (encoding TS1) on input line 158.
+LaTeX Encoding Info:    Redeclaring text symbol \textopenbullet (encoding TS1) on input line 159.
+LaTeX Encoding Info:    Redeclaring text symbol \textservicemark (encoding TS1) on input line 160.
+LaTeX Encoding Info:    Redeclaring text symbol \textlquill (encoding TS1) on input line 161.
+LaTeX Encoding Info:    Redeclaring text symbol \textrquill (encoding TS1) on input line 162.
+LaTeX Encoding Info:    Redeclaring text symbol \textcent (encoding TS1) on input line 163.
+LaTeX Encoding Info:    Redeclaring text symbol \textsterling (encoding TS1) on input line 164.
+LaTeX Encoding Info:    Redeclaring text symbol \textcurrency (encoding TS1) on input line 165.
+LaTeX Encoding Info:    Redeclaring text symbol \textyen (encoding TS1) on input line 166.
+LaTeX Encoding Info:    Redeclaring text symbol \textbrokenbar (encoding TS1) on input line 167.
+LaTeX Encoding Info:    Redeclaring text symbol \textsection (encoding TS1) on input line 168.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciidieresis (encoding TS1) on input line 169.
+LaTeX Encoding Info:    Redeclaring text symbol \textcopyright (encoding TS1) on input line 170.
+LaTeX Encoding Info:    Redeclaring text symbol \textordfeminine (encoding TS1) on input line 171.
+LaTeX Encoding Info:    Redeclaring text symbol \textcopyleft (encoding TS1) on input line 172.
+LaTeX Encoding Info:    Redeclaring text symbol \textlnot (encoding TS1) on input line 173.
+LaTeX Encoding Info:    Redeclaring text symbol \textcircledP (encoding TS1) on input line 174.
+LaTeX Encoding Info:    Redeclaring text symbol \textregistered (encoding TS1) on input line 175.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciimacron (encoding TS1) on input line 176.
+LaTeX Encoding Info:    Redeclaring text symbol \textdegree (encoding TS1) on input line 177.
+LaTeX Encoding Info:    Redeclaring text symbol \textpm (encoding TS1) on input line 178.
+LaTeX Encoding Info:    Redeclaring text symbol \texttwosuperior (encoding TS1) on input line 179.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreesuperior (encoding TS1) on input line 180.
+LaTeX Encoding Info:    Redeclaring text symbol \textasciiacute (encoding TS1) on input line 181.
+LaTeX Encoding Info:    Redeclaring text symbol \textmu (encoding TS1) on input line 182.
+LaTeX Encoding Info:    Redeclaring text symbol \textparagraph (encoding TS1) on input line 183.
+LaTeX Encoding Info:    Redeclaring text symbol \textperiodcentered (encoding TS1) on input line 184.
+LaTeX Encoding Info:    Redeclaring text symbol \textreferencemark (encoding TS1) on input line 185.
+LaTeX Encoding Info:    Redeclaring text symbol \textonesuperior (encoding TS1) on input line 186.
+LaTeX Encoding Info:    Redeclaring text symbol \textordmasculine (encoding TS1) on input line 187.
+LaTeX Encoding Info:    Redeclaring text symbol \textsurd (encoding TS1) on input line 188.
+LaTeX Encoding Info:    Redeclaring text symbol \textonequarter (encoding TS1) on input line 189.
+LaTeX Encoding Info:    Redeclaring text symbol \textonehalf (encoding TS1) on input line 190.
+LaTeX Encoding Info:    Redeclaring text symbol \textthreequarters (encoding TS1) on input line 191.
+LaTeX Encoding Info:    Redeclaring text symbol \texteuro (encoding TS1) on input line 192.
+LaTeX Encoding Info:    Redeclaring text symbol \texttimes (encoding TS1) on input line 193.
+LaTeX Encoding Info:    Redeclaring text symbol \textdiv (encoding TS1) on input line 194.
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/lualatex/lualatex-math/lualatex-math.sty
+Package: lualatex-math 2022/01/01 v1.12 Patches for mathematics typesetting with LuaLaTeX
+Lua module: lualatex-math 2013/08/03 v1.3 Patches for mathematics typesetting with LuaLaTeX)
+\g__um_fam_int=\count369
+\g__um_fonts_used_int=\count370
+\l__um_primecount_int=\count371
+\g__um_primekern_muskip=\muskip19
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex)))
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/l3backend/l3backend-lua
-tex.def
-File: l3backend-luatex.def 2024-01-04 L3 backend support: PDF output (LuaTeX)
-\l__color_backend_stack_int=\count334
-Inserting `l3color' in `luaotfload.parse_color'.
-\l__pdf_internal_box=\box76
-))
-Package: xparse 2023-10-10 L3 Experimental document command parser
-)
-Package: fontspec 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaTeX
-Lua module: fontspec 2022/01/15 2.8a Font selection for XeLaTeX and LuaLaTeX
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec-luate
-x.sty
-Package: fontspec-luatex 2022/01/15 v2.8a Font selection for XeLaTeX and LuaLaT
-eX
-\l__fontspec_script_int=\count335
-\l__fontspec_language_int=\count336
-\l__fontspec_strnum_int=\count337
-\l__fontspec_tmp_int=\count338
-\l__fontspec_tmpa_int=\count339
-\l__fontspec_tmpb_int=\count340
-\l__fontspec_tmpc_int=\count341
-\l__fontspec_em_int=\count342
-\l__fontspec_emdef_int=\count343
-\l__fontspec_strong_int=\count344
-\l__fontspec_strongdef_int=\count345
-\l__fontspec_tmpa_dim=\dimen293
-\l__fontspec_tmpb_dim=\dimen294
-\l__fontspec_tmpc_dim=\dimen295
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/fontenc.sty
-Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
-) (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/fontspec/fontspec.cfg
-)))
-luaotfload | cache : Lookup cache loaded from C:/Users/thien/AppData/Local/MiKTe
-X/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
-
-Package fontspec Info: Font family 'SegoeUI(0)' created for font 'Segoe UI'
-(fontspec)             with options [Ligatures=TeX].
+Package fontspec Info: 
+(fontspec)             Font family 'Roboto(0)' created for font 'Roboto' with
+(fontspec)             options [Ligatures=TeX,Extension = .otf,UprightFont =
+(fontspec)             *-Regular,BoldFont = *-Bold,ItalicFont =
+(fontspec)             *-Italic,BoldItalicFont = *-BoldItalic].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->"SegoeUI:mode=node;script=latn;language=dflt;+tlig;"
+(fontspec)             <->"[Roboto-Regular.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
-(fontspec)             <->"SegoeUI:mode=node;script=latn;language=dflt;+tlig;+s
-mcp;"
+(fontspec)             <->"[Roboto-Regular.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->"SegoeUI/B:mode=node;script=latn;language=dflt;+tlig;
-"
+(fontspec)             <->"[Roboto-Bold.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
-(fontspec)             <->"SegoeUI/B:mode=node;script=latn;language=dflt;+tlig;
-+smcp;"
+(fontspec)             <->"[Roboto-Bold.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->"SegoeUI/I:mode=node;script=latn;language=dflt;+tlig;
-"
+(fontspec)             <->"[Roboto-Italic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
-(fontspec)             <->"SegoeUI/I:mode=node;script=latn;language=dflt;+tlig;
-+smcp;"
+(fontspec)             <->"[Roboto-Italic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->"SegoeUI/BI:mode=node;script=latn;language=dflt;+tlig
-;"
+(fontspec)             <->"[Roboto-BoldItalic.otf]:mode=node;script=latn;language=dflt;+tlig;"
 (fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
-(fontspec)             <->"SegoeUI/BI:mode=node;script=latn;language=dflt;+tlig
-;+smcp;"
+(fontspec)             <->"[Roboto-BoldItalic.otf]:mode=node;script=latn;language=dflt;+tlig;+smcp;"
 
-luaotfload | aux : font no 37 (nil) does not define feature smcp for script latn
- with language dflt
-luaotfload | aux : font no 38 (nil) does not define feature smcp for script latn
- with language dflt
-luaotfload | aux : font no 39 (nil) does not define feature smcp for script latn
- with language dflt
-luaotfload | aux : font no 40 (nil) does not define feature smcp for script latn
- with language dflt
 
-Package fontspec Info: Font family 'Consolas(0)' created for font 'Consolas'
-(fontspec)             with options
-(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=Word
-Space,Scale=0.88].
+Package fontspec Info: 
+(fontspec)             Font family 'Roboto(1)' created for font 'Roboto' with
+(fontspec)             options [Renderer=Basic,Extension = .otf,UprightFont =
+(fontspec)             *-Regular,BoldFont = *-Bold,ItalicFont =
+(fontspec)             *-Italic,BoldItalicFont = *-BoldItalic].
 (fontspec)              
 (fontspec)              This font family consists of the following NFSS
 (fontspec)             series/shapes:
 (fontspec)              
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
-(fontspec)             <->s*[0.88]"Consolas:mode=node;script=latn;language=dflt
-;"
-(fontspec)             - 'small caps'  (m/sc) with NFSS spec.: 
+(fontspec)             <->"[Roboto-Regular.otf]:mode=base;script=latn;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->"[Roboto-Regular.otf]:mode=base;script=latn;language=dflt;+smcp;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->"[Roboto-Bold.otf]:mode=base;script=latn;language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->"[Roboto-Bold.otf]:mode=base;script=latn;language=dflt;+smcp;"
+(fontspec)             - 'italic' (m/it) with NFSS spec.:
+(fontspec)             <->"[Roboto-Italic.otf]:mode=base;script=latn;language=dflt;"
+(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.:
+(fontspec)             <->"[Roboto-Italic.otf]:mode=base;script=latn;language=dflt;+smcp;"
+(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
+(fontspec)             <->"[Roboto-BoldItalic.otf]:mode=base;script=latn;language=dflt;"
+(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.:
+(fontspec)             <->"[Roboto-BoldItalic.otf]:mode=base;script=latn;language=dflt;+smcp;"
+
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> TU/Roboto(1)/m/n on input line 16.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> TU/Roboto(1)/bx/n on input line 16.
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Bold scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Bold scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'RobotoMono(0)' created for font
+(fontspec)             'RobotoMono' with options
+(fontspec)             [WordSpace={1,0,0},HyphenChar=None,PunctuationSpace=WordSpace,Extension
+(fontspec)             = .otf,UprightFont = *-Regular,BoldFont = *-Bold,Scale
+(fontspec)             = 0.85].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Regular.otf]:mode=node;script=DFLT;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Regular.otf]:mode=node;script=DFLT;language=dflt;+smcp;"
 (fontspec)             and font adjustment code:
 (fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
 (fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
 (fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
 (fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
 (fontspec)             - 'bold' (b/n) with NFSS spec.:
-(fontspec)             <->s*[0.88]"Consolas/B:mode=node;script=latn;language=df
-lt;"
-(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.: 
-(fontspec)             and font adjustment code:
-(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
-(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
-(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
-(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
-(fontspec)             - 'italic' (m/it) with NFSS spec.:
-(fontspec)             <->s*[0.88]"Consolas/I:mode=node;script=latn;language=df
-lt;"
-(fontspec)             - 'italic small caps'  (m/scit) with NFSS spec.: 
-(fontspec)             and font adjustment code:
-(fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
-(fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
-(fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
-(fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
-(fontspec)             - 'bold italic' (b/it) with NFSS spec.:
-(fontspec)             <->s*[0.88]"Consolas/BI:mode=node;script=latn;language=d
-flt;"
-(fontspec)             - 'bold italic small caps'  (b/scit) with NFSS spec.: 
+(fontspec)             <->s*[0.85]"[RobotoMono-Bold.otf]:mode=node;script=DFLT;language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Bold.otf]:mode=node;script=DFLT;language=dflt;+smcp;"
 (fontspec)             and font adjustment code:
 (fontspec)             \fontdimen 2\font =1\fontdimen 2\font \fontdimen 3\font
 (fontspec)             =0\fontdimen 3\font \fontdimen 4\font =0\fontdimen
 (fontspec)             4\font \fontdimen 7\font =0\fontdimen 2\font
 (fontspec)             \tex_hyphenchar:D \font =-1\scan_stop: 
 
- (C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/babel.sty
-Package: babel 2024/01/07 v24.1 The Babel package
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Regular scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Bold scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             RobotoMono-Bold scale = 0.85.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'RobotoMono(1)' created for font
+(fontspec)             'RobotoMono' with options [Renderer=Basic,Extension =
+(fontspec)             .otf,UprightFont = *-Regular,BoldFont = *-Bold,Scale =
+(fontspec)             0.85].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Regular.otf]:mode=base;script=DFLT;language=dflt;"
+(fontspec)             - 'small caps'  (m/sc) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Regular.otf]:mode=base;script=DFLT;language=dflt;+smcp;"
+(fontspec)             - 'bold' (b/n) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Bold.otf]:mode=base;script=DFLT;language=dflt;"
+(fontspec)             - 'bold small caps'  (b/sc) with NFSS spec.:
+(fontspec)             <->s*[0.85]"[RobotoMono-Bold.otf]:mode=base;script=DFLT;language=dflt;+smcp;"
+
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> TU/RobotoMono(1)/m/n on input line 22.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> TU/RobotoMono(1)/bx/n on input line 22.
+luaotfload | cache : Lookup cache loaded from C:/Users/ACER/AppData/Local/TinyTeX/texmf-var/luatex-cache/generic/names/luaotfload-lookup-cache.luc.
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "Latin Modern Math/B" (it
+(fontspec)             probably doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'LatinModernMath(0)' created for font
+(fontspec)             'Latin Modern Math' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,RawFeature={mathfontdimen=xetex},Scale={MatchLowercase}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <->s*[1.225054078262132]"name:Latin Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;"
+
+LaTeX Font Info:    Font shape `TU/LatinModernMath(0)/m/n' will be
+(Font)              scaled to size 12.25052pt on input line 23.
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "Latin Modern Math/B" (it
+(fontspec)             probably doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'LatinModernMath(1)' created for font
+(fontspec)             'Latin Modern Math' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},Scale={MatchLowercase}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->s*[1.225054078262132]"name:Latin Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6-8.5>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+
+LaTeX Font Info:    Font shape `TU/LatinModernMath(1)/m/n' will be
+(Font)              scaled to size 12.25052pt on input line 23.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `normal' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> TU/LatinModernMath(1)/m/n on input line 23.
+LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
+(Font)              `operators' in the math version `bold' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> TU/LatinModernMath(1)/b/n on input line 23.
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "Latin Modern Math/B" (it
+(fontspec)             probably doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'LatinModernMath(2)' created for font
+(fontspec)             'Latin Modern Math' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},Scale={MatchLowercase},RawFeature={mathfontdimen=tex2}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->s*[1.225054078262132]"name:Latin Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;"<6-8.5>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;+ssty=0;"<-6>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex2;+ssty=1;"
+
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> TU/LatinModernMath(2)/m/n on input line 23.
+LaTeX Font Info:    Encoding `OMS' has changed to `TU' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> TU/LatinModernMath(2)/b/n on input line 23.
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Could not resolve font "Latin Modern Math/B" (it
+(fontspec)             probably doesn't exist).
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Latin Modern Math scale = 1.225054078262132.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'LatinModernMath(3)' created for font
+(fontspec)             'Latin Modern Math' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Latin
+(fontspec)             Modern Math,Style=MathScript},{Size=-6,Font=Latin
+(fontspec)             Modern
+(fontspec)             Math,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex},Scale={MatchLowercase},RawFeature={mathfontdimen=tex3}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->s*[1.225054078262132]"name:Latin Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;"<6-8.5>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;+ssty=0;"<-6>s*[1.225054078262132]"name:Latin
+(fontspec)             Modern
+(fontspec)             Math:mode=base;script=math;language=dflt;mathfontdimen=xetex;mathfontdimen=tex3;+ssty=1;"
+
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/m/n on input line 23.
+LaTeX Font Info:    Encoding `OMX' has changed to `TU' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 23.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> TU/LatinModernMath(3)/b/n on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(1)/m/n' will be
+(Font)              scaled to size 8.57536pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(1)/m/n' will be
+(Font)              scaled to size 6.12526pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 12.25052pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 8.57536pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 6.12526pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 12.25052pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 8.57536pt on input line 23.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 6.12526pt on input line 23.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 23.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 23.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+
+Package fontspec Info: 
+(fontspec)             Script 'Math' not explicitly supported within font
+(fontspec)             'Roboto-Regular'. Check the typeset output, and if it
+(fontspec)             is okay then ignore this warning. Otherwise a different
+(fontspec)             font should be chosen.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'Roboto-Regular.otf(0)' created for font
+(fontspec)             'Roboto-Regular.otf' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Roboto-Regular.otf,Style=MathScript},{Size=-6,Font=Roboto-Regular.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->"[Roboto-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6-8.5>"[Roboto-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6>"[Roboto-Regular.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+
+\sym__um_fam1=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `normal'
+(Font)                  TU/Roboto-Regular.otf(0)/m/n --> TU/Roboto-Regular.otf(0)/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `__um_fam1' in version `bold'
+(Font)                  TU/Roboto-Regular.otf(0)/m/n --> TU/Roboto-Regular.otf(0)/b/n on input line 24.
+
+Package fontspec Info: 
+(fontspec)             Script 'Math' not explicitly supported within font
+(fontspec)             'Roboto-Italic'. Check the typeset output, and if it is
+(fontspec)             okay then ignore this warning. Otherwise a different
+(fontspec)             font should be chosen.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'Roboto-Italic.otf(0)' created for font
+(fontspec)             'Roboto-Italic.otf' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Roboto-Italic.otf,Style=MathScript},{Size=-6,Font=Roboto-Italic.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->"[Roboto-Italic.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6-8.5>"[Roboto-Italic.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6>"[Roboto-Italic.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+
+\sym__um_fam2=\mathgroup7
+LaTeX Font Info:    Overwriting symbol font `__um_fam2' in version `normal'
+(Font)                  TU/Roboto-Italic.otf(0)/m/n --> TU/Roboto-Italic.otf(0)/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `__um_fam2' in version `bold'
+(Font)                  TU/Roboto-Italic.otf(0)/m/n --> TU/Roboto-Italic.otf(0)/b/n on input line 25.
+
+Package fontspec Info: 
+(fontspec)             Script 'Math' not explicitly supported within font
+(fontspec)             'Roboto-Bold'. Check the typeset output, and if it is
+(fontspec)             okay then ignore this warning. Otherwise a different
+(fontspec)             font should be chosen.
+
+
+Package fontspec Info: 
+(fontspec)             Font family 'Roboto-Bold.otf(0)' created for font
+(fontspec)             'Roboto-Bold.otf' with options
+(fontspec)             [Renderer=Basic,BoldItalicFont={},ItalicFont={},SmallCapsFont={},Script=Math,SizeFeatures={{Size=8.5-},{Size=6-8.5,Font=Roboto-Bold.otf,Style=MathScript},{Size=-6,Font=Roboto-Bold.otf,Style=MathScriptScript}},RawFeature={mathfontdimen=xetex}].
+(fontspec)              
+(fontspec)              This font family consists of the following NFSS
+(fontspec)             series/shapes:
+(fontspec)              
+(fontspec)             - 'normal' (m/n) with NFSS spec.:
+(fontspec)             <8.5->"[Roboto-Bold.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;"<6-8.5>"[Roboto-Bold.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=0;"<-6>"[Roboto-Bold.otf]:mode=base;script=math;language=dflt;mathfontdimen=xetex;+ssty=1;"
+
+\sym__um_fam3=\mathgroup8
+LaTeX Font Info:    Overwriting symbol font `__um_fam3' in version `normal'
+(Font)                  TU/Roboto-Bold.otf(0)/m/n --> TU/Roboto-Bold.otf(0)/m/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `__um_fam3' in version `bold'
+(Font)                  TU/Roboto-Bold.otf(0)/m/n --> TU/Roboto-Bold.otf(0)/b/n on input line 26.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2026/11/10 v26.16 The multilingual framework for LuaLaTeX, pdfLaTeX and XeLaTeX
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/babel/luababel.def
 \bbl@readstream=\read3
-\l@afrikaans=\language2
+\l@dumylang=\language2
 Package babel Info: Non-standard hyphenation setup on input line 118.
-\l@ancientgreek=\language3
-\l@armenian=\language4
-\l@assamese=\language5
-\l@basque=\language6
-\l@belarusian=\language7
-\l@bengali=\language8
-\l@bokmal=\language9
-\l@bulgarian=\language10
-\l@catalan=\language11
-\l@churchslavonic=\language12
-\l@classiclatin=\language13
-\l@coptic=\language14
-\l@croatian=\language15
-\l@czech=\language16
-\l@danish=\language17
-\l@dutch=\language18
-\l@esperanto=\language19
-\l@estonian=\language20
-\l@ethiopic=\language21
-\l@finnish=\language22
-\l@french=\language23
-\l@friulan=\language24
-\l@galician=\language25
-\l@georgian=\language26
-\l@german=\language27
-\l@greek=\language28
-\l@gujarati=\language29
-\l@hindi=\language30
-\l@hungarian=\language31
-\l@icelandic=\language32
-\l@indonesian=\language33
-\l@interlingua=\language34
-\l@irish=\language35
-\l@italian=\language36
-\l@kannada=\language37
-\l@kurmanji=\language38
-\l@latin=\language39
-\l@latvian=\language40
-\l@lithuanian=\language41
-\l@liturgicallatin=\language42
-\l@macedonian=\language43
-\l@malayalam=\language44
-\l@marathi=\language45
-\l@mongolian=\language46
-\l@mongolianlmc=\language47
-\l@monogreek=\language48
-\l@ngerman=\language49
-\l@nynorsk=\language50
-\l@occitan=\language51
-\l@oriya=\language52
-\l@pali=\language53
-\l@panjabi=\language54
-\l@piedmontese=\language55
-\l@polish=\language56
-\l@portuguese=\language57
-\l@romanian=\language58
-\l@romansh=\language59
-\l@russian=\language60
-\l@sanskrit=\language61
-\l@serbian=\language62
-\l@serbianc=\language63
-\l@slovak=\language64
-\l@slovenian=\language65
-\l@spanish=\language66
-\l@swedish=\language67
-\l@swissgerman=\language68
-\l@tamil=\language69
-\l@telugu=\language70
-\l@thai=\language71
-\l@turkish=\language72
-\l@turkmen=\language73
-\l@ukenglish=\language74
-\l@ukrainian=\language75
-\l@uppersorbian=\language76
-\l@usenglishmax=\language77
-\l@welsh=\language78
+\l@nohyphenation=\language3
+\l@ukenglish=\language4
+\l@usenglishmax=\language5
+\l@french=\language6
+\l@vietnamese=\language7
 \babelcatcodetablenum=\catcodetable14
 \bbl@pattcodes=\catcodetable15
 )
-\babel@savecnt=\count346
-\U@D=\dimen296
-\l@unhyphenated=\language79
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/luababel.def
+\babel@savecnt=\count372
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding OT1) on input line 2100.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding OT1) on input line 2102.
+LaTeX Encoding Info:    Redeclaring text command \ij (encoding T1) on input line 2104.
+LaTeX Encoding Info:    Redeclaring text command \IJ (encoding T1) on input line 2105.
+LaTeX Encoding Info:    Ignoring declaration for text command \ij (encoding ?) on input line 2106.
+LaTeX Encoding Info:    Ignoring declaration for text command \IJ (encoding ?) on input line 2108.
+LaTeX Encoding Info:    Ignoring declaration for text command \SS (encoding ?) on input line 2133.
+\U@D=\dimen306
+\l@unhyphenated=\language8
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/babel/luababel.def
 \bbl@attr@locale=\attribute4
 )
-LaTeX Info: Redefining \textlatin on input line 3986.
-
-*************************************
-* Local config file bblopts.cfg used
-*
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/arabi/bblopts.cfg
-File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
- babel
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/babel-vietnamese/vietna
-mese.ldf
+LaTeX Info: Redefining \textlatin on input line 4103.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/babel/locale/vi/babel-vietnamese.tex)
+Package babel Info: Importing font and identification data for 'vietnamese'
+(babel)             from babel-vi.ini. Reported on input line 4485.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/babel-vietnamese/vietnamese.ldf
 Language: vietnamese 
-
-
-Package babel Warning: No hyphenation patterns were preloaded for
-(babel)                the language 'Vietnamese' into the format.
-(babel)                Please, configure your TeX system to add them and
-(babel)                rebuild the format. Now I will use the patterns
-(babel)                preloaded for \language=0 instead on input line 36.
-
-Package babel Info: Hyphen rules for 'vietnamese' set to \l@english
-(babel)             (\language0). Reported on input line 37.
-Package babel Info: Hyphen rules for 'vietnam' set to \l@english
-(babel)             (\language0). Reported on input line 38.
 Package babel Info: Making " an active character on input line 147.
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/babel/locale/vi/babel
--vietnamese.tex
-Package babel Info: Importing font and identification data for vietnamese
-(babel)             from babel-vi.ini. Reported on input line 11.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/hyph-utf8/patterns/tex/hyph-vi.tex))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+\MT@toks=\toks47
+\MT@tempbox=\box78
+\MT@count=\count373
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks48
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen307
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count374
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/microtype-luatex.def
+File: microtype-luatex.def 2026/03/01 v3.2d Definitions specific to luatex (RS)
+Lua module: microtype 2026/03/01 v3.2d microtype module.
+Module microtype Info: overwriting function `keepligature' on input line 63
+LaTeX Info: Redefining \lsstyle on input line 779.
+LaTeX Info: Redefining \lslig on input line 779.
+\MT@outer@space=\skip67
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/booktabs/booktabs.sty
+Package microtype Info: Loading configuration file microtype.cfg.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen297
-\lightrulewidth=\dimen298
-\cmidrulewidth=\dimen299
-\belowrulesep=\dimen300
-\belowbottomsep=\dimen301
-\aboverulesep=\dimen302
-\abovetopsep=\dimen303
-\cmidrulesep=\dimen304
-\cmidrulekern=\dimen305
-\defaultaddspace=\dimen306
-\@cmidla=\count347
-\@cmidlb=\count348
-\@aboverulesep=\dimen307
-\@belowrulesep=\dimen308
-\@thisruleclass=\count349
-\@lastruleclass=\count350
-\@thisrulewidth=\dimen309
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/frontendlayer/tikz.
-sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/basiclayer/pgf.sty
-Package: pgf 2023-01-15 v3.1.10 (3.1.10)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
-shapes.code.tex
-File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfnodeparttextbox=\box77
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
-plot.code.tex
-File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
-mp-version-0-65.sty
-Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
-\pgf@nodesepstart=\dimen310
-\pgf@nodesepend=\dimen311
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/compatibility/pgfco
-mp-version-1-18.sty
-Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/pgf/utilities/pgffor.st
-y
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/utilities/pgffor.
-code.tex
-Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
-\pgffor@iter=\dimen312
-\pgffor@skip=\dimen313
-\pgffor@stack=\toks47
-\pgffor@toks=\toks48
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
-z/tikz.code.tex
-Package: tikz 2023-01-15 v3.1.10 (3.1.10)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
-aryplothandlers.code.tex
-File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count351
-\pgfplotmarksize=\dimen314
-)
-\tikz@lastx=\dimen315
-\tikz@lasty=\dimen316
-\tikz@lastxsaved=\dimen317
-\tikz@lastysaved=\dimen318
-\tikz@lastmovetox=\dimen319
-\tikz@lastmovetoy=\dimen320
-\tikzleveldistance=\dimen321
-\tikzsiblingdistance=\dimen322
-\tikz@figbox=\box78
-\tikz@figbox@bg=\box79
-\tikz@tempbox=\box80
-\tikz@tempbox@bg=\box81
-\tikztreelevel=\count352
-\tikznumberofchildren=\count353
-\tikznumberofcurrentchild=\count354
-\tikz@fig@count=\count355
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/modules/pgfmodule
-matrix.code.tex
-File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count356
-\pgfmatrixcurrentcolumn=\count357
-\pgf@matrix@numberofcolumns=\count358
-)
-\tikz@expandcount=\count359
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
-z/libraries/tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/pgflibr
-aryarrows.meta.code.tex
-File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfarrowinset=\dimen323
-\pgfarrowlength=\dimen324
-\pgfarrowwidth=\dimen325
-\pgfarrowlinewidth=\dimen326
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
-z/libraries/tikzlibrarypositioning.code.tex
-File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/frontendlayer/tik
-z/libraries/tikzlibraryshapes.geometric.code.tex
-File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/generic/pgf/libraries/shapes/
-pgflibraryshapes.geometric.code.tex
-File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/colortbl/colortbl.sty
-Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty
-Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
-\col@sep=\dimen327
-\ar@mcellbox=\box82
-\extrarowheight=\dimen328
+\heavyrulewidth=\dimen308
+\lightrulewidth=\dimen309
+\cmidrulewidth=\dimen310
+\belowrulesep=\dimen311
+\belowbottomsep=\dimen312
+\aboverulesep=\dimen313
+\abovetopsep=\dimen314
+\cmidrulesep=\dimen315
+\cmidrulekern=\dimen316
+\defaultaddspace=\dimen317
+\@cmidla=\count375
+\@cmidlb=\count376
+\@aboverulesep=\dimen318
+\@belowrulesep=\dimen319
+\@thisruleclass=\count377
+\@lastruleclass=\count378
+\@thisrulewidth=\dimen320
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen321
+\ar@mcellbox=\box79
+\extrarowheight=\dimen322
 \NC@list=\toks49
-\extratabsurround=\skip66
-\backup@length=\skip67
-\ar@cellbox=\box83
+\extratabsurround=\skip68
+\backup@length=\skip69
+\ar@cellbox=\box80
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+Package: pgf 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfnodeparttextbox=\box81
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
+\pgf@nodesepstart=\dimen323
+\pgf@nodesepend=\dimen324
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
+\pgffor@iter=\dimen325
+\pgffor@skip=\dimen326
+\pgffor@stack=\toks50
+\pgffor@toks=\toks51
+)) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2026-08-01 v3.1.12 (3.1.12)
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@plot@mark@count=\count379
+\pgfplotmarksize=\dimen327
 )
-\everycr=\toks50
-\minrowclearance=\skip68
-\rownum=\count360
+\tikz@lastx=\dimen328
+\tikz@lasty=\dimen329
+\tikz@lastxsaved=\dimen330
+\tikz@lastysaved=\dimen331
+\tikz@lastmovetox=\dimen332
+\tikz@lastmovetoy=\dimen333
+\tikzleveldistance=\dimen334
+\tikzsiblingdistance=\dimen335
+\tikz@figbox=\box82
+\tikz@figbox@bg=\box83
+\tikz@tempbox=\box84
+\tikz@tempbox@bg=\box85
+\tikztreelevel=\count380
+\tikznumberofchildren=\count381
+\tikznumberofcurrentchild=\count382
+\tikz@fig@count=\count383
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfmatrixcurrentrow=\count384
+\pgfmatrixcurrentcolumn=\count385
+\pgf@matrix@numberofcolumns=\count386
 )
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerthemeMadri
-d.sty
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamercolortheme
-whale.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamercolortheme
-orchid.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamerinnertheme
-rounded.sty)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beameroutertheme
-infolines.sty))
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/beamer/beamercolortheme
-structure.sty)
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 59.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 59.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 59.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \hskip 10.0pt
-(hyperref)                replaced by space on input line 59.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\\' on input line 59.
-
-(./slides.aux)
+\tikz@expandcount=\count387
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
+))) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/beamer/beamerfontthemeprofessionalfonts.sty)
+\c@mainlastframe=\count388
+\cardbox=\box86
+\cardfinalh=\skip70
+\cardw=\skip71
+ (./slides.aux
+Package babel Info: 'vietnamese' activates 'vietnamese' shorthands.
+(babel)             Reported on input line 8.
+)
 \openout1 = slides.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 63.
-LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 6
-3.
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/base/ts1cmr.fd
-File: ts1cmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
-)
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 63.
-LaTeX Font Info:    ... okay on input line 63.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 277.
+LaTeX Font Info:    ... okay on input line 277.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -1256,14 +1325,14 @@ LaTeX Font Info:    ... okay on input line 63.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: includehead includefoot 
-* h-part:(L,W,R)=(10.0pt, 435.24408pt, 10.0pt)
+* h-part:(L,W,R)=(17.07182pt, 421.10043pt, 17.07182pt)
 * v-part:(T,H,B)=(0.0pt, 256.0748pt, 0.0pt)
 * \paperwidth=455.24408pt
 * \paperheight=256.0748pt
-* \textwidth=435.24408pt
+* \textwidth=421.10043pt
 * \textheight=227.62207pt
-* \oddsidemargin=-62.26999pt
-* \evensidemargin=-62.26999pt
+* \oddsidemargin=-55.19817pt
+* \evensidemargin=-55.19817pt
 * \topmargin=-72.26999pt
 * \headheight=14.22636pt
 * \headsep=0.0pt
@@ -1282,466 +1351,282 @@ LaTeX Font Info:    ... okay on input line 63.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
-ii
-[Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count361
-\scratchdimen=\dimen329
-\scratchbox=\box84
-\nofMPsegments=\count362
-\nofMParguments=\count363
-\everyMPshowfont=\toks51
-\MPscratchCnt=\count364
-\MPscratchDim=\dimen330
-\MPnumerator=\count365
-\makeMPintoPDFobject=\count366
-\everyMPtoPDFconversion=\toks52
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/epstopdf-pkg/epstopdf-b
-ase.sty
+(c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/00miktex/epstopdf-sys.c
-fg
-File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring OFF on input line 63.
+Package hyperref Info: Link coloring OFF on input line 277.
  (./slides.out) (./slides.out)
 \@outlinefile=\write5
 
 \openout5 = slides.out
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> OT1/cmss/m/n on input line 63.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> OT1/cmss/b/n on input line 63.
-\symnumbers=\mathgroup6
-\sympureletters=\mathgroup7
-LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmr/m/n on input line 63.
-LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/SegoeUI(0)/b/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/SegoeUI(0)/b/n on input line 63.
-LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/SegoeUI(0)/m/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/SegoeUI(0)/m/n on input line 63.
-LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/SegoeUI(0)/m/it on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/SegoeUI(0)/m/it on input line 63.
-LaTeX Font Info:    Redeclaring math alphabet \mathtt on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/m/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/Consolas(0)/m/n on input line 63.
-LaTeX Font Info:    Overwriting symbol font `numbers' in version `bold'
-(Font)                  TU/SegoeUI(0)/m/n --> TU/SegoeUI(0)/b/n on input line 6
-3.
-LaTeX Font Info:    Overwriting symbol font `pureletters' in version `bold'
-(Font)                  TU/SegoeUI(0)/m/it --> TU/SegoeUI(0)/b/it on input line
- 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `bold'
-(Font)                  OT1/cmss/b/n --> TU/lmr/b/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
-(Font)                  TU/SegoeUI(0)/b/n --> TU/SegoeUI(0)/b/n on input line 6
-3.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  TU/SegoeUI(0)/m/n --> TU/SegoeUI(0)/b/n on input line 6
-3.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  TU/SegoeUI(0)/m/it --> TU/SegoeUI(0)/b/it on input line
- 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  TU/Consolas(0)/m/n --> TU/Consolas(0)/b/n on input line
- 63.
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-b
-asic-dictionary-English.dict
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict
 Dictionary: translator-basic-dictionary, Language: English 
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-b
-ibliography-dictionary-English.dict
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict
 Dictionary: translator-bibliography-dictionary, Language: English 
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-e
-nvironment-dictionary-English.dict
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-environment-dictionary-English.dict
 Dictionary: translator-environment-dictionary, Language: English 
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-m
-onths-dictionary-English.dict
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-months-dictionary-English.dict
 Dictionary: translator-months-dictionary, Language: English 
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-n
-umbers-dictionary-English.dict
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-numbers-dictionary-English.dict
 Dictionary: translator-numbers-dictionary, Language: English 
-)
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/translator/translator-t
-heorem-dictionary-English.dict
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/translator/translator-theorem-dictionary-English.dict
 Dictionary: translator-theorem-dictionary, Language: English 
 )
-
-Package fontspec Info: Adjusting the maths setup (use [no-math] to avoid
-(fontspec)             this).
-
-\symlegacymaths=\mathgroup8
-LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 63.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 63.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 63.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 63.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 63.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 63.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 63.
-LaTeX Font Info:    Redeclaring math accent \check on input line 63.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 63.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 63.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 63.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 63.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 63.
-LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 63.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmr/m/n on input line 63.
-LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 63.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmss/b/n --> TU/lmr/m/n on input line 63.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 63.
-LaTeX Font Info:    Redeclaring math alphabet \mathrm on input line 63.
+LaTeX Font Info:    Overwriting math alphabet `\mathrm' in version `normal'
+(Font)                  TU/LatinModernMath(1)/m/n --> TU/lmr/m/n on input line 277.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  TU/SegoeUI(0)/m/it --> TU/lmr/m/it on input line 63.
+(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 277.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  TU/SegoeUI(0)/b/n --> TU/lmr/b/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  TU/SegoeUI(0)/m/n --> TU/SegoeUI(0)/m/n on input line 6
-3.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  TU/Consolas(0)/m/n --> TU/Consolas(0)/m/n on input line
- 63.
-LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  TU/SegoeUI(0)/b/it --> TU/lmr/b/it on input line 63.
-LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  TU/SegoeUI(0)/b/n --> TU/SegoeUI(0)/b/n on input line 6
-3.
-LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  TU/Consolas(0)/b/n --> TU/Consolas(0)/b/n on input line
- 63.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/bx/n on input line 277.
+LaTeX Info: Redefining \microtypecontext on input line 277.
+Package microtype Info: Applying patch `item' on input line 277.
+Package microtype Info: Applying patch `toc' on input line 277.
+Package microtype Info: Applying patch `eqnum' on input line 277.
+Package microtype Info: Applying patch `footnote' on input line 277.
+Package microtype Info: Applying patch `verbatim' on input line 277.
+LaTeX Info: Redefining \microtypesetup on input line 277.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of spacing.
+Package microtype Info: No adjustment of kerning.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Roboto' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
  (./slides.nav)
-<../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.png, id=14, 291.0072pt x 
-293.898pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.png Graphic file (ty
-pe png)
-<use ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.p
-ng  used on input line 88.
-(luatex.def)             Requested size: 35.21242pt x 35.56593pt.
+Package babel Info: Main language set to 'vietnamese'.
+<../report_dacn/media/logo/hcmut.png, id=17, 291.0072pt x 293.898pt>
+File: ../report_dacn/media/logo/hcmut.png Graphic file (type png)
+<use ../report_dacn/media/logo/hcmut.png>
+Package luatex.def Info: ../report_dacn/media/logo/hcmut.png  used on input line 306.
+(luatex.def)             Requested size: 34.36874pt x 34.71239pt.
  [1
 
-{C:/Users/thien/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<../latex_hcmut
--research-diary_1.2.0/media/logo/hcmut.png>]
-LaTeX Font Info:    Trying to load font information for U+msa on input line 108
-.
-
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsa.fd
-File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+{c:/Users/ACER/AppData/Local/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<../report_dacn/media/logo/hcmut.png>]
+<../report_dacn/media/figures/fig_ch1_dla_demo.png, id=28, 576.05212pt x 470.35725pt>
+File: ../report_dacn/media/figures/fig_ch1_dla_demo.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch1_dla_demo.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch1_dla_demo.png  used on input line 337.
+(luatex.def)             Requested size: 211.69441pt x 172.85242pt.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LatinModernMath' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+) (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 108
-.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Roboto-Regular.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Roboto-Italic.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Roboto-Bold.otf' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(1)/m/n' will be
+(Font)              scaled to size 9.80042pt on input line 337.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(1)/m/n' will be
+(Font)              scaled to size 7.35031pt on input line 337.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 9.80042pt on input line 337.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(2)/m/n' will be
+(Font)              scaled to size 7.35031pt on input line 337.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 9.80042pt on input line 337.
+LaTeX Font Info:    Font shape `TU/LatinModernMath(3)/m/n' will be
+(Font)              scaled to size 7.35031pt on input line 337.
+ [2
 
-(C:/Users/thien/AppData/Local/Programs/MiKTeX/tex/latex/amsfonts/umsb.fd
-File: umsb.fd 2013/01/14 v3.01 AMS symbols B
-)
-Overfull \vbox (0.98503pt too high) detected at line 108
- []
-
-[2
-
-] [3
-
-] [4
-
-]
-<../latex_hcmut-research-diary_1.2.0/media/figures/dq_hist.png, id=134, 794.97p
-t x 274.626pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/dq_hist.png Graphic fil
-e (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/dq_hist.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/dq_h
-ist.png  used on input line 193.
-(luatex.def)             Requested size: 243.73311pt x 84.1987pt.
-<../latex_hcmut-research-diary_1.2.0/media/figures/dq_outliers.png, id=135, 982
-.872pt x 296.00587pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/dq_outliers.png Graphic
- file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/dq_outliers.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/dq_o
-utliers.png  used on input line 193.
-(luatex.def)             Requested size: 243.73773pt x 73.40508pt.
- [5
-
-<../latex_hcmut-research-diary_1.2.0/media/figures/dq_hist.png><../latex_hcmut-r
-esearch-diary_1.2.0/media/figures/dq_outliers.png>] [6
-
-] [7
+<../report_dacn/media/figures/fig_ch1_dla_demo.png>] [3
 
 ]
-<../latex_hcmut-research-diary_1.2.0/media/figures/baseline_overview.png, id=24
-8, 1040.688pt x 361.35pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/baseline_overview.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/baseline_overview.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/base
-line_overview.png  used on input line 260.
-(luatex.def)             Requested size: 391.71797pt x 136.01318pt.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 6.16003pt on input line 260.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 7.92004pt on input line 260.
+<../report_dacn/media/figures/fig_ch3_survey_map.png, id=41, 658.25925pt x 194.82788pt>
+File: ../report_dacn/media/figures/fig_ch3_survey_map.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch3_survey_map.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch3_survey_map.png  used on input line 386.
+(luatex.def)             Requested size: 355.14333pt x 105.11331pt.
+LaTeX Font Info:    Font shape `TU/RobotoMono(0)/m/n' will be
+(Font)              scaled to size 6.80005pt on input line 386.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `RobotoMono' (encoding: TU).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [4
 
-[8
-
-<../latex_hcmut-research-diary_1.2.0/media/figures/baseline_overview.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/baseline_perclass_f1.png, id
-=259, 1026.234pt x 295.9785pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/baseline_perclass_f1.pn
-g Graphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/baseline_perclass_f1.png
->
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/base
-line_perclass_f1.png  used on input line 275.
-(luatex.def)             Requested size: 380.62451pt x 109.77678pt.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 7.04004pt on input line 275.
-
-[9
-
-<../latex_hcmut-research-diary_1.2.0/media/figures/baseline_perclass_f1.png>]
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 10.56006pt on input line 303.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 8.80005pt on input line 303.
-
-Overfull \vbox (11.34396pt too high) detected at line 303
- []
-
-[10
+<../report_dacn/media/figures/fig_ch3_survey_map.png>]
+LaTeX Font Info:    Font shape `TU/RobotoMono(0)/m/n' will be
+(Font)              scaled to size 5.95004pt on input line 410.
+ (c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/tex/latex/microtype/mt-LatinModernRoman.cfg
+File: mt-LatinModernRoman.cfg 2026/02/26 v1.2 microtype config. file: Latin Modern Roman (RS)
+) [5
 
 ]
-Overfull \vbox (14.03436pt too high) detected at line 320
- []
+<../report_dacn/media/figures/dq_hist.png, id=57, 794.97pt x 274.626pt>
+File: ../report_dacn/media/figures/dq_hist.png Graphic file (type png)
+<use ../report_dacn/media/figures/dq_hist.png>
+Package luatex.def Info: ../report_dacn/media/figures/dq_hist.png  used on input line 422.
+(luatex.def)             Requested size: 365.10838pt x 126.12834pt.
+ [6
 
-[11
+<../report_dacn/media/figures/dq_hist.png>]
+<../report_dacn/media/figures/dq_outliers.png, id=64, 982.872pt x 296.00587pt>
+File: ../report_dacn/media/figures/dq_outliers.png Graphic file (type png)
+<use ../report_dacn/media/figures/dq_outliers.png>
+Package luatex.def Info: ../report_dacn/media/figures/dq_outliers.png  used on input line 435.
+(luatex.def)             Requested size: 310.2362pt x 93.43204pt.
+ [7
 
-]
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method17.png, id=336, 1
-076.4945pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method17.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method17.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method17.png  used on input line 344.
-(luatex.def)             Requested size: 213.27199pt x 87.59402pt.
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method18.png, id=337, 1
-076.4945pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method18.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method18.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method18.png  used on input line 344.
-(luatex.def)             Requested size: 213.27199pt x 87.59402pt.
+<../report_dacn/media/figures/dq_outliers.png>]
+<../report_dacn/media/figures/fig_ch5_overall.png, id=71, 658.25925pt x 161.70413pt>
+File: ../report_dacn/media/figures/fig_ch5_overall.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_overall.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_overall.png  used on input line 465.
+(luatex.def)             Requested size: 332.805pt x 81.75493pt.
+ [8
+
+<../report_dacn/media/figures/fig_ch5_overall.png>]
+<../report_dacn/media/figures/fig_ch5_pipe1.png, id=78, 658.25925pt x 150.5625pt>
+File: ../report_dacn/media/figures/fig_ch5_pipe1.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_pipe1.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe1.png  used on input line 478.
+(luatex.def)             Requested size: 357.44345pt x 81.75742pt.
+LaTeX Font Info:    Font shape `TU/RobotoMono(0)/b/n' will be
+(Font)              scaled to size 6.80005pt on input line 478.
+LaTeX Font Info:    Font shape `TU/RobotoMono(0)/b/n' will be
+(Font)              scaled to size 8.50006pt on input line 478.
+ [9
+
+<../report_dacn/media/figures/fig_ch5_pipe1.png>]
+<../report_dacn/media/figures/fig_ch5_pipe2.png, id=87, 658.25925pt x 150.5625pt>
+File: ../report_dacn/media/figures/fig_ch5_pipe2.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_pipe2.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe2.png  used on input line 491.
+(luatex.def)             Requested size: 377.8533pt x 86.42572pt.
+ [10
+
+<../report_dacn/media/figures/fig_ch5_pipe2.png>]
+<../report_dacn/media/figures/m10_layout_repeat.png, id=95, 737.154pt x 737.154pt>
+File: ../report_dacn/media/figures/m10_layout_repeat.png Graphic file (type png)
+<use ../report_dacn/media/figures/m10_layout_repeat.png>
+Package luatex.def Info: ../report_dacn/media/figures/m10_layout_repeat.png  used on input line 513.
+(luatex.def)             Requested size: 172.84877pt x 172.84877pt.
+ [11
+
+<../report_dacn/media/figures/m10_layout_repeat.png>]
+<../report_dacn/media/figures/fig_ch5_pipe3.png, id=103, 658.25925pt x 153.27263pt>
+File: ../report_dacn/media/figures/fig_ch5_pipe3.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_pipe3.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe3.png  used on input line 525.
+(luatex.def)             Requested size: 401.26636pt x 93.43301pt.
  [12
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method17.png><../latex_h
-cmut-research-diary_1.2.0/media/figures/arch_method18.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method20.png, id=354, 1
-076.4945pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method20.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method20.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method20.png  used on input line 369.
-(luatex.def)             Requested size: 213.27199pt x 87.59402pt.
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method21.png, id=355, 1
-076.4945pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method21.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method21.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method21.png  used on input line 369.
-(luatex.def)             Requested size: 213.27199pt x 87.59402pt.
+<../report_dacn/media/figures/fig_ch5_pipe3.png>]
+<../report_dacn/media/figures/fig_ch5_pipe4.png, id=110, 658.25925pt x 155.98276pt>
+File: ../report_dacn/media/figures/fig_ch5_pipe4.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_pipe4.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe4.png  used on input line 549.
+(luatex.def)             Requested size: 374.58893pt x 88.76352pt.
  [13
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method20.png><../latex_h
-cmut-research-diary_1.2.0/media/figures/arch_method21.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/m10_layout_repeat.png, id=36
-6, 1806.75pt x 426.393pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/m10_layout_repeat.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/m10_layout_repeat.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/m10_
-layout_repeat.png  used on input line 392.
-(luatex.def)             Requested size: 200.2152pt x 47.2482pt.
+<../report_dacn/media/figures/fig_ch5_pipe4.png>]
+<../report_dacn/media/figures/fig_ch5_pipe5.png, id=117, 658.25925pt x 172.54463pt>
+File: ../report_dacn/media/figures/fig_ch5_pipe5.png Graphic file (type png)
+<use ../report_dacn/media/figures/fig_ch5_pipe5.png>
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe5.png  used on input line 587.
+(luatex.def)             Requested size: 267.3368pt x 70.07501pt.
  [14
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/m10_layout_repeat.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method26.png, id=388, 1
-016.0505pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method26.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method26.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method26.png  used on input line 417.
-(luatex.def)             Requested size: 213.27199pt x 92.80931pt.
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method30.png, id=389, 1
-016.0505pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method30.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method30.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method30.png  used on input line 417.
-(luatex.def)             Requested size: 213.27199pt x 92.80931pt.
+<../report_dacn/media/figures/fig_ch5_pipe5.png>]
+<../report_dacn/media/figures/chart_ch6_all9_f1_speed.png, id=124, 822.8925pt x 373.176pt>
+File: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png Graphic file (type png)
+<use ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png>
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png  used on input line 599.
+(luatex.def)             Requested size: 288.43105pt x 130.80145pt.
  [15
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method26.png><../latex_h
-cmut-research-diary_1.2.0/media/figures/arch_method30.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method31.png, id=400, 1
-016.0505pt x 442.161pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method31.png Graph
-ic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/arch_method31.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/arch
-_method31.png  used on input line 433.
-(luatex.def)             Requested size: 252.24458pt x 109.77083pt.
+<../report_dacn/media/figures/chart_ch6_all9_f1_speed.png>]
+<../report_dacn/media/figures/chart_ch6_metrics_accuracy.png, id=131, 753.579pt x 466.1415pt>
+File: ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png Graphic file (type png)
+<use ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png>
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png  used on input line 626.
+(luatex.def)             Requested size: 273.71445pt x 169.31158pt.
  [16
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/arch_method31.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method18.png, id=42
-3, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method18.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method18.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method18.png  used on input line 445.
-(luatex.def)             Requested size: 400.41756pt x 138.17224pt.
+<../report_dacn/media/figures/chart_ch6_metrics_accuracy.png>]
+<../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png, id=138, 750.951pt x 466.1415pt>
+File: ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png Graphic file (type png)
+<use ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png>
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png  used on input line 650.
+(luatex.def)             Requested size: 273.71097pt x 169.90195pt.
  [17
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method18.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method20.png, id=44
-5, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method20.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method20.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method20.png  used on input line 457.
-(luatex.def)             Requested size: 383.02036pt x 132.16898pt.
+<../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png>]
+<../report_dacn/media/figures/baseline_perclass_f1.png, id=145, 1026.234pt x 295.9785pt>
+File: ../report_dacn/media/figures/baseline_perclass_f1.png Graphic file (type png)
+<use ../report_dacn/media/figures/baseline_perclass_f1.png>
+Package luatex.def Info: ../report_dacn/media/figures/baseline_perclass_f1.png  used on input line 662.
+(luatex.def)             Requested size: 396.84729pt x 114.45563pt.
  [18
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method20.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method21.png, id=46
-7, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method21.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method21.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method21.png  used on input line 469.
-(luatex.def)             Requested size: 400.41756pt x 138.17224pt.
+<../report_dacn/media/figures/baseline_perclass_f1.png>]
+<../report_dacn/media/figures/chart_ch6_c35_ablation.png, id=152, 642.8745pt x 332.442pt>
+File: ../report_dacn/media/figures/chart_ch6_c35_ablation.png Graphic file (type png)
+<use ../report_dacn/media/figures/chart_ch6_c35_ablation.png>
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_c35_ablation.png  used on input line 683.
+(luatex.def)             Requested size: 256.88039pt x 132.83748pt.
  [19
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method21.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method26.png, id=48
-9, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method26.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method26.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method26.png  used on input line 481.
-(luatex.def)             Requested size: 400.41756pt x 138.17224pt.
- [20
+<../report_dacn/media/figures/chart_ch6_c35_ablation.png>] [20
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method26.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method30.png, id=51
-1, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method30.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method30.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method30.png  used on input line 493.
-(luatex.def)             Requested size: 400.41756pt x 138.17224pt.
- [21
+] [21
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method30.png>]
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method31.png, id=53
-4, 1026.234pt x 354.123pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method31.png G
-raphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method31.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/perc
-lass_method31.png  used on input line 505.
-(luatex.def)             Requested size: 400.41756pt x 138.17224pt.
+]
+File: ../report_dacn/media/logo/hcmut.png Graphic file (type png)
+<use ../report_dacn/media/logo/hcmut.png>
+Package luatex.def Info: ../report_dacn/media/logo/hcmut.png  used on input line 747.
+(luatex.def)             Requested size: 27.606pt x 27.88358pt.
  [22
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/perclass_method31.png>]
-LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
-(Font)              scaled to size 8.80005pt on input line 531.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/b/n' will be
-(Font)              scaled to size 7.92004pt on input line 531.
-LaTeX Font Info:    Font shape `TU/Consolas(0)/m/n' will be
-(Font)              scaled to size 12.67206pt on input line 531.
- [23
+] [23
 
 ] [24
 
-]
-Overfull \hbox (35.424pt too wide) in paragraph at lines 613--613
-[][]  
- []
+] [25
 
-[25
+] [26
 
 ]
-<../latex_hcmut-research-diary_1.2.0/media/figures/overall_m15_31_comparison.pn
-g, id=638, 1084.05pt x 520.344pt>
-File: ../latex_hcmut-research-diary_1.2.0/media/figures/overall_m15_31_comparis
-on.png Graphic file (type png)
-<use ../latex_hcmut-research-diary_1.2.0/media/figures/overall_m15_31_compariso
-n.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/figures/over
-all_m15_31_comparison.png  used on input line 621.
-(luatex.def)             Requested size: 426.53734pt x 204.73567pt.
- [26
+<../report_dacn/media/figures/perclass_method30.png, id=198, 1026.234pt x 354.123pt>
+File: ../report_dacn/media/figures/perclass_method30.png Graphic file (type png)
+<use ../report_dacn/media/figures/perclass_method30.png>
+Package luatex.def Info: ../report_dacn/media/figures/perclass_method30.png  used on input line 863.
+(luatex.def)             Requested size: 392.61935pt x 135.48131pt.
+ [27
 
-<../latex_hcmut-research-diary_1.2.0/media/figures/overall_m15_31_comparison.png
->] [27
-
-]
-File: ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.png Graphic file (ty
-pe png)
-<use ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.png>
-Package luatex.def Info: ../latex_hcmut-research-diary_1.2.0/media/logo/hcmut.p
-ng  used on input line 668.
-(luatex.def)             Requested size: 28.16994pt x 28.45274pt.
+<../report_dacn/media/figures/perclass_method30.png>]
+<../report_dacn/media/figures/perclass_cascade35.png, id=205, 1026.234pt x 354.123pt>
+File: ../report_dacn/media/figures/perclass_cascade35.png Graphic file (type png)
+<use ../report_dacn/media/figures/perclass_cascade35.png>
+Package luatex.def Info: ../report_dacn/media/figures/perclass_cascade35.png  used on input line 872.
+(luatex.def)             Requested size: 392.61935pt x 135.48131pt.
  [28
+
+<../report_dacn/media/figures/perclass_cascade35.png>] [29
 
 ]
 \tf@nav=\write6
@@ -1755,62 +1640,27 @@ ng  used on input line 668.
 \openout8 = slides.snm
  (./slides.aux)
  ***********
-LaTeX2e <2023-11-01> patch level 1
-L3 programming layer <2024-01-04>
+LaTeX2e <2026-11-01>
+L3 programming layer <2026-11-16>
  ***********
 Package rerunfilecheck Info: File `slides.out' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+(rerunfilecheck)             Checksum: 3ADD7AF6A95872E48224E70D4C50F073;85.
 )
 
 Here is how much of LuaTeX's memory you used:
- 30709 strings out of 476497
- 100000,1977958 words of node,token memory allocated
- 4958 words of node memory still in use:
-   72 hlist, 6 vlist, 11 rule, 6 local_par, 147 glue, 17 kern, 20 penalty, 153 g
-lyph, 391 attribute, 63 glue_spec, 197 attribute_list, 5 write, 1 save_pos, 76 p
-df_literal, 16 pdf_colorstack, 1 pdf_setmatrix, 1 pdf_save, 1 pdf_restore nodes
-   avail lists: 2:2965,3:540,4:340,5:436,6:51,7:5608,8:100,9:1253,10:31,11:65
- 51731 multiletter control sequences out of 65536+600000
- 127 fonts using 42396063 bytes
- 128i,15n,116p,393b,929s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/WINDOWS/Fonts/consolab.ttf><//?/c:/users/thien/appdata/local/programs/miktex
-/fonts/opentype/public/lm/lmroman7-regular.otf><//?/c:/users/thien/appdata/local
-/programs/miktex/fonts/opentype/public/lm/lmromandemi10-regular.otf><C:/WINDOWS/
-Fonts/consola.ttf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/openty
-pe/public/lm/lmroman8-regular.otf><//?/c:/users/thien/appdata/local/programs/mik
-tex/fonts/opentype/public/lm/lmroman9-regular.otf><//?/c:/users/thien/appdata/lo
-cal/programs/miktex/fonts/opentype/public/lm/lmroman12-regular.otf><//?/c:/users
-/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman10-regular.
-otf><C:/WINDOWS/Fonts/segoeuii.ttf><C:/WINDOWS/Fonts/segoeui.ttf><C:/WINDOWS/Fon
-ts/segoeuib.ttf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cmextra/cmex7.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/
-type1/public/amsfonts/cmextra/cmex8.pfb><C:/Users/thien/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/cmextra/cmex9.pfb><C:/Users/thien/AppData/Loca
-l/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/thien/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Users/th
-ien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi5.pfb><C:/U
-sers/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi6.pf
-b><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
-mmi7.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
-ts/cm/cmmi8.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmmi9.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/amsfonts/cm/cmr10.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/font
-s/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/thien/AppData/Local/Programs/MiKT
-eX/fonts/type1/public/amsfonts/cm/cmr5.pfb><C:/Users/thien/AppData/Local/Program
-s/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/thien/AppData/Local/P
-rograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/thien/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/thien/App
-Data/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/thi
-en/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/U
-sers/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy5.pf
-b><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
-msy6.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
-ts/cm/cmsy7.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public
-/amsfonts/cm/cmsy8.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1
-/public/amsfonts/cm/cmsy9.pfb>
-Output written on slides.pdf (28 pages, 6641905 bytes).
+ 35258 strings out of 475466
+ 125240,1648299 words of node,token memory allocated
+ 14873 words of node memory still in use:
+   137 hlist, 15 vlist, 4 rule, 2 disc, 16 local_par, 10 dir, 14 math, 422 glue, 43 kern, 52 penalty, 10 margin_kern, 710 glyph, 1118 attribute, 63 glue_spec, 560 attribute_list, 4 write, 253 pdf_literal, 90 pdf_colorstack nodes
+   avail lists: 1:2,2:3220,3:1521,4:344,5:235,6:77,7:3447,8:94,9:733,10:28,11:44,12:1
+ 57343 multiletter control sequences out of 65536+600000
+ 123 fonts using 30036091 bytes
+ 101i,14n,114p,1002b,2938s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Bold.otf>
+Output written on slides.pdf (29 pages, 5656773 bytes).
 
-PDF statistics: 826 PDF objects out of 1000 (max. 8388607)
- 57 named destinations out of 1000 (max. 131072)
- 1896 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 303 PDF objects out of 1000 (max. 8388607)
+ 187 compressed objects within 2 object streams
+ 60 named destinations out of 1000 (max. 1048576)
+ 24 words of extra memory for PDF output out of 10000 (max. 100000000)
 
