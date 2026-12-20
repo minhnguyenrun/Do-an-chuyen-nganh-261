@@ -1,7 +1,7 @@
 \chapter{Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}
 \label{chap:solution}
 
-Bám sát mục tiêu xây dựng quy trình phân tích bố cục ảnh tài liệu đầu-cuối, chương này trình bày trọn vẹn phần thiết kế kỹ thuật và phương pháp hiện thực: trước hết xác lập khung kiến trúc pipeline tổng thể gồm ba module nối tiếp dùng chung cho toàn hệ thống (mục~\ref{sec:architecture}); tiếp theo trình bày chi tiết cơ chế, kiến trúc, công thức toán học và quy trình hiện thực của năm pipeline hoàn chỉnh đại diện cho năm hướng tiếp cận khác nhau (mục~\ref{sec:pipe1}--\ref{sec:pipe5}); cuối cùng là so sánh đặc tính kiến trúc giữa năm pipeline và phân định phần kế thừa -- phần nhóm tự thiết kế (mục~\ref{sec:choice}). Toàn bộ kết quả benchmark định lượng và quyết định lựa chọn cấu hình theo từng kịch bản triển khai được trình bày tập trung tại Chương~\ref{chap:eval}.
+Bám sát mục tiêu xây dựng hệ thống phân tích bố cục ảnh tài liệu (DLA) đầu-cuối, chương này trình bày phương pháp thiết kế kiến trúc và hiện thực kỹ thuật của nhóm. Thay vì huấn luyện một bộ phát hiện nguyên khối từ đầu, chiến lược kỹ thuật trọng tâm của đồ án là \emph{cải tiến có hệ thống họ mô hình phát hiện dựa trên DETR truyền thống} --- cụ thể là nền đa phương thức \code{DINO+M2Doc} --- thông qua việc bổ sung các thành phần mô-đun chuyên biệt nhằm khắc phục trực diện những nút thắt thực nghiệm của DETR trong khi vẫn bảo toàn ưu thế mô hình hóa ngữ cảnh toàn trang và dự đoán tập hợp đầu-cuối. Trước hết, mục~\ref{sec:architecture} xác lập khung kiến trúc pipeline ba module nối tiếp dùng chung và phân tích cơ sở lựa chọn hướng mở rộng DETR. Tiếp theo, mục~\ref{sec:pipe1}--\ref{sec:pipe5} trình bày chi tiết mô hình toán học và các thành phần bổ sung của năm pipeline hoàn chỉnh, mỗi pipeline nhắm vào một hạn chế cụ thể của kiến trúc DETR chuẩn. Cuối cùng, mục~\ref{sec:choice} đối chiếu đặc tính kiến trúc của năm pipeline và phân định rõ thành phần kế thừa với đóng góp tự thiết kế của nhóm. Toàn bộ kết quả đánh giá định lượng và quyết định lựa chọn cấu hình theo từng kịch bản triển khai được trình bày tập trung tại Chương~\ref{chap:eval}.
 
 \section{Khung kiến trúc Pipeline tổng thể}
 \label{sec:idea}
@@ -28,9 +28,18 @@ Thay vì phụ thuộc cứng vào một mô hình nguyên khối, hệ thống 
   \item \textbf{Module 3 -- Hậu xử lý hình học không gian:} Thực hiện lọc ngưỡng theo lớp, khử hộp trùng hoặc bao hàm theo cả $\mathrm{IoU}$ lẫn $\mathrm{IoA}$, áp dụng cơ chế bảo toàn hình học hoặc căn chỉnh biên hộp (như \code{SWBS}, hiệu chỉnh xác suất đơn điệu hoặc \code{cell-snap} tùy pipeline), và xuất kết quả cuối dưới định dạng COCO JSON mở rộng sẵn sàng cho OCR và các hệ thống IDP.
 \end{itemize}
 
-\subsection{Định hướng thiết kế năm Pipeline lõi và nguyên lý Zero-Init}
+\subsection{Cải tiến kiến trúc DETR truyền thống: Năm hướng bổ trợ và nguyên lý Zero-Init}
 
-Xuất phát từ các hạn chế cốt lõi của mô hình đa phương thức chuẩn \code{DINO+M2Doc} --- gồm hồi quy tọa độ vô hướng ở đặc trưng thô thiếu $P_2$, lệch pha giữa điểm phân loại và độ khớp biên, xử lý độc lập từng trang bỏ qua tính lặp bố cục của cả tài liệu, và suy giảm độ khít biên trên các vùng phi văn bản --- nhóm thiết kế và hiện thực năm pipeline đại diện cho năm cơ chế giải quyết trực diện khác nhau. Tất cả đều tuân thủ nguyên lý \emph{khởi tạo trung hòa bằng 0} (Zero-Init) để bảo toàn tuyệt đối trạng thái hội tụ của mô hình nền tại bước tối ưu đầu tiên.
+Trong khung kiến trúc mô-đun trên, trọng tâm nghiên cứu tại Module~2 là nâng cấp có hệ thống họ bộ phát hiện dựa trên DETR (\code{DINO+M2Doc}). Việc kế thừa nền tảng DETR mang lại những ưu thế đã được kiểm chứng cho bài toán bố cục tài liệu --- nổi bật là cơ chế tự chú ý toàn cục nắm bắt quan hệ không gian trên toàn trang, dự đoán tập hợp một--một không phụ thuộc hộp neo thủ công, và khả năng tương thích tự nhiên với các nhánh hòa trộn lưới văn bản đa phương thức. Tuy nhiên, xét một cách khách quan, các biến thể DETR truyền thống vẫn bộc lộ bốn nút thắt điển hình trên tài liệu đa miền phức tạp: (i)~\emph{độ phân giải đặc trưng thô và hồi quy tọa độ vô hướng}, khi chỉ khai thác các mức $P_3$--$P_6$ khiến các khối chữ mảnh dễ lệch biên nhiều pixel theo chiều dọc; (ii)~\emph{lệch pha giữa điểm phân loại và chất lượng định vị}, làm điểm tin cậy chưa phản ánh sát độ khít IoU và dễ phát sinh lỗi gộp/tách khối liền kề; (iii)~\emph{suy luận độc lập từng trang}, bỏ qua tính lặp cấu trúc và kiểu chữ mang tính quy luật xuyên suốt nhiều trang trong cùng tài liệu; và (iv)~\emph{chi phí tính toán cùng hiệu quả khởi tạo truy vấn còn hạn chế}, dẫn đến độ trễ suy luận cao hơn bộ phát hiện một giai đoạn và biên hộp chưa đủ sắc nét trên các vùng giàu đặc trưng thị giác.
+
+Nhằm giải quyết từng nút thắt theo cách đo lường được mà không phá vỡ biểu diễn đã hội tụ của mô hình nền, nhóm bổ sung các thành phần mở rộng lên nền DETR theo bốn trục bổ trợ chính:
+\begin{itemize}
+  \item \textbf{Tăng cường đặc trưng phân giải cao và đầu hồi quy biên (Pipeline 1, \code{DFINE-DINO}):} bổ sung mức đặc trưng $P_2$ (stride 4) vào bộ giải mã và thay hồi quy tọa độ vô hướng bằng phân phối biên rời rạc mịn (FDR) kết hợp tự chưng cất tầng sâu (GO-LSD).
+  \item \textbf{Căn chỉnh hàm mất mát và ghép cặp không cần NMS (Pipeline 2, \code{DEIM-Align-DINO}):} kết hợp hàm mất mát căn chỉnh chất lượng (MAL), phạt cấu trúc gộp/tách theo $\mathrm{IoA}$ và tăng cường dữ liệu ghép trang một--một (Dense-O2O) để củng cố suy luận 0-NMS.
+  \item \textbf{Bổ sung nhánh ngữ cảnh cấp tài liệu (Pipeline 3 và 4, \code{BookMap-DINO} và \code{BookTypo-DINO}):} gắn nhánh mã hóa phụ (sidecar) đa tỉ lệ để hòa trộn bản đồ tiên nghiệm không gian liên trang chống rò rỉ (LOO) hoặc lưới kiểu chữ chuẩn hóa toàn tài liệu, tùy chọn kết hợp căn biên theo ô chữ (\code{cell-snap}) trên PDF số.
+  \item \textbf{Khởi tạo truy vấn dẫn hướng đề xuất và tinh chỉnh bảo toàn hình học (Pipeline 5, \code{Cascade-3.5}):} cung cấp đề xuất biên sắc từ bộ phát hiện một giai đoạn nhẹ vào truy vấn DETR, điều biến tỉ trọng thị giác--ngôn ngữ qua cổng mật độ chữ, tinh chỉnh các hộp hàng đầu trên $P_2$ và hợp nhất bảo toàn biên có hiệu chuẩn (SWBS).
+\end{itemize}
+Xuyên suốt cả năm pipeline, mọi nhánh bổ sung đều tuân thủ nghiêm ngặt nguyên lý \emph{khởi tạo trung hòa bằng 0} (Zero-Init): trọng số chiếu và cổng phần dư được khởi tạo bằng 0 sao cho tại bước tối ưu $t=0$, mỗi pipeline mở rộng đồng nhất hoàn toàn với mô hình gốc \code{DINO+M2Doc}. Thiết kế này đảm bảo quá trình tinh chỉnh ổn định, tránh quên thảm khốc đặc trưng đa phương thức tiền huấn luyện, đồng thời tạo cơ sở khách quan để quy kết mức cải thiện định lượng (Chương~\ref{chap:eval}) về đúng từng thành phần bổ sung, trong khi vẫn ghi nhận minh bạch các đánh đổi cố hữu của nền DETR (như chi phí tính toán nền cao hơn CNN một giai đoạn và sự phụ thuộc vào lớp văn bản đầu vào để đạt đỉnh ngữ nghĩa).
 
 % =====================================================================
 % PIPELINE 1
@@ -199,9 +208,27 @@ Tại bước hòa trộn muộn, cổng phụ thuộc mật độ chữ \code{T
 
 Module \code{P2BoxAlignedRefiner} trích đặc trưng \code{RoIAlign} $7\times 7$ ở độ chính xác FP32 từ bản đồ $P_2$ (stride 4) của ResNet đóng băng cho riêng top-60 hộp cuối rồi tinh chỉnh biên qua lớp \code{Linear(256$\to$4)} khởi tạo bằng 0, siết chặt độ khít biên trên các vùng mảnh mà không làm tăng độ trễ suy luận.
 
-\subsection{Tầng 0: Bảo toàn hình học SWBS và hiệu chuẩn xác suất 11 lớp}
+\subsection{Tầng 3: Bảo toàn hình học SWBS và hiệu chuẩn xác suất 11 lớp}
 
 Tầng hậu xử lý bảo toàn hình học tích hợp bốn cơ chế phối hợp: áp dụng Selective FP16 (ép FP32 tuyệt đối cho \code{GridSample}, \code{inverse\_sigmoid} và nhánh hồi quy hộp); áp dụng Sharp-Weighted Box Selection (SWBS 85/15) ưu tiên biên sắc nét từ YOLO cho nhóm lớp thiên thị giác (\textit{Picture, Table, Page-header, Title, List-item}) trong khi giữ nhãn và xác suất đã hiệu chuẩn từ 11 bộ \code{PerClassIsotonicCalibrator} trên tập validation; tách riêng đầu ra top-100 cho xếp hạng COCO mAP khỏi vector 11 ngưỡng $\tau_c$ cho phân loại nhị phân; và áp dụng luật Non-Merge cấm gộp dọc \textit{List-item} và \textit{Section-header}.
+
+Để làm rõ cơ sở thiết kế của kiến trúc đa tầng này, Bảng~\ref{tab:c35-ablation} minh họa ngắn gọn mức cải thiện gia tăng khi tích hợp lần lượt từng tầng thành phần (còn phần đánh giá đối chứng toàn diện với mô hình nền và bốn pipeline còn lại được trình bày tập trung tại Chương~\ref{chap:eval}). Có thể thấy bước hậu xử lý bảo toàn hình học ở Tầng~3 tạo nền tảng nhảy vọt ngay trước khi huấn luyện thêm, Tầng~1 củng cố khả năng định vị lõi qua truy vấn dẫn hướng, và Tầng~2 hoàn thiện độ khít biên cho các vùng nhỏ mà không làm tăng độ trễ suy luận.
+
+\begin{table}[htbp]
+\centering
+\caption{Minh họa đóng góp gia tăng của từng tầng thiết kế trong kiến trúc Pipeline 5 (\code{Cascade-3.5})}
+\label{tab:c35-ablation}
+\small
+\begin{tabular}{L{4.2cm}C{1.6cm}C{1.5cm}C{1.5cm}C{1.6cm}C{1.7cm}}
+\toprule
+\textbf{Cấu hình tích hợp} & \textbf{mAP (\%)} & \textbf{AP95 (\%)} & \textbf{AP\textsubscript{S} (\%)} & \textbf{Strict F1 (\%)} & \textbf{Perfect (\%)} \\ \midrule
+DocLayout-YOLO                & 74,56 & 39,32 & 61,02 & 79,14 & 14,02 \\
++ Tầng 3 (SWBS + Calib)       & 86,91 & \textbf{58,82} & 71,55 & \textbf{90,17} & \textbf{46,67} \\
++ Tầng 1 (Query + Gate)       & 86,98 & 57,90 & 71,41 & \textbf{90,17} & \textbf{46,67} \\
++ Tầng 2 ($P_2$ Refiner)      & \textbf{87,10} & 58,78 & \textbf{72,09} & \textbf{90,17} & \textbf{46,67} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =====================================================================
 % SECTION 5.7: SO SÁNH ĐẶC TÍNH KIẾN TRÚC & PHẦN TỰ THIẾT KẾ
@@ -237,5 +264,5 @@ Pipeline 5 \code{Cascade-3.5} & Đơn trang đa nhánh & Đề xuất YOLO tiêm
 
 \begin{itemize}
   \item \textbf{Phần kế thừa:} bộ dữ liệu DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo COCO chuẩn (\code{pycocotools}), trọng số tiền huấn luyện công khai của \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, \code{PP-DocLayoutV2} cùng các nguyên lý đã công bố (Zero-Init, D-FINE, DEIM, Align-DETR, MPDIoU, Isotonic Calibration).
-  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 module có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế, lập trình và tích hợp trọn vẹn năm pipeline hoàn chỉnh gồm \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} kèm kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc ba tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}.
+  \item \textbf{Phần nhóm tự thiết kế và hiện thực:} (1) khung pipeline tổng thể 3 module có điều kiện và chuẩn JSON thống nhất; (2) bộ phân tích chất lượng ảnh và bộ đánh giá thống nhất tích hợp phân tích lỗi hai giai đoạn theo IoA; (3) thiết kế, lập trình và tích hợp trọn vẹn năm pipeline hoàn chỉnh gồm \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} kèm kho ngữ cảnh LOO \code{BookContextStore}, và kiến trúc ba tầng bảo toàn hình học \code{Cascade-3.5} với SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate} và \code{P2BoxAlignedRefiner}. Toàn bộ mã nguồn, kịch bản đánh giá và kết quả thực nghiệm được lưu trữ tại \url{https://github.com/minhnguyenrun/DO-AN-261}.
 \end{itemize}

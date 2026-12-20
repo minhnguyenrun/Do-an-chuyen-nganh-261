@@ -1,7 +1,7 @@
 \chapter{Pipeline Architecture Design and Proposed Solutions}
 \label{chap:solution}
 
-Guided by the objective of building an end-to-end Document Layout Analysis (DLA) pipeline, this chapter presents the complete technical design and implementation methodology: first, it establishes the overall pipeline architecture consisting of three sequential modules shared across the entire system (Section~\ref{sec:architecture}); next, it details the mechanisms, architectures, mathematical formulations, and implementation procedures of five complete pipelines representing five distinct technical approaches (Sections~\ref{sec:pipe1}--\ref{sec:pipe5}); finally, it compares the architectural characteristics of the five pipelines and delineates inherited components versus original team contributions (Section~\ref{sec:choice}). All quantitative benchmark results and configuration selection decisions for each deployment scenario are presented centrally in Chapter~\ref{chap:eval}.
+Guided by the objective of constructing an end-to-end Document Layout Analysis (DLA) system, this chapter presents our architectural design and implementation methodology. Rather than training a monolithic detector from scratch, our technical strategy centers on \emph{systematically augmenting the conventional DETR-based detection paradigm}---specifically the multimodal \code{DINO+M2Doc} architecture---by integrating targeted, plug-in components that address its empirical bottlenecks while preserving its global-context modeling and end-to-end set-prediction strengths. First, Section~\ref{sec:architecture} establishes the shared three-module sequential pipeline framework and articulates the architectural rationale for building upon DETR. Next, Sections~\ref{sec:pipe1}--\ref{sec:pipe5} detail the mathematical formulations and modular extensions of five complete pipelines, each targeting a distinct limitation of conventional DETR detectors. Finally, Section~\ref{sec:choice} contrasts their structural characteristics and delineates inherited components from our original contributions. All quantitative benchmarks and scenario-driven selection decisions are presented in Chapter~\ref{chap:eval}.
 
 \section{Overall Pipeline Architecture Framework}
 \label{sec:idea}
@@ -28,9 +28,18 @@ Rather than relying rigidly on a monolithic model, the system is organized into 
   \item \textbf{Module 3 -- Spatial Geometric Post-processing:} Performs per-class confidence thresholding, duplicate and containment suppression based on both $\mathrm{IoU}$ and $\mathrm{IoA}$, applies geometry-preserving or boundary-alignment mechanisms (such as \code{SWBS}, monotonic probability calibration, or \code{cell-snap} depending on the pipeline), and exports the final output in an extended COCO JSON format ready for OCR and IDP systems.
 \end{itemize}
 
-\subsection{Design Direction of the Five Core Pipelines and the Zero-Init Principle}
+\subsection{Augmenting the Conventional DETR Paradigm: Five Targeted Directions and Zero-Init}
 
-Stemming from the core limitations of the standard multimodal model \code{DINO+M2Doc} --- including scalar coordinate regression on coarse features lacking $P_2$, misalignment between classification scores and boundary tightness, independent single-page processing that ignores document-wide layout repetition, and degraded boundary tightness on non-text regions --- the team designed and implemented five pipelines representing five distinct, targeted solution mechanisms. All adhere to the \emph{Zero-Initialization} (Zero-Init) principle to strictly preserve the converged state of the base model at the very first optimization step.
+Within the modular framework above, our core research focus in Module~2 is the systematic enhancement of the conventional DETR-based detector family (\code{DINO+M2Doc}). Adopting a DETR-based foundation offers well-established advantages for document layouts---notably global self-attention across full-page spatial relationships, end-to-end one-to-one set prediction without hand-crafted anchors, and clean compatibility with multimodal text-grid fusion. Objectively, however, standard DETR variants exhibit four recurring bottlenecks on complex multi-domain documents: (i)~\emph{coarse spatial granularity and scalar box regression}, where operating exclusively on $P_3$--$P_6$ feature maps induces multi-pixel vertical drift on thin text lines; (ii)~\emph{classification--localization misalignment}, where confidence scores poorly reflect actual IoU tightness and permit adjacent-block merging or fragmentation; (iii)~\emph{page-independent inference}, which discards strong cross-page structural and typographic regularities within multi-page documents; and (iv)~\emph{computational overhead and query-initialization inefficiency}, resulting in higher inference latency than one-stage detectors and suboptimal boundary sharpness on visually dominant regions.
+
+To address these bottlenecks incrementally and verifiably without destabilizing pretrained representations, we augment the base DETR architecture along five complementary axes:
+\begin{itemize}
+  \item \textbf{Feature and regression-head augmentation (Pipeline 1, \code{DFINE-DINO}):} injects high-resolution stride-4 $P_2$ features into the decoder and replaces direct scalar coordinate regression with fine-grained discrete boundary distributions (FDR) trained via self-distillation (GO-LSD).
+  \item \textbf{Objective and matching alignment (Pipeline 2, \code{DEIM-Align-DINO}):} couples quality-aligned classification loss (MAL), $\mathrm{IoA}$-based merge/split regularization, and one-to-one mosaic mixing (Dense-O2O) to strengthen strict NMS-free inference.
+  \item \textbf{Document-level context injection (Pipelines 3 and 4, \code{BookMap-DINO} and \code{BookTypo-DINO}):} attaches lightweight multi-scale sidecar encoders to fuse leakage-free Leave-One-Out (LOO) cross-page spatial priors or document-normalized typography grids, optionally paired with text-cell boundary snapping (\code{cell-snap}) for digital PDFs.
+  \item \textbf{Proposal-guided query initialization and geometry-preserving refinement (Pipeline 5, \code{Cascade-3.5}):} supplies DETR queries with sharp proposals from a lightweight one-stage detector, modulates visual--textual reliance via a text-density gate, refines top predictions on $P_2$ features, and applies calibrated geometry-preserving fusion (SWBS).
+\end{itemize}
+Across all five pipelines, every newly introduced branch adheres strictly to the \emph{Zero-Initialization} (Zero-Init) principle: projection weights and residual gates are initialized to zero so that, at optimization step $t=0$, each augmented pipeline reduces identically to the converged \code{DINO+M2Doc} baseline. This design ensures stable fine-tuning, prevents catastrophic forgetting of pretrained multimodal features, and provides an objective basis for attributing subsequent empirical gains (Chapter~\ref{chap:eval}) to each added component while transparently retaining the inherent trade-offs of a DETR-based backbone (such as higher baseline compute than pure one-stage CNNs and dependence on input text layers for peak semantic accuracy).
 
 % =====================================================================
 % PIPELINE 1
@@ -199,9 +208,27 @@ The output integrates \code{IoUAwareScoreHead} ($s = p_{\text{cls}}^{1-\beta}\cd
 
 The \code{P2BoxAlignedRefiner} module extracts $7\times 7$ \code{RoIAlign} features in FP32 precision from the frozen ResNet $P_2$ feature map (stride 4) exclusively for the final top-60 boxes, then refines their edges via a zero-initialized \code{Linear(256$\to$4)} layer, tightening boundary precision on thin regions without increasing inference latency.
 
-\subsection{Tier 0: Geometry-Preserving SWBS and 11-Class Probability Calibration}
+\subsection{Tier 3: Geometry-Preserving SWBS and 11-Class Probability Calibration}
 
 The geometry-preserving post-processing tier integrates four coordinated mechanisms: Selective FP16 (strictly enforcing FP32 for \code{GridSample}, \code{inverse\_sigmoid}, and box regression branches); Sharp-Weighted Box Selection (SWBS 85/15), which prioritizes crisp YOLO boundaries for visually dominant classes (\textit{Picture, Table, Page-header, Title, List-item}) while retaining class labels and calibrated probabilities from 11 \code{PerClassIsotonicCalibrator} models fitted on the validation set; decoupling top-100 outputs for COCO mAP ranking from the 11-class threshold vector $\tau_c$ used for binary classification; and a Non-Merge rule forbidding vertical merging of \textit{List-item} and \textit{Section-header} regions.
+
+To illustrate the architectural rationale behind this multi-tier design, Table~\ref{tab:c35-ablation} concisely summarizes the incremental gain as each component tier is integrated (comprehensive cross-pipeline benchmarking is presented in Chapter~\ref{chap:eval}). The geometry-preserving post-processing in Tier~3 provides the primary jump over standalone YOLO before any additional training, Tier~1 reinforces core localization through proposal-guided queries, and Tier~2 sharpens small-region boundaries without adding inference latency.
+
+\begin{table}[htbp]
+\centering
+\caption{Illustration of incremental contributions across architectural tiers in Pipeline 5 (\code{Cascade-3.5})}
+\label{tab:c35-ablation}
+\small
+\begin{tabular}{L{4.2cm}C{1.6cm}C{1.5cm}C{1.5cm}C{1.6cm}C{1.7cm}}
+\toprule
+\textbf{Integrated Configuration} & \textbf{mAP (\%)} & \textbf{AP95 (\%)} & \textbf{AP\textsubscript{S} (\%)} & \textbf{Strict F1 (\%)} & \textbf{Perfect (\%)} \\ \midrule
+DocLayout-YOLO          & 74.56 & 39.32 & 61.02 & 79.14 & 14.02 \\
++ Tier 3 (SWBS + Calib) & 86.91 & \textbf{58.82} & 71.55 & \textbf{90.17} & \textbf{46.67} \\
++ Tier 1 (Query + Gate) & 86.98 & 57.90 & 71.41 & \textbf{90.17} & \textbf{46.67} \\
++ Tier 2 ($P_2$ Refiner)& \textbf{87.10} & 58.78 & \textbf{72.09} & \textbf{90.17} & \textbf{46.67} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % =====================================================================
 % SECTION 5.7: ARCHITECTURAL COMPARISON & ORIGINAL CONTRIBUTIONS
@@ -237,5 +264,5 @@ Pipeline 5 \code{Cascade-3.5} & Single-page multi-branch & Zero-Init YOLO propos
 
 \begin{itemize}
   \item \textbf{Inherited components:} the DocLayNet dataset~\cite{pfitzmann2022doclaynet}, the standard COCO evaluation toolkit (\code{pycocotools}), publicly released pretrained weights of \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, and \code{PP-DocLayoutV2}, along with published methodological principles (Zero-Init, D-FINE, DEIM, Align-DETR, MPDIoU, Isotonic Calibration).
-  \item \textbf{Original team design and implementation:} (1) the overall conditional three-module pipeline framework and unified JSON schema; (2) the image quality analyzer and unified evaluation suite integrating two-stage IoA-based structural error analysis; (3) the complete design, implementation, and integration of all five pipelines --- \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} with the LOO context store \code{BookContextStore}, and the three-tier geometry-preserving \code{Cascade-3.5} architecture featuring SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate}, and \code{P2BoxAlignedRefiner}.
+  \item \textbf{Original team design and implementation:} (1) the overall conditional three-module pipeline framework and unified JSON schema; (2) the image quality analyzer and unified evaluation suite integrating two-stage IoA-based structural error analysis; (3) the complete design, implementation, and integration of all five pipelines --- \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} with the LOO context store \code{BookContextStore}, and the three-tier geometry-preserving \code{Cascade-3.5} architecture featuring SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate}, and \code{P2BoxAlignedRefiner}. All source code, evaluation scripts, and reproducible experimental results are archived at \url{https://github.com/minhnguyenrun/DO-AN-261}.
 \end{itemize}

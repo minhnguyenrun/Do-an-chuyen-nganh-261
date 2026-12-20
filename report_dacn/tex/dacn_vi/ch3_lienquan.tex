@@ -115,7 +115,14 @@ Trên nền tảng lý thuyết các họ mô hình đã trình bày ở Chươn
 \subsection{Cascade R-CNN}
 \label{sec:rel-detectors}
 
-Kế thừa khung hai giai đoạn của Faster R-CNN~\cite{ren2017faster} (RPN sinh vùng ứng viên rồi RoI Align trích đặc trưng phân loại và hồi quy), Cascade R-CNN~\cite{cai2018cascade} giải quyết hiện tượng hộp dự đoán bị lỏng biên khi chỉ huấn luyện ở ngưỡng dương cố định $\mathrm{IoU}=0{,}5$. Quy trình của mô hình xếp nối tiếp ba đầu tinh chỉnh với ngưỡng IoU tăng dần ($0{,}5 \to 0{,}6 \to 0{,}7$), trong đó phân phối hộp đã nắn gọn từ tầng trước trở thành đầu vào khớp đúng ngưỡng khắt khe hơn của tầng sau mà không gây thiếu hụt mẫu dương. Trên bộ chuẩn đơn miền PubLayNet, nhánh R-CNN đạt 90,0\% mAP nhưng khi chuyển sang tập đa miền DocLayNet giảm xuống 73,4\% mAP~\cite{pfitzmann2022doclaynet}, còn Cascade R-CNN cải thiện đáng kể độ chính xác ở ngưỡng IoU cao. Ưu điểm của phương thức này là độ định vị biên ổn định, song vẫn phụ thuộc bộ hộp neo cố định, bắt buộc dùng NMS và chỉ khai thác ngữ cảnh cục bộ trong từng vùng RoI.
+Kế thừa khung hai giai đoạn của Faster R-CNN~\cite{ren2017faster} (RPN sinh vùng ứng viên rồi RoI Align trích đặc trưng phân loại và hồi quy), Cascade R-CNN~\cite{cai2018cascade} giải quyết hiện tượng hộp dự đoán bị lỏng biên khi chỉ huấn luyện ở ngưỡng dương cố định $\mathrm{IoU}=0{,}5$. Quy trình của mô hình xếp nối tiếp ba đầu tinh chỉnh với ngưỡng IoU tăng dần ($0{,}5 \to 0{,}6 \to 0{,}7$; Hình~\ref{fig:pipe-cascade-rcnn}), trong đó phân phối hộp đã nắn gọn từ tầng trước trở thành đầu vào khớp đúng ngưỡng khắt khe hơn của tầng sau mà không gây thiếu hụt mẫu dương. Trên bộ chuẩn đơn miền PubLayNet, nhánh R-CNN đạt 90,0\% mAP nhưng khi chuyển sang tập đa miền DocLayNet giảm xuống 73,4\% mAP~\cite{pfitzmann2022doclaynet}, còn Cascade R-CNN cải thiện đáng kể độ chính xác ở ngưỡng IoU cao. Ưu điểm của phương thức này là độ định vị biên ổn định, song vẫn phụ thuộc bộ hộp neo cố định, bắt buộc dùng NMS và chỉ khai thác ngữ cảnh cục bộ trong từng vùng RoI.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_cascade_rcnn.png}
+  \caption{Luồng tinh chỉnh RoI ba tầng nối tiếp theo ngưỡng IoU tăng dần của Cascade R-CNN (tổng hợp từ~\cite{cai2018cascade}).}
+  \label{fig:pipe-cascade-rcnn}
+\end{figure}
 
 \subsection{DocLayout-YOLO}
 
@@ -131,16 +138,30 @@ Kế thừa khung hai giai đoạn của Faster R-CNN~\cite{ren2017faster} (RPN 
 
 \subsection{DINO}
 
-Phát triển trên nền chú ý biến dạng đa tỉ lệ của Deformable DETR~\cite{zhu2021deformable} (76,1\% mAP trên DocLayNet), DINO~\cite{zhang2023dino} tổ chức pipeline dự đoán tập hợp đầu-cuối theo ba bước cải tiến hội tụ: bộ mã hóa chọn top-$K$ vị trí nổi bật để khởi tạo tọa độ truy vấn hỗn hợp (Mixed Query Selection), nhánh khử nhiễu đối lập (CDN) tiêm thêm các cặp hộp nhiễu dương/âm để ổn định ghép một--một Hungarian, và cơ chế Look Forward Twice truyền ngược gradient tinh chỉnh tọa độ xuyên tầng giải mã. Ở chế độ thuần ảnh, DINO đạt 75,7\% mAP trên DocLayNet; các công trình mở rộng trực tiếp trên nền này như RoDLA~\cite{chen2024rodla} (bổ sung chú ý kênh--không gian kháng biến dạng) nâng lên 80,5\% mAP trên DocLayNet và 96,0\% trên PubLayNet, trong khi D-FINE~\cite{peng2025dfine} và DEIM~\cite{huang2025deim} cải thiện thêm độ khít biên bằng tinh chỉnh phân phối cạnh rời rạc (FDR) cùng hàm mất mát căn chỉnh chất lượng (MAL). Ưu điểm của nhánh DINO là nắm bắt ngữ cảnh toàn trang không cần NMS và dễ gắn thêm mô-đun mở rộng; hạn chế là chi phí tính toán cao hơn YOLO và vẫn bị giới hạn bởi trần ngữ nghĩa quanh 80\% mAP khi chỉ dùng đặc trưng thị giác.
+Phát triển trên nền chú ý biến dạng đa tỉ lệ của Deformable DETR~\cite{zhu2021deformable} (76,1\% mAP trên DocLayNet), DINO~\cite{zhang2023dino} tổ chức pipeline dự đoán tập hợp đầu-cuối theo ba bước cải tiến hội tụ (Hình~\ref{fig:pipe-dino}): bộ mã hóa chọn top-$K$ vị trí nổi bật để khởi tạo tọa độ truy vấn hỗn hợp (Mixed Query Selection), nhánh khử nhiễu đối lập (CDN) tiêm thêm các cặp hộp nhiễu dương/âm để ổn định ghép một--một Hungarian, và cơ chế Look Forward Twice truyền ngược gradient tinh chỉnh tọa độ xuyên tầng giải mã. Ở chế độ thuần ảnh, DINO đạt 75,7\% mAP trên DocLayNet; các công trình mở rộng trực tiếp trên nền này như RoDLA~\cite{chen2024rodla} (bổ sung chú ý kênh--không gian kháng biến dạng) nâng lên 80,5\% mAP trên DocLayNet và 96,0\% trên PubLayNet, trong khi D-FINE~\cite{peng2025dfine} và DEIM~\cite{huang2025deim} cải thiện thêm độ khít biên bằng tinh chỉnh phân phối cạnh rời rạc (FDR) cùng hàm mất mát căn chỉnh chất lượng (MAL). Ưu điểm của nhánh DINO là nắm bắt ngữ cảnh toàn trang không cần NMS và dễ gắn thêm mô-đun mở rộng; hạn chế là chi phí tính toán cao hơn YOLO và vẫn bị giới hạn bởi trần ngữ nghĩa quanh 80\% mAP khi chỉ dùng đặc trưng thị giác.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_dino.png}
+  \caption{Luồng dự đoán tập hợp đầu-cuối của DINO với Mixed Query Selection, CDN và Look Forward Twice (tổng hợp từ~\cite{zhang2023dino}).}
+  \label{fig:pipe-dino}
+\end{figure}
 
 \subsection{LayoutLMv3}
 \label{sec:rel-multimodal}
 
-Tiếp nối mạch nghiên cứu tiền huấn luyện tài liệu đa phương thức của LayoutLM~\cite{xu2020layoutlm} và DocFormer~\cite{appalaraju2021docformer}, LayoutLMv3~\cite{huang2022layoutlmv3} loại bỏ hoàn toàn mạng CNN rời rạc để thống nhất mã hóa ảnh và văn bản trong một kiến trúc Transformer duy nhất. Quy trình của mô hình cắt ảnh trang thành các mảnh tuyến tính kiểu ViT, ghép song song với chuỗi token văn bản kèm nhúng vị trí 2D, rồi tiền huấn luyện đồng thời qua ba mục tiêu che từ (MLM), che mảnh ảnh (MIM) và căn chỉnh từ--mảnh ảnh (WPA). Mô hình đạt 95,1\% mAP trên PubLayNet, 92,1\% F1 trên FUNSD và 97,5\% F1 trên CORD; tuy nhiên khi áp dụng vào bài toán phát hiện bố cục đa miền DocLayNet, cấu hình phổ biến chỉ dùng nhánh thị giác của LayoutLMv3 làm backbone cho Cascade R-CNN mà không hòa trộn ngữ nghĩa chữ lúc hồi quy hộp, khiến kết quả chỉ đạt 75,1\% mAP~\cite{da2023vgt}. Điểm mạnh của LayoutLMv3 là hiểu sâu ngữ nghĩa biểu mẫu sau OCR; hạn chế là hiệu quả phát hiện bố cục đa miền chưa tương xứng nếu thiếu cơ chế hòa trộn trực tiếp vào tầng phát hiện.
+Tiếp nối mạch nghiên cứu tiền huấn luyện tài liệu đa phương thức của LayoutLM~\cite{xu2020layoutlm} và DocFormer~\cite{appalaraju2021docformer}, LayoutLMv3~\cite{huang2022layoutlmv3} loại bỏ hoàn toàn mạng CNN rời rạc để thống nhất mã hóa ảnh và văn bản trong một kiến trúc Transformer duy nhất. Quy trình của mô hình cắt ảnh trang thành các mảnh tuyến tính kiểu ViT, ghép song song với chuỗi token văn bản kèm nhúng vị trí 2D, rồi tiền huấn luyện đồng thời qua ba mục tiêu che từ (MLM), che mảnh ảnh (MIM) và căn chỉnh từ--mảnh ảnh (WPA; Hình~\ref{fig:pipe-layoutlmv3}). Mô hình đạt 95,1\% mAP trên PubLayNet, 92,1\% F1 trên FUNSD và 97,5\% F1 trên CORD; tuy nhiên khi áp dụng vào bài toán phát hiện bố cục đa miền DocLayNet, cấu hình phổ biến chỉ dùng nhánh thị giác của LayoutLMv3 làm backbone cho Cascade R-CNN mà không hòa trộn ngữ nghĩa chữ lúc hồi quy hộp, khiến kết quả chỉ đạt 75,1\% mAP~\cite{da2023vgt}. Điểm mạnh của LayoutLMv3 là hiểu sâu ngữ nghĩa biểu mẫu sau OCR; hạn chế là hiệu quả phát hiện bố cục đa miền chưa tương xứng nếu thiếu cơ chế hòa trộn trực tiếp vào tầng phát hiện.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_layoutlmv3.png}
+  \caption{Luồng Transformer đa phương thức hợp nhất ảnh và văn bản của LayoutLMv3 (tổng hợp từ~\cite{huang2022layoutlmv3}).}
+  \label{fig:pipe-layoutlmv3}
+\end{figure}
 
 \subsection{M2Doc}
 
-Nhằm khắc phục kiến trúc hai backbone nặng nề của các công trình đi trước như VSR~\cite{zhang2021vsr} và VGT~\cite{da2023vgt} (đạt 81,2\% mAP trên DocLayNet với chi phí tính toán rất lớn), M2Doc~\cite{zhang2024m2doc} đề xuất một pipeline hòa trộn đa phương thức dạng cắm--gắn linh hoạt lên các bộ phát hiện chuẩn (Hình~\ref{fig:pipe-m2doc}). Luồng xử lý đi qua bốn bước chặt chẽ: (1) mã hóa nội dung và tọa độ các ô văn bản bằng mBERT để dựng bản đồ lưới chữ 2D (Textual Grid) căn chỉnh từng pixel với ảnh trang; (2) đưa ảnh RGB qua backbone dùng chung như ResNet-50; (3) thực hiện Early Fusion ở mức đặc trưng điểm ảnh bằng tích chập $1\times 1$ và cơ chế cổng điều biến để gắn ngữ nghĩa chữ vào các tầng bản đồ đặc trưng sớm; và (4) thực hiện Late Fusion ở mức khối vào các vùng đề xuất hoặc truy vấn giải mã nhằm tinh chỉnh phân loại và tọa độ biên. Khi gắn vào bộ phát hiện DINO, M2Doc đạt 89,0\% mAP trên DocLayNet (tăng 11,3 điểm mAP so với bản thuần ảnh), 95,5\% trên PubLayNet và 69,9\% trên M6Doc~\cite{zhang2024m2doc}. Điểm mạnh là tách bạch vượt trội các lớp giàu ngữ nghĩa như Title, Page-footer và Footnote; hạn chế là phụ thuộc lớp văn bản đầu vào, xử lý từng trang độc lập và lược bỏ tầng đặc trưng $P_2$ độ phân giải cao.
+Nhằm khắc phục kiến trúc hai backbone nặng nề của các công trình đi trước như VSR~\cite{zhang2021vsr} và VGT~\cite{da2023vgt} (đạt 81,2\% mAP trên DocLayNet với chi phí tính toán rất lớn), M2Doc~\cite{zhang2024m2doc} đề xuất một pipeline hòa trộn đa phương thức dạng cắm--gắn linh hoạt lên các bộ phát hiện chuẩn (Hình~\ref{fig:pipe-m2doc}). Luồng xử lý đi qua bốn bước chặt chẽ: (1) mã hóa nội dung và tọa độ các ô văn bản bằng mBERT để dựng bản đồ lưới chữ 2D (Textual Grid) căn chỉnh từng pixel với ảnh trang; (2) đưa ảnh RGB qua backbone dùng chung như ResNet-50; (3) thực hiện Early Fusion ở mức đặc trưng điểm ảnh bằng tích chập $1\times 1$ và cơ chế cổng điều biến để gắn ngữ nghĩa chữ vào các tầng bản đồ đặc trưng sớm; và (4) thực hiện Late Fusion ở mức khối vào các vùng đề xuất hoặc truy vấn giải mã nhằm tinh chỉnh phân loại và tọa độ biên. Khi gắn vào bộ phát hiện DINO, M2Doc đạt 95,5\% mAP trên PubLayNet và 69,9\% mAP trên M6Doc~\cite{zhang2024m2doc}. Điểm mạnh là tách bạch vượt trội các lớp giàu ngữ nghĩa như Title, Page-footer và Footnote; hạn chế là phụ thuộc lớp văn bản đầu vào, xử lý từng trang độc lập và lược bỏ tầng đặc trưng $P_2$ độ phân giải cao.
 
 \begin{figure}[htbp]
   \centering
@@ -180,15 +201,36 @@ Thay vì đưa nguyên trang tài liệu độ phân giải cao vào một mô h
 
 \subsection{Weighted Boxes Fusion và lọc bao hàm theo IoA}
 
-Để khắc phục nhược điểm xóa nhầm các khối văn bản sát nhau của NMS cứng, Weighted Boxes Fusion (WBF)~\cite{solovyev2021wbf} gom cụm các hộp chồng lấn từ một hoặc nhiều bộ phát hiện rồi tính tọa độ hợp nhất theo trung bình có trọng số điểm tin cậy. Trong các pipeline tài liệu hiện đại, bước hợp nhất này thường đi kèm hiệu chuẩn xác suất đơn điệu (Isotonic Calibration)~\cite{zadrozny2002calibration} để đồng bộ thang điểm giữa các lớp mất cân bằng và lọc hộp lồng nhau theo tỉ lệ bao hàm $\mathrm{IoA}(A,B) = \frac{|A \cap B|}{\min(|A|,|B|)}$~\label{eq:rel-ioa}. Cơ chế lọc theo $\mathrm{IoA}$ giúp loại bỏ các hộp văn bản thừa nằm lọt bên trong bảng hoặc hình ảnh để tránh OCR đọc lặp hai lần; tuy nhiên, phép trung bình tọa độ thô của WBF có thể làm nhòe cạnh hộp ở ngưỡng $\mathrm{AP}_{95}$ nếu không có chiến lược ưu tiên biên sắc nét của mô hình chủ lực.
+Để khắc phục nhược điểm xóa nhầm các khối văn bản sát nhau của NMS cứng, Weighted Boxes Fusion (WBF)~\cite{solovyev2021wbf} gom cụm các hộp chồng lấn từ một hoặc nhiều bộ phát hiện rồi tính tọa độ hợp nhất theo trung bình có trọng số điểm tin cậy. Trong các pipeline tài liệu hiện đại, bước hợp nhất này thường đi kèm hiệu chuẩn xác suất đơn điệu (Isotonic Calibration)~\cite{zadrozny2002calibration} để đồng bộ thang điểm giữa các lớp mất cân bằng và lọc hộp lồng nhau theo tỉ lệ bao hàm $\mathrm{IoA}(A,B) = \frac{|A \cap B|}{\min(|A|,|B|)}$~\label{eq:rel-ioa} (Hình~\ref{fig:pipe-wbf-ioa}). Cơ chế lọc theo $\mathrm{IoA}$ giúp loại bỏ các hộp văn bản thừa nằm lọt bên trong bảng hoặc hình ảnh để tránh OCR đọc lặp hai lần; tuy nhiên, phép trung bình tọa độ thô của WBF có thể làm nhòe cạnh hộp ở ngưỡng $\mathrm{AP}_{95}$ nếu không có chiến lược ưu tiên biên sắc nét của mô hình chủ lực.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_wbf_ioa.png}
+  \caption{Luồng hậu xử lý không gian kết hợp hiệu chuẩn Isotonic, hợp nhất WBF và lọc bao hàm IoA.}
+  \label{fig:pipe-wbf-ioa}
+\end{figure}
 
 \subsection{Recursive XY-Cut và LayoutReader}
 
-Sắp xếp hộp theo tọa độ phẳng đơn giản dễ đọc xuyên qua ranh giới cột (chỉ đạt 69,7\% BLEU trên 500.000 trang ReadingBank). Hai hướng giải quyết tiêu biểu gồm: Recursive XY-Cut~\cite{nagy1984xycut} chiếu tập hộp lên hai trục ngang--dọc và chia đệ quy tại các khe trắng lớn nhất (các mở rộng mới như XY-Cut++ còn tạm ẩn vùng bảng, hình và tiêu đề vắt ngang trước khi phân hoạch rồi ghép lại theo neo không gian); và LayoutReader~\cite{wang2021layoutreader} mô hình hóa trực tiếp bài toán thành chuỗi đầu-cuối Seq2Seq dựa trên tọa độ 2D, đạt 97,3\% BLEU chỉ với thông tin hình học và 98,2\% BLEU khi kết hợp văn bản. Nhánh XY-Cut nổi trội về tốc độ trên CPU nhưng nhạy với bố cục phi Manhattan, còn LayoutReader tổng quát tốt hơn trên bố cục phức tạp nhưng tiêu tốn chi phí suy luận GPU.
+Sắp xếp hộp theo tọa độ phẳng đơn giản dễ đọc xuyên qua ranh giới cột (chỉ đạt 69,7\% BLEU trên 500.000 trang ReadingBank). Hai hướng giải quyết tiêu biểu gồm (Hình~\ref{fig:pipe-reading-order}): Recursive XY-Cut~\cite{nagy1984xycut} chiếu tập hộp lên hai trục ngang--dọc và chia đệ quy tại các khe trắng lớn nhất (các mở rộng mới như XY-Cut++ còn tạm ẩn vùng bảng, hình và tiêu đề vắt ngang trước khi phân hoạch rồi ghép lại theo neo không gian); và LayoutReader~\cite{wang2021layoutreader} mô hình hóa trực tiếp bài toán thành chuỗi đầu-cuối Seq2Seq dựa trên tọa độ 2D, đạt 97,3\% BLEU chỉ với thông tin hình học và 98,2\% BLEU khi kết hợp văn bản. Nhánh XY-Cut nổi trội về tốc độ trên CPU nhưng nhạy với bố cục phi Manhattan, còn LayoutReader tổng quát tốt hơn trên bố cục phức tạp nhưng tiêu tốn chi phí suy luận GPU.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_reading_order.png}
+  \caption{Hai hướng khôi phục thứ tự đọc: phân hoạch hình học Recursive XY-Cut và giải mã học sâu Seq2Seq LayoutReader.}
+  \label{fig:pipe-reading-order}
+\end{figure}
 
 \subsection{LayoutParser và Docling}
 
-Về mặt kỹ nghệ hệ thống, LayoutParser~\cite{shen2021layoutparser} xác lập mô hình khung phần mềm năm thành phần tách biệt giữa kho mô hình phát hiện, cấu trúc dữ liệu tọa độ ba cấp, mô-đun OCR, trực quan hóa và huấn luyện miền mới, cho phép thay đổi bộ phát hiện mà không phá vỡ luồng xử lý hạ nguồn. Thế hệ kế tiếp như Docling~\cite{auer2024docling} hoàn thiện hơn chuỗi tích hợp giữa bộ phát hiện bố cục, bộ trích xuất bảng và tầng hậu xử lý đóng gói thành định dạng có cấu trúc. Ưu điểm chung là khả năng tái sử dụng và mở rộng tốt; hạn chế là các công cụ đóng gói sẵn thường gắn cứng quy ước nhãn nội bộ (chẳng hạn Docling ánh xạ gộp Title về Section-header), gây khó khăn khi cần đối chứng chuẩn hóa trên hệ 11 lớp đa miền.
+Về mặt kỹ nghệ hệ thống, LayoutParser~\cite{shen2021layoutparser} xác lập mô hình khung phần mềm năm thành phần tách biệt giữa kho mô hình phát hiện, cấu trúc dữ liệu tọa độ ba cấp, mô-đun OCR, trực quan hóa và huấn luyện miền mới, cho phép thay đổi bộ phát hiện mà không phá vỡ luồng xử lý hạ nguồn (Hình~\ref{fig:pipe-toolkits}). Thế hệ kế tiếp như Docling~\cite{auer2024docling} hoàn thiện hơn chuỗi tích hợp giữa bộ phát hiện bố cục, bộ trích xuất bảng và tầng hậu xử lý đóng gói thành định dạng có cấu trúc. Ưu điểm chung là khả năng tái sử dụng và mở rộng tốt; hạn chế là các công cụ đóng gói sẵn thường gắn cứng quy ước nhãn nội bộ (chẳng hạn Docling ánh xạ gộp Title về Section-header), gây khó khăn khi cần đối chứng chuẩn hóa trên hệ 11 lớp đa miền.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_ch3_pipe_toolkits.png}
+  \caption{Luồng kiến trúc phần mềm mô-đun của các bộ công cụ phân tích bố cục như LayoutParser và Docling.}
+  \label{fig:pipe-toolkits}
+\end{figure}
 
 \section{Tổng hợp đối chiếu và khoảng trống nghiên cứu}
 \label{sec:rel-summary}
@@ -210,7 +252,7 @@ Cascade R-CNN~\cite{cai2018cascade} & Hai giai đoạn tinh chỉnh ba ngưỡng
 DocLayout-YOLO~\cite{zhao2024doclayoutyolo} & Một giai đoạn YOLOv10, DocSynth-300K và GL-CRM & 79,7\% mAP DocLayNet; 70,3\% D4LA & Rất nhanh & Không & Thuần ảnh nên dễ nhầm các lớp gần nghĩa \\
 DINO~\cite{zhang2023dino} & Transformer ghép một--một, chú ý biến dạng và CDN & 75,7\% mAP DocLayNet; 80,5\% RoDLA & Nhanh & Không & Chạm trần ngữ nghĩa khi chỉ dùng đặc trưng ảnh \\
 LayoutLMv3~\cite{huang2022layoutlmv3} & Transformer hợp nhất mảnh ảnh và token chữ & 95,1\% PubLayNet; 92,1\% F1 FUNSD & Trung bình & Có & Hiệu quả thấp khi chỉ dùng nhánh ảnh cho DLA đa miền \\
-M2Doc~\cite{zhang2024m2doc} & Lưới chữ 2D gắn Early và Late Fusion vào DINO & 89,0\% mAP DocLayNet; 95,5\% PubLayNet & Trung bình & Có & Phụ thuộc lớp chữ, xử lý đơn trang, thiếu tầng $P_2$ \\
+M2Doc~\cite{zhang2024m2doc} & Lưới chữ 2D gắn Early và Late Fusion vào DINO & 95,5\% PubLayNet; 69,9\% M6Doc & Trung bình & Có & Phụ thuộc lớp chữ, xử lý đơn trang, thiếu tầng $P_2$ \\
 Table-Transformer~\cite{smock2022pubtables} & DETR hai pha TD--TSR kèm chuẩn hóa ô gộp & 99,5\% AP50 TD; 98,45\% $\mathrm{GriTS}_{\text{Top}}$ & Nhanh & Không & Chỉ chuyên bảng, phụ thuộc độ khít hộp cắt từ DLA \\
 PaddleOCR-VL~\cite{cui2025paddleocrvl} & Tách tầng bộ phát hiện bố cục và VLM 0,9B & Vượt VLM nguyên khối trên OmniDocBench & Nhanh & Không & Chất lượng tổng phụ thuộc độ chính xác tầng bố cục \\
 MinerU2.5~\cite{niu2025mineru25} & Tách tầng từ thô đến tinh với VLM 1,2B NaViT & Dẫn đầu bài báo khoa học trên OmniDocBench & Trung bình & Không & Chi phí tính toán cao hơn bộ phát hiện thuần túy \\
