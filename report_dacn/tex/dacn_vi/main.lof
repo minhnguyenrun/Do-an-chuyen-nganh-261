@@ -34,5 +34,5 @@
 \contentsline {figure}{\numberline {6.4}{\ignorespaces So sánh $\mathrm {AP}@0{,}5{:}0{,}95$ theo từng lớp trên đủ 11 lớp DocLayNet (sắp theo tần suất xuất hiện trên tập test) và $\mathrm {mAP}$ tổng thể giữa \texttt {DINO+M2Doc} và năm pipeline đề xuất (P1--P5) trên 4.999 trang TEST; đường nét đứt biểu thị mốc nền \texttt {DINO+M2Doc}.}}{52}{figure.caption.53}%
 \contentsline {figure}{\numberline {6.5}{\ignorespaces So sánh Strict F1@0,50 theo từng lớp trên đủ 11 lớp DocLayNet và Macro F1 tổng thể giữa \texttt {DINO+M2Doc} và năm pipeline đề xuất (P1--P5) trên 4.999 trang TEST; đường nét đứt biểu thị mốc nền \texttt {DINO+M2Doc}.}}{53}{figure.caption.54}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với năm mốc kiểm tra ở cuối các tuần 2, 6, 10, 14 và 16.}}{61}{figure.caption.63}%
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Lịch Gantt triển khai giai đoạn ĐATN (16 tuần làm việc) với năm mốc kiểm tra ở cuối các tuần 2, 6, 10, 14 và 16.}}{60}{figure.caption.63}%
 \addvspace {10\p@ }

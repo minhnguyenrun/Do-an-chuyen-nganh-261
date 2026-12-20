@@ -46,9 +46,9 @@ Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TE
 
 \paragraph{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}
 \begin{enumerate}
-  \item \textbf{Chưa tích hợp hoàn chỉnh end-to-end pipeline:} các khâu tiền xử lý có điều kiện, hậu xử lý, khôi phục thứ tự đọc và trích xuất cấu trúc bảng mới ở mức thiết kế và kiểm chứng rời rạc (như \code{cell-snap}), chưa đo thông lượng và độ chính xác khi ghép nối trọn vẹn từ tệp đầu vào tới dữ liệu có cấu trúc.
+  \item \textbf{Chưa tích hợp hoàn chỉnh end-to-end pipeline:} các khâu tiền xử lý có điều kiện, hậu xử lý và khôi phục thứ tự đọc mới ở mức thiết kế và kiểm chứng rời rạc (như \code{cell-snap}), chưa đo thông lượng và độ chính xác khi ghép nối trọn vẹn từ tệp đầu vào tới dữ liệu có cấu trúc.
   \item \textbf{Phạm vi dữ liệu đánh giá:} mọi kết quả định lượng hiện tại mới đo trên DocLayNet (chủ yếu PDF số tiếng Anh); chưa kiểm chứng độ bền trên ảnh quét/chụp có nghiêng nhiễu thật và tài liệu tiếng Việt (hành chính, hóa đơn, bài báo khoa học).
-  \item \textbf{Tối ưu đánh đổi độ chính xác--tốc độ và tính mở của kiến trúc lõi:} \code{Cascade-3.5} dù dẫn đầu nhóm thuần mạng ở giai đoạn ĐACN nhưng tỉ lệ gộp hộp (4,43\%) vẫn còn dư địa cải thiện; sang giai đoạn ĐATN, hệ thống giữ thiết kế mở để tiếp tục tối ưu trên nền detector đa tầng kết hợp nhánh chuyên biệt hoặc chuyển dịch sang hướng VLM end-to-end nếu đạt đánh đổi tốt hơn giữa độ chính xác, tốc độ và chi phí vận hành.
+  \item \textbf{Tối ưu đánh đổi độ chính xác--tốc độ và tính mở của kiến trúc lõi:} \code{Cascade-3.5} dù dẫn đầu nhóm thuần mạng ở giai đoạn ĐACN nhưng tỉ lệ gộp hộp (4,43\%) vẫn còn dư địa cải thiện; sang giai đoạn ĐATN, hệ thống giữ thiết kế mở để tiếp tục tối ưu trên nền detector đa tầng hoặc chuyển dịch sang hướng VLM end-to-end nếu đạt đánh đổi tốt hơn giữa độ chính xác, tốc độ và chi phí vận hành.
 \end{enumerate}
 
 Bảng~\ref{tab:risks} tổng hợp các rủi ro kỹ thuật trọng yếu có thể phát sinh trong giai đoạn ĐATN cùng phương án phòng ngừa tương ứng.
@@ -61,7 +61,7 @@ Bảng~\ref{tab:risks} tổng hợp các rủi ro kỹ thuật trọng yếu có
 \begin{tabularx}{\textwidth}{L{4.8cm}Y}
 \toprule
 \textbf{Rủi ro kỹ thuật} & \textbf{Phương án phòng ngừa và xử lý} \\ \midrule
-Lỗi gộp khối hoặc giảm tốc độ khi mở rộng trích xuất bảng và VLM & Siết ngưỡng tách khối ở khâu hậu xử lý; nếu dùng kiến trúc tách nhánh thì chỉ kích hoạt nhánh bảng trên vùng \textit{Table} có độ tin cậy cao, còn nếu chuyển sang VLM thì áp dụng lượng tử hóa và giới hạn độ phân giải đầu vào. \\
+Lỗi gộp khối hoặc giảm tốc độ khi tối ưu kiến trúc lõi và VLM & Siết ngưỡng tách khối ở khâu hậu xử lý; với detector đa tầng thì tối ưu suy luận bán chính xác chọn lọc (BF16/FP16), còn nếu chuyển sang VLM thì áp dụng lượng tử hóa và giới hạn độ phân giải đầu vào. \\
 Tiền xử lý làm giảm mAP trên trang PDF số sạch & Xây bộ kiểm tra độ bền có kiểm soát; chỉ kích hoạt deskew và khử nhiễu khi vượt ngưỡng đo trên ảnh quét/chụp, tắt mặc định trên PDF số sạch. \\
 Thiếu dữ liệu gán nhãn bố cục tiếng Việt & Dùng dự đoán từ mô hình mạnh nhất làm nhãn khởi tạo rồi hiệu chỉnh tay cho 150--200 trang đa miền kèm kiểm tra chéo đồng thuận. \\
 Xung đột phụ thuộc thư viện khi đóng gói hệ thống & Đóng gói từng thành phần qua giao diện JSON chuẩn hóa hoặc chạy tách tiến trình con khi các thư viện suy luận xung đột phiên bản. \\
@@ -78,7 +78,7 @@ Rủi ro tiến độ trong giai đoạn thi cử & Phân công một người p
 
 Trên nền tảng đã đạt được ở giai đoạn ĐACN (chuẩn hóa dữ liệu, bộ đánh giá thống nhất và năm pipeline phát hiện lõi đã được kiểm chứng định lượng), giai đoạn ĐATN tập trung khép kín khoảng cách tới hệ thống hoàn chỉnh với bốn mục tiêu trọng tâm:
 \begin{itemize}
-  \item \textbf{Hoàn thiện và tích hợp trọn vẹn end-to-end pipeline:} hoàn thiện tiền xử lý, chốt kiến trúc lõi phù hợp với kịch bản triển khai thực tế (tiếp tục hướng detector đa tầng kèm nhánh trích xuất bảng chuyên biệt, hoặc chuyển dịch sang hướng VLM end-to-end xử lý gộp bố cục--bảng--thứ tự đọc nếu đạt hiệu quả cao hơn), đồng thời hoàn thiện hậu xử lý và khôi phục thứ tự đọc.
+  \item \textbf{Hoàn thiện và tích hợp trọn vẹn end-to-end pipeline:} hoàn thiện tiền xử lý, chốt kiến trúc lõi phù hợp với kịch bản triển khai thực tế (tiếp tục tối ưu hướng detector đa tầng hoặc chuyển dịch sang hướng VLM end-to-end xử lý gộp bố cục--thứ tự đọc nếu đạt hiệu quả cao hơn), đồng thời hoàn thiện hậu xử lý và khôi phục thứ tự đọc.
   \item \textbf{Chứng minh định lượng đóng góp của từng thành phần:} mọi bước tiền xử lý, hậu xử lý hay thay đổi kiến trúc chỉ được đưa vào cấu hình mặc định khi chứng minh cải thiện thực tế theo tiêu chí kiểm chứng ở Bảng~\ref{tab:eval-plan}.
   \item \textbf{Mở rộng đánh giá ngoài DocLayNet:} đánh giá trên ảnh quét nhiễu (FUNSD và tập làm nhiễu có kiểm soát), đánh giá chéo bộ chuẩn quốc tế (PubLayNet, IIIT-AR-13K) và tài liệu tiếng Việt (UIT-DODV cùng tập văn bản hành chính/hóa đơn tự gán nhãn).
   \item \textbf{Triển khai:} cung cấp giao diện trực quan và công cụ dòng lệnh chạy end-to-end từ tệp PDF hoặc ảnh sang cấu trúc JSON chuẩn sẵn sàng kết nối OCR/IDP.
@@ -96,7 +96,7 @@ Trên nền tảng đã đạt được ở giai đoạn ĐACN (chuẩn hóa d�
 \endhead
 Tuần 1--2 & \textbf{Chuẩn hóa định dạng dữ liệu và kiểm thử:} hoàn thiện bộ chuyển đổi khứ hồi COCO, Pascal VOC, YOLO và bộ kiểm thử pytest cho bộ đánh giá. & Nguyễn Đặng Thế Hoàng & 100\% phép chuyển khứ hồi không lệch tọa độ; pytest bộ đo đạt 100\%. \\
 Tuần 2--6 & \textbf{Tiền xử lý:} hiện thực phát hiện hướng trang, căn thẳng (deskew), khử nhiễu có điều kiện (dùng kỹ thuật xử lý ảnh truyền thống hoặc mô hình nhẹ phù hợp) và bộ kiểm tra độ bền ảnh nhiễu. & Nguyễn Đặng Thế Hoàng & Bảng suy giảm mAP theo mức xoay và nhiễu khi bật và tắt tiền xử lý. \\
-Tuần 3--8 & \textbf{Chốt kiến trúc lõi:} đối chứng và lựa chọn giữa hướng detector đa tầng kèm nhánh trích xuất bảng chuyên biệt hoặc hướng VLM end-to-end đáp ứng tốt hơn bài toán độ chính xác--tốc độ. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Kiến trúc lõi ổn định đạt tiêu chí độ chính xác--tốc độ; thử nghiệm trích xuất cấu trúc hàng--cột bảng tích hợp. \\
+Tuần 3--8 & \textbf{Chốt kiến trúc lõi:} đối chứng và lựa chọn giữa hướng detector đa tầng tối ưu hoặc hướng VLM end-to-end đáp ứng tốt hơn bài toán độ chính xác--tốc độ cho cả PDF số và ảnh quét. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Kiến trúc lõi ổn định đạt tiêu chí độ chính xác--tốc độ trên cả hai chế độ vận hành. \\
 Tuần 5--9 & \textbf{Hậu xử lý:} tối ưu lọc ngưỡng theo lớp, khử trùng IoU/IoA, giảm lỗi gộp/tách và chuẩn hóa định dạng đầu ra thống nhất cho bước hạ nguồn. & Nguyễn Vạn Xuân, Nguyễn Thiện Minh & Báo cáo đo trước và sau từng bước hậu xử lý trên tập validation và test. \\
 Tuần 7--10 & \textbf{Khôi phục thứ tự đọc:} xây dựng tập kiểm thử thứ tự đọc đa miền (gồm tài liệu nhiều cột, tài liệu tiếng Việt và mẫu chuẩn công khai); so sánh các thuật toán hình học (XY-cut, DAG topological sort) với hướng học máy hoặc đầu ra trực tiếp từ VLM. & Nguyễn Vạn Xuân & Tập kiểm thử thứ tự đọc đa miền; bảng so sánh Kendall $\tau$ và tỉ lệ trang đúng thứ tự. \\
 Tuần 8--12 & \textbf{Đánh giá:} đánh giá chéo trên PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và 150--200 trang tài liệu tiếng Việt tự gán nhãn. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh & Bảng mAP và F1 theo từng bộ dữ liệu; tập mẫu tiếng Việt chuẩn 11 lớp. \\
@@ -118,7 +118,6 @@ Tuần 13--16 & \textbf{Hoàn thiện báo cáo, slide và mã nguồn:} cập n
 Tiền xử lý & Làm nhiễu có kiểm soát trên ảnh tài liệu gồm xoay nghiêng, nhiễu Gauss, mờ và nén JPEG kèm ảnh quét thực tế FUNSD, UIT-DODV. & Cải thiện rõ mAP trên ảnh nhiễu và không giảm quá 0,2 điểm mAP trên ảnh sạch. \\
 Hậu xử lý & Đo trước và sau từng bước khử trùng IoU/IoA, giảm lỗi gộp/tách và căn biên trên validation rồi xác nhận trên test. & Tăng Strict F1 và tỉ lệ trang hoàn hảo; giảm lỗi gộp trong khi mAP không giảm quá 0,3 điểm. \\
 Khôi phục thứ tự đọc & So sánh các phương pháp khôi phục thứ tự đọc (XY-cut, DAG topological sort, hướng học máy hoặc VLM) trên tập kiểm thử đa miền có nhãn thứ tự chuẩn. & Đánh giá bằng hệ số tương quan Kendall $\tau$ và tỉ lệ trang đúng thứ tự hoàn toàn. \\
-Trích xuất cấu trúc bảng & Đánh giá nhận dạng cấu trúc hàng--cột bảng từ nhánh chuyên biệt hoặc từ đầu ra VLM tích hợp trên tập mẫu có bảng biểu. & Đánh giá bằng độ chính xác cấu trúc bảng TEDS và GriTS trên tập kiểm thử. \\
 Đánh giá & Đánh giá chéo trên 6 miền DocLayNet, PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và tập tài liệu tiếng Việt tự gán nhãn. & Đánh giá bằng mAP@0,5, mAP@0,5:0,95 và F1 theo từng lớp và từng bộ dữ liệu. \\
 End-to-end pipeline & Chạy liên hoàn toàn bộ hệ thống trên 1.000 trang tài liệu hỗn hợp gồm PDF số và ảnh quét. & Đánh giá mAP, F1, thông lượng FPS, VRAM đỉnh và tỉ lệ trang lỗi bằng 0\%. \\
 \bottomrule
@@ -169,7 +168,7 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 \textbf{Thời điểm} & \textbf{Sản phẩm bàn giao và điều kiện kiểm tra} \\ \midrule
 Cuối tuần 2 & Bộ chuyển đổi COCO, VOC, YOLO khứ hồi đạt 100\% và bộ kiểm thử pytest cho bộ đánh giá. \\
 Cuối tuần 6 & Thành phần tiền xử lý có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu và nghiêng. \\
-Cuối tuần 10 & Chốt kiến trúc lõi (hướng detector đa tầng kèm nhánh bảng chuyên biệt hoặc hướng VLM end-to-end), hoàn thiện hậu xử lý và khôi phục thứ tự đọc. \\
+Cuối tuần 10 & Chốt kiến trúc lõi (hướng detector đa tầng tối ưu hoặc hướng VLM end-to-end), hoàn thiện hậu xử lý và khôi phục thứ tự đọc. \\
 Cuối tuần 14 & End-to-end pipeline chạy thực tế trên 1.000 trang, bảng kết quả đánh giá trên các bộ dữ liệu và bản Demo trực quan. \\
 Cuối tuần 16 & Hoàn thiện báo cáo, slide và phát hành mã nguồn tái lập đầy đủ. \\
 \bottomrule

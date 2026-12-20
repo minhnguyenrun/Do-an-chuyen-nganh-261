@@ -123,7 +123,7 @@ In terms of prediction quality, given the severe class imbalance of multi-domain
 
 In terms of operational performance, consistent with the constrained optimization in~\eqref{eq:multiobj}, the system must maintain average latency $t_{\text{avg}}$ and throughput $\mathrm{FPS}$ viable for large-scale batch digitization without creating a bottleneck at the layout detection stage. Rather than imposing a single rigid configuration, the architecture must expose an objective accuracy--speed trade-off curve to flexibly match diverse deployment scenarios.
 
-In terms of architectural engineering, the entire pipeline must be modularized into three independent stages communicating via a unified schema. This design allows plug-and-play swapping of detectors across different architectural families (vision-only, multimodal, multi-stage, or cross-page context-aware) without modifying preprocessing or post-processing code, while remaining ready to attach downstream specialist modules such as table structure extraction or extend to Vietnamese documents.
+In terms of architectural engineering, the entire pipeline must be modularized into three independent stages communicating via a unified schema. This design allows plug-and-play swapping of detectors across different architectural families (vision-only, multimodal, multi-stage, or cross-page context-aware) without modifying preprocessing or post-processing code, while facilitating extension to Vietnamese documents and providing standardized region outputs for future downstream applications (such as OCR or tabular data extraction).
 
 \subsection{Scientific Constraints and Validity Verification Standards}
 

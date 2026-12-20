@@ -20,7 +20,7 @@ Bốn tầng nghiên cứu ở Hình~\ref{fig:dla-survey-map} phản ánh các t
   \item \textbf{Tầng dữ liệu, chuẩn hóa và tiền xử lý ảnh:} chuyển dịch từ các tập bài báo sinh tự động quy mô lớn sang các chuẩn gán nhãn thủ công đa miền (bổ sung dữ liệu bảng biểu, biểu mẫu và tài liệu tiếng Việt), thống nhất chuẩn tọa độ COCO/VOC/YOLO và áp dụng tiền xử lý OpenCV có điều kiện dựa trên đo định lượng độ nghiêng, mức nhiễu.
   \item \textbf{Tầng mô hình phát hiện và phân tích bố cục:} tập trung vào ba họ chính là \emph{Vision-only Object Detection} (R-CNN hai giai đoạn, YOLO một giai đoạn, DETR/DINO dựa trên Transformer), \emph{Multimodal} (kết hợp thị giác với ngữ nghĩa chữ viết, kiểu chữ và ngữ cảnh liên trang) và \emph{Layout-VLM} (sinh cấu trúc trực tiếp hoặc kiến trúc tách tầng).
   \item \textbf{Tầng hậu xử lý không gian và thứ tự đọc:} hoàn thiện đầu ra thô thông qua lọc trùng khớp/bao hàm theo $\mathrm{IoU}$--$\mathrm{IoA}$, hợp nhất hộp bảo toàn biên, hiệu chỉnh xác suất, căn biên theo ô chữ điện tử và khôi phục thứ tự đọc logic.
-  \item \textbf{Tầng module chuyên gia hạ nguồn và bộ công cụ:} tích hợp nhánh trích xuất cấu trúc bảng chuyên sâu (\code{Table-Transformer}), bộ nhận dạng OCR/công thức trong các khung mã nguồn mở (\code{LayoutParser}, \code{Docling}) cùng hệ thước đo thống nhất về độ chính xác, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
+  \item \textbf{Tầng ứng dụng hạ nguồn và bộ công cụ:} các module hạ nguồn như trích xuất cấu trúc bảng (\code{Table-Transformer}), bộ nhận dạng OCR/công thức trong các khung mã nguồn mở (\code{LayoutParser}, \code{Docling}) cùng hệ thước đo thống nhất về độ chính xác, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
 \end{itemize}
 
 Các mục~\ref{sec:rel-datasets}--\ref{sec:rel-post-tools} lần lượt đi sâu khảo sát và đối chiếu các công trình tiêu biểu ở từng tầng.
@@ -272,13 +272,13 @@ Từ bảng đối chiếu tổng quát (Bảng~\ref{tab:related-compare}) và k
 
 \subsection{Thành phần kế thừa và định hướng đề tài}
 
-Hệ sinh thái nghiên cứu hiện có cung cấp nền tảng vững chắc để kế thừa gồm bộ dữ liệu đa miền DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo chuẩn COCO (\code{pycocotools}), các kiến trúc tiền huấn luyện mạnh ở nhóm thuần thị giác, đa phương thức và trích xuất bảng (\code{Table-Transformer}~\cite{smock2022pubtables}), cùng các thuật toán hậu xử lý như lọc bao hàm $\mathrm{IoA}$, hiệu chuẩn xác suất và Recursive XY-Cut. Từ các khoảng trống trên, đồ án xác lập bốn định hướng trọng tâm:
+Hệ sinh thái nghiên cứu hiện có cung cấp nền tảng vững chắc để kế thừa gồm bộ dữ liệu đa miền DocLayNet~\cite{pfitzmann2022doclaynet}, bộ đo chuẩn COCO (\code{pycocotools}), các kiến trúc tiền huấn luyện mạnh ở nhóm thuần thị giác và đa phương thức, cùng các thuật toán hậu xử lý như lọc bao hàm $\mathrm{IoA}$, hiệu chuẩn xác suất và Recursive XY-Cut. Từ các khoảng trống trên, đồ án xác lập bốn định hướng trọng tâm:
 
 \begin{enumerate}
   \item \textit{Chuẩn hóa hệ nhãn và thiết lập hệ quy chiếu đánh giá thống nhất:} ánh xạ sáu loại vùng mục tiêu sang hệ 11 lớp DocLayNet theo định dạng trung tâm COCO JSON và xây dựng bộ đo thống nhất trên cùng tập kiểm thử để đối chứng công bằng đánh đổi giữa độ chính xác từng lớp, độ khít biên $\mathrm{AP}_{95}$, lỗi cấu trúc và tốc độ.
   \item \textit{Xác lập căn cứ định lượng cho tiền xử lý ảnh có điều kiện:} đo định lượng độ phân giải, góc nghiêng, mức nhiễu và mất cân bằng lớp trên dữ liệu thực tế để chỉ kích hoạt xoay chỉnh nghiêng hoặc lọc nhiễu khi cần thiết, giữ nguyên ảnh 3 kênh RGB nhằm bảo toàn nét chữ mảnh và tín hiệu màu sắc.
   \item \textit{Nâng cấp bộ phát hiện lõi và hậu xử lý bảo toàn biên:} thiết kế khung pipeline mô-đun ba giai đoạn, tập trung khắc phục trực tiếp các điểm yếu đã chỉ ra ở mục~\ref{sec:rel-challenges} thông qua bổ sung đặc trưng $P_2$, căn chỉnh phân loại -- định vị không cần NMS, khai thác ngữ cảnh liên trang không rò rỉ và hậu xử lý bảo toàn hình học.
-  \item \textit{Lựa chọn cấu hình theo kịch bản và định hướng mở rộng:} dựa trên bằng chứng thực nghiệm để đề xuất cấu hình tối ưu cho từng kịch bản vận hành (PDF số nhiều trang, đơn trang cân bằng hay ưu tiên tốc độ), đồng thời quy hoạch nhánh nối tiếp \code{Table-Transformer} cho vùng bảng và dữ liệu chuyển miền tiếng Việt ở giai đoạn tiếp theo.
+  \item \textit{Lựa chọn cấu hình theo kịch bản và định hướng mở rộng:} dựa trên bằng chứng thực nghiệm để đề xuất cấu hình tối ưu cho từng kịch bản vận hành (PDF số nhiều trang, đơn trang cân bằng hay ưu tiên tốc độ), đồng thời chuẩn hóa đầu ra vùng bảng biểu sẵn sàng phục vụ các ứng dụng hạ nguồn sau này và mở rộng chuyển miền sang dữ liệu tiếng Việt ở giai đoạn tiếp theo.
 \end{enumerate}
 
 Các nhận định này là đầu vào trực tiếp cho Chương~\ref{chap:analysis}, nơi bài toán, dữ liệu và các yêu cầu kỹ thuật của hệ thống được phân tích định lượng trước khi đi vào thiết kế giải pháp ở Chương~\ref{chap:solution}.

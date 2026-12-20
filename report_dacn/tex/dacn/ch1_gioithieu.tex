@@ -74,8 +74,8 @@ Design the end-to-end pipeline architecture and implementation roadmap & Design 
 \paragraph{Project Scope:}
 \begin{itemize}
   \item \textbf{Core deliverables in the Specialized Project phase:} surveying and standardizing datasets and label taxonomies; measuring image quality statistics to ground preprocessing decisions; building a unified evaluation suite; surveying and conducting proof-of-concept (POC) experiments across model families and selected improvement directions; designing the overall pipeline architecture and establishing the Graduation Thesis roadmap.
-  \item \textbf{Full implementation deliverables in the Graduation Thesis phase:} implementing and stress-testing the preprocessing module on real-world scanned/noisy images; completing and quantitatively evaluating the spatial post-processing and reading-order module; integrating a dedicated table structure extraction module (such as Table-Transformer or a specialized VLM); evaluating generalization on Vietnamese documents and packaging the end-to-end pipeline.
-  \item \textbf{Out of scope:} training an OCR character recognition engine from scratch, key--value pair extraction on forms (downstream post-DLA tasks such as FUNSD and CORD), and training full-page VLMs from scratch.
+  \item \textbf{Full implementation deliverables in the Graduation Thesis phase:} implementing and stress-testing the preprocessing module on real-world scanned/noisy images; completing and quantitatively evaluating the spatial post-processing and reading-order module; evaluating generalization on Vietnamese documents and packaging the end-to-end pipeline.
+  \item \textbf{Out of scope:} internal row--column table structure extraction (this project focuses strictly on bounding-box detection and segmentation of \textit{Table} regions, serving as standardized input for downstream table extraction applications if needed), training an OCR character recognition engine from scratch, key--value pair extraction on forms (downstream post-DLA tasks such as FUNSD and CORD), and training full-page VLMs from scratch.
 \end{itemize}
 
 \section{Report Structure and Traceability Matrix}

@@ -112,7 +112,7 @@
 \contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{50}{subsection.6.2.2}%
 \contentsline {paragraph}{Nhận xét tổng quan trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{50}{section*.52}%
 \contentsline {subsection}{\numberline {6.2.3}Phân tích và đánh giá hiệu năng theo từng lớp}{51}{subsection.6.2.3}%
-\contentsline {paragraph}{Nhận xét tổng quan theo từng lớp trên Hình~\ref {fig:perclass-ap} và Hình~\ref {fig:perclass-f1}:}{51}{section*.55}%
+\contentsline {paragraph}{Nhận xét tổng quan theo từng lớp trên Hình~\ref {fig:perclass-ap} và Hình~\ref {fig:perclass-f1}:}{52}{section*.55}%
 \contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{53}{section.6.3}%
 \contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{53}{subsection.6.3.1}%
 \contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{53}{subsection.6.3.2}%
@@ -127,9 +127,9 @@
 \contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{57}{subsection.7.3.2}%
 \contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các thành phần}{59}{subsection.7.3.3}%
 \contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{60}{subsection.7.3.4}%
-\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{61}{section*.65}%
+\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{60}{section*.65}%
 \contentsline {chapter}{\numberline {8}Kết luận}{62}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Kết quả đạt được}{62}{section.8.1}%
+\contentsline {section}{\numberline {8.1}Tổng kết kết quả đạt được}{62}{section.8.1}%
 \contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{63}{section.8.2}%
 \contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{63}{section.8.3}%
 \contentsline {chapter}{Tài liệu tham khảo}{64}{chapter*.66}%

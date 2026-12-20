@@ -147,7 +147,7 @@ Figure~\ref{fig:all12-f1-speed} summarizes the three core operational metrics --
 
 \paragraph{Overall observations across the 8 models:}
 \begin{enumerate}
-  \item \textbf{The five proposed pipelines improve quality and speed simultaneously:} Relative to the original \code{DINO+M2Doc}, all five configurations (P1--P5) maintain or surpass baseline F1 while substantially reducing inference latency. Among them, P5 (\code{Cascade-3.5}) achieves the strongest overall balance, leading both Micro-F1 and Macro-F1 while running fastest in the multimodal group.
+  \item \textbf{The five proposed pipelines lead in quality with clearly differentiated runtime costs:} Under unified end-to-end FP32 benchmarking on identical hardware, the single-pass configurations P1, P2, and P4 maintain speeds on par with the base \code{DINO+M2Doc}; P5 (\code{Cascade-3.5}) leads both Micro-F1 and Macro-F1 with moderate overhead for live \code{DocLayout-YOLO} proposal generation; whereas P3 (\code{BookMap-DINO}) nearly doubles latency due to its extra base pre-pass for building cross-page context maps.
   \item \textbf{Clear advantage of multimodal over vision-only detection:} Models incorporating the PDF text-cell layer maintain high stability on semantically rich classes, confirming the rationale for adopting \code{DINO+M2Doc} as the extension foundation.
   \item \textbf{Speed versus taxonomy trade-off in the vision-only baseline:} \code{Docling Heron} achieves the highest throughput due to its lightweight architecture, but its internal label convention (merging Title) leads to a pronounced drop in Macro-F1 under the unified 11-class benchmark.
 \end{enumerate}
@@ -175,7 +175,7 @@ In-depth COCO metrics ($\mathrm{mAP}@0.5{:}0.95$, $\mathrm{AP}_{50}$, $\mathrm{A
 \begin{itemize}
   \item \textbf{Boundary tightness and small regions ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} All five pipelines clearly surpass the \code{DINO+M2Doc} baseline, most notably at the ultra-strict $\mathrm{AP}_{95}$ threshold. P4 (\code{BookTypo+snap}) sets the overall peak when clean PDF text cells are available for snapping; among purely neural pipelines without \code{cell-snap}, P5 (\code{Cascade-3.5}) leads across the board, followed by P3, P1, and P2.
   \item \textbf{Structural errors and page-level perfection:} P2 (\code{DEIM-Align}, 0-NMS) is most effective at suppressing block merging and fragmentation via its aligned loss and $\mathrm{IoA}$ penalty, whereas P5 (\code{Cascade-3.5}) achieves the strongest gain in error-free pages (Perfect Pages).
-  \item \textbf{Inference throughput:} Every proposed pipeline accelerates inference relative to the base model, with P5 delivering the largest speedup through Selective FP16 and proposal-guided design, while P1--P4 achieve steady gains.
+  \item \textbf{Inference throughput:} When measured end-to-end on the same FP32 hardware, P4 and P1--P2 sustain throughput comparable to the base \code{DINO+M2Doc}; P5 adds moderate latency due to live YOLO proposal inference (which can be further shortened under Selective BF16); while P3 runs nearly twice as slowly because of its extra base pass to construct LOO context.
 \end{itemize}
 
 \subsection{Per-Class Performance Analysis and Evaluation}
@@ -220,7 +220,7 @@ Synthesizing all quantitative evidence from the full-model benchmark, Table~\ref
 \begin{tabularx}{\textwidth}{L{3.5cm}L{3.2cm}Y}
 \toprule
 \textbf{Deployment Scenario} & \textbf{Selected Configuration} & \textbf{Quantitative Experimental Basis} \\ \midrule
-Default well-rounded balance & \textbf{Pipeline 5 \code{Cascade-3.5}} & 1st purely neural mAP 87.10\%, AP95 58.78\%; 1st overall Strict F1 90.17\%, Macro F1 88.45\%, Perfect 46.67\%; fastest in multimodal group at 0.312 s/page (3.21 FPS) without depending on \code{cell-snap} \\
+Default well-rounded balance & \textbf{Pipeline 5 \code{Cascade-3.5}} & 1st purely neural mAP 87.10\%, AP95 58.78\%; 1st overall Strict F1 90.17\%, Macro F1 88.45\%, Perfect 46.67\%; end-to-end speed of 0.430 s/page in FP32 (0.407 s/page in Selective BF16) without depending on \code{cell-snap} \\
 Multi-page digital PDFs requiring ultra-tight edges & \textbf{Pipeline 4 \code{BookTypo-DINO}} & 1st overall mAP 91.45\%, AP95 84.31\%, AP\textsubscript{S} 79.72\% without requiring prior predicted labels; ideal when clean \code{pdf\_cells} are available \\
 Single-page single-branch or strict block separation & \textbf{Pipeline 1 and Pipeline 2} & Single-branch architecture requiring no YOLO pass; \code{DFINE-DINO} achieves 85.13\% single-page mAP; \code{DEIM-Align-DINO} achieves 93.87\% AP50, 3.53\% Merge, and 0.31\% Split with 0-NMS \\
 Long documents with repetitive layouts without \code{cell-snap} & \textbf{Pipeline 3 \code{BookMap-DINO}} & 1st among purely neural book-context methods with 85.52\% mAP, 46.75\% AP95, and reduced merge rate of 3.80\% \\
@@ -232,7 +232,7 @@ Long documents with repetitive layouts without \code{cell-snap} & \textbf{Pipeli
 
 Addressing the three research questions guiding the experiments in Section~\ref{sec:objectives}, the measurements on 4,999 test pages yield three primary conclusions:
 \begin{itemize}
-  \item \textbf{Trade-offs across model families:} A pronounced accuracy--speed trade-off exists across detector families (Figure~\ref{fig:all12-f1-speed}): the vision-only baseline achieves high throughput (0.160 s/page) but suffers from label taxonomy mismatch and a steep Macro-F1 drop; multimodal models achieve superior accuracy by leveraging the text layer and are substantially accelerated through our five proposed pipelines (reaching 0.312 s/page in \code{Cascade-3.5}).
+  \item \textbf{Trade-offs across model families:} A pronounced accuracy--speed trade-off exists across detector families (Figure~\ref{fig:all12-f1-speed}): the vision-only baseline achieves high throughput (0.160 s/page) but suffers from label taxonomy mismatch and a steep Macro-F1 drop; multimodal models achieve superior accuracy by leveraging the text layer, maintaining stable end-to-end latencies around 0.34--0.43 s/page across single-pass and multi-tier configurations (except the two-pass \code{BookMap-DINO} at 0.663 s/page).
   \item \textbf{Nature of residual errors:} Error analysis confirms that sub-pixel localization and merge/split errors --- rather than classification ($\mathrm{Cls\text{-}Acc}$ reaches 96.5--97.3\%) --- constitute the main bottleneck. \code{cell-snap} post-processing directly resolves sub-pixel drift on digital PDFs, while the three-tier geometry-preserving \code{Cascade-3.5} boosts purely neural $\mathrm{AP}_{95}$ substantially without requiring \code{cell-snap}.
   \item \textbf{Optimal pipeline configuration selection:} All five proposed pipelines outperform the baseline on all 4,999 TEST pages. Pipeline 5 (\code{Cascade-3.5}) is selected as the most balanced default configuration, while Pipeline 4 (\code{BookTypo-DINO + cell-snap}) is selected for ultra-tight boundary extraction on multi-page digital PDFs (Table~\ref{tab:decision-matrix}).
 \end{itemize}

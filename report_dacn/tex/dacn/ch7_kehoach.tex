@@ -18,7 +18,7 @@ Over the 12 weeks of the Specialized Project phase, the team executed the work a
 \textbf{Timeline} & \textbf{Key Completed Deliverables} & \textbf{Lead Members} \\ \midrule
 Weeks 1--3 & Surveyed benchmark datasets; built data loaders, split conventions, the unified evaluation suite, and ran vision-only baseline models. & Nguyen Dang The Hoang, Nguyen Thien Minh \\
 Weeks 4--6 & Completed experiments on multimodal baselines \code{M2Doc}, \code{DINO+M2Doc}, and full-page VLM baselines; compiled image quality statistics on 4,999 test pages. & All members \\
-Weeks 7--10 & Designed the 3-module pipeline framework; fully implemented the five pipelines \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO}, and \code{Cascade-3.5}. & Nguyen Thien Minh, Nguyen Van Xuan, Nguyen Dang The Hoang \\
+Weeks 7--10 & Designed the 3-module pipeline framework; fully implemented the five pipelines \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO}, and \code{Cascade-3.5}. & Nguyen Thien Minh, Nguyen Van Xuan \\
 Weeks 11--12 & Ran unified evaluation on all 4,999 DocLayNet TEST pages; analyzed performance trade-offs and finalized the report and defense slides. & All members \\
 \bottomrule
 \end{tabularx}
@@ -46,9 +46,9 @@ Weeks 11--12 & Ran unified evaluation on all 4,999 DocLayNet TEST pages; analyze
 
 \paragraph{Current limitations to address in the Graduation Thesis phase:}
 \begin{enumerate}
-  \item \textbf{Incomplete end-to-end integration of all three modules:} Module 1 (conditional OpenCV preprocessing), Module 3 (general spatial post-processing and reading-order recovery), and the specialized table-structure extraction branch (such as Table-Transformer or a suitable VLM) remain at the design and partial-verification stage (e.g., \code{cell-snap}); end-to-end throughput and accuracy of the coupled pipeline have not yet been measured.
-  \item \textbf{Scope of evaluation data:} All current quantitative results are measured solely on DocLayNet (predominantly English digital PDFs); robustness on real skewed/noisy scanned or photographed images and Vietnamese documents (administrative forms, invoices, scientific articles) has not yet been verified.
-  \item \textbf{Speed optimization, merge-error reduction, and core architecture extensibility:} Although \code{Cascade-3.5} leads the purely neural group in the Specialized Project phase, its merge rate (4.43\%) still leaves room for improvement; in the Graduation Thesis phase, the core detector retains an open interface to either further optimize the multi-tier detector backbone or transition toward a lightweight/staged VLM approach if it yields a better accuracy--speed trade-off.
+  \item \textbf{Incomplete end-to-end pipeline integration:} conditional preprocessing, spatial post-processing, and reading-order recovery remain at the design and isolated-verification stage (e.g., \code{cell-snap}); end-to-end throughput and accuracy from raw input files to structured output have not yet been measured.
+  \item \textbf{Scope of evaluation data:} all current quantitative results are measured solely on DocLayNet (predominantly English digital PDFs); robustness on real skewed/noisy scanned or photographed images and Vietnamese documents (administrative forms, invoices, scientific articles) has not yet been verified.
+  \item \textbf{Accuracy--speed optimization and core architecture openness:} although \code{Cascade-3.5} leads the purely neural group in the Specialized Project phase, its merge rate (4.43\%) still leaves room for improvement; in the Graduation Thesis phase, the system maintains an open design to either further optimize the multi-tier detector backbone or transition toward an end-to-end VLM if it achieves a superior balance of accuracy, speed, and operating cost.
 \end{enumerate}
 
 Table~\ref{tab:risks} summarizes the key technical risks that may arise during the Graduation Thesis phase along with their corresponding mitigation strategies.
@@ -61,8 +61,8 @@ Table~\ref{tab:risks} summarizes the key technical risks that may arise during t
 \begin{tabularx}{\textwidth}{L{4.8cm}Y}
 \toprule
 \textbf{Technical Risk} & \textbf{Prevention and Mitigation Strategy} \\ \midrule
-Block-merging errors or throughput drop when attaching the table branch & Tighten block-separation thresholds in spatial post-processing for the core detector and trigger the table-structure extraction branch only on high-confidence \textit{Table} regions. \\
-OpenCV preprocessing degrading mAP on clean images & Build a controlled robustness test suite; activate deskew and denoise only when measured metrics on scanned images exceed thresholds, keeping them disabled by default on clean digital PDFs. \\
+Block-merging errors or throughput drop when optimizing the core architecture and VLM & Tighten block-separation thresholds in post-processing; apply selective half-precision (BF16/FP16) for the multi-tier detector, or quantization and input-resolution capping if transitioning to a VLM. \\
+Preprocessing degrading mAP on clean digital PDFs & Build a controlled robustness test suite; activate deskew and denoising only when measured metrics on scanned/photographed images exceed thresholds, keeping them disabled by default on clean digital PDFs. \\
 Scarcity of labeled Vietnamese layout data & Use predictions from the strongest model as initial pre-annotations, then manually refine 150--200 multi-domain pages with cross-annotator agreement checks. \\
 Library dependency conflicts when packaging the pipeline & Package each module behind a standardized JSON interface or run conflicting modules in isolated subprocesses. \\
 Schedule slippage during examination periods & Assign one primary owner and one backup contributor per deliverable; review progress weekly against scheduled milestone checkpoints. \\
@@ -78,10 +78,10 @@ Schedule slippage during examination periods & Assign one primary owner and one 
 
 Building on the foundation established in the Specialized Project phase (DocLayNet data standardization, the unified evaluation suite, and five quantitatively verified core detection pipelines), the Graduation Thesis phase focuses on closing the gap to a complete production-ready system through four primary objectives:
 \begin{itemize}
-  \item \textbf{Implement and integrate all 3 modules of the end-to-end pipeline:} finalize conditional OpenCV preprocessing, lock in the core layout detector architecture suited to practical deployment (extending the multi-tier detector or transitioning to a staged/lightweight VLM if it achieves a superior trade-off) paired with a specialized table-structure extraction branch, and complete spatial post-processing and reading-order recovery.
-  \item \textbf{Quantitatively prove the contribution of each module:} every preprocessing and post-processing step is retained in the default configuration only if it demonstrates measurable improvement under the verification criteria in Table~\ref{tab:eval-plan}.
-  \item \textbf{Verify generalization beyond DocLayNet:} expand evaluation to noisy scanned images (FUNSD and controlled synthetic degradation sets), cross-dataset international benchmarks (PubLayNet, IIIT-AR-13K), and Vietnamese documents (UIT-DODV plus a custom-annotated set of administrative documents and invoices).
-  \item \textbf{System packaging and demonstration (Demo):} deliver both a user interface and a command-line tool executing end-to-end from PDF or image files to standardized JSON output ready for OCR/IDP integration.
+  \item \textbf{Complete and integrate the full end-to-end pipeline:} finalize conditional preprocessing, lock in the core architecture suited to practical deployment (continuing to optimize the multi-tier detector or transitioning to an end-to-end VLM jointly handling layout and reading order if it yields higher efficiency), and complete spatial post-processing and reading-order recovery.
+  \item \textbf{Quantitatively prove the contribution of each component:} every preprocessing, post-processing, or architectural change is retained in the default configuration only if it demonstrates measurable improvement under the verification criteria in Table~\ref{tab:eval-plan}.
+  \item \textbf{Expand evaluation beyond DocLayNet:} evaluate on noisy scanned images (FUNSD and controlled synthetic degradation sets), cross-dataset international benchmarks (PubLayNet, IIIT-AR-13K), and Vietnamese documents (UIT-DODV plus a custom-annotated set of administrative documents and invoices).
+  \item \textbf{Deployment:} deliver both an interactive interface and a command-line tool executing end-to-end from PDF or image files to standardized JSON output ready for OCR/IDP integration.
 \end{itemize}
 
 \subsection{Work Plan and Task Allocation}
@@ -94,13 +94,13 @@ Building on the foundation established in the Specialized Project phase (DocLayN
 \toprule
 \textbf{Weeks} & \textbf{Work Description} & \textbf{Owner} & \textbf{Expected Deliverable} \\ \midrule
 \endhead
-Weeks 1--2 & \textbf{Format standardization and automated testing:} complete round-trip COCO, Pascal VOC, and YOLO converters and a pytest suite for the evaluator. & Nguyen Dang The Hoang & 100\% lossless round-trip conversions with zero coordinate drift; 100\% passing evaluator pytest suite. \\
-Weeks 2--6 & \textbf{Complete Module 1 OpenCV preprocessing:} implement conditional orientation detection, deskewing, denoising, and a noisy-image robustness benchmark. & Nguyen Dang The Hoang & mAP degradation table across rotation and noise levels with preprocessing enabled vs. disabled. \\
-Weeks 3--8 & \textbf{Complete Module 2 and table extraction branch:} evaluate and finalize the core detector architecture (optimizing the existing detector or integrating a suitable VLM) and attach table-structure extraction for \textit{Table} regions. & Nguyen Thien Minh, Nguyen Van Xuan & Stable core detector meeting accuracy--speed criteria; integrated row--column table extraction demo. \\
-Weeks 5--9 & \textbf{Complete Module 3 spatial post-processing:} optimize per-class thresholding, IoU/IoA deduplication, merge/split reduction, and general boundary alignment. & Nguyen Van Xuan, Nguyen Thien Minh & Before-and-after ablation report for each post-processing step on validation and test sets. \\
-Weeks 7--10 & \textbf{Reading-order recovery:} annotate a 100-page multi-domain DocLayNet reading-order benchmark; compare geometric methods (XY-cut, DAG topological sort) against learned or VLM-based approaches where applicable. & Nguyen Van Xuan & Standard reading-order benchmark; comparison table of Kendall $\tau$ and exact-page order accuracy. \\
-Weeks 8--12 & \textbf{Generalization and Vietnamese documents:} run cross-dataset evaluation on PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV, and 150--200 custom-annotated Vietnamese pages. & Nguyen Dang The Hoang, Nguyen Thien Minh & Per-domain mAP and F1 table; standardized 11-class Vietnamese document dataset. \\
-Weeks 10--14 & \textbf{End-to-end pipeline integration and Demo:} couple all three modules with the table branch; benchmark throughput on 1,000 pages and build the demo interface. & Nguyen Van Xuan, All members & Stable end-to-end pipeline; full throughput report and interactive demo. \\
+Weeks 1--2 & \textbf{Data format standardization and testing:} complete round-trip COCO, Pascal VOC, and YOLO converters and a pytest suite for the evaluator. & Nguyen Dang The Hoang & 100\% lossless round-trip conversions with zero coordinate drift; 100\% passing evaluator pytest suite. \\
+Weeks 2--6 & \textbf{Preprocessing:} implement conditional orientation detection, deskewing, and denoising (using classical image processing or suitable lightweight models) plus a noisy-image robustness benchmark. & Nguyen Dang The Hoang & mAP degradation table across rotation and noise levels with preprocessing enabled vs. disabled. \\
+Weeks 3--8 & \textbf{Finalize core architecture:} benchmark and select between an optimized multi-tier detector and an end-to-end VLM that best satisfies accuracy--speed criteria for both digital PDFs and scanned images. & Nguyen Thien Minh, Nguyen Van Xuan & Stable core architecture meeting accuracy--speed criteria across both operating modes. \\
+Weeks 5--9 & \textbf{Post-processing:} optimize per-class thresholding, IoU/IoA deduplication, merge/split reduction, and standardized output formatting for downstream tasks. & Nguyen Van Xuan, Nguyen Thien Minh & Before-and-after ablation report for each post-processing step on validation and test sets. \\
+Weeks 7--10 & \textbf{Reading-order recovery:} build a multi-domain reading-order benchmark (multi-column documents, Vietnamese documents, and public samples); compare geometric algorithms (XY-cut, DAG topological sort) against learned approaches or direct VLM output. & Nguyen Van Xuan & Multi-domain reading-order benchmark; comparison table of Kendall $\tau$ and exact-page order accuracy. \\
+Weeks 8--12 & \textbf{Evaluation:} run cross-dataset evaluation on PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV, and 150--200 custom-annotated Vietnamese pages. & Nguyen Dang The Hoang, Nguyen Thien Minh & Per-dataset mAP and F1 table; standardized 11-class Vietnamese document dataset. \\
+Weeks 10--14 & \textbf{End-to-end pipeline integration and Demo:} couple all components from PDF/image input to standardized JSON output; benchmark throughput on 1,000 pages and build the demo interface. & Nguyen Van Xuan, All members & Stable end-to-end pipeline; full throughput report and interactive Demo. \\
 Weeks 13--16 & \textbf{Report, slides, and code release:} update all experimental results, cross-check against objectives, and finalize defense materials. & All members & Complete thesis report, defense slides, and fully reproducible source code release. \\
 \bottomrule
 \end{longtable}
@@ -115,12 +115,11 @@ Weeks 13--16 & \textbf{Report, slides, and code release:} update all experimenta
 \toprule
 \textbf{Module} & \textbf{Verification Experiment Design} & \textbf{Acceptance Criteria} \\ \midrule
 \endhead
-OpenCV Preprocessing & Controlled synthetic degradation on DocLayNet test (skew rotation, Gaussian noise, blur, JPEG compression) plus scanned FUNSD and UIT-DODV images. & Clear mAP improvement on noisy images while losing no more than 0.2 mAP points on clean images. \\
-Spatial Post-processing & Measure before and after each step (IoU/IoA deduplication, merge/split handling, boundary alignment) on validation, then confirm on test. & Higher Strict F1 and perfect-page rate; lower merge rate with mAP drop no greater than 0.3 points. \\
-Reading Order & Compare reading-order recovery methods (XY-cut, DAG topological sort, learned ranking, or VLM) on 100 multi-domain pages with ground truth order labels. & Evaluated via Kendall $\tau$ rank correlation and exact full-page order accuracy. \\
-Table Structure Branch & Evaluate row--column recognition on \textit{Table} regions cropped from Module 2 outputs (e.g., Table-Transformer or a specialized VLM). & Evaluated via TEDS and GriTS table-structure accuracy on the test sample. \\
-Vietnamese Generalization & Evaluate across all 6 DocLayNet domains, PubLayNet, IIIT-AR-13K, UIT-DODV, and the custom-annotated Vietnamese dataset. & Evaluated via mAP@0.5, mAP@0.5:0.95, and F1 per class and per domain. \\
-End-to-End Pipeline & Execute all three coupled modules sequentially on 1,000 mixed pages comprising digital PDFs and scanned images. & Evaluated via mAP, F1, FPS throughput, peak VRAM, and 0\% page failure rate. \\
+Preprocessing & Controlled synthetic degradation on document images (skew rotation, Gaussian noise, blur, JPEG compression) plus real scanned FUNSD and UIT-DODV images. & Clear mAP improvement on noisy images while losing no more than 0.2 mAP points on clean images. \\
+Post-processing & Measure before and after each step (IoU/IoA deduplication, merge/split reduction, boundary alignment) on validation, then confirm on test. & Higher Strict F1 and perfect-page rate; lower merge rate with mAP drop no greater than 0.3 points. \\
+Reading-Order Recovery & Compare reading-order recovery methods (XY-cut, DAG topological sort, learned models, or VLM) on a multi-domain benchmark with ground-truth order labels. & Evaluated via Kendall $\tau$ rank correlation and exact full-page order accuracy. \\
+Evaluation & Cross-evaluate across all 6 DocLayNet domains, PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV, and the custom-annotated Vietnamese dataset. & Evaluated via mAP@0.5, mAP@0.5:0.95, and F1 per class and per dataset. \\
+End-to-End Pipeline & Execute the entire coupled system on 1,000 mixed pages comprising digital PDFs and scanned images. & Evaluated via mAP, F1, FPS throughput, peak VRAM, and 0\% page failure rate. \\
 \bottomrule
 \end{longtable}
 
@@ -130,7 +129,7 @@ The Graduation Thesis phase spans 16 working weeks (excluding holidays), with pa
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
+\begin{tikzpicture}[x=0.71cm,y=0.62cm,font=\footnotesize]
   \foreach \w in {1,...,16} {
     \node at (\w-0.5,0.6) {\w};
     \draw[gray!25] (\w,0.2) -- (\w,-8.2);
@@ -143,13 +142,13 @@ The Graduation Thesis phase spans 16 working weeks (excluding holidays), with pa
     \node[anchor=east] at (-0.2,-#1+0.5) {#2};
     \fill[#5, rounded corners=1pt] (#3-1,-#1+0.15) rectangle (#4,-#1+0.85);}
   \task{1}{Format \& Testing}{1}{2}{blue!45}
-  \task{2}{OpenCV Preprocessing}{2}{6}{teal!45}
-  \task{3}{Core Model \& Tables}{3}{8}{orange!55}
-  \task{4}{Spatial Post-processing}{5}{9}{green!45}
-  \task{5}{Reading Order}{7}{10}{green!30}
-  \task{6}{VN \& Generalization}{8}{12}{violet!40}
+  \task{2}{Preprocessing}{2}{6}{teal!45}
+  \task{3}{Core Architecture}{3}{8}{orange!55}
+  \task{4}{Post-processing}{5}{9}{green!45}
+  \task{5}{Reading-Order Recovery}{7}{10}{green!30}
+  \task{6}{Evaluation}{8}{12}{violet!40}
   \task{7}{Integration \& Demo}{10}{14}{cyan!45}
-  \task{8}{Report \& Defense}{13}{16}{gray!50}
+  \task{8}{Report, Slides \& Code}{13}{16}{gray!50}
   \foreach \m/\l in {2/W2,6/W6,10/W10,14/W14,16/W16} {
     \draw[thick] (\m,-8.2) -- (\m,-8.45);
     \node[below, font=\scriptsize] at (\m,-8.9) {\l};
@@ -168,10 +167,10 @@ The Graduation Thesis phase spans 16 working weeks (excluding holidays), with pa
 \toprule
 \textbf{Checkpoint} & \textbf{Deliverables and Verification Criteria} \\ \midrule
 End of Week 2 & 100\% lossless round-trip COCO, VOC, and YOLO converters and evaluator pytest suite. \\
-End of Week 6 & Conditional OpenCV preprocessing module with a robustness report on noisy and skewed images. \\
-End of Week 10 & Finalized core detector architecture (multi-tier detector or suitable VLM) with table-structure extraction branch, completed spatial post-processing module, and reading-order recovery mechanism. \\
-End of Week 14 & End-to-end pipeline benchmarked on 1,000 pages, Vietnamese generalization table, and interactive demo. \\
-End of Week 16 & Complete thesis report, defense slides, and fully reproducible source code release. \\
+End of Week 6 & Conditional preprocessing component with a robustness report on noisy and skewed images. \\
+End of Week 10 & Finalized core architecture (optimized multi-tier detector or end-to-end VLM), completed post-processing, and reading-order recovery. \\
+End of Week 14 & End-to-end pipeline benchmarked on 1,000 pages, evaluation results across datasets, and interactive Demo. \\
+End of Week 16 & Completed thesis report, defense slides, and fully reproducible source code release. \\
 \bottomrule
 \end{tabularx}
 \end{table}
