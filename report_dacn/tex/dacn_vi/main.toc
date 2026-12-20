@@ -46,89 +46,90 @@
 \contentsline {subsection}{\numberline {3.3.1}Cascade R-CNN}{19}{subsection.3.3.1}%
 \contentsline {subsection}{\numberline {3.3.2}DocLayout-YOLO}{19}{subsection.3.3.2}%
 \contentsline {subsection}{\numberline {3.3.3}DINO}{20}{subsection.3.3.3}%
-\contentsline {subsection}{\numberline {3.3.4}LayoutLMv3}{20}{subsection.3.3.4}%
-\contentsline {subsection}{\numberline {3.3.5}M2Doc}{20}{subsection.3.3.5}%
-\contentsline {subsection}{\numberline {3.3.6}Table-Transformer}{21}{subsection.3.3.6}%
+\contentsline {subsection}{\numberline {3.3.4}LayoutLMv3}{21}{subsection.3.3.4}%
+\contentsline {subsection}{\numberline {3.3.5}M2Doc}{21}{subsection.3.3.5}%
+\contentsline {subsection}{\numberline {3.3.6}Table-Transformer}{22}{subsection.3.3.6}%
 \contentsline {section}{\numberline {3.4}Các công trình tích hợp Pipeline, hậu xử lý và thứ tự đọc}{22}{section.3.4}%
 \contentsline {subsection}{\numberline {3.4.1}PaddleOCR-VL và MinerU2.5}{22}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Weighted Boxes Fusion và lọc bao hàm theo IoA}{22}{subsection.3.4.2}%
-\contentsline {subsection}{\numberline {3.4.3}Recursive XY-Cut và LayoutReader}{22}{subsection.3.4.3}%
-\contentsline {subsection}{\numberline {3.4.4}LayoutParser và Docling}{23}{subsection.3.4.4}%
-\contentsline {section}{\numberline {3.5}Tổng hợp đối chiếu và khoảng trống nghiên cứu}{23}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Đối chiếu các mô hình tiêu biểu}{23}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Hạn chế hiện trạng và khoảng trống nghiên cứu}{24}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng đề tài}{25}{subsection.3.5.3}%
-\contentsline {chapter}{\numberline {4}Phân tích bài toán, dữ liệu và yêu cầu}{26}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Phân tích và mô hình hóa bài toán}{26}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Phát biểu hình thức bài toán đầu-cuối}{26}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Đặc thù đa phương thức và cấu trúc không gian liên trang}{27}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Bài toán tối ưu đa mục tiêu và độ nhạy sai số biên}{27}{subsection.4.1.3}%
-\contentsline {subsection}{\numberline {4.1.4}Các dạng lỗi cấu trúc và ràng buộc tính hợp lệ}{28}{subsection.4.1.4}%
-\contentsline {section}{\numberline {4.2}Phân tích dữ liệu chuẩn DocLayNet}{28}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Quy mô, phân bố lớp và đặc trưng hình học}{28}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}Chất lượng ảnh và nguyên tắc tiền xử lý có điều kiện}{29}{subsection.4.2.2}%
-\contentsline {section}{\numberline {4.3}Đặc tả yêu cầu và ràng buộc kỹ thuật của hệ thống Pipeline}{29}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Yêu cầu chức năng theo chuỗi xử lý đầu-cuối}{30}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Yêu cầu phi chức năng về chất lượng, hiệu năng và kiến trúc}{30}{subsection.4.3.2}%
-\contentsline {subsection}{\numberline {4.3.3}Ràng buộc khoa học và tiêu chuẩn kiểm chứng tính hợp lệ}{31}{subsection.4.3.3}%
-\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{33}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Khung kiến trúc Pipeline tổng thể}{33}{section.5.1}%
-\contentsline {subsection}{\numberline {5.1.1}Cấu trúc ba module nối tiếp có điều kiện}{33}{subsection.5.1.1}%
-\contentsline {subsection}{\numberline {5.1.2}Định hướng thiết kế năm Pipeline lõi và nguyên lý Zero-Init}{34}{subsection.5.1.2}%
-\contentsline {section}{\numberline {5.2}Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{34}{section.5.2}%
-\contentsline {subsection}{\numberline {5.2.1}Mục tiêu và phạm vi thiết kế}{35}{subsection.5.2.1}%
-\contentsline {subsection}{\numberline {5.2.2}Mở rộng đặc trưng $P_2$ và đầu phân phối biên rời rạc}{35}{subsection.5.2.2}%
-\contentsline {subsection}{\numberline {5.2.3}Cơ chế tự chưng cất tầng sâu khi huấn luyện}{35}{subsection.5.2.3}%
-\contentsline {section}{\numberline {5.3}Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{35}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Mục tiêu và phạm vi thiết kế}{35}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Hàm mất mát căn chỉnh chất lượng và phạt lỗi cấu trúc}{36}{subsection.5.3.2}%
-\contentsline {subsection}{\numberline {5.3.3}Tăng cường dữ liệu ghép nửa trang bảo toàn khớp một--một}{36}{subsection.5.3.3}%
-\contentsline {section}{\numberline {5.4}Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{36}{section.5.4}%
-\contentsline {subsection}{\numberline {5.4.1}Cơ sở tính lặp bố cục và nguyên tắc chống rò rỉ LOO}{37}{subsection.5.4.1}%
-\contentsline {subsection}{\numberline {5.4.2}Xây dựng bản đồ tiên nghiệm không gian 22 kênh}{38}{subsection.5.4.2}%
-\contentsline {subsection}{\numberline {5.4.3}Hòa trộn đặc trưng ngữ cảnh vào các tầng neck}{38}{subsection.5.4.3}%
-\contentsline {section}{\numberline {5.5}Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{38}{section.5.5}%
-\contentsline {subsection}{\numberline {5.5.1}Mục tiêu chuẩn hóa kiểu chữ cấp tài liệu}{38}{subsection.5.5.1}%
-\contentsline {subsection}{\numberline {5.5.2}Biểu diễn lưới kiểu chữ 12 kênh và chỉ số chẵn/lẻ}{38}{subsection.5.5.2}%
-\contentsline {subsection}{\numberline {5.5.3}Hậu xử lý căn biên bao lồi theo ô chữ điện tử}{39}{subsection.5.5.3}%
-\contentsline {section}{\numberline {5.6}Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{39}{section.5.6}%
-\contentsline {subsection}{\numberline {5.6.1}Mục tiêu thiết kế bảo toàn hình học không cần căn biên}{39}{subsection.5.6.1}%
-\contentsline {subsection}{\numberline {5.6.2}Tầng 1: Tiêm truy vấn đề xuất và cổng điều tiết Ảnh--Chữ}{39}{subsection.5.6.2}%
-\contentsline {subsection}{\numberline {5.6.3}Tầng 2: Tinh chỉnh biên độ phân giải stride 4}{40}{subsection.5.6.3}%
-\contentsline {subsection}{\numberline {5.6.4}Tầng 0: Bảo toàn hình học SWBS và hiệu chuẩn xác suất 11 lớp}{40}{subsection.5.6.4}%
-\contentsline {section}{\numberline {5.7}So sánh đặc tính kiến trúc và phần tự thiết kế}{40}{section.5.7}%
-\contentsline {subsection}{\numberline {5.7.1}Đối chiếu đặc tính kỹ thuật năm Pipeline đề xuất}{40}{subsection.5.7.1}%
-\contentsline {subsection}{\numberline {5.7.2}Phân định phần kế thừa và phần nhóm tự thiết kế}{40}{subsection.5.7.2}%
-\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm}{42}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Giao thức thực nghiệm và hệ thống công thức đánh giá}{42}{section.6.1}%
-\contentsline {subsection}{\numberline {6.1.1}Độ chồng lấn hình học không gian}{43}{subsection.6.1.1}%
-\contentsline {subsection}{\numberline {6.1.2}Bộ chỉ số đánh giá tại ngưỡng cố định}{43}{subsection.6.1.2}%
-\contentsline {subsection}{\numberline {6.1.3}Độ chính xác trung bình theo chuẩn COCO}{44}{subsection.6.1.3}%
-\contentsline {subsection}{\numberline {6.1.4}Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{45}{subsection.6.1.4}%
-\contentsline {subsection}{\numberline {6.1.5}Chỉ số hiệu năng và thông lượng triển khai}{45}{subsection.6.1.5}%
-\contentsline {section}{\numberline {6.2}Benchmark tổng thể trên toàn bộ các mô hình}{46}{section.6.2}%
-\contentsline {subsection}{\numberline {6.2.1}Đối chiếu F1 và độ trễ suy luận trên toàn bộ 9 mô hình}{46}{subsection.6.2.1}%
-\contentsline {paragraph}{Nhận xét tổng hợp trên cả 9 mô hình:}{46}{section*.42}%
-\contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{47}{subsection.6.2.2}%
-\contentsline {paragraph}{Phân tích theo từng nhóm chỉ số trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{47}{section*.45}%
-\contentsline {subsection}{\numberline {6.2.3}Phân tích và đánh giá hiệu năng theo từng lớp}{49}{subsection.6.2.3}%
-\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{51}{section.6.3}%
-\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{51}{subsection.6.3.1}%
-\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{51}{subsection.6.3.2}%
-\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{52}{section*.51}%
-\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{53}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{53}{section.7.1}%
-\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{54}{section*.54}%
-\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{54}{section.7.2}%
-\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{54}{section*.55}%
-\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{55}{section.7.3}%
-\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{55}{subsection.7.3.1}%
-\contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{55}{subsection.7.3.2}%
-\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các thành phần}{57}{subsection.7.3.3}%
-\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{58}{subsection.7.3.4}%
-\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{59}{section*.59}%
-\contentsline {chapter}{\numberline {8}Kết luận}{60}{chapter.8}%
-\contentsline {section}{\numberline {8.1}Kết quả đạt được}{60}{section.8.1}%
-\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{61}{section.8.2}%
-\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{61}{section.8.3}%
-\contentsline {chapter}{Tài liệu tham khảo}{62}{chapter*.60}%
+\contentsline {subsection}{\numberline {3.4.2}Weighted Boxes Fusion và lọc bao hàm theo IoA}{23}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Recursive XY-Cut và LayoutReader}{23}{subsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.4.4}LayoutParser và Docling}{24}{subsection.3.4.4}%
+\contentsline {section}{\numberline {3.5}Tổng hợp đối chiếu và khoảng trống nghiên cứu}{24}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Đối chiếu các mô hình tiêu biểu}{24}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Hạn chế hiện trạng và khoảng trống nghiên cứu}{25}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Thành phần kế thừa và định hướng đề tài}{26}{subsection.3.5.3}%
+\contentsline {chapter}{\numberline {4}Phân tích bài toán, dữ liệu và yêu cầu}{27}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Phân tích và mô hình hóa bài toán}{27}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Phát biểu hình thức bài toán đầu-cuối}{27}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Đặc thù đa phương thức và cấu trúc không gian liên trang}{28}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Bài toán tối ưu đa mục tiêu và độ nhạy sai số biên}{28}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Các dạng lỗi cấu trúc và ràng buộc tính hợp lệ}{29}{subsection.4.1.4}%
+\contentsline {section}{\numberline {4.2}Phân tích dữ liệu chuẩn DocLayNet}{29}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Quy mô, phân bố lớp và đặc trưng hình học}{29}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Chất lượng ảnh và nguyên tắc tiền xử lý có điều kiện}{30}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Đặc tả yêu cầu và ràng buộc kỹ thuật của hệ thống Pipeline}{30}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Yêu cầu chức năng theo chuỗi xử lý đầu-cuối}{31}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Yêu cầu phi chức năng về chất lượng, hiệu năng và kiến trúc}{31}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Ràng buộc khoa học và tiêu chuẩn kiểm chứng tính hợp lệ}{32}{subsection.4.3.3}%
+\contentsline {chapter}{\numberline {5}Thiết kế kiến trúc Pipeline và Giải pháp đề xuất}{34}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Khung kiến trúc Pipeline tổng thể}{34}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Cấu trúc ba module nối tiếp có điều kiện}{35}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Cải tiến kiến trúc DETR truyền thống: Năm hướng bổ trợ và nguyên lý Zero-Init}{35}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}Pipeline 1: Tinh chỉnh biên đơn trang thuần mạng}{36}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Mục tiêu và phạm vi thiết kế}{37}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Mở rộng đặc trưng $P_2$ và đầu phân phối biên rời rạc}{37}{subsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Cơ chế tự chưng cất tầng sâu khi huấn luyện}{37}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Pipeline 2: Căn chỉnh phân loại -- định vị không cần NMS}{37}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Mục tiêu và phạm vi thiết kế}{37}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Hàm mất mát căn chỉnh chất lượng và phạt lỗi cấu trúc}{38}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Tăng cường dữ liệu ghép nửa trang bảo toàn khớp một--một}{38}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Pipeline 3: Khai thác ngữ cảnh tài liệu liên trang}{38}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Cơ sở tính lặp bố cục và nguyên tắc chống rò rỉ LOO}{39}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Xây dựng bản đồ tiên nghiệm không gian 22 kênh}{40}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Hòa trộn đặc trưng ngữ cảnh vào các tầng neck}{40}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Pipeline 4: Kiểu chữ toàn tài liệu và căn biên ô chữ}{40}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Mục tiêu chuẩn hóa kiểu chữ cấp tài liệu}{40}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Biểu diễn lưới kiểu chữ 12 kênh và chỉ số chẵn/lẻ}{40}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Hậu xử lý căn biên bao lồi theo ô chữ điện tử}{41}{subsection.5.5.3}%
+\contentsline {section}{\numberline {5.6}Pipeline 5: Kiến trúc đa tầng dẫn hướng đề xuất}{41}{section.5.6}%
+\contentsline {subsection}{\numberline {5.6.1}Mục tiêu thiết kế bảo toàn hình học không cần căn biên}{41}{subsection.5.6.1}%
+\contentsline {subsection}{\numberline {5.6.2}Tầng 1: Tiêm truy vấn đề xuất và cổng điều tiết Ảnh--Chữ}{42}{subsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.6.3}Tầng 2: Tinh chỉnh biên độ phân giải stride 4}{42}{subsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.6.4}Tầng 3: Bảo toàn hình học SWBS và hiệu chuẩn xác suất 11 lớp}{42}{subsection.5.6.4}%
+\contentsline {section}{\numberline {5.7}So sánh đặc tính kiến trúc và phần tự thiết kế}{43}{section.5.7}%
+\contentsline {subsection}{\numberline {5.7.1}Đối chiếu đặc tính kỹ thuật năm Pipeline đề xuất}{43}{subsection.5.7.1}%
+\contentsline {subsection}{\numberline {5.7.2}Phân định phần kế thừa và phần nhóm tự thiết kế}{43}{subsection.5.7.2}%
+\contentsline {chapter}{\numberline {6}Phương pháp đánh giá và Kết quả thực nghiệm}{45}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Giao thức thực nghiệm và hệ thống công thức đánh giá}{45}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Độ chồng lấn hình học không gian}{46}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Bộ chỉ số đánh giá tại ngưỡng cố định}{46}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Độ chính xác trung bình theo chuẩn COCO}{47}{subsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.1.4}Bộ chỉ số chẩn đoán lỗi cấu trúc tài liệu}{48}{subsection.6.1.4}%
+\contentsline {subsection}{\numberline {6.1.5}Chỉ số hiệu năng và thông lượng triển khai}{48}{subsection.6.1.5}%
+\contentsline {section}{\numberline {6.2}Benchmark tổng thể trên toàn bộ các mô hình}{49}{section.6.2}%
+\contentsline {subsection}{\numberline {6.2.1}Đối chiếu F1 và độ trễ suy luận trên toàn bộ 8 mô hình}{49}{subsection.6.2.1}%
+\contentsline {paragraph}{Nhận xét tổng quan trên 8 mô hình:}{49}{section*.49}%
+\contentsline {subsection}{\numberline {6.2.2}Đo lường chuyên sâu nhóm chỉ số COCO mAP và lỗi cấu trúc trên năm Pipeline}{50}{subsection.6.2.2}%
+\contentsline {paragraph}{Nhận xét tổng quan trên Hình~\ref {fig:metrics-accuracy} và Hình~\ref {fig:metrics-struct-speed}:}{50}{section*.52}%
+\contentsline {subsection}{\numberline {6.2.3}Phân tích và đánh giá hiệu năng theo từng lớp}{51}{subsection.6.2.3}%
+\contentsline {paragraph}{Nhận xét tổng quan theo từng lớp trên Hình~\ref {fig:perclass-ap} và Hình~\ref {fig:perclass-f1}:}{51}{section*.55}%
+\contentsline {section}{\numberline {6.3}Quyết định lựa chọn kiến trúc, trả lời câu hỏi nghiên cứu và giới hạn}{53}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai}{53}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Trả lời câu hỏi nghiên cứu và giới hạn đánh giá}{53}{subsection.6.3.2}%
+\contentsline {paragraph}{Các mối đe dọa tới tính hợp lệ và giới hạn đánh giá:}{54}{section*.57}%
+\contentsline {chapter}{\numberline {7}Quá trình thực hiện và Lộ trình triển khai}{55}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Tiến độ thực hiện giai đoạn hiện tại}{55}{section.7.1}%
+\contentsline {paragraph}{Đối chiếu mức độ hoàn thành mục tiêu ĐACN.}{56}{section*.60}%
+\contentsline {section}{\numberline {7.2}Giới hạn bài toán và rủi ro kỹ thuật}{56}{section.7.2}%
+\contentsline {paragraph}{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}{56}{section*.61}%
+\contentsline {section}{\numberline {7.3}Lộ trình triển khai giai đoạn tiếp theo}{57}{section.7.3}%
+\contentsline {subsection}{\numberline {7.3.1}Mục tiêu triển khai}{57}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {7.3.2}Kế hoạch công việc và phân công nhân sự}{57}{subsection.7.3.2}%
+\contentsline {subsection}{\numberline {7.3.3}Kế hoạch kiểm chứng các thành phần}{59}{subsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.3.4}Lịch trình và cột mốc bàn giao}{60}{subsection.7.3.4}%
+\contentsline {paragraph}{Phân bổ nguồn lực và quy trình làm việc.}{61}{section*.65}%
+\contentsline {chapter}{\numberline {8}Kết luận}{62}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Kết quả đạt được}{62}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Giới hạn hiện tại}{63}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Hướng phát triển tiếp theo}{63}{section.8.3}%
+\contentsline {chapter}{Tài liệu tham khảo}{64}{chapter*.66}%

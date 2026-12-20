@@ -1,7 +1,7 @@
 \chapter{Evaluation Methodology and Experimental Results}
 \label{chap:eval}
 
-This chapter establishes a unified measurement standard with complete mathematical formulations across five metric groups (Section~\ref{sec:eval-framework}), conducts a simultaneous benchmark evaluation of all nine primary models --- four baseline models spanning two architectural families and the five proposed pipelines --- on the entire DocLayNet TEST set (Section~\ref{sec:res-baselines}), and concludes with architecture selection decisions, answers to the three research questions, and an analysis of evaluation limitations (Section~\ref{sec:overall}).
+This chapter establishes a unified measurement standard with complete mathematical formulations across five metric groups (Section~\ref{sec:eval-framework}), conducts a simultaneous benchmark evaluation of all eight primary models --- three baseline models spanning two architectural families and the five proposed pipelines --- on the entire DocLayNet TEST set (Section~\ref{sec:res-baselines}), and concludes with architecture selection decisions, answers to the three research questions, and an analysis of evaluation limitations (Section~\ref{sec:overall}).
 
 \section{Experimental Protocol and Mathematical Evaluation Framework}
 \label{sec:eval-framework}
@@ -44,17 +44,17 @@ From these quantities, the three geometric overlap metrics between $g$ and $p$ a
   \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|} \in [0, 1].
 \end{equation}
 
-\textit{Role and significance:} $\mathrm{IoU}$ is a symmetric measure reflecting overall spatial agreement between two bounding boxes and serves as the matching criterion at threshold $\tau$. By contrast, the asymmetric pair $\mathrm{IoA}_{gt}$ and $\mathrm{IoA}_{pred}$ captures two document-specific failure modes that $\mathrm{IoU}$ alone cannot disentangle: when a small predicted box $p$ lies inside a ground truth box $g$, $\mathrm{IoA}_{pred}(g,p) \approx 1$ while $\mathrm{IoU}$ remains low (indicating a \emph{split} error); conversely, when an oversized predicted box $p$ encloses the ground truth box $g$, $\mathrm{IoA}_{gt}(g,p) \approx 1$ (indicating a \emph{merge} error).
+\textbf{Role and significance:} $\mathrm{IoU}$ is a symmetric measure reflecting overall spatial agreement between two bounding boxes and serves as the matching criterion at threshold $\tau$. By contrast, the asymmetric pair $\mathrm{IoA}_{gt}$ and $\mathrm{IoA}_{pred}$ captures two document-specific failure modes that $\mathrm{IoU}$ alone cannot disentangle: when a small predicted box $p$ lies inside a ground truth box $g$, $\mathrm{IoA}_{pred}(g,p) \approx 1$ while $\mathrm{IoU}$ remains low (indicating a split error); conversely, when an oversized predicted box $p$ encloses the ground truth box $g$, $\mathrm{IoA}_{gt}(g,p) \approx 1$ (indicating a merge error).
 
 \subsection{Fixed-Threshold Evaluation Metrics}
 
-At the fixed overlap threshold $\tau = 0.50$, candidate pairs $(g, p) \in G \times P$ satisfying $\mathrm{IoU}(g,p) \ge 0.50$ are matched one-to-one in descending order of $\mathrm{IoU}$. In \textbf{Strict} mode, a valid match additionally requires identical class labels ($c_g = c_p$); for each class $c \in \{1, \dots, C\}$, let $\mathrm{TP}_c$ be the number of matched pairs, $\mathrm{FP}_c$ the number of unmatched predictions of class $c$ (spurious or misclassified detections), and $\mathrm{FN}_c$ the number of missed ground truth regions of class $c$. Per-class metrics are defined as:
+At the fixed overlap threshold $\tau = 0.50$, candidate pairs $(g, p) \in G \times P$ satisfying $\mathrm{IoU}(g,p) \ge 0.50$ are matched one-to-one in descending order of $\mathrm{IoU}$. In Strict mode, a valid match additionally requires identical class labels ($c_g = c_p$); for each class $c \in \{1, \dots, C\}$, let $\mathrm{TP}_c$ be the number of matched pairs, $\mathrm{FP}_c$ the number of unmatched predictions of class $c$ (spurious or misclassified detections), and $\mathrm{FN}_c$ the number of missed ground truth regions of class $c$. Per-class metrics are defined as:
 \begin{equation}
   \mathrm{P}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \qquad
   \mathrm{R}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}, \qquad
   \mathrm{F1}_c = \frac{2\,\mathrm{P}_c\,\mathrm{R}_c}{\mathrm{P}_c + \mathrm{R}_c}.
 \end{equation}
-To aggregate across all $C = 11$ classes of the dataset, the report computes both \textbf{Strict Micro-F1} (accumulating all $\mathrm{TP}, \mathrm{FP}, \mathrm{FN}$ before dividing) and \textbf{Strict Macro-F1} (unweighted arithmetic mean across the 11 classes):
+To aggregate across all $C = 11$ classes of the dataset, the report computes both Strict Micro-F1 (accumulating all $\mathrm{TP}, \mathrm{FP}, \mathrm{FN}$ before dividing) and Strict Macro-F1 (unweighted arithmetic mean across the 11 classes):
 \begin{align}
   \mathrm{P}_{\text{micro}} &= \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FP}_c)}, \qquad
   \mathrm{R}_{\text{micro}} = \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FN}_c)}, \\
@@ -62,13 +62,13 @@ To aggregate across all $C = 11$ classes of the dataset, the report computes bot
   = \frac{2\sum_{c=1}^{C}\mathrm{TP}_c}{2\sum_{c=1}^{C}\mathrm{TP}_c + \sum_{c=1}^{C}\mathrm{FP}_c + \sum_{c=1}^{C}\mathrm{FN}_c}, \\
   \mathrm{F1}_{\text{macro}} &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c.
 \end{align}
-In \textbf{Loose} mode (ignoring class labels and performing class-agnostic one-to-one matching whenever $\mathrm{IoU}(g, p) \ge 0.50$), let $\mathrm{TP}_{\text{loose}}, \mathrm{FP}_{\text{loose}}, \mathrm{FN}_{\text{loose}}$ denote the corresponding dataset-wide totals; we obtain $\mathrm{F1}_{\text{loose}}$ and the classification gap $\Delta_{\text{cls}}$:
+In Loose mode (ignoring class labels and performing class-agnostic one-to-one matching whenever $\mathrm{IoU}(g, p) \ge 0.50$), let $\mathrm{TP}_{\text{loose}}, \mathrm{FP}_{\text{loose}}, \mathrm{FN}_{\text{loose}}$ denote the corresponding dataset-wide totals; we obtain $\mathrm{F1}_{\text{loose}}$ and the classification gap $\Delta_{\text{cls}}$:
 \begin{equation}
   \mathrm{F1}_{\text{loose}} = \frac{2\,\mathrm{TP}_{\text{loose}}}{2\,\mathrm{TP}_{\text{loose}} + \mathrm{FP}_{\text{loose}} + \mathrm{FN}_{\text{loose}}}, \qquad
   \Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}.
 \end{equation}
 
-\textit{Role and significance:} $\mathrm{P}_c$ measures prediction cleanliness (few spurious boxes), $\mathrm{R}_c$ measures completeness (few missed regions), and $\mathrm{F1}_c$ is their harmonic mean. \textbf{Strict Micro-F1} reflects overall operational quality at a fixed deployment confidence threshold; \textbf{Strict Macro-F1} prevents dominant classes such as \textit{Text} from masking weaknesses on rare classes such as \textit{Title}, \textit{Footnote}, or \textit{Caption}; meanwhile, the difference $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ directly quantifies errors arising from label misclassification or taxonomy mismatch across datasets.
+\textbf{Role and significance:} $\mathrm{P}_c$ measures prediction cleanliness (few spurious boxes), $\mathrm{R}_c$ measures completeness (few missed regions), and $\mathrm{F1}_c$ is their harmonic mean. Strict Micro-F1 reflects overall operational quality at a fixed deployment confidence threshold; Strict Macro-F1 prevents dominant classes such as Text from masking weaknesses on rare classes such as Title, Footnote, or Caption; meanwhile, the difference $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ directly quantifies errors arising from label misclassification or taxonomy mismatch across datasets.
 
 \subsection{COCO Mean Average Precision Suite}
 
@@ -92,7 +92,7 @@ In addition, the report tracks two auxiliary indicators: small-region precision 
   \Delta\mathrm{mAP} = \mathrm{mAP}_{\text{pipeline}} - \mathrm{mAP}_{\text{base}}.
 \end{equation}
 
-\textit{Role and significance:} $\mathrm{mAP}@0.5{:}0.95$ jointly evaluates confidence-score ranking quality and coordinate accuracy across the full overlap spectrum. Specifically, $\mathrm{AP}_{50}$ measures basic region presence detection; $\mathrm{AP}_{75}$ reflects practical box tightness; $\mathrm{AP}_{95}$ is an ultra-strict criterion (requiring $\mathrm{IoU} \ge 0.95$) determining whether cropped boxes tightly enclose glyphs at sub-pixel precision to avoid character truncation in downstream OCR; and $\mathrm{AP}_S$ verifies detection capability on small, thin elements such as page numbers, headers, footers, and captions.
+\textbf{Role and significance:} $\mathrm{mAP}@0.5{:}0.95$ jointly evaluates confidence-score ranking quality and coordinate accuracy across the full overlap spectrum. Specifically, $\mathrm{AP}_{50}$ measures basic region presence detection; $\mathrm{AP}_{75}$ reflects practical box tightness; $\mathrm{AP}_{95}$ is an ultra-strict criterion (requiring $\mathrm{IoU} \ge 0.95$) determining whether cropped boxes tightly enclose glyphs at sub-pixel precision to avoid character truncation in downstream OCR; and $\mathrm{AP}_S$ verifies detection capability on small, thin elements such as page numbers, headers, footers, and captions.
 
 \subsection{Document Structural Error Diagnostic Metrics}
 \label{sec:error-analysis}
@@ -111,7 +111,7 @@ Accordingly, four dataset-level diagnostic metrics are defined as:
 \end{align}
 where $\mathbb{I}[\cdot]$ is the indicator function equal to $1$ when the enclosed condition holds and $0$ otherwise.
 
-\textit{Role and significance:} $\mathrm{Cls\text{-}Acc}$ cleanly separates whether the performance bottleneck lies in coordinate regression or class prediction; $\mathrm{Merge\ rate}$ and $\mathrm{Split\ rate}$ directly quantify the two geometric errors that corrupt reading order and table/paragraph structure; and $\mathrm{Perf\ rate}$ (perfect-page rate) is the strictest operational reliability measure, indicating the percentage of document pages processed with zero false positives and zero false negatives.
+\textbf{Role and significance:} $\mathrm{Cls\text{-}Acc}$ cleanly separates whether the performance bottleneck lies in coordinate regression or class prediction; $\mathrm{Merge\ rate}$ and $\mathrm{Split\ rate}$ directly quantify the two geometric errors that corrupt reading order and table/paragraph structure; and $\mathrm{Perf\ rate}$ (perfect-page rate) is the strictest operational reliability measure, indicating the percentage of document pages processed with zero false positives and zero false negatives.
 
 \subsection{Inference Performance and Deployment Throughput Metrics}
 
@@ -122,7 +122,7 @@ Let $t_i$ (in seconds) be the actual inference time on page $i$ of the test set.
   T_{10\text{k}} = 10{,}000 \times t_{\text{avg}}.
 \end{equation}
 
-\textit{Role and significance:} This metric group assesses deployment feasibility for large-scale document digitization pipelines: a highly accurate model whose $t_{\text{avg}}$ stretches to tens of seconds per page creates a severe throughput bottleneck when processing tens of thousands of pages in production.
+\textbf{Role and significance:} This metric group assesses deployment feasibility for large-scale document digitization pipelines: a highly accurate model whose $t_{\text{avg}}$ stretches to tens of seconds per page creates a severe throughput bottleneck when processing tens of thousands of pages in production.
 
 \section{Comprehensive Benchmark Across All Models}
 \label{sec:res-baselines}
@@ -131,30 +131,30 @@ Let $t_i$ (in seconds) be the actual inference time on page $i$ of the test set.
 \label{sec:res-key-methods}
 \label{sec:res-method-uni}
 
-To place every method on a single direct reference frame rather than evaluating groups in isolation, the benchmark simultaneously evaluates \textbf{all 9 primary models} on the complete DocLayNet TEST split (4,999 pages, 66,531 ground truth boxes), comprising: two vision-only baselines (\code{PP-DocLayoutV2}, \code{Docling Heron}), two multimodal baselines (\code{M2Doc Cascade}, \code{DINO+M2Doc}), and the five proposed pipelines from Chapter~\ref{chap:solution} (\textbf{P1: \code{DFINE-DINO}}, \textbf{P2: \code{DEIM-Align}}, \textbf{P3: \code{BookMap-DINO}}, \textbf{P4: \code{BookTypo+snap}}, \textbf{P5: \code{Cascade-3.5}}).
+To place every method on a single direct reference frame rather than evaluating groups in isolation, the benchmark simultaneously evaluates all 8 primary models on the complete DocLayNet TEST split (4,999 pages, 66,531 ground truth boxes), comprising: one vision-only baseline (\code{Docling Heron}), two multimodal baselines (\code{M2Doc Cascade}, \code{DINO+M2Doc}), and the five proposed pipelines from Chapter~\ref{chap:solution} (P1: \code{DFINE-DINO}, P2: \code{DEIM-Align}, P3: \code{BookMap-DINO}, P4: \code{BookTypo+snap}, P5: \code{Cascade-3.5}).
 
-\subsection{Comparison of F1 and Inference Latency Across All 9 Models}
+\subsection{Comparison of F1 and Inference Latency Across All 8 Models}
 
-Figure~\ref{fig:all12-f1-speed} summarizes the three core operational metrics --- \textbf{Strict Micro-F1}, \textbf{Strict Macro-F1}, and \textbf{average inference latency $t_{\text{avg}}$} --- across all 9 models in a single comparative chart.
+Figure~\ref{fig:all12-f1-speed} summarizes the three core operational metrics --- Strict Micro-F1, Strict Macro-F1, and average inference latency $t_{\text{avg}}$ --- across all 8 models in a single comparative chart.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{chart_ch6_all9_f1_speed.png}
-  \caption{Comprehensive benchmark of 9 models on all 4,999 DocLayNet TEST pages by Strict Micro-F1, Strict Macro-F1, and average latency per page; dashed lines indicate the original \code{DINO+M2Doc} baseline.}
+  \caption{Comprehensive benchmark of 8 models on all 4,999 DocLayNet TEST pages by Strict Micro-F1, Strict Macro-F1, and average latency per page; dashed lines indicate the original \code{DINO+M2Doc} baseline.}
   \label{fig:all12-f1-speed}
   \label{fig:baseline-overview}
 \end{figure}
 
-\paragraph{Overall observations across all 9 models:}
+\paragraph{Overall observations across the 8 models:}
 \begin{enumerate}
-  \item \textbf{The five proposed pipelines lead across the board in quality while simultaneously improving speed:} All of P1--P5 surpass or match the strongest baseline \code{DINO+M2Doc} (89.83\% Strict F1; 88.16\% Macro F1; 0.510 s/page) while cutting latency by 16\% to 39\%. Most notably, \textbf{P5 (\code{Cascade-3.5})} ranks 1st among all 9 models on both \textbf{Strict Micro-F1 (90.17\%)} and \textbf{Strict Macro-F1 (88.45\%)} while achieving the fastest speed in the multimodal group (\textbf{0.312 s/page}, corresponding to 52 minutes for a 10,000-page batch).
-  \item \textbf{Multimodal baselines substantially outperform vision-only baselines:} \code{DINO+M2Doc} and \code{M2Doc Cascade} achieve 87.10--89.83\% Strict F1 and 85.10--88.16\% Macro F1 by directly incorporating PDF text-cell information, validating the decision to select \code{DINO+M2Doc} as the foundation for improvement.
-  \item \textbf{Vision-only models are fastest but drop sharply in Macro-F1 due to label taxonomy mismatch:} \code{PP-DocLayoutV2} (0.063 s/page --- 10.5 minutes for 10,000 pages) and \code{Docling Heron} (0.160 s/page --- 27 minutes for 10,000 pages) deliver the highest throughput, but missing \textit{List-item} or \textit{Title} classes pull their Strict Macro-F1 down to 58.30\% and 78.00\% (with the classification gap $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ reaching 5.3--19.9 points).
+  \item \textbf{The five proposed pipelines improve quality and speed simultaneously:} Relative to the original \code{DINO+M2Doc}, all five configurations (P1--P5) maintain or surpass baseline F1 while substantially reducing inference latency. Among them, P5 (\code{Cascade-3.5}) achieves the strongest overall balance, leading both Micro-F1 and Macro-F1 while running fastest in the multimodal group.
+  \item \textbf{Clear advantage of multimodal over vision-only detection:} Models incorporating the PDF text-cell layer maintain high stability on semantically rich classes, confirming the rationale for adopting \code{DINO+M2Doc} as the extension foundation.
+  \item \textbf{Speed versus taxonomy trade-off in the vision-only baseline:} \code{Docling Heron} achieves the highest throughput due to its lightweight architecture, but its internal label convention (merging Title) leads to a pronounced drop in Macro-F1 under the unified 11-class benchmark.
 \end{enumerate}
 
 \subsection{In-Depth COCO mAP and Structural Error Measurement Across the Five Pipelines}
 
-Because \code{PP-DocLayoutV2} omits the \textit{List-item} class, the in-depth COCO metrics ($\mathrm{mAP}@0.5{:}0.95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$), structural error metrics ($\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $\mathrm{Perf\ rate}$), and throughput $\mathrm{FPS}$ are measured comprehensively across all 11-class detectors on the full 4,999-page DocLayNet TEST set. Among the baselines, \code{Docling Heron} achieves 60.60\% mAP, \code{M2Doc Cascade} achieves 76.60\% mAP, and \code{DINO+M2Doc} reaches \textbf{83.35\% mAP}. Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed} visualize each metric of the five proposed pipelines directly against the strongest baseline \code{DINO+M2Doc}.
+In-depth COCO metrics ($\mathrm{mAP}@0.5{:}0.95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$), structural error metrics ($\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $\mathrm{Perf\ rate}$), and throughput $\mathrm{FPS}$ are measured comprehensively across all 11-class detectors on the full 4,999-page DocLayNet TEST set. Among the baselines, \code{Docling Heron} achieves 60.60\% mAP, \code{M2Doc Cascade} achieves 76.60\% mAP, and \code{DINO+M2Doc} reaches 83.35\% mAP. Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed} visualize each metric of the five proposed pipelines directly against the strongest baseline \code{DINO+M2Doc}.
 
 \begin{figure}[htbp]
   \centering
@@ -171,50 +171,36 @@ Because \code{PP-DocLayoutV2} omits the \textit{List-item} class, the in-depth C
   \label{fig:metrics-struct-speed}
 \end{figure}
 
-\paragraph{Metric-by-metric analysis of Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed}:}
+\paragraph{Overall observations from Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed}:}
 \begin{itemize}
-  \item \textbf{Overall accuracy and boundary tightness ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} All five pipelines clearly outperform the 83.35\% mAP baseline. \textbf{P4 (\code{BookTypo+snap})} sets the absolute project high at \textbf{91.45\% mAP} (+8.10 points), \textbf{84.31\% AP95} (+50.68 points), and \textbf{79.72\% AP\textsubscript{S}} through document-wide typography normalization paired with \code{cell-snap}. Among purely neural methods without \code{cell-snap}, \textbf{P5 (\code{Cascade-3.5})} leads decisively with \textbf{87.10\% mAP} (+3.75 points), \textbf{58.78\% AP95} (+25.15 points), and \textbf{72.09\% AP\textsubscript{S}}, ranking ahead of \textbf{P3} (85.52\%), \textbf{P1} (85.13\%), and \textbf{P2} (84.60\%).
-  \item \textbf{Basic detection ($\mathrm{AP}_{50}$) and structural errors ($\mathrm{Merge}, \mathrm{Split}, \mathrm{Perf\ rate}$):} \textbf{P2 (\code{DEIM-Align}, 0-NMS)} achieves the highest \textbf{AP50 (93.87\%)} and suppresses both merging and fragmentation best with \textbf{Merge 3.53\%} and \textbf{Split 0.31\%}. For page-level perfection, \textbf{P5 (\code{Cascade-3.5})} achieves the strongest breakthrough at \textbf{46.67\% perfect pages} (+3.38 points over the baseline).
-  \item \textbf{Deployment throughput ($\mathrm{FPS}$):} \textbf{P5} reaches \textbf{3.21 FPS} (1.63$\times$ faster than the original \code{DINO+M2Doc} at 1.96 FPS), while \textbf{P1--P4} operate steadily at 2.33--2.34 FPS.
+  \item \textbf{Boundary tightness and small regions ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} All five pipelines clearly surpass the \code{DINO+M2Doc} baseline, most notably at the ultra-strict $\mathrm{AP}_{95}$ threshold. P4 (\code{BookTypo+snap}) sets the overall peak when clean PDF text cells are available for snapping; among purely neural pipelines without \code{cell-snap}, P5 (\code{Cascade-3.5}) leads across the board, followed by P3, P1, and P2.
+  \item \textbf{Structural errors and page-level perfection:} P2 (\code{DEIM-Align}, 0-NMS) is most effective at suppressing block merging and fragmentation via its aligned loss and $\mathrm{IoA}$ penalty, whereas P5 (\code{Cascade-3.5}) achieves the strongest gain in error-free pages (Perfect Pages).
+  \item \textbf{Inference throughput:} Every proposed pipeline accelerates inference relative to the base model, with P5 delivering the largest speedup through Selective FP16 and proposal-guided design, while P1--P4 achieve steady gains.
 \end{itemize}
 
 \subsection{Per-Class Performance Analysis and Evaluation}
 
-Because DocLayNet suffers from severe class imbalance (with \textit{Text} accounting for nearly half of all regions, Chapter~\ref{chap:analysis}), aggregate averages such as $\mathrm{mAP}$ cannot fully reflect recognition quality on minority yet critical classes such as \textit{Title}, \textit{Footnote}, or \textit{Caption}. Therefore, this subsection breaks down results across all 11 layout classes to reveal the strengths and weaknesses of the baselines and the two leading configurations (\textbf{P4} and \textbf{P5}), while also conducting a tier-by-tier ablation of \code{Cascade-3.5} to verify the actual contribution of each component.
-
-First, to contrast vision-only and multimodal approaches across each region type, Figure~\ref{fig:baseline-perclass} presents the 11-class Strict F1 heatmap of the four baseline models. The results show that the advantage of incorporating the text layer in \code{DINO+M2Doc} is most pronounced on semantically and positionally dependent classes such as \textit{Page-footer}, \textit{Title}, and \textit{Footnote} --- regions where vision-only detectors frequently misclassify or miss detections.
+Because DocLayNet exhibits severe class imbalance (with Text accounting for nearly half of all regions, Chapter~\ref{chap:analysis}), aggregate averages alone cannot reveal behavior on minority yet critical classes such as Title, Footnote, or Caption. Rather than using a dense heatmap or separate per-model plots, Figure~\ref{fig:perclass-ap} and Figure~\ref{fig:perclass-f1} adopt the same horizontal small-multiple layout as Figures~\ref{fig:metrics-accuracy}--\ref{fig:metrics-struct-speed} to directly contrast the \code{DINO+M2Doc} baseline against all five proposed pipelines (P1--P5) across all 11 layout classes on the full 4,999-page DocLayNet TEST split.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{baseline_perclass_f1.png}
-  \caption{Strict F1 (\%) heatmap across all 11 classes along with Micro/Macro F1 for the four baseline detectors on all 4,999 DocLayNet TEST pages.}
-  \label{fig:baseline-perclass}
-\end{figure}
-
-Next, Figure~\ref{fig:pc-m30} and Figure~\ref{fig:pc-c35} compare the per-class AP and Strict F1 across all 11 classes of the two leading configurations against the original \code{DINO+M2Doc}. For \textbf{P4} (\code{BookTypo-DINO + cell-snap}, Figure~\ref{fig:pc-m30}), document-wide typography normalization combined with text-cell snapping substantially boosts AP across every text-bearing class (most notably \textit{Page-footer}, \textit{Page-header}, and \textit{Footnote}), whereas the non-text class \textit{Picture} remains at the baseline level because \code{cell-snap} is not applied to it. In the purely neural group without \code{cell-snap}, \textbf{P5} (\code{Cascade-3.5}, Figure~\ref{fig:pc-c35}) delivers more uniform gains, outperforming the base model on 9 out of 11 classes in both AP and Strict F1.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{perclass_method30.png}
-  \caption{Per-class AP (mAP) and Strict F1 across 11 classes for the leading \code{cell-snap} configuration --- Pipeline 4 (\code{BookTypo-DINO + cell-snap}) versus original \code{DINO+M2Doc}.}
-  \label{fig:pc-m30}
+  \includegraphics[width=\linewidth]{chart_ch6_perclass_ap.png}
+  \caption{Per-class $\mathrm{AP}@0.5{:}0.95$ across all 11 DocLayNet classes (ordered by test-set frequency) and overall $\mathrm{mAP}$ for \code{DINO+M2Doc} and the five proposed pipelines (P1--P5) on 4,999 TEST pages; dashed lines mark the \code{DINO+M2Doc} baseline.}
+  \label{fig:perclass-ap}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\linewidth]{perclass_cascade35.png}
-  \caption{Per-class AP (mAP) and Strict F1 across 11 classes for the leading purely neural configuration --- Pipeline 5 (\code{Cascade-3.5}) versus original \code{DINO+M2Doc}.}
-  \label{fig:pc-c35}
+  \includegraphics[width=\linewidth]{chart_ch6_perclass_f1.png}
+  \caption{Per-class Strict F1@0.50 across all 11 DocLayNet classes and overall Macro F1 for \code{DINO+M2Doc} and the five proposed pipelines (P1--P5) on 4,999 TEST pages; dashed lines mark the \code{DINO+M2Doc} baseline.}
+  \label{fig:perclass-f1}
 \end{figure}
 
-Finally, to confirm that every tier in the three-tier architecture of \code{Cascade-3.5} contributes tangible value rather than unnecessary complexity, Figure~\ref{fig:c35-ablation} presents the tier-by-tier ablation study on all 4,999 test pages. The chart confirms that Tier 0 (SWBS + FP16 + probability calibration) delivers a major performance jump even before any additional training epoch, Tier 1 reinforces core detection accuracy, and Tier 2 (high-resolution $P_2$ boundary refinement) noticeably improves small-region boundary tightness ($\mathrm{AP}_S$, $\mathrm{AP}_{95}$) without increasing inference latency.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{chart_ch6_c35_ablation.png}
-  \caption{Tier-by-tier ablation study of Pipeline 5 (\code{Cascade-3.5}) on 4,999 DocLayNet TEST pages: from Milestone A YOLO through Tier 0 (SWBS + FP16 + Calib), Tier 1 (Core), to Tier 2 (+ $P_2$ Refiner).}
-  \label{fig:c35-ablation}
-\end{figure}
+\paragraph{Overall per-class observations from Figure~\ref{fig:perclass-ap} and Figure~\ref{fig:perclass-f1}:}
+\begin{itemize}
+  \item \textbf{Boundary precision ($\mathrm{AP}@0.5{:}0.95$, Figure~\ref{fig:perclass-ap}):} P4 (\code{BookTypo+snap}) dominates nearly all text-bearing classes --- especially thin headers, footers, and footnotes that are highly sensitive to sub-pixel drift --- while remaining near the baseline on the non-text Picture class where \code{cell-snap} is not applied. Among purely neural methods, P5 (\code{Cascade-3.5}) delivers consistent gains across most classes, while P1--P3 contribute notably on context-rich classes such as Formula, Text, and minority Title regions.
+  \item \textbf{Detection and classification balance (Strict F1@0.50, Figure~\ref{fig:perclass-f1}):} Clear specialization emerges by architectural design: P5 (\code{Cascade-3.5}) achieves the broadest lead across major classes and overall Macro F1; P1 (\code{DFINE-DINO}) holds an edge on Caption, Formula, and Picture; and P2 (\code{DEIM-Align}, 0-NMS) excels on semantically confusable Page-header and Title regions.
+\end{itemize}
 
 \section{Architecture Selection Decisions, Research Question Answers, and Limitations}
 \label{sec:overall}
@@ -246,9 +232,9 @@ Long documents with repetitive layouts without \code{cell-snap} & \textbf{Pipeli
 
 Addressing the three research questions guiding the experiments in Section~\ref{sec:objectives}, the measurements on 4,999 test pages yield three primary conclusions:
 \begin{itemize}
-  \item \textbf{Trade-offs across model families:} A pronounced accuracy--speed trade-off exists across detector families (Figure~\ref{fig:all12-f1-speed}): vision-only models achieve very high throughput (0.063--0.160 s/page) but suffer from label taxonomy mismatch and steep Macro-F1 drops; multimodal models achieve superior accuracy by leveraging the text layer and are substantially accelerated through our five proposed pipelines (reaching 0.312 s/page in \code{Cascade-3.5}).
-  \item \textbf{Nature of residual errors:} Error analysis confirms that \emph{sub-pixel localization} and \emph{merge/split errors} --- rather than classification ($\mathrm{Cls\text{-}Acc}$ reaches 96.5--97.3\%) --- constitute the main bottleneck. \code{cell-snap} post-processing directly resolves sub-pixel drift on digital PDFs, while the three-tier geometry-preserving \code{Cascade-3.5} boosts purely neural $\mathrm{AP}_{95}$ substantially without requiring \code{cell-snap}.
-  \item \textbf{Optimal pipeline configuration selection:} All five proposed pipelines outperform the baseline on all 4,999 TEST pages. \textbf{Pipeline 5 (\code{Cascade-3.5})} is selected as the most balanced default configuration, while \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} is selected for ultra-tight boundary extraction on multi-page digital PDFs (Table~\ref{tab:decision-matrix}).
+  \item \textbf{Trade-offs across model families:} A pronounced accuracy--speed trade-off exists across detector families (Figure~\ref{fig:all12-f1-speed}): the vision-only baseline achieves high throughput (0.160 s/page) but suffers from label taxonomy mismatch and a steep Macro-F1 drop; multimodal models achieve superior accuracy by leveraging the text layer and are substantially accelerated through our five proposed pipelines (reaching 0.312 s/page in \code{Cascade-3.5}).
+  \item \textbf{Nature of residual errors:} Error analysis confirms that sub-pixel localization and merge/split errors --- rather than classification ($\mathrm{Cls\text{-}Acc}$ reaches 96.5--97.3\%) --- constitute the main bottleneck. \code{cell-snap} post-processing directly resolves sub-pixel drift on digital PDFs, while the three-tier geometry-preserving \code{Cascade-3.5} boosts purely neural $\mathrm{AP}_{95}$ substantially without requiring \code{cell-snap}.
+  \item \textbf{Optimal pipeline configuration selection:} All five proposed pipelines outperform the baseline on all 4,999 TEST pages. Pipeline 5 (\code{Cascade-3.5}) is selected as the most balanced default configuration, while Pipeline 4 (\code{BookTypo-DINO + cell-snap}) is selected for ultra-tight boundary extraction on multi-page digital PDFs (Table~\ref{tab:decision-matrix}).
 \end{itemize}
 
 \paragraph{Threats to validity and evaluation limitations:}
