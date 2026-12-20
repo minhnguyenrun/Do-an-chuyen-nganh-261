@@ -123,7 +123,7 @@ Về chất lượng dự đoán, do hệ số mất cân bằng lớp trên tà
 
 Về hiệu năng vận hành, phù hợp với bài toán tối ưu có ràng buộc~\eqref{eq:multiobj}, hệ thống cần duy trì độ trễ trung bình $t_{\text{tb}}$ và thông lượng $\mathrm{FPS}$ khả thi cho xử lý tài liệu số hóa quy mô lớn, tránh nút thắt cổ chai ở tầng phát hiện bố cục. Thay vì áp đặt một cấu hình cứng duy nhất, kiến trúc phải làm rõ được đường đánh đổi khách quan giữa độ chính xác và tốc độ để đáp ứng linh hoạt từng kịch bản triển khai thực tế.
 
-Về kỹ nghệ kiến trúc, toàn bộ pipeline phải được mô-đun hóa thành ba khối độc lập giao tiếp qua chuẩn dữ liệu thống nhất. Thiết kế này cho phép cắm--rút linh hoạt nhiều bộ phát hiện thuộc các họ kiến trúc khác nhau (thuần thị giác, đa phương thức, đa tầng hoặc có ngữ cảnh liên trang) mà không làm thay đổi mã nguồn tiền xử lý hay hậu xử lý, đồng thời sẵn sàng ghép nối các mô-đun chuyên gia hạ nguồn như trích xuất cấu trúc bảng biểu hoặc mở rộng sang miền tài liệu tiếng Việt.
+Về kỹ nghệ kiến trúc, toàn bộ pipeline phải được mô-đun hóa thành ba khối độc lập giao tiếp qua chuẩn dữ liệu thống nhất. Thiết kế này cho phép cắm--rút linh hoạt nhiều bộ phát hiện thuộc các họ kiến trúc khác nhau (thuần thị giác, đa phương thức, đa tầng hoặc có ngữ cảnh liên trang) mà không làm thay đổi mã nguồn tiền xử lý hay hậu xử lý, đồng thời mở rộng thuận tiện sang miền tài liệu tiếng Việt và cung cấp đầu ra phân vùng chuẩn hóa cho các ứng dụng hạ nguồn sau này (như OCR hoặc trích xuất dữ liệu bảng biểu).
 
 \subsection{Ràng buộc khoa học và tiêu chuẩn kiểm chứng tính hợp lệ}
 

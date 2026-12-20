@@ -147,7 +147,7 @@ Hình~\ref{fig:all12-f1-speed} tổng hợp đồng thời ba chỉ số vận h
 
 \paragraph{Nhận xét tổng quan trên 8 mô hình:}
 \begin{enumerate}
-  \item \textbf{Nhóm năm Pipeline đề xuất cải thiện đồng thời chất lượng và tốc độ:} So với mô hình gốc \code{DINO+M2Doc}, cả năm cấu hình P1--P5 đều duy trì hoặc vượt trội về F1 đồng thời giảm đáng kể độ trễ suy luận. Trong đó, P5 (\code{Cascade-3.5}) đạt sự cân bằng nổi bật nhất khi dẫn đầu cả Micro-F1 lẫn Macro-F1 và đạt tốc độ nhanh nhất trong nhóm đa phương thức.
+  \item \textbf{Nhóm năm Pipeline đề xuất dẫn đầu về chất lượng với chi phí thời gian phân hóa rõ:} Khi đo đầu-cuối đồng nhất trên cùng phần cứng (FP32), các cấu hình đơn lượt P1, P2 và P4 giữ tốc độ ngang bằng mô hình gốc \code{DINO+M2Doc}; P5 (\code{Cascade-3.5}) dẫn đầu cả Micro-F1 lẫn Macro-F1 với phụ phí vừa phải cho nhánh đề xuất \code{DocLayout-YOLO} trực tiếp; trong khi P3 (\code{BookMap-DINO}) đánh đổi thời gian chạy gần gấp đôi do cần thêm lượt chạy nền dựng bản đồ liên trang.
   \item \textbf{Ưu thế rõ rệt của hướng đa phương thức so với thuần thị giác:} Các mô hình khai thác thêm lớp ô chữ PDF đều giữ độ ổn định cao trên các lớp giàu ngữ nghĩa, qua đó củng cố tính hợp lý của việc lấy \code{DINO+M2Doc} làm nền tảng mở rộng.
   \item \textbf{Đánh đổi tốc độ và hệ nhãn ở mô hình thuần thị giác:} \code{Docling Heron} đạt thông lượng cao nhất nhờ kiến trúc nhẹ, nhưng sự khác biệt về quy ước nhãn nội bộ (gộp lớp Title) khiến Macro-F1 suy giảm rõ rệt khi đặt trên cùng hệ chuẩn 11 lớp.
 \end{enumerate}
@@ -175,7 +175,7 @@ Các chỉ số chuyên sâu thuộc chuẩn COCO ($\mathrm{mAP}@0{,}5{:}0{,}95$
 \begin{itemize}
   \item \textbf{Độ khít biên và vùng nhỏ ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} Cả năm pipeline đều vượt rõ mốc nền \code{DINO+M2Doc}, đặc biệt thể hiện ở biên siêu chặt $\mathrm{AP}_{95}$. P4 (\code{BookTypo+snap}) đạt đỉnh tuyệt đối khi có lớp ô chữ PDF sạch để căn biên; trong khi ở nhóm thuần mạng không dùng \code{cell-snap}, P5 (\code{Cascade-3.5}) dẫn đầu toàn diện, tiếp theo là P3, P1 và P2.
   \item \textbf{Lỗi cấu trúc và độ hoàn hảo cấp trang:} P2 (\code{DEIM-Align}, 0-NMS) thể hiện ưu thế trong việc hạn chế gộp và tách khối nhờ hàm mất mát căn chỉnh và phạt theo $\mathrm{IoA}$, còn P5 (\code{Cascade-3.5}) tạo bứt phá rõ nhất ở tỉ lệ trang không lỗi (Perfect Pages).
-  \item \textbf{Tốc độ suy luận:} Toàn bộ năm pipeline đều cải thiện thông lượng so với mô hình gốc, trong đó P5 vượt trội nhất nhờ tối ưu FP16 chọn lọc và kiến trúc dẫn hướng đề xuất, còn P1--P4 duy trì mức tăng tốc đồng đều.
+  \item \textbf{Tốc độ suy luận:} Khi đo đầy đủ toàn bộ quy trình đầu-cuối trên cùng phần cứng FP32, P4 và P1--P2 duy trì thông lượng tương đương \code{DINO+M2Doc} gốc; P5 tăng độ trễ vừa phải do chạy trực tiếp nhánh đề xuất YOLO (và có thể rút ngắn thêm khi bật chế độ Selective BF16); còn P3 chậm gần gấp đôi do phải chạy thêm lượt nền dựng ngữ cảnh LOO.
 \end{itemize}
 
 \subsection{Phân tích và đánh giá hiệu năng theo từng lớp}
@@ -220,7 +220,7 @@ Tổng hợp toàn bộ bằng chứng định lượng từ benchmark trên to�
 \begin{tabularx}{\textwidth}{L{3.5cm}L{3.2cm}Y}
 \toprule
 \textbf{Kịch bản triển khai} & \textbf{Cấu hình được chọn} & \textbf{Căn cứ định lượng từ thực nghiệm} \\ \midrule
-Mặc định cân bằng toàn diện & \textbf{Pipeline 5 \code{Cascade-3.5}} & Hạng 1 thuần mạng mAP 87,10\%, AP95 58,78\%, hạng 1 toàn dự án Strict F1 90,17\%, Macro F1 88,45\%, Perfect 46,67\%, tốc độ nhanh nhất nhóm 0,312 s/trang (3,21 FPS) và không phụ thuộc \code{cell-snap} \\
+Mặc định cân bằng toàn diện & \textbf{Pipeline 5 \code{Cascade-3.5}} & Hạng 1 thuần mạng mAP 87,10\%, AP95 58,78\%, hạng 1 toàn dự án Strict F1 90,17\%, Macro F1 88,45\%, Perfect 46,67\%, tốc độ đầu-cuối 0,430 s/trang ở FP32 (0,407 s/trang ở Selective BF16) và không phụ thuộc \code{cell-snap} \\
 PDF số nhiều trang cần biên tuyệt đối & \textbf{Pipeline 4 \code{BookTypo-DINO}} & Hạng 1 toàn dự án mAP 91,45\%, AP95 84,31\%, AP\textsubscript{S} 79,72\% mà không cần nhãn dự đoán trước, phù hợp khi có lớp \code{pdf\_cells} chuẩn \\
 Đơn trang một nhánh hoặc ưu tiên tách khối & \textbf{Pipeline 1 và Pipeline 2} & Kiến trúc một nhánh không cần chạy YOLO; \code{DFINE-DINO} đạt 85,13\% mAP đơn trang; \code{DEIM-Align-DINO} đạt AP50 93,87\%, Merge 3,53\% và Split 0,31\% với 0-NMS \\
 Tài liệu dài lặp bố cục không dùng \code{cell-snap} & \textbf{Pipeline 3 \code{BookMap-DINO}} & Hạng 1 nhóm ngữ cảnh sách thuần mạng với 85,52\% mAP, 46,75\% AP95 và giảm lỗi gộp xuống 3,80\% \\
@@ -232,7 +232,7 @@ Tài liệu dài lặp bố cục không dùng \code{cell-snap} & \textbf{Pipeli
 
 Đối chiếu với ba câu hỏi nghiên cứu dẫn dắt thực nghiệm đặt ra ở mục~\ref{sec:objectives}, các kết quả đo đạc trên 4.999 trang kiểm thử rút ra ba kết luận chính:
 \begin{itemize}
-  \item \textbf{Đánh đổi giữa các họ mô hình:} Giữa các bộ phát hiện chính tồn tại sự đánh đổi rõ rệt về độ chính xác và tốc độ (Hình~\ref{fig:all12-f1-speed}): mô hình thuần thị giác đạt thông lượng cao (0,160 s/trang) nhưng dễ lệch hệ nhãn và tụt mạnh Macro-F1; trong khi nhóm đa phương thức đạt độ chính xác vượt trội nhờ kết hợp lớp văn bản và được tối ưu tốc độ mạnh qua năm pipeline đề xuất (nhanh nhất 0,312 s/trang ở \code{Cascade-3.5}).
+  \item \textbf{Đánh đổi giữa các họ mô hình:} Giữa các bộ phát hiện chính tồn tại sự đánh đổi rõ rệt về độ chính xác và tốc độ (Hình~\ref{fig:all12-f1-speed}): mô hình thuần thị giác đạt thông lượng cao (0,160 s/trang) nhưng dễ lệch hệ nhãn và tụt mạnh Macro-F1; trong khi nhóm đa phương thức đạt độ chính xác vượt trội nhờ kết hợp lớp văn bản, với tốc độ đầu-cuối ổn định quanh 0,34--0,43 s/trang ở các cấu hình đơn lượt và đa tầng (trừ cấu hình hai lượt \code{BookMap-DINO} ở 0,663 s/trang).
   \item \textbf{Bản chất sai số còn lại:} Phân tích lỗi xác nhận định vị dưới pixel và lỗi gộp/tách khối mới là nút thắt chính chứ không phải phân loại ($\mathrm{Cls\text{-}Acc}$ đạt 96,5--97,3\%). Hậu xử lý \code{cell-snap} giải quyết trực diện sai lệch dưới pixel trên PDF số, trong khi kiến trúc bảo toàn hình học ba tầng \code{Cascade-3.5} đẩy $\mathrm{AP}_{95}$ thuần mạng tăng mạnh mà không cần \code{cell-snap}.
   \item \textbf{Lựa chọn cấu hình tối ưu cho pipeline:} Toàn bộ năm pipeline đề xuất đều vượt trội mô hình nền trên 4.999 trang TEST. Pipeline 5 (\code{Cascade-3.5}) được chọn làm cấu hình mặc định cân bằng toàn diện nhất, còn Pipeline 4 (\code{BookTypo-DINO + cell-snap}) được chọn cho chế độ biên siêu khít trên PDF số nhiều trang (Bảng~\ref{tab:decision-matrix}).
 \end{itemize}
