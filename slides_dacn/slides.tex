@@ -456,7 +456,7 @@
 \end{column}
 \begin{column}{0.32\textwidth}
   \begin{accentcardeq}[AccentAmber]{Module 3: Hậu xử lý}{2.05cm}
-    Lọc theo lớp, khử trùng $\mathrm{IoU}/\mathrm{IoA}$, \code{SWBS}/hiệu chuẩn hoặc \code{cell-snap}, xuất COCO JSON.
+    Lọc theo lớp, khử trùng $\mathrm{IoU}/\mathrm{IoA}$, hiệu chuẩn ngưỡng hoặc \code{cell-snap}, xuất COCO JSON.
   \end{accentcardeq}
 \end{column}
 \end{columns}
@@ -554,32 +554,33 @@
 \setspeaker{Phần 3: Xuân}
 
 % SLIDE 14: PIPELINE 5 (fig_ch5_pipe5 tỉ lệ 3.82 -> TOÀN CHIỀU RỘNG + 3 THẺ ĐỐI XỨNG CHỐNG TRÀN!)
-\begin{frame}{Pipeline 5 (\code{Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS không cần snap}
+\begin{frame}{Pipeline 5 (\code{Cascade-3.5}) kết hợp truy vấn 900+60, $P_2$ top-150 và hậu xử lý hiệu chuẩn}
 \centering
-\includegraphics[width=0.98\linewidth,height=0.30\textheight,keepaspectratio]{fig_ch5_pipe5.png}\\[4pt]
+\includegraphics[width=0.98\linewidth,height=0.28\textheight,keepaspectratio]{fig_ch5_pipe5.png}\\[3pt]
 \begin{columns}[T]
 \begin{column}{0.32\textwidth}
-  \begin{accentcardeq}[BrandNavy]{Tầng 1: Tiêm đề xuất}{3.60cm}
-    \begin{itemize}\setlength\itemsep{2.5pt}
-      \item Bơm 100--150 đề xuất YOLO qua \code{ZeroInitBoxDeltaGate}.
-      \item \code{TextDensityModalityGate} đóng cổng chữ trên \textit{Picture}/\textit{Table}.
-      \item Huấn luyện với \code{Align-MPDIoU}.
+  \begin{accentcardeq}[BrandNavy]{Tầng 1: Truy vấn 900+60}{3.45cm}
+    \begin{itemize}\setlength\itemsep{2.0pt}
+      \item Giữ 900 truy vấn gốc + nối 60 đề xuất YOLO (che slot trống).
+      \item Cập nhật \code{ZeroInitBoxDeltaGate} + LoRA.
+      \item \code{IoU Head} \& \code{Align-MPDIoU}.
     \end{itemize}
   \end{accentcardeq}
 \end{column}
 \begin{column}{0.32\textwidth}
-  \begin{accentcardeq}[DeepEmerald]{Tầng 2: $P_2$ Refiner}{3.60cm}
-    \begin{itemize}\setlength\itemsep{5.5pt}
-      \item Trích \code{RoIAlign} $7\times 7$ (FP32) từ $P_2$ stride 4 cho top-60 hộp.
-      \item Tinh chỉnh biên qua \code{Linear(256$\to$4)} khởi tạo 0, không tăng độ trễ.
+  \begin{accentcardeq}[DeepEmerald]{Tầng 2: $P_2$ Refiner động}{3.45cm}
+    \begin{itemize}\setlength\itemsep{4.0pt}
+      \item Chọn \hl{top-150 hộp} điểm cao nhất trên 960 truy vấn, cắt \code{RoIAlign} từ $P_2$.
+      \item Nắn 4 cạnh qua lớp tuyến tính khởi tạo 0, giữ nguyên tốc độ.
     \end{itemize}
   \end{accentcardeq}
 \end{column}
 \begin{column}{0.32\textwidth}
-  \begin{accentcardeq}[AccentAmber]{Tầng 0: Bảo toàn hình học}{3.60cm}
-    \begin{itemize}\setlength\itemsep{5.5pt}
-      \item \hl{Selective FP16} (ép FP32 cho nội suy tọa độ).
-      \item \hl{SWBS (85/15)} giữ biên sắc YOLO + 11 \hl{Isotonic Calib} + luật \hl{Non-Merge}.
+  \begin{accentcardeq}[AccentAmber]{Tầng 3: Hậu xử lý \& Hiệu chuẩn}{3.45cm}
+    \begin{itemize}\setlength\itemsep{2.0pt}
+      \item Giữ nguyên tọa độ từ hai tầng trước.
+      \item Khử bản sao trùng cùng lớp ($\mathrm{IoU}\ge 0{,}75$).
+      \item Tối ưu 11 ngưỡng $\tau_c$ + luật không gộp dọc (Non-Merge).
     \end{itemize}
   \end{accentcardeq}
 \end{column}
@@ -669,15 +670,15 @@
   \includegraphics[width=\linewidth,height=0.74\textheight,keepaspectratio]{chart_ch6_c35_ablation.png}
 \end{column}
 \begin{column}{0.36\textwidth}
-  \begin{accentcard}[AccentAmber]{Tầng 0: SWBS + FP16 + Calib}
-    Tạo bước nhảy lớn ngay tại \hl{0 epoch} nhờ giữ biên sắc YOLO kết hợp nhãn ngữ nghĩa và xác suất hiệu chuẩn Isotonic.
+  \begin{accentcard}[AccentAmber]{Tầng 1 + Khử trùng cùng lớp}
+    Tạo cú nhảy vọt cốt lõi: huấn luyện \hl{900+60q + LoRA + Align-MPDIoU} đẩy mAP từ 83,35\% lên \hl{86,91\%} và \hl{86,98\%} khi bật dedup ($\mathrm{IoU}\ge 0{,}75$); $\mathrm{AP}_{95}$ tăng từ 33,63\% lên \hl{57,90\%}.
   \end{accentcard}
   \vspace{4pt}
-  \begin{accentcard}[DeepEmerald]{Tầng 1 (Core) \& Tầng 2 ($P_2$ Refiner)}
-    Củng cố phát hiện lõi, siết sắc biên vùng nhỏ ($\mathrm{AP}_S$, $\mathrm{AP}_{95}$) và vượt \code{DINO+M2Doc} gốc trên \best{9/11 lớp} mà không tăng độ trễ suy luận.
+  \begin{accentcard}[DeepEmerald]{Tầng 2 ($P_2$ Refiner top-150)}
+    Tinh chỉnh động top-150 hộp đưa mAP lên \best{87,10\%}, $\mathrm{AP}_{95}$ lên \best{58,78\%}, $\mathrm{AP}_S$ lên \best{72,09\%} và vượt gốc trên \best{9/11 lớp} mà giữ nguyên 0,312 s/trang.
   \end{accentcard}
   \vspace{2pt}
-  {\scriptsize\textcolor{MutedSlate}{\textit{Chi tiết 11 lớp của P4 \& P5 xem Phụ lục B5--B6.}}}
+  {\scriptsize\textcolor{MutedSlate}{\textit{Hậu xử lý 0-epoch tăng St-F1/Perfect ngay trên val; chi tiết 11 lớp xem Phụ lục B5--B6.}}}
 \end{column}
 \end{columns}
 \end{frame}
@@ -834,7 +835,7 @@ Title & 335 & 0,67 & 18,0 & 15,1 & 0,6\% \\
 \textbf{P2} \code{DEIM-Align} & Đơn trang & Hàm mất mát MAL, Dense-O2O, phạt $\mathrm{IoA}$ & Lớp chữ trang hiện tại & Suy luận 0-NMS \\
 \textbf{P3} \code{BookMap} & Liên trang & Bản đồ LOO 22 kênh hòa trộn Zero-Init & Dự đoán nền trang khác & Thuần mạng trực tiếp \\
 \textbf{P4} \code{BookTypo} & Liên trang & Lưới kiểu chữ 12 kênh toàn sách + chẵn/lẻ & \code{pdf\_cells} cả sách & Căn biên \code{cell-snap} \\
-\textbf{P5} \code{Cascade-3.5} & Đơn trang đa nhánh & Đề xuất YOLO, cổng Ảnh--Chữ, $P_2$ Refiner & Lớp chữ trang hiện tại & Selective FP16, SWBS, Calib \\
+\textbf{P5} \code{Cascade-3.5} & Đơn trang đa nhánh & 900+60q YOLO, LoRA, Align-MPDIoU, $P_2$ top-150 & Lớp chữ trang hiện tại & Khử trùng, Non-Merge, 11 $\tau_c$ \\
 \bottomrule
 \end{tabular}
 \end{table}

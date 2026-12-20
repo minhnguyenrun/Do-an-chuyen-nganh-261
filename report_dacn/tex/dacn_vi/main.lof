@@ -26,7 +26,7 @@
 \contentsline {figure}{\numberline {5.4}{\ignorespaces Luồng xử lý của Pipeline 3 (\texttt {BookMap-DINO}) với nhánh bản đồ tiên nghiệm LOO 22 kênh.}}{38}{figure.caption.41}%
 \contentsline {figure}{\numberline {5.5}{\ignorespaces Minh họa tính lặp lại bố cục trong cùng một tài liệu (\texttt {sg248459.pdf}): ba trang mẫu kèm nhãn thật (trên trái: Trang 5053; trên phải: Trang 5125; dưới trái: Trang 5190) và bản đồ chồng nhãn của toàn bộ 55 trang (dưới phải, viền xanh).}}{39}{figure.caption.42}%
 \contentsline {figure}{\numberline {5.6}{\ignorespaces Luồng xử lý của Pipeline 4 (\texttt {BookTypo-DINO}) với lưới kiểu chữ 12 kênh và căn biên \texttt {cell-snap}.}}{40}{figure.caption.43}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces Luồng xử lý ba tầng của Pipeline 5 (\texttt {Cascade-3.5}) kết hợp đề xuất YOLO, $P_2$ Refiner và SWBS.}}{41}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Luồng xử lý ba tầng của Pipeline 5 (\texttt {Cascade-3.5}) kết hợp truy vấn đề xuất YOLO (900+60), tinh chỉnh biên $P_2$ và hậu xử lý hiệu chuẩn.}}{41}{figure.caption.44}%
 \addvspace {10\p@ }
 \contentsline {figure}{\numberline {6.1}{\ignorespaces Benchmark tổng hợp 8 mô hình trên trọn vẹn 4.999 trang DocLayNet TEST theo Strict Micro-F1, Strict Macro-F1 và độ trễ trung bình mỗi trang; đường nét đứt biểu thị mốc \texttt {DINO+M2Doc} gốc.}}{49}{figure.caption.48}%
 \contentsline {figure}{\numberline {6.2}{\ignorespaces Đối chiếu sáu chỉ số độ chính xác và độ khít biên ($\mathrm {mAP}$, $\mathrm {AP}_{50}$, $\mathrm {AP}_{75}$, $\mathrm {AP}_{95}$, $\mathrm {AP}_S$, Strict F1) giữa năm Pipeline đề xuất và mô hình nền \texttt {DINO+M2Doc} trên 4.999 trang DocLayNet TEST.}}{50}{figure.caption.50}%

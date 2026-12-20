@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.5)  20 DEC 2026 23:37
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.12.5)  21 DEC 2026 00:38
  restricted system commands enabled.
 **slides.tex
 (./slides.tex
@@ -1547,15 +1547,15 @@ Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe4.png  used on
 <../report_dacn/media/figures/fig_ch5_pipe5.png, id=117, 658.25925pt x 172.54463pt>
 File: ../report_dacn/media/figures/fig_ch5_pipe5.png Graphic file (type png)
 <use ../report_dacn/media/figures/fig_ch5_pipe5.png>
-Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe5.png  used on input line 587.
-(luatex.def)             Requested size: 267.3368pt x 70.07501pt.
+Package luatex.def Info: ../report_dacn/media/figures/fig_ch5_pipe5.png  used on input line 588.
+(luatex.def)             Requested size: 249.50833pt x 65.40176pt.
  [14
 
 <../report_dacn/media/figures/fig_ch5_pipe5.png>]
 <../report_dacn/media/figures/chart_ch6_all9_f1_speed.png, id=124, 822.8925pt x 373.176pt>
 File: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png Graphic file (type png)
 <use ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png>
-Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png  used on input line 599.
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.png  used on input line 600.
 (luatex.def)             Requested size: 288.43105pt x 130.80145pt.
  [15
 
@@ -1563,7 +1563,7 @@ Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_all9_f1_speed.pn
 <../report_dacn/media/figures/chart_ch6_metrics_accuracy.png, id=131, 753.579pt x 466.1415pt>
 File: ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png Graphic file (type png)
 <use ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png>
-Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png  used on input line 626.
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_accuracy.png  used on input line 627.
 (luatex.def)             Requested size: 273.71445pt x 169.31158pt.
  [16
 
@@ -1571,7 +1571,7 @@ Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_accuracy
 <../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png, id=138, 750.951pt x 466.1415pt>
 File: ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png Graphic file (type png)
 <use ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png>
-Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png  used on input line 650.
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_struct_speed.png  used on input line 651.
 (luatex.def)             Requested size: 273.71097pt x 169.90195pt.
  [17
 
@@ -1579,7 +1579,7 @@ Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_metrics_struct_s
 <../report_dacn/media/figures/baseline_perclass_f1.png, id=145, 1026.234pt x 295.9785pt>
 File: ../report_dacn/media/figures/baseline_perclass_f1.png Graphic file (type png)
 <use ../report_dacn/media/figures/baseline_perclass_f1.png>
-Package luatex.def Info: ../report_dacn/media/figures/baseline_perclass_f1.png  used on input line 662.
+Package luatex.def Info: ../report_dacn/media/figures/baseline_perclass_f1.png  used on input line 663.
 (luatex.def)             Requested size: 396.84729pt x 114.45563pt.
  [18
 
@@ -1587,7 +1587,7 @@ Package luatex.def Info: ../report_dacn/media/figures/baseline_perclass_f1.png  
 <../report_dacn/media/figures/chart_ch6_c35_ablation.png, id=152, 642.8745pt x 332.442pt>
 File: ../report_dacn/media/figures/chart_ch6_c35_ablation.png Graphic file (type png)
 <use ../report_dacn/media/figures/chart_ch6_c35_ablation.png>
-Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_c35_ablation.png  used on input line 683.
+Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_c35_ablation.png  used on input line 684.
 (luatex.def)             Requested size: 256.88039pt x 132.83748pt.
  [19
 
@@ -1598,7 +1598,7 @@ Package luatex.def Info: ../report_dacn/media/figures/chart_ch6_c35_ablation.png
 ]
 File: ../report_dacn/media/logo/hcmut.png Graphic file (type png)
 <use ../report_dacn/media/logo/hcmut.png>
-Package luatex.def Info: ../report_dacn/media/logo/hcmut.png  used on input line 747.
+Package luatex.def Info: ../report_dacn/media/logo/hcmut.png  used on input line 748.
 (luatex.def)             Requested size: 27.606pt x 27.88358pt.
  [22
 
@@ -1614,7 +1614,7 @@ Package luatex.def Info: ../report_dacn/media/logo/hcmut.png  used on input line
 <../report_dacn/media/figures/perclass_method30.png, id=198, 1026.234pt x 354.123pt>
 File: ../report_dacn/media/figures/perclass_method30.png Graphic file (type png)
 <use ../report_dacn/media/figures/perclass_method30.png>
-Package luatex.def Info: ../report_dacn/media/figures/perclass_method30.png  used on input line 863.
+Package luatex.def Info: ../report_dacn/media/figures/perclass_method30.png  used on input line 864.
 (luatex.def)             Requested size: 392.61935pt x 135.48131pt.
  [27
 
@@ -1622,7 +1622,7 @@ Package luatex.def Info: ../report_dacn/media/figures/perclass_method30.png  use
 <../report_dacn/media/figures/perclass_cascade35.png, id=205, 1026.234pt x 354.123pt>
 File: ../report_dacn/media/figures/perclass_cascade35.png Graphic file (type png)
 <use ../report_dacn/media/figures/perclass_cascade35.png>
-Package luatex.def Info: ../report_dacn/media/figures/perclass_cascade35.png  used on input line 872.
+Package luatex.def Info: ../report_dacn/media/figures/perclass_cascade35.png  used on input line 873.
 (luatex.def)             Requested size: 392.61935pt x 135.48131pt.
  [28
 
@@ -1652,12 +1652,12 @@ Here is how much of LuaTeX's memory you used:
  125240,1648299 words of node,token memory allocated
  15339 words of node memory still in use:
    138 hlist, 15 vlist, 4 rule, 5 disc, 16 local_par, 10 dir, 14 math, 433 glue, 48 kern, 53 penalty, 11 margin_kern, 755 glyph, 1118 attribute, 63 glue_spec, 560 attribute_list, 4 write, 253 pdf_literal, 90 pdf_colorstack nodes
-   avail lists: 1:2,2:3220,3:1520,4:343,5:230,6:77,7:3391,8:94,9:732,10:28,11:41,12:1
+   avail lists: 1:2,2:3220,3:1520,4:343,5:233,6:77,7:3409,8:94,9:735,10:28,11:47,12:1
  57343 multiletter control sequences out of 65536+600000
- 123 fonts using 30036159 bytes
+ 123 fonts using 30036363 bytes
  101i,14n,114p,1002b,2938s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman7-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman10-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Bold.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm/lmroman8-regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/RobotoMono-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/public/lm-math/latinmodern-math.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Italic.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Regular.otf><c:/Users/ACER/AppData/Local/TinyTeX/texmf-dist/fonts/opentype/google/roboto/Roboto-Bold.otf>
-Output written on slides.pdf (29 pages, 5656765 bytes).
+Output written on slides.pdf (29 pages, 5656258 bytes).
 
 PDF statistics: 303 PDF objects out of 1000 (max. 8388607)
  187 compressed objects within 2 object streams

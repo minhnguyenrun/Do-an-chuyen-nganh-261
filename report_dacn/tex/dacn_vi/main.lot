@@ -14,8 +14,8 @@
 \contentsline {table}{\numberline {4.1}{\ignorespaces Phân bố lớp và đặc trưng hình học hộp nhãn trên 4.999 trang DocLayNet TEST ($1025\times 1025\text { px}$)}}{30}{table.caption.37}%
 \contentsline {table}{\numberline {4.2}{\ignorespaces Tổng hợp đặc tả yêu cầu chức năng và phi chức năng của hệ thống Pipeline}}{32}{table.4.2}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Minh họa đóng góp gia tăng của từng tầng thiết kế trong kiến trúc Pipeline 5 (\texttt {Cascade-3.5})}}{43}{table.caption.45}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}}{43}{table.caption.46}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Đóng góp gia tăng của từng tầng thiết kế trong kiến trúc Pipeline 5 (\texttt {Cascade-3.5}, đơn vị: \%)}}{43}{table.caption.45}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Đối chiếu đặc tính kiến trúc và yêu cầu triển khai của năm Pipeline đề xuất}}{44}{table.caption.46}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {6.1}{\ignorespaces Giao thức thực nghiệm và kiểm chứng thống nhất của đề tài}}{45}{table.caption.47}%
 \contentsline {table}{\numberline {6.2}{\ignorespaces Ma trận quyết định lựa chọn cấu hình Pipeline theo kịch bản triển khai thực tế}}{54}{table.caption.56}%
