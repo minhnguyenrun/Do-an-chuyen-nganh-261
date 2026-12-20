@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  19 DEC 2026 21:59
+This is LuaHBTeX, Version 1.17.1 (MiKTeX 24.1) (format=lualatex 2026.12.5)  19 DEC 2026 22:12
  restricted system commands enabled.
 **tex/dacn_vi/main.tex
 (./tex/dacn_vi/main.tex
@@ -1874,13 +1874,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 [1
 
 {C:/Users/thien/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}<./media/logo/h
-cmut.png>]
-
-LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
-(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 14
-3.
-
-[2
+cmut.png>] [2
 
 
 ] (./tex/dacn_vi/abstract.tex [3
@@ -1896,7 +1890,13 @@ Package microtype Info: Loading generic protrusion settings for font family
 (D:/Semester_261/DoAnChuyenNganh/DO-AN-261/report_dacn/tex/dacn_vi/main.toc
 [5
 
-] [6] [7])
+]
+
+LaTeX Font Warning: Font shape `TU/LatinModernRoman(0)/m/sc' undefined
+(Font)              using `TU/LatinModernRoman(0)/m/n' instead on input line 68
+.
+
+[6] [7])
 \tf@toc=\write6
 
 \openout6 = main.toc
@@ -1920,7 +1920,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 ] [13] (./tex/dacn_vi/ch1_gioithieu.tex
 Chương 1.
-<media/figures/fig_ch1_dla_demo.png, id=806, 576.05212pt x 470.35725pt>
+<media/figures/fig_ch1_dla_demo.png, id=808, 576.05212pt x 470.35725pt>
 File: media/figures/fig_ch1_dla_demo.png Graphic file (type png)
 <use media/figures/fig_ch1_dla_demo.png>
 Package luatex.def Info: media/figures/fig_ch1_dla_demo.png  used on input line
@@ -1949,7 +1949,7 @@ File: mt-euf.cfg 2006/07/03 v1.1 microtype config. file: AMS Euler Fraktur (RS)
 )
 [11] [12] [13]) (./tex/dacn_vi/ch3_lienquan.tex [14]
 Chương 3.
-<media/figures/fig_ch3_survey_map.png, id=1046, 658.25925pt x 194.82788pt>
+<media/figures/fig_ch3_survey_map.png, id=1048, 658.25925pt x 194.82788pt>
 File: media/figures/fig_ch3_survey_map.png Graphic file (type png)
 <use media/figures/fig_ch3_survey_map.png>
 Package luatex.def Info: media/figures/fig_ch3_survey_map.png  used on input li
@@ -1961,19 +1961,19 @@ ne 13.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <8> on input line 45.
  [16]
-<media/figures/fig_ch3_ds_publaynet.png, id=1081, 530.08473pt x 237.86256pt>
+<media/figures/fig_ch3_ds_publaynet.png, id=1082, 530.08473pt x 237.86256pt>
 File: media/figures/fig_ch3_ds_publaynet.png Graphic file (type png)
 <use media/figures/fig_ch3_ds_publaynet.png>
 Package luatex.def Info: media/figures/fig_ch3_ds_publaynet.png  used on input 
 line 60.
 (luatex.def)             Requested size: 425.79092pt x 191.07063pt.
-<media/figures/fig_ch3_ds_doclaynet.png, id=1082, 530.08473pt x 237.86256pt>
+<media/figures/fig_ch3_ds_doclaynet.png, id=1083, 530.08473pt x 237.86256pt>
 File: media/figures/fig_ch3_ds_doclaynet.png Graphic file (type png)
 <use media/figures/fig_ch3_ds_doclaynet.png>
 Package luatex.def Info: media/figures/fig_ch3_ds_doclaynet.png  used on input 
 line 68.
 (luatex.def)             Requested size: 425.79092pt x 191.07063pt.
-<media/figures/fig_ch3_ds_funsd.png, id=1083, 530.08473pt x 237.86256pt>
+<media/figures/fig_ch3_ds_funsd.png, id=1084, 530.08473pt x 237.86256pt>
 File: media/figures/fig_ch3_ds_funsd.png Graphic file (type png)
 <use media/figures/fig_ch3_ds_funsd.png>
 Package luatex.def Info: media/figures/fig_ch3_ds_funsd.png  used on input line
@@ -1981,7 +1981,7 @@ Package luatex.def Info: media/figures/fig_ch3_ds_funsd.png  used on input line
 (luatex.def)             Requested size: 425.79092pt x 191.07063pt.
  [17<./media/figures/fig_ch3_ds_publaynet.png><./media/figures/fig_ch3_ds_doclay
 net.png>] [18<./media/figures/fig_ch3_ds_funsd.png>]
-<media/figures/fig_ch3_pipe_doclayout_yolo.png, id=1127, 647.11763pt x 147.5512
+<media/figures/fig_ch3_pipe_doclayout_yolo.png, id=1128, 647.11763pt x 147.5512
 5pt>
 File: media/figures/fig_ch3_pipe_doclayout_yolo.png Graphic file (type png)
 <use media/figures/fig_ch3_pipe_doclayout_yolo.png>
@@ -1989,13 +1989,13 @@ Package luatex.def Info: media/figures/fig_ch3_pipe_doclayout_yolo.png  used on
  input line 126.
 (luatex.def)             Requested size: 452.9679pt x 103.28516pt.
  [19] [20<./media/figures/fig_ch3_pipe_doclayout_yolo.png>]
-<media/figures/fig_ch3_pipe_m2doc.png, id=1162, 647.11763pt x 155.98276pt>
+<media/figures/fig_ch3_pipe_m2doc.png, id=1163, 647.11763pt x 155.98276pt>
 File: media/figures/fig_ch3_pipe_m2doc.png Graphic file (type png)
 <use media/figures/fig_ch3_pipe_m2doc.png>
 Package luatex.def Info: media/figures/fig_ch3_pipe_m2doc.png  used on input li
 ne 147.
 (luatex.def)             Requested size: 452.9679pt x 109.18718pt.
-<media/figures/fig_ch3_pipe_tatr.png, id=1168, 647.11763pt x 128.27925pt>
+<media/figures/fig_ch3_pipe_tatr.png, id=1169, 647.11763pt x 128.27925pt>
 File: media/figures/fig_ch3_pipe_tatr.png Graphic file (type png)
 <use media/figures/fig_ch3_pipe_tatr.png>
 Package luatex.def Info: media/figures/fig_ch3_pipe_tatr.png  used on input lin
@@ -2003,7 +2003,7 @@ e 160.
 (luatex.def)             Requested size: 452.9679pt x 89.79485pt.
  [21<./media/figures/fig_ch3_pipe_m2doc.png><./media/figures/fig_ch3_pipe_tatr.p
 ng>]
-<media/figures/fig_ch3_pipe_decoupled_vlm.png, id=1183, 647.11763pt x 155.98276
+<media/figures/fig_ch3_pipe_decoupled_vlm.png, id=1184, 647.11763pt x 155.98276
 pt>
 File: media/figures/fig_ch3_pipe_decoupled_vlm.png Graphic file (type png)
 <use media/figures/fig_ch3_pipe_decoupled_vlm.png>
@@ -2017,7 +2017,7 @@ Chương 4.
 
 ] [27] [28] [29] [30] [31]) (./tex/dacn_vi/ch5_giaiphap.tex [32]
 Chương 5.
-<media/figures/fig_ch5_overall.png, id=1346, 658.25925pt x 161.70413pt>
+<media/figures/fig_ch5_overall.png, id=1347, 658.25925pt x 161.70413pt>
 File: media/figures/fig_ch5_overall.png Graphic file (type png)
 <use media/figures/fig_ch5_overall.png>
 Package luatex.def Info: media/figures/fig_ch5_overall.png  used on input line 
@@ -2026,7 +2026,7 @@ Package luatex.def Info: media/figures/fig_ch5_overall.png  used on input line
 [33
 
 <./media/figures/fig_ch5_overall.png>]
-<media/figures/fig_ch5_pipe1.png, id=1360, 658.25925pt x 150.5625pt>
+<media/figures/fig_ch5_pipe1.png, id=1361, 658.25925pt x 150.5625pt>
 File: media/figures/fig_ch5_pipe1.png Graphic file (type png)
 <use media/figures/fig_ch5_pipe1.png>
 Package luatex.def Info: media/figures/fig_ch5_pipe1.png  used on input line 43
@@ -2048,35 +2048,35 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 52.
 
-<media/figures/fig_ch5_pipe2.png, id=1370, 658.25925pt x 150.5625pt>
+<media/figures/fig_ch5_pipe2.png, id=1371, 658.25925pt x 150.5625pt>
 File: media/figures/fig_ch5_pipe2.png Graphic file (type png)
 <use media/figures/fig_ch5_pipe2.png>
 Package luatex.def Info: media/figures/fig_ch5_pipe2.png  used on input line 76
 .
 (luatex.def)             Requested size: 452.9679pt x 103.60564pt.
 [35]
-<media/figures/fig_ch5_pipe3.png, id=1381, 658.25925pt x 153.27263pt>
+<media/figures/fig_ch5_pipe3.png, id=1382, 658.25925pt x 153.27263pt>
 File: media/figures/fig_ch5_pipe3.png Graphic file (type png)
 <use media/figures/fig_ch5_pipe3.png>
 Package luatex.def Info: media/figures/fig_ch5_pipe3.png  used on input line 10
 6.
 (luatex.def)             Requested size: 452.9679pt x 105.47055pt.
  [36<./media/figures/fig_ch5_pipe2.png><./media/figures/fig_ch5_pipe3.png>]
-<media/figures/m10_layout_repeat.png, id=1392, 737.154pt x 737.154pt>
+<media/figures/m10_layout_repeat.png, id=1393, 737.154pt x 737.154pt>
 File: media/figures/m10_layout_repeat.png Graphic file (type png)
 <use media/figures/m10_layout_repeat.png>
 Package luatex.def Info: media/figures/m10_layout_repeat.png  used on input lin
 e 117.
 (luatex.def)             Requested size: 452.9679pt x 452.98146pt.
 [37<./media/figures/m10_layout_repeat.png>]
-<media/figures/fig_ch5_pipe4.png, id=1400, 658.25925pt x 155.98276pt>
+<media/figures/fig_ch5_pipe4.png, id=1401, 658.25925pt x 155.98276pt>
 File: media/figures/fig_ch5_pipe4.png Graphic file (type png)
 <use media/figures/fig_ch5_pipe4.png>
 Package luatex.def Info: media/figures/fig_ch5_pipe4.png  used on input line 14
 4.
 (luatex.def)             Requested size: 452.9679pt x 107.33546pt.
  [38<./media/figures/fig_ch5_pipe4.png>]
-<media/figures/fig_ch5_pipe5.png, id=1411, 658.25925pt x 172.54463pt>
+<media/figures/fig_ch5_pipe5.png, id=1412, 658.25925pt x 172.54463pt>
 File: media/figures/fig_ch5_pipe5.png Graphic file (type png)
 <use media/figures/fig_ch5_pipe5.png>
 Package luatex.def Info: media/figures/fig_ch5_pipe5.png  used on input line 17
@@ -2090,21 +2090,21 @@ Chương 6.
 ] [43] [44] [45]
 LaTeX Font Info:    Font shape `TU/lmtt/bx/n' in size <10> not available
 (Font)              Font shape `TU/lmtt/b/n' tried instead on input line 134.
-<media/figures/chart_ch6_all9_f1_speed.png, id=1492, 822.8925pt x 373.176pt>
+<media/figures/chart_ch6_all9_f1_speed.png, id=1493, 822.8925pt x 373.176pt>
 File: media/figures/chart_ch6_all9_f1_speed.png Graphic file (type png)
 <use media/figures/chart_ch6_all9_f1_speed.png>
 Package luatex.def Info: media/figures/chart_ch6_all9_f1_speed.png  used on inp
 ut line 142.
 (luatex.def)             Requested size: 452.9679pt x 205.41824pt.
  [46<./media/figures/chart_ch6_all9_f1_speed.png>]
-<media/figures/chart_ch6_metrics_accuracy.png, id=1507, 753.579pt x 466.1415pt>
+<media/figures/chart_ch6_metrics_accuracy.png, id=1508, 753.579pt x 466.1415pt>
 
 File: media/figures/chart_ch6_metrics_accuracy.png Graphic file (type png)
 <use media/figures/chart_ch6_metrics_accuracy.png>
 Package luatex.def Info: media/figures/chart_ch6_metrics_accuracy.png  used on 
 input line 161.
 (luatex.def)             Requested size: 452.9679pt x 280.19205pt.
-<media/figures/chart_ch6_metrics_struct_speed.png, id=1508, 750.951pt x 466.141
+<media/figures/chart_ch6_metrics_struct_speed.png, id=1509, 750.951pt x 466.141
 5pt>
 File: media/figures/chart_ch6_metrics_struct_speed.png Graphic file (type png)
 <use media/figures/chart_ch6_metrics_struct_speed.png>
@@ -2114,25 +2114,25 @@ Package luatex.def Info: media/figures/chart_ch6_metrics_struct_speed.png  used
  [47]
 [48<./media/figures/chart_ch6_metrics_accuracy.png><./media/figures/chart_ch6_me
 trics_struct_speed.png>]
-<media/figures/baseline_perclass_f1.png, id=1531, 1026.234pt x 295.9785pt>
+<media/figures/baseline_perclass_f1.png, id=1532, 1026.234pt x 295.9785pt>
 File: media/figures/baseline_perclass_f1.png Graphic file (type png)
 <use media/figures/baseline_perclass_f1.png>
 Package luatex.def Info: media/figures/baseline_perclass_f1.png  used on input 
 line 189.
 (luatex.def)             Requested size: 452.9679pt x 130.6419pt.
-<media/figures/perclass_method30.png, id=1536, 1026.234pt x 354.123pt>
+<media/figures/perclass_method30.png, id=1537, 1026.234pt x 354.123pt>
 File: media/figures/perclass_method30.png Graphic file (type png)
 <use media/figures/perclass_method30.png>
 Package luatex.def Info: media/figures/perclass_method30.png  used on input lin
 e 198.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
-<media/figures/perclass_cascade35.png, id=1537, 1026.234pt x 354.123pt>
+<media/figures/perclass_cascade35.png, id=1538, 1026.234pt x 354.123pt>
 File: media/figures/perclass_cascade35.png Graphic file (type png)
 <use media/figures/perclass_cascade35.png>
 Package luatex.def Info: media/figures/perclass_cascade35.png  used on input li
 ne 205.
 (luatex.def)             Requested size: 452.9679pt x 156.3063pt.
-<media/figures/chart_ch6_c35_ablation.png, id=1539, 642.8745pt x 332.442pt>
+<media/figures/chart_ch6_c35_ablation.png, id=1540, 642.8745pt x 332.442pt>
 File: media/figures/chart_ch6_c35_ablation.png Graphic file (type png)
 <use media/figures/chart_ch6_c35_ablation.png>
 Package luatex.def Info: media/figures/chart_ch6_c35_ablation.png  used on inpu
@@ -2184,16 +2184,16 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 53135 strings out of 476497
+ 53137 strings out of 476497
  100000,2373549 words of node,token memory allocated
  1912 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 4 glue, 5 kern, 1 penalty, 1 margin_ke
 rn, 4 glyph, 387 attribute, 75 glue_spec, 195 attribute_list, 3 write, 16 pdf_ac
 tion nodes
-   avail lists: 1:1,2:3848,3:1303,4:283,5:557,6:188,7:8592,8:117,9:989,10:27,11:
-429
- 73505 multiletter control sequences out of 65536+600000
- 153 fonts using 44334079 bytes
+   avail lists: 1:1,2:3851,3:1303,4:285,5:573,6:188,7:8796,8:117,9:989,10:27,11:
+427
+ 73507 multiletter control sequences out of 65536+600000
+ 154 fonts using 44465767 bytes
  99i,19n,102p,1961b,2609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman7-
 bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public
@@ -2204,45 +2204,46 @@ s/miktex/fonts/opentype/public/lm/lmmono9-regular.otf><C:/Users/thien/AppData/Lo
 cal/Programs/MiKTeX/fonts/opentype/public/lm/lmroman9-italic.otf>{C:/Users/thien
 /AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/thien/
 AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}<//?/c:/users/thien/a
-ppdata/local/programs/miktex/fonts/opentype/public/lm/lmroman6-regular.otf><//?/
-c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman8-r
-egular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/l
-m/lmroman8-bold.otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvip
-s/lm/lm-mathex.enc}<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opent
-ype/public/lm/lmroman9-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX
-/fonts/opentype/public/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/local/pr
-ograms/miktex/fonts/opentype/public/lm/lmroman7-regular.otf><//?/c:/users/thien/
-appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-regular.otf><C:/
-Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman10-ita
-lic.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/
-lm/lmroman10-regular.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts
-/opentype/public/lm/lmroman10-bold.otf><C:/Users/thien/AppData/Local/Programs/Mi
-KTeX/fonts/opentype/public/lm/lmroman12-bold.otf><C:/Users/thien/AppData/Local/P
-rograms/MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Users/thien/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.pfb><C:/User
-s/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users
-/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx7.pfb><C:/Users/t
-hien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/th
-ien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/thi
-en/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Users/thie
-n/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/thien/
-AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/thien/Ap
-pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/thien/AppD
-ata/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/thien/AppDat
-a/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/thien/AppData/
-Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/thien/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/thien/AppData/Local
-/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/thien/AppData/Local/Pr
-ograms/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/thien/AppData/Local/Progr
-ams/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/thien/AppData/Local/Programs
-/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/thien/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/thien/AppData/Local/Programs/MiK
-TeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Programs/MiKTe
-X/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Programs/MiKTeX/
-fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on main.pdf (80 pages, 6032974 bytes).
+ppdata/local/programs/miktex/fonts/opentype/public/lm/lmroman6-regular.otf><C:/U
+sers/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman8-bold.
+otf>{C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.e
+nc}<//?/c:/users/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lm
+roman9-regular.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/
+public/lm/lmroman9-bold.otf><//?/c:/users/thien/appdata/local/programs/miktex/fo
+nts/opentype/public/lm/lmroman7-regular.otf><//?/c:/users/thien/appdata/local/pr
+ograms/miktex/fonts/opentype/public/lm/lmmono10-regular.otf><C:/Users/thien/AppD
+ata/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman8-italic.otf><//?/c:/u
+sers/thien/appdata/local/programs/miktex/fonts/opentype/public/lm/lmroman8-regul
+ar.otf><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/opentype/public/lm/lm
+roman10-italic.otf><//?/c:/users/thien/appdata/local/programs/miktex/fonts/opent
+ype/public/lm/lmroman10-regular.otf><//?/c:/users/thien/appdata/local/programs/m
+iktex/fonts/opentype/public/lm/lmroman10-bold.otf><C:/Users/thien/AppData/Local/
+Programs/MiKTeX/fonts/opentype/public/lm/lmroman12-bold.otf><C:/Users/thien/AppD
+ata/Local/Programs/MiKTeX/fonts/opentype/public/lm/lmroman17-regular.otf><C:/Use
+rs/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/euler/eufm7.p
+fb><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
+b><C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx7.pfb>
+<C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><
+C:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C
+:/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:
+/Users/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/U
+sers/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Use
+rs/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users
+/thien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/t
+hien/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/thi
+en/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/thien
+/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/thien/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/thien/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/thien/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/thien/AppData/Loc
+al/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/thien/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/thien/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/thien/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmsy9.pfb><C:/Users/thien/AppData/Local/Progr
+ams/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (80 pages, 6050176 bytes).
 
-PDF statistics: 1901 PDF objects out of 2073 (max. 8388607)
+PDF statistics: 1908 PDF objects out of 2073 (max. 8388607)
  406 named destinations out of 1000 (max. 131072)
  952 words of extra memory for PDF output out of 10000 (max. 100000000)
 

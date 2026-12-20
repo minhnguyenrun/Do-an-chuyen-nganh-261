@@ -1,279 +1,244 @@
 \chapter{Theoretical Background}
 \label{chap:theory}
 
-This chapter introduces the concepts and principles needed to formulate the problem (Chapter~\ref{chap:analysis}), design the
-pipeline (Chapter~\ref{chap:solution}), and evaluate it (Chapter~\ref{chap:eval}). The presentation follows the order of pipeline
-stages: document images and layout $\rightarrow$ label representations $\rightarrow$ preprocessing $\rightarrow$ region detection
-$\rightarrow$ evaluation metrics $\rightarrow$ reading order. Each section concludes with a note explaining where its concepts are
-applied. Implementation tools (PyTorch, OpenCV, Ultralytics, etc.) are deferred to the design chapter.
+This chapter systematizes the foundational concepts, principles, and mathematical formulations of Document Layout Analysis (DLA). It covers five main parts: document image characteristics and data representation standards (Section~\ref{sec:th-layout}); image quality indicators and input normalization (Section~\ref{sec:th-preproc}); theoretical foundations of four major detection and layout analysis model families (Section~\ref{sec:th-detection}); multimodal feature fusion and neutral conditioning principles (Section~\ref{sec:th-multimodal}); and spatial geometric post-processing and probability calibration techniques (Section~\ref{sec:th-postproc}). Performance evaluation metric formulas are presented together with the experimental protocol in Chapter~\ref{chap:eval}.
 
-\section{Document Images and Layout}
+\section{Document Images, Label Taxonomy, and Data Formats}
 \label{sec:th-layout}
+\label{sec:th-formats}
 
-\subsection{Sources of Document Images}
-Document images originate from two primary sources with markedly different quality profiles:
+\subsection{Image Sources and Layout Structure}
+Document page images in digitization systems typically originate from two sources with distinct quality characteristics:
 \begin{itemize}
-  \item \textbf{Born-digital images}: rendered directly from PDF pages. They exhibit no skew, no scanning noise, and typically a
-  pure white background; the source PDF usually includes an embedded text layer (character positions and content).
-  \item \textbf{Scanned or photographed images}: paper documents digitized via scanner or camera. They may suffer from slight skew,
-  $90^\circ$/$180^\circ$ rotation, speckle noise, stains, gray backgrounds, or perspective distortion, and lack an embedded text
-  layer.
+  \item \textbf{Born-digital documents:} images rendered directly from electronic document files such as PDFs; they exhibit virtually no skew or salt-and-pepper noise, uniform backgrounds, crisp character strokes, and typically allow direct extraction of an embedded text layer with character coordinates and text strings.
+  \item \textbf{Scanned or captured documents:} images acquired via flatbed scanners or cameras; they commonly suffer from slight skew, $90^\circ/180^\circ$ rotation, sensor noise, uneven background illumination, and lack a pre-existing digital text layer.
 \end{itemize}
-This distinction determines whether preprocessing is necessary in the pipeline (Section~\ref{sec:data-quality}).
 
-\subsection{Physical and Logical Layout}
-\emph{Physical layout} describes the geometric arrangement of content into columns, blocks, and lines. \emph{Logical layout}
-assigns semantic roles to those blocks, such as heading, paragraph, caption, or footer. A \emph{Manhattan} layout allows all blocks
-to be separated by full-span horizontal and vertical cuts, whereas a \emph{non-Manhattan} layout contains overlapping blocks, text
-wrapping around figures, or unaligned elements (common in financial reports and magazines). Rule-based algorithms such as XY-cut
-work reliably only on Manhattan layouts, which is a primary reason modern DLA relies on machine learning.
+Structurally, the \emph{physical layout} describes the geometric arrangement of columns, blocks, and text lines on a page, whereas the \emph{logical layout} assigns a semantic role to each block. A \emph{Manhattan} layout allows regions to be partitioned by full-span horizontal and vertical cuts; conversely, a \emph{non-Manhattan} layout (text wrapping around figures, nested boxes, multi-tier forms) requires deep learning models capable of reasoning over two-dimensional spatial context.
 
-\subsection{Layout Label Taxonomy}
-A layout taxonomy consists of a class set $\mathcal{C}$ together with boundary conventions for each class. The DocLayNet
-taxonomy~\cite{pfitzmann2022doclaynet} defines 11 classes and serves as the primary evaluation schema in this project
-(Table~\ref{tab:doclaynet-classes}).
+\subsection{Target Layout Label Taxonomy}
+A layout taxonomy is a set of classes $\mathcal{C}$ defining semantic boundaries for each region on a page. Starting from six commonly encountered base region groups (\textit{Text Block, Title, Table, Figure, List, Formula}), modern multi-domain benchmarks such as DocLayNet~\cite{pfitzmann2022doclaynet} expand to a standardized 11-class taxonomy (Table~\ref{tab:doclaynet-classes}) to thoroughly distinguish page structural components.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{General definitions of the 11-class DocLayNet layout taxonomy}
+\caption{General definitions of the standard 11-class DocLayNet layout taxonomy}
 \label{tab:doclaynet-classes}
 \small
 \begin{tabularx}{\textwidth}{L{2.8cm}Y}
 \toprule
 \textbf{Class} & \textbf{General Definition} \\ \midrule
-Text & Primary body-text block at the paragraph level \\
+Text & Main body text block at the paragraph level within the document \\
 Title & Main title representing the entire document \\
-Section-header & Hierarchical heading denoting an internal chapter, section, or subsection \\
-List-item & Individual entry belonging to an enumerated or bulleted list structure \\
-Table & Structured region organized into rows and columns \\
+Section-header & Hierarchical heading of chapters, sections, or subsections inside the document \\
+List-item & An individual element belonging to a bulleted or numbered list structure \\
+Table & Structured data region organized in rows and columns \\
 Picture & Non-textual graphical or visual content region \\
-Caption & Short explanatory text associated with a graphical region or table \\
-Formula & Mathematical or scientific expression displayed as a standalone block \\
-Footnote & Supplementary explanatory note placed at the bottom of a page \\
-Page-header & Repeating metadata region located in the top page margin \\
-Page-footer & Repeating metadata region located in the bottom page margin \\
+Caption & Short descriptive text accompanying a graphical region or table \\
+Formula & Mathematical or scientific expression presented as a standalone block \\
+Footnote & Supplementary note placed at the bottom of a page explaining main content \\
+Page-header & Repeating identification element fixed in the top margin of a page \\
+Page-footer & Repeating identification element fixed in the bottom margin of a page \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Two properties of this taxonomy directly affect system design: (i) several classes are distinguished primarily by \emph{contextual role}
-and page position rather than visual appearance alone; and (ii) box boundaries depend on \emph{segmentation conventions}, making split
-and merge errors characteristic of DLA.
-
-\paragraph{Use in this project.} The 11-class DocLayNet taxonomy serves as the unified training and evaluation standard throughout this project (Chapter~\ref{chap:eval}).
-
-\section{Region Representations and Annotation Formats}
-\label{sec:th-formats}
-
-A layout region is represented as an axis-aligned bounding box on an image of size $W\times H$. Three standard formats encode the
-same box differently:
-
+\subsection{Bounding Box Representations and Coordinate Conversion}
+Each layout region on an image of size $W\times H$ is represented by an axis-aligned rectangle. Three coordinate conventions are widely used across object detection datasets and models:
 \begin{itemize}
-  \item \textbf{COCO JSON}~\cite{lin2014coco}: a single file per split; each annotation stores \code{bbox} $=[x, y, w, h]$ in
-  pixels with top-left corner $(x,y)$, along with \code{category\_id}, \code{image\_id}, \code{area}, and \code{iscrowd}.
-  Predictions follow the same schema with an added \code{score} field.
-  \item \textbf{Pascal VOC XML}~\cite{everingham2010voc}: one XML file per image; each object stores
-  $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ in pixels and a string class name.
-  \item \textbf{YOLO TXT}: one text file per image; each line contains \code{class\_id cx cy w h} with coordinates
-  \emph{normalized} to $[0,1]$ relative to image dimensions and box center $(c_x,c_y)$.
+  \item \textbf{COCO JSON}~\cite{lin2014coco}: each box takes the form $[x, y, w, h]$ in pixels with $(x,y)$ as the top-left corner, accompanied by class ID, image ID, and confidence score (for predictions).
+  \item \textbf{Two-corner coordinates}: $[x_{\min}, y_{\min}, x_{\max}, y_{\max}]$ in pixels, standard in Pascal VOC~\cite{everingham2010voc} and geometric overlap computations.
+  \item \textbf{Normalized center coordinates}: $(c_x, c_y, \hat w, \hat h) \in [0,1]^4$, expressing box center and dimensions relative to the image width $W$ and height $H$.
 \end{itemize}
-
-Conversions between formats are given by:
+Lossless conversions from COCO format to two-corner and normalized center coordinates are defined by:
 \begin{align}
-\text{COCO}\rightarrow\text{VOC}:&\quad (x_{\min},y_{\min},x_{\max},y_{\max}) = (x,\; y,\; x+w,\; y+h), \label{eq:coco2voc}\\
-\text{COCO}\rightarrow\text{YOLO}:&\quad (c_x,c_y,\hat w,\hat h) = \Big(\tfrac{x+w/2}{W},\; \tfrac{y+h/2}{H},\; \tfrac{w}{W},\;
-\tfrac{h}{H}\Big). \label{eq:coco2yolo}
+  \text{COCO}\to\text{VOC}:&\quad (x_{\min}, y_{\min}, x_{\max}, y_{\max}) = (x,\; y,\; x+w,\; y+h), \label{eq:coco2voc}\\
+  \text{COCO}\to\text{Normalized Center}:&\quad (c_x, c_y, \hat w, \hat h) = \Big(\tfrac{x+w/2}{W},\; \tfrac{y+h/2}{H},\; \tfrac{w}{W},\; \tfrac{h}{H}\Big). \label{eq:coco2yolo}
 \end{align}
-Common conversion bugs include confusing top-left corners with centers, omitting normalization or normalizing against resized
-dimensions, off-by-one class indices (COCO DocLayNet is 1-indexed whereas YOLO is 0-indexed), and inclusive versus exclusive
-boundary conventions ($x_{\max}=x+w$ vs.\ $x+w-1$). Each error shifts boxes by a few pixels, which is sufficient to degrade AP at
-high IoU thresholds (Section~\ref{sec:th-metrics}).
 
-\paragraph{Use in this project.} COCO JSON serves as the central interchange format of the pipeline; YOLO TXT is used to train
-YOLO-family models (Methods~1, 9, and 12); VOC is supported for datasets such as IIIT-AR-13K.
-
-\section{Document Image Preprocessing}
+\section{Image Quality Assessment and Input Normalization}
 \label{sec:th-preproc}
 
-\subsection{Otsu Binarization}
-Otsu's method~\cite{otsu1979} selects a grayscale threshold $t$ that partitions pixels into background and ink classes by maximizing
-between-class variance:
+In document image processing, unconditionally applying geometric transforms or denoising filters to every input page can blur fine text strokes on clean born-digital pages. Consequently, a principled preprocessing pipeline separates two stages: quantitatively measuring image quality to determine whether correction is warranted, and normalizing input resolution and color space for deep neural networks.
+
+\subsection{Binarization and Skew Angle Estimation}
+To separate text strokes from the page background for estimating ink ratio and skew angle, grayscale images are binarized via Otsu's thresholding~\cite{otsu1979}, which selects the threshold $t^*$ maximizing inter-class variance between background and foreground ink:
 \begin{equation}
-t^* = \arg\max_t\; \omega_0(t)\,\omega_1(t)\,\big[\mu_0(t)-\mu_1(t)\big]^2,
+  t^* = \arg\max_t\; \omega_0(t)\,\omega_1(t)\,\big[\mu_0(t)-\mu_1(t)\big]^2,
 \end{equation}
-where $\omega_k$ and $\mu_k$ denote the pixel proportion and mean intensity of class $k$. The resulting binary image feeds into
-skew estimation and connected-component statistics.
-
-\subsection{Skew Estimation and Correction}
-For horizontal text, when a page is properly aligned, its horizontal projection profile (the count of ink pixels per row)
-$p_\theta(y)$ exhibits sharp peaks (text lines) separated by valleys (inter-line spacing). The \emph{projection profile}
-method~\cite{postl1986,hull1998skew} selects the angle that maximizes profile sharpness:
+where $\omega_k$ and $\mu_k$ denote the probability and mean intensity of class $k$, respectively. From the binary image, the \emph{projection profile} method~\cite{postl1986,hull1998skew} sums ink pixels along each horizontal row $p_\theta(y)$ under candidate rotation angles $\theta$ and finds the optimal skew angle $\theta^*$ maximizing contrast between text lines and whitespace gaps:
 \begin{equation}
-\theta^* = \arg\max_{\theta\in[-\theta_{\max},\theta_{\max}]} \sum_y \big(p_\theta(y+1)-p_\theta(y)\big)^2 .
-\label{eq:skew}
+  \theta^* = \arg\max_{\theta\in[-\theta_{\max},\,\theta_{\max}]} \sum_y \big(p_\theta(y+1) - p_\theta(y)\big)^2.
+  \label{eq:skew}
 \end{equation}
-Alternatives include applying the Hough transform to connected-component centroids and computing the minimum-area bounding
-rectangle of ink regions. Projection profiles are simple and reliable on multi-line text pages, but unreliable on image-only pages
-and limited to small skew angles (a few degrees); $90^\circ$/$180^\circ$ rotations require a separate orientation classifier.
-Deskewing applies an affine rotation around the image center, requiring any associated ground-truth boxes to be transformed
-accordingly.
 
-\subsection{Noise Estimation and Denoising}
-The noise standard deviation of a grayscale image can be estimated rapidly using Immerkær's method~\cite{immerkaer1996}, which
-convolves the image with a second-order Laplacian kernel $N$ (suppressing most image structure while retaining noise):
+\subsection{Image Noise Level Estimation}
+The noise standard deviation $\hat\sigma$ of a grayscale image can be estimated rapidly without a reference image using Immerk\ae r's method~\cite{immerkaer1996} via convolution with a second-order Laplacian mask $N$:
 \begin{equation}
-\hat\sigma = \sqrt{\frac{\pi}{2}}\;\frac{1}{6(W-2)(H-2)}\sum_{x,y}\big|(I*N)(x,y)\big|,\qquad
-N=\begin{bmatrix}1&-2&1\\-2&4&-2\\1&-2&1\end{bmatrix}.
-\label{eq:noise}
+  \hat\sigma = \sqrt{\frac{\pi}{2}}\;\frac{1}{6(W-2)(H-2)}\sum_{x,y}\big|(I*N)(x,y)\big|,\qquad
+  N=\begin{bmatrix}1&-2&1\\-2&4&-2\\1&-2&1\end{bmatrix}.
+  \label{eq:noise}
 \end{equation}
-In document images, character edges also contribute to $\hat\sigma$, so this statistic serves as a \emph{relative} indicator across
-pages and domains rather than an absolute noise level. Salt-and-pepper noise in scans manifests as numerous tiny connected
-components (a few pixels each). Standard denoising filters include median filtering, morphological opening (erosion followed by
-dilation) on binary images, and edge-preserving bilateral filtering. Aggressive denoising erases punctuation, subscripts/superscripts
-in formulas, and thin table rules; therefore, denoising should only be triggered when noise is actually detected.
+Combined with the density of tiny connected components ($\le 4\text{ px}$), indicators~\eqref{eq:skew} and~\eqref{eq:noise} provide an objective quantitative basis for setting conditional activation thresholds for deskewing and denoising according to actual data quality.
 
-\subsection{Size Normalization}
-Detectors expect fixed-size inputs (e.g., $640\times640$), achieved either via direct resizing (distorting aspect ratio) or
-\emph{letterboxing} (preserving aspect ratio with padding). Each pretrained model ships with its own \emph{preprocessor} (input
-resolution, resizing policy, pixel normalization); using a mismatched preprocessor is a subtle bug because the model still runs
-without error while silently losing accuracy.
+\subsection{Input Image Normalization}
+Before feeding images into convolutional neural networks or Transformers, document images are normalized consistently according to each architecture's pretraining configuration: decoding color images, unifying channel ordering ($\text{BGR}\leftrightarrow\text{RGB}$), resizing to the target resolution (preserving aspect ratio via \emph{letterbox} padding or fixed resizing), and standardizing pixel intensities by the configured mean and standard deviation.
 
-\paragraph{Use in this project.} Equations~\eqref{eq:skew} and~\eqref{eq:noise} measure DocLayNet image quality
-(Section~\ref{sec:data-quality}); denoising, deskewing, and normalization form the candidate operations of the preprocessing module
-(Section~\ref{sec:mod-preproc}).
-
-\section{Object Detection}
+\section{Detection and Layout Analysis Model Families}
 \label{sec:th-detection}
 
-\subsection{Problem Formulation}
-Object detection maps an image $I$ to a set of predictions $\{(\hat b_k,\hat c_k,\hat s_k)\}$ comprising bounding boxes, class
-labels, and confidence scores. Architectures typically consist of three stages: a \emph{backbone} for feature extraction
-(ResNet~\cite{he2016resnet}, CSPNet, etc.), a \emph{neck} for multiscale feature aggregation (FPN~\cite{lin2017fpn}) producing
-pyramid levels $P_3,P_4,P_5$ at strides 8, 16, and 32 pixels, and a \emph{head} that predicts boxes and classes.
+Layout detection maps a page image $I$ (with optional auxiliary signals) to a set of predictions $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ consisting of bounding box coordinates, class labels, and confidence scores. A modern detector generally comprises three blocks: a \textbf{Backbone} (such as ResNet~\cite{he2016resnet} extracting hierarchical features), a \textbf{Neck} (such as a Feature Pyramid Network---FPN~\cite{lin2017fpn} fusing multi-scale feature maps $\{P_2, P_3, P_4, P_5, P_6\}$ with strides from $4$ to $64$ pixels, where the high-resolution stride-4 level $P_2$ plays a vital role in preserving details of small regions such as \textit{Footnote}, \textit{Page-header}, and \textit{Caption}), and a \textbf{Head} predicting boxes and classes. Below we present the theoretical foundations of four representative model families for Document Layout Analysis.
 
-\subsection{Two-Stage Detectors}
-Faster R-CNN~\cite{ren2017faster} employs a Region Proposal Network (RPN) to generate candidate regions from dense anchors, then
-extracts per-region features via RoI Align for classification and box regression. Mask R-CNN~\cite{he2017mask} adds a segmentation
-mask branch, while Cascade R-CNN~\cite{cai2018cascade} chains multiple heads trained at progressively stricter IoU thresholds
-(0.5 $\rightarrow$ 0.6 $\rightarrow$ 0.7) to refine localization. Strengths include high accuracy and tight boxes; drawbacks include
-anchor hyperparameters, NMS dependence, and moderate inference speed.
+\subsection{Two-Stage Object Detectors}
+The R-CNN family splits detection into two sequential stages---\emph{region proposal generation} and \emph{classification with coordinate refinement}---to achieve high localization accuracy:
 
-\subsection{One-Stage Detectors}
-YOLO~\cite{redmon2016yolo} predicts boxes and classes directly at every spatial location on feature maps. Recent generations are
-anchor-free (predicting distances from each point to the four box edges) and use dynamic label assignment;
-YOLOv10~\cite{wang2024yolov10} and YOLO26~\cite{ultralytics2025yolo26} adopt one-to-one assignment to eliminate NMS. Their main
-strength is very high speed; their traditional weakness is lower accuracy on very small or extreme-aspect-ratio objects.
+\begin{itemize}
+  \item \textbf{Stage 1 -- Region Proposal Network (RPN) and Anchor Boxes:} In Faster R-CNN~\cite{ren2017faster}, at every spatial location on the FPN feature map, the RPN places $k$ predefined anchor boxes with varying scales and aspect ratios ($w/h$) to accommodate diverse document region shapes (from flat headings to large tables). For each anchor $\mathbf{a}=(x_a, y_a, w_a, h_a)$, the RPN predicts an \emph{objectness} score and scale-invariant offset vector $\mathbf{t}=(t_x, t_y, t_w, t_h)$:
+  \begin{equation}
+    t_x = \frac{x - x_a}{w_a},\quad t_y = \frac{y - y_a}{h_a},\quad
+    t_w = \log\!\left(\frac{w}{w_a}\right),\quad t_h = \log\!\left(\frac{h}{h_a}\right).
+    \label{eq:rcnn-param}
+  \end{equation}
+  Candidate proposals are filtered by NMS before entering the second stage.
+  \item \textbf{Stage 2 -- Region Feature Extraction (RoI Align) and Multi-Task Loss:} To project arbitrarily sized proposals onto a fixed $m\times m$ grid, Mask R-CNN~\cite{he2017mask} replaces RoI Pooling with \textbf{RoI Align}, which uses bilinear interpolation at exact floating-point sampling locations, eliminating coordinate quantization errors that easily misalign slender text lines. The detection head jointly optimizes $(C+1)$-way classification and bounding box regression via a multi-task loss:
+  \begin{equation}
+    \mathcal{L}_{\text{R-CNN}} = \mathcal{L}_{\text{cls}}(p, u) + \lambda\,\mathbb{I}[u \ge 1]\sum_{i\in\{x,y,w,h\}}\mathrm{Smooth}_{L_1}\!\big(t_i^u - v_i\big),
+    \label{eq:rcnn-loss}
+  \end{equation}
+  where $u$ is the ground truth class ($u=0$ denotes background), $v_i$ is the target offset from~\eqref{eq:rcnn-param}, and $\mathrm{Smooth}_{L_1}$ reduces sensitivity to outliers compared to $L_2$.
+  \item \textbf{Multi-Stage Refinement (Cascade R-CNN):} A single regression head trained at $\mathrm{IoU}=0.5$ often produces boxes with loose boundaries under stricter thresholds ($\mathrm{IoU}\ge 0.75$--$0.95$). Cascade R-CNN~\cite{cai2018cascade} addresses this with a sequence of $K$ refinement heads $f_1, f_2, \dots, f_K$ trained at progressively higher IoU thresholds ($0.5 \to 0.6 \to 0.7$):
+  \begin{equation}
+    \mathbf{b}^{(t)} = f_t\big(\mathbf{x},\, \mathbf{b}^{(t-1)}\big), \qquad t = 1, \dots, K,
+    \label{eq:cascade-refine}
+  \end{equation}
+  so that the tighter output boxes from stage $t-1$ provide well-matched inputs for the stricter threshold at stage $t$.
+\end{itemize}
 
-\subsection{Transformer-Based Detectors (DETR)}
-DETR~\cite{carion2020detr} formulates detection as set prediction: $N$ object queries pass through a Transformer decoder, each
-predicting either a box or ``no object.'' During training, predictions are matched one-to-one with ground truth via the Hungarian
-algorithm~\cite{kuhn1955hungarian}:
-\begin{equation}
-\hat\sigma = \arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i} \Big[-\lambda_{c}\,\hat p_{\sigma(i)}(c_i) + \lambda_{1}\,\|b_i-\hat b_{\sigma(i)}\|_1
-+ \lambda_{g}\,\mathcal{L}_{\mathrm{GIoU}}(b_i,\hat b_{\sigma(i)})\Big],
-\end{equation}
-eliminating the need for NMS. Deformable DETR~\cite{zhu2021deformable} replaces global attention with deformable attention, where
-each query samples a small set of points around a reference point across multiple feature scales, reducing complexity from quadratic
-to linear in pixel count and accelerating convergence by roughly $10\times$. DINO~\cite{zhang2023dino} introduces \emph{denoising
-queries}, feeding perturbed ground-truth boxes into the decoder during training to stabilize matching; these queries must be masked
-from standard queries via an attention mask. RT-DETR~\cite{zhao2024rtdetr,lv2024rtdetrv2} achieves real-time speed through an
-efficient hybrid multiscale encoder.
+\paragraph{Characteristics in DLA.} The R-CNN family delivers stable box boundaries thanks to RoI Align and multi-stage refinement, but depends heavily on anchor design, mandates NMS (which can erroneously suppress nested boxes in tables or forms), and primarily exploits local context within each RoI rather than full-page context.
 
-\subsection{Box and Classification Losses}
-\textbf{GIoU}~\cite{rezatofighi2019giou} extends IoU to non-overlapping boxes using their smallest enclosing box $C$:
-\begin{equation}
-\mathrm{GIoU}(A,B)=\mathrm{IoU}(A,B)-\frac{|C\setminus(A\cup B)|}{|C|},\qquad \mathcal{L}_{\mathrm{GIoU}}=1-\mathrm{GIoU}.
-\end{equation}
-\textbf{Focal loss} down-weights easy negatives to counter background--foreground imbalance. \textbf{Varifocal
-loss}~\cite{zhang2021varifocal} uses the IoU between predicted and ground-truth boxes as a soft classification target so that
-confidence scores reflect localization quality:
-\begin{equation}
-\mathcal{L}_{\mathrm{VFL}}(p,q)=\begin{cases}-q\big(q\log p+(1-q)\log(1-p)\big) & q>0\\ -\alpha p^\gamma\log(1-p) & q=0\end{cases}
-\end{equation}
-where $q$ is the target IoU. Per-class weights can be multiplied in to compensate for rare classes.
+\subsection{One-Stage Object Detectors}
+Unlike R-CNN, the YOLO family~\cite{redmon2016yolo} eliminates the RPN proposal stage entirely and directly predicts class probabilities and box coordinates across multi-scale feature grids $\{P_3, P_4, P_5\}$ in a single forward pass, achieving very high inference speed.
 
-\subsection{Duplicate Suppression and Box Fusion}
-\textbf{NMS} sorts boxes by descending score, retains the top box, suppresses all same-class boxes whose IoU with it exceeds a
-threshold, and repeats. \textbf{Soft-NMS}~\cite{bodla2017softnms} decays scores instead of hard-removing overlapping boxes.
-\textbf{Weighted Boxes Fusion}~\cite{solovyev2021wbf} clusters overlapping boxes (potentially from multiple models) and computes
-score-weighted coordinate averages. In documents, adjacent thin boxes (such as \textit{List-item} lines) exhibit low IoU even when
-overlapping significantly, and nested boxes (e.g., text inside a table cell) have low IoU despite content overlap; consequently,
-document post-processing often incorporates \emph{IoA} (intersection area divided by one box's area) alongside IoU.
+\begin{itemize}
+  \item \textbf{Shift to Anchor-Free Detection and Distribution Focal Loss (DFL):} Modern YOLO generations (such as YOLOv8/v10~\cite{wang2024yolov10} and document-specialized variants like \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo}) discard anchor boxes completely. Instead, each grid point $(x_c, y_c)$ directly predicts distances to the four edges $(l, t, r, b)$ as discrete probability distributions over $n+1$ integer bins $\{0, 1, \dots, n\}$ via \textbf{Distribution Focal Loss (DFL)}:
+  \begin{equation}
+    \hat{d} = \sum_{k=0}^{n} k \cdot P_k, \qquad
+    \mathcal{L}_{\text{DFL}}(P, y) = -\Big[(y_{i+1}-y)\log P_i + (y - y_i)\log P_{i+1}\Big],
+    \label{eq:yolo-dfl}
+  \end{equation}
+  where $y_i \le y \le y_{i+1}$ are the two bins bracketing the ground truth value $y$. This distributional representation effectively handles boundary ambiguity between text regions and surrounding whitespace margins on document pages.
+  \item \textbf{Task-Aligned Label Assignment (TAL) and Composite Loss:} Rather than static anchor-IoU assignment, modern YOLO uses a \emph{Task-Aligned Assigner} that selects the top-$m$ grid points with the highest alignment metric $t = s^\alpha \cdot u^\beta$ (where $s$ is the predicted classification score and $u=\mathrm{IoU}$ with the ground truth box), then optimizes a three-term composite loss:
+  \begin{equation}
+    \mathcal{L}_{\text{YOLO}} = \lambda_{\text{box}}\,\mathcal{L}_{\text{CIoU}}(\hat{\mathbf{b}}, \mathbf{b}) + \lambda_{\text{cls}}\,\mathcal{L}_{\text{BCE/VFL}}(s, t) + \lambda_{\text{dfl}}\,\mathcal{L}_{\text{DFL}}(P, y),
+    \label{eq:yolo-loss}
+  \end{equation}
+  where $\mathcal{L}_{\text{CIoU}} = 1 - \mathrm{IoU} + \frac{\rho^2(\hat{\mathbf{c}},\mathbf{c})}{d^2} + \alpha v$ jointly optimizes overlap area, center distance, and aspect ratio consistency.
+  \item \textbf{Dual Label Assignment toward NMS-Free Inference and Expanded Receptive Fields:} YOLOv10~\cite{wang2024yolov10} introduces \emph{Consistent Dual Assignments}, pairing a one-to-many head during training with a one-to-one head at inference to remove NMS. Document-oriented variants such as \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} add a hierarchical multi-scale convolutional block (\emph{Global-to-Local Controllable Receptive Module}) to better accommodate the extreme scale variation across page elements.
+\end{itemize}
 
-\subsection{Injecting Conditioning Information into Pretrained Networks}
-When attaching a new conditioning branch to a pretrained network, uninitialized features can disrupt learned representations during
-early training steps. ControlNet~\cite{zhang2023controlnet} employs zero-initialized convolutions, while
-Flamingo~\cite{alayrac2022flamingo} uses a $\tanh(\alpha)$ gate initialized at $\alpha=0$, ensuring that at step~0 the augmented
-network behaves identically to the base model and letting gradients determine the branch's contribution:
-\begin{equation}
-\tilde P = P + g\cdot f(\text{condition}),\qquad g^{(0)}=0.
-\label{eq:zerogate}
-\end{equation}
+\paragraph{Characteristics in DLA.} The YOLO family excels in real-time inference speed and strong geometric recall on visually distinct regions. However, owing to its purely visual nature and more limited global receptive field compared to Transformers, one-stage detectors often struggle to disambiguate visually similar classes with different semantic roles (such as \textit{Title} vs.\ \textit{Section-header}, or \textit{Caption} vs.\ \textit{Text}).
 
-\paragraph{Use in this project.} The detector families form the candidate pool for the detection module
-(Section~\ref{sec:mod-detect}); NMS, WBF, and IoA are post-processing candidates (Section~\ref{sec:mod-post});
-Equation~\eqref{eq:zerogate} underpins our book-context conditioning variants (Section~\ref{sec:bookctx}).
+\subsection{Transformer-Based Object Detectors}
+The DETR (DEtection TRansformer) family reformulates object detection as an end-to-end set prediction problem, removing anchor box dependencies and enabling global spatial relationship modeling across the entire document page.
 
-\section{Multimodal Models for Documents}
+\begin{itemize}
+  \item \textbf{Set Prediction and Hungarian One-to-One Matching (DETR):} DETR~\cite{carion2020detr} maps image features directly to a fixed set of $N$ \emph{object queries} via a Transformer Encoder--Decoder architecture. During training, each ground truth box $y_i=(c_i, \mathbf{b}_i)$ is uniquely matched to a prediction $\hat{y}_{\sigma(i)}$ via the Hungarian algorithm~\cite{kuhn1955hungarian}, minimizing the global matching cost:
+  \begin{equation}
+    \hat\sigma = \arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i=1}^{N} \Big[-\lambda_{c}\,\hat p_{\sigma(i)}(c_i) + \lambda_{1}\,\|\mathbf{b}_i-\hat{\mathbf{b}}_{\sigma(i)}\|_1 + \lambda_{g}\,\mathcal{L}_{\mathrm{GIoU}}(\mathbf{b}_i,\hat{\mathbf{b}}_{\sigma(i)})\Big],
+    \label{eq:hungarian}
+  \end{equation}
+  where $\mathcal{L}_{\mathrm{GIoU}} = 1 - \mathrm{IoU} + \frac{|C\setminus(\mathbf{b}\cup\hat{\mathbf{b}})|}{|C|}$~\cite{rezatofighi2019giou} maintains non-zero gradients even when two boxes do not intersect. Global self-attention allows every query to observe the entire page structure simultaneously (e.g., distinguishing a \textit{Page-header} at the top margin from a mid-page \textit{Section-header}), while one-to-one matching eliminates both anchors and NMS in principle.
+
+  \item \textbf{Multi-Scale Deformable Attention (Deformable DETR):} Full self-attention in the original DETR incurs $O((HW)^2)$ complexity, hindering scaling to high-resolution feature maps for small regions. Deformable DETR~\cite{zhu2021deformable} replaces it with \textbf{Multi-Scale Deformable Attention}, where each query $\mathbf{z}_q$ with reference point $\hat{\mathbf{p}}_q \in [0,1]^2$ samples only $K$ learned offset locations across $L$ feature levels $\{\mathbf{F}_l\}_{l=1}^{L}$:
+  \begin{equation}
+    \mathrm{MSDeformAttn}\big(\mathbf{z}_q, \hat{\mathbf{p}}_q, \{\mathbf{F}_l\}_{l=1}^{L}\big) =
+    \sum_{m=1}^{M}\mathbf{W}_m \left[\sum_{l=1}^{L}\sum_{k=1}^{K} A_{mlqk}\,\mathbf{W}'_m\,\mathbf{F}_l\!\big(\phi_l(\hat{\mathbf{p}}_q)+\Delta\mathbf{p}_{mlqk}\big)\right],
+    \label{eq:msdeform}
+  \end{equation}
+  where $A_{mlqk}$ are normalized attention weights and $\Delta\mathbf{p}_{mlqk}$ are learned spatial offsets. Complexity drops to linear $O(N\cdot L\cdot K)$, enabling effective exploitation of multiple feature resolutions simultaneously.
+
+  \item \textbf{Convergence Acceleration and Matching Stability:} Subsequent DETR variants such as DINO~\cite{zhang2023dino} boost convergence speed and accuracy through three core mechanisms: (i) \textbf{Contrastive DeNoising (CDN)} injects positive and negative noisy ground truth queries to stabilize Hungarian matching and teach the network to reject near-duplicate false boxes; (ii) \textbf{Mixed Query Selection} initializes reference coordinates from the top-$K$ most salient encoder locations while retaining learnable content queries; and (iii) \textbf{Look Forward Twice} allows gradients from later decoder layers to backpropagate and refine box coordinates predicted by earlier layers.
+
+  \item \textbf{Loss Functions and Boundary Refinement Advances on DETR:}
+  \begin{itemize}
+    \item \emph{Classification--Localization Quality Alignment (VFL / MAL):} To reduce misalignment between classification scores and IoU accuracy, Varifocal Loss~\cite{zhang2021varifocal} and Matchability-Aware Loss (MAL)~\cite{huang2025deim} directly use $\mathrm{IoU}$ as a soft classification target $q$:
+    \begin{equation}
+      \mathcal{L}_{\text{MAL}}(p, q) =
+      \begin{cases}
+        -q^\gamma\log p - (1-q^\gamma)\log(1-p), & q>0, \\
+        -p^\gamma\log(1-p), & q=0.
+      \end{cases}
+      \label{eq:mal-theory}
+    \end{equation}
+    \item \emph{Minimum Point Distance IoU (MPDIoU):} Proposed in~\cite{ma2023mpdiou} and frequently paired with Align-DETR~\cite{cai2024aligndetr}, MPDIoU directly minimizes the Euclidean distances between the top-left and bottom-right corner pairs of predicted and ground truth boxes:
+    \begin{equation}
+      \mathcal{L}_{\text{MPDIoU}} = 1 - \mathrm{IoU} + \frac{d_1^2 + d_2^2}{W^2 + H^2},
+      \label{eq:mpdiou-theory}
+    \end{equation}
+    overcoming GIoU gradient saturation when layout boxes are nested or concentric.
+    \item \emph{Fine-grained Distribution Refinement (FDR) and Self-Distillation (GO-LSD):} Following D-FINE~\cite{peng2025dfine}, instead of regressing a single scalar coordinate, each decoder layer iteratively refines discrete probability distributions over the four edge offsets $\Delta e^{(\ell)} = \sum_{k} W_k\,\mathrm{pr}_k^{(\ell)}(e)$, while using the final decoder layer as a ``teacher'' to self-distill distributions back to earlier layers via IoU-weighted KL divergence.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Vision--Language Models}
+Unlike the three specialized detector families above, Vision--Language Models (VLMs) unify visual understanding and structured document generation into a single end-to-end autoregressive architecture consisting of three sequential components:
+\begin{itemize}
+  \item \textbf{Visual Encoder and Multimodal Projector:} A page image $I$ is partitioned into a grid of image \emph{patches} or dynamic multi-resolution tiles, encoded by a Vision Transformer into a sequence of visual vectors $\mathbf{E}_v(I) \in \mathbb{R}^{M \times d_v}$, and projected via an adapter layer (\emph{Projector / MLP Adapter}) into the embedding space of a Large Language Model (LLM).
+  \item \textbf{Autoregressive Decoder with Causal Self-Attention:} The visual token sequence is concatenated with a text \emph{prompt} $x$ and passed through Transformer decoder layers employing causally masked self-attention with mask $M$:
+  \begin{equation}
+    \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V.
+    \label{eq:vlm-attn}
+  \end{equation}
+  \item \textbf{Formulating Layout as Discrete Sequence Generation:} Continuous coordinates of each layout region are quantized into integer tokens within a normalized reference grid (e.g., $0\text{--}1000$) and serialized alongside class labels into a structured string (JSON, HTML, or Markdown). The model optimizes next-token \emph{Cross-Entropy} loss over the output sequence $y_{1:T}$:
+  \begin{equation}
+    P_\theta(y_{1:T} \mid I, x) = \prod_{t=1}^{T} P_\theta\!\big(y_t \mid y_{<t},\, \mathbf{E}_v(I),\, x\big), \qquad
+    \mathcal{L}_{\text{VLM}} = -\sum_{t=1}^{T}\log P_\theta\!\big(y_t \mid y_{<t},\, \mathbf{E}_v(I),\, x\big).
+    \label{eq:vlm-loss}
+  \end{equation}
+\end{itemize}
+
+\paragraph{Characteristics in DLA.} VLMs offer the advantage of reading semantics directly from pixels without requiring a pre-extracted text layer and can jointly output both text content and layout structure. However, token-by-token autoregressive decoding causes latency to grow linearly with page text density (substantially slower than dedicated detectors), coordinate quantization degrades boundary tightness at strict thresholds, the absence of standardized per-box ranking confidence scores complicates $\mathrm{mAP}$ evaluation, and long pages are prone to repetition or missed regions.
+
+\begin{table}[htbp]
+\centering
+\caption{Theoretical comparison of four model families for Document Layout Analysis}
+\label{tab:3families-theory}
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{2.3cm}L{2.85cm}L{2.95cm}L{3.15cm}L{3.15cm}}
+\toprule
+\textbf{Criterion} & \textbf{R-CNN Family} & \textbf{YOLO Family} & \textbf{DETR Family} & \textbf{VLM Family} \\ \midrule
+Prediction mechanism & RPN, anchor boxes, and RoI Align & Anchor-free multi-scale grid and DFL & Object queries and deformable attention & Autoregressive sequence generation of label and coordinate tokens \\
+Assignment and deduplication & Static IoU threshold and mandatory NMS & Dynamic TAL assignment and NMS or NMS-free & Hungarian one-to-one matching without NMS & No box matching or NMS required \\
+Spatial context & Local within each RoI & Local to semi-global CNN receptive field & Global self-attention across the full page & Global self-attention combined with language \\
+Strengths in DLA & Crisp box boundaries via multi-stage refinement & Very high speed and strong geometric recall & Distinguishes semantically close classes; easy multimodal extension & Direct semantic understanding without a PDF text layer \\
+Main limitations & Anchor dependency; lacks full-page context & Confuses context-dependent near-synonym classes & Higher compute than YOLO at high resolution & Very high latency, boundary drift, and no mAP scores \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section{Multimodal Feature Fusion and Neutral Conditioning}
 \label{sec:th-multimodal}
 
-Documents carry three information modalities: visual appearance, textual content, and 2D text coordinates. Multimodal document
-models rely on Transformer attention:
+\subsection{Multimodal Feature Fusion}
+Document pages simultaneously carry visual cues and two-dimensional textual information. Rather than relying on heavy generative language models, feature-level fusion (exemplified by \code{M2Doc}~\cite{zhang2024m2doc}) encodes the coordinates and semantic features of text cells into spatially aligned 2D maps and fuses them directly into the visual feature hierarchy of an object detector (via early fusion into feature levels and late fusion into decoder queries). This paradigm retains the speed and coordinate precision of object detectors while leveraging textual cues to disambiguate semantically close classes such as \textit{Title}, \textit{Section-header}, \textit{Caption}, and \textit{Footnote}.
+
+\subsection{Neutral Conditioning Principle}
+When adding a new feature branch to a pretrained detector, random initialization can perturb the learned feature distribution and disrupt prior convergence. Initializing the gating scalar or final projection layer to zero (in the spirit of ControlNet~\cite{zhang2023controlnet} and Flamingo~\cite{alayrac2022flamingo}):
 \begin{equation}
-\mathrm{Attn}(Q,K,V)=\mathrm{softmax}\Big(\frac{QK^\top}{\sqrt{d}}+M\Big)V,
+  \tilde{\mathbf{F}} = \mathbf{F} + \tanh(\alpha)\,\psi(\text{condition}), \qquad \alpha^{(0)} = 0,
+  \label{eq:zerogate}
 \end{equation}
-where $M$ is an additive attention mask ($-\infty$ at blocked positions). LayoutLM~\cite{xu2020layoutlm} adds 2D bounding-box
-embeddings $(x_0,y_0,x_1,y_1)$ for each word to BERT~\cite{devlin2019bert} token embeddings.
-LayoutLMv3~\cite{huang2022layoutlmv3} jointly encodes text tokens and image patches, pretrained with Masked Language Modeling (MLM),
-Masked Image Modeling (MIM), and Word--Patch Alignment (WPA); used as a Cascade R-CNN backbone, it achieves strong results on
-PubLayNet. DocFormer~\cite{appalaraju2021docformer} fuses all three modalities via multimodal self-attention without requiring a
-pretrained object detector. A shared limitation is the requirement for word-level text and coordinates---requiring either a PDF text
-layer or running OCR \emph{before} layout analysis---which increases latency and introduces a circular dependency with OCR in the
-pipeline.
+guarantees that the extended model matches the base network identically at optimization step $t=0$ and opens the gate to auxiliary signals only when gradients confirm that the new branch reduces the loss.
 
-\paragraph{Use in this project.} Explains why M2Doc (image + text) achieves higher accuracy at higher latency and requires
-\code{pdf\_cells} (Section~\ref{sec:res-baselines}), informing the ``with vs.\ without text'' trade-off in detector selection.
-
-\section{Evaluation Metrics}
-\label{sec:th-metrics}
-
-\paragraph{IoU.} $\mathrm{IoU}(A,B)=|A\cap B|/|A\cup B|$. A prediction matches a ground-truth box when its IoU exceeds a threshold
-$\tau$.
-
-\paragraph{Precision, Recall, and F1.} After one-to-one matching between predictions and ground truth at threshold $\tau$:
-\begin{equation}
-P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}.
-\end{equation}
-\emph{Strict} matching requires identical class labels; \emph{Loose} matching considers location only. \emph{Micro} averaging sums
-TP, FP, and FN across all classes (dominated by frequent classes), whereas \emph{macro} averaging averages per-class F1 scores
-(sensitive to rare classes).
-
-\paragraph{AP and mAP.} For each class, sorting predictions by descending confidence yields a precision--recall curve whose
-interpolated area is AP. The COCO standard~\cite{lin2014coco} evaluates 101 recall points:
-\begin{equation}
-\mathrm{AP}_c(\tau)=\frac{1}{101}\sum_{r\in\{0,0.01,\dots,1\}}\max_{\tilde r\ge r} P(\tilde r),\qquad
-\mathrm{mAP}=\frac{1}{|\mathcal{C}|}\sum_{c}\frac{1}{10}\sum_{\tau\in\{0.50,\dots,0.95\}}\mathrm{AP}_c(\tau).
-\end{equation}
-mAP@0.5 (AP50) evaluates only $\tau=0.5$, whereas mAP@0.5:0.95 averages across 10 thresholds and rewards tight localization. Two
-caveats are critical: (i) AP requires meaningful ranking confidence scores---for generative VLMs without box confidences, AP is
-largely uninformative; and (ii) AP lightly penalizes low-score false positives, whereas F1 at a fixed score threshold penalizes them
-directly. Because the two metrics can rank methods differently, we report both.
-
-\paragraph{Performance Metrics.} Per-page inference latency (mean, median, 95th percentile), throughput (pages/second), and peak RAM
-and VRAM usage. Latency is measured after GPU synchronization and excludes model-loading time.
-
-\paragraph{Use in this project.} These metrics form the pipeline's unified evaluation suite (Section~\ref{sec:eval-framework}),
-extended with custom split/merge error diagnostics.
-
-\section{Reading Order}
+\section{Spatial Geometric Post-Processing and Confidence Calibration}
+\label{sec:th-postproc}
 \label{sec:th-reading}
 
-Reading order is a permutation of text-bearing regions on a page. The \textbf{XY-cut} algorithm~\cite{nagy1984xycut} recursively
-partitions a page along the largest horizontal or vertical whitespace gap, yielding reading order via tree traversal (top-to-bottom,
-left-to-right). For complex layouts, pairwise precedence constraints (``region $a$ precedes region $b$'') can be represented as a
-directed graph and resolved via \textbf{topological sorting} (Kahn's algorithm), paired with a deterministic cycle-breaking rule
-when constraints conflict. Learned reading-order models (such as the pointer network in PP-DocLayoutV2~\cite{sun2025ppdoclayout})
-predict region ranks directly.
+Raw outputs from layout detectors typically benefit from a geometric and probabilistic post-processing layer to improve boundary tightness and prediction reliability:
 
-\paragraph{Use in this project.} Forms the candidate methods for the ordering step in post-processing (Section~\ref{sec:mod-post});
-our prototype adopts the topological sort implemented in Method~2.
+\begin{itemize}
+  \item \textbf{Deduplication, Box Fusion (NMS / WBF), and IoA Containment Filtering:} \textbf{NMS} suppresses overlapping boxes based on an $\mathrm{IoU}$ threshold, but on documents it can erroneously discard valid nested regions or fail to combine complementary strengths of multiple detectors. \textbf{Weighted Boxes Fusion (WBF)}~\cite{solovyev2021wbf} addresses this by merging clusters of overlapping boxes via confidence-weighted coordinate averaging. Additionally, containment filtering based on Intersection over Area of the smaller box, $\mathrm{IoA}(\mathbf{b}_1,\mathbf{b}_2) = \frac{|\mathbf{b}_1\cap \mathbf{b}_2|}{\min(|\mathbf{b}_1|,|\mathbf{b}_2|)}$, removes redundant engulfed boxes while preserving valid nested structures between document regions.
+  \item \textbf{Monotonic Probability Calibration (Isotonic Calibration):} Confidence scores output by deep neural networks are often \emph{miscalibrated} across classes with heavily skewed frequencies. \emph{Isotonic Regression}~\cite{zadrozny2002calibration} learns a non-parametric monotonically non-decreasing mapping $\hat{p} = g_c(s)$ per class $c$ minimizing squared error against actual match labels, ensuring confidence scores accurately reflect true correctness probabilities prior to AP ranking and box fusion.
+  \item \textbf{Digital Text-Cell Boundary Snapping:} For born-digital documents with available PDF text-cell coordinates, predicted box boundaries for text-bearing classes can be snapped to the tight bounding hull of enclosed text cells (satisfying an $\mathrm{IoA}$ overlap threshold). This technique eliminates sub-pixel boundary offsets and reduces the risk of clipping characters when cropped regions are passed to downstream OCR modules.
+\end{itemize}

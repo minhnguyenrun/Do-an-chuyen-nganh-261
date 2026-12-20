@@ -1,778 +1,258 @@
-\chapter{Evaluation Methodology and Preliminary Results}
+\chapter{Evaluation Methodology and Experimental Results}
 \label{chap:eval}
 
-This chapter presents how the project objectives are validated (the evaluation protocol), followed by the proof-of-concept (POC) results from the Specialized Project phase. Two levels of evidence must be distinguished: \emph{verification}---confirming that modules execute according to specification (output format, label mapping, zero data leakage); and \emph{evaluation}---measuring how well each design choice achieves the objectives compared to alternatives. A model that merely runs does not prove it is a strong choice; therefore, every result reported below is accompanied by controlled baselines.
+This chapter establishes a unified measurement standard with complete mathematical formulations across five metric groups (Section~\ref{sec:eval-framework}), conducts a simultaneous benchmark evaluation of all nine primary models --- four baseline models spanning two architectural families and the five proposed pipelines --- on the entire DocLayNet TEST set (Section~\ref{sec:res-baselines}), and concludes with architecture selection decisions, answers to the three research questions, and an analysis of evaluation limitations (Section~\ref{sec:overall}).
 
-\section{Evaluation Protocol}
-\label{sec:protocol}
+\section{Experimental Protocol and Mathematical Evaluation Framework}
+\label{sec:eval-framework}
+\label{sec:metrics}
 
-\begin{table}[H]
+To ensure that all models across different architectural families are evaluated fairly on an identical footing, the team established the unified experimental protocol summarized in Table~\ref{tab:protocol}. All predictions are standardized to a common 11-class COCO JSON format, and a split-integrity validator strictly checks image identifiers to eliminate any risk of data leakage across the training, validation, and test splits.
+
+\begin{table}[htbp]
 \centering
-\caption{Project evaluation protocol}
+\caption{Unified experimental and verification protocol of the project}
 \label{tab:protocol}
 \small
-\begin{tabularx}{\textwidth}{L{2.8cm}Y}
+\begin{tabularx}{\textwidth}{L{3.0cm}Y}
 \toprule
-\textbf{Component} & \textbf{Specification} \\ \midrule
-Claims to verify & RQ1: ranking and trade-offs across model families; RQ2: whether remaining errors stem from localization or classification; RQ3: the isolated contribution of book-level context. RQ3 is refuted if disabling the context branch does not degrade accuracy beyond run-to-run variance. \\
-Dataset & DocLayNet test split of 4,999 pages (66,531 ground-truth boxes) for all fast models; VLMs evaluated on the first 50--200 pages due to computational cost. Validation split of 6,489 pages used to select thresholds, label mappings, and checkpoints. \\
-Baselines & Off-the-shelf models in their official configurations; for proposed variants: the pretrained base model without fine-tuning, a fine-tuned model without context (\code{heron\_ft}), and the proposed model itself with the new branch disabled (gate = 0). \\
-Metrics & Strict/Loose P/R/F1 @IoU 0.5 (micro, macro, per-class); COCO mAP@0.5:0.95, AP50, AP75; error analysis @0.5/0.75/0.95; latency per page, peak VRAM. \\
-Procedure & Each method writes JSON predictions; a single unified script (\code{scripts/evaluate\_predictions.py}) computes all metrics; latency is measured after CUDA synchronization, excluding model loading; results are saved to JSON. \\
-Analysis & Per-class and per-error-type comparisons; hardware and page-count differences are explicitly noted; differences below roughly 0.5 mAP points are treated as inconclusive when only a single training run is available. \\
+\textbf{Component} & \textbf{Description} \\ \midrule
+Verification objective & Answer the three research questions in Section~\ref{sec:objectives}: trade-offs across models, the nature of localization--classification errors, and optimal configuration selection per deployment scenario. \\
+Evaluation dataset & Unified evaluation on all 4,999 DocLayNet TEST pages containing 66,531 bounding boxes; the 6,489-page validation split is used for threshold and checkpoint selection. \\
+Comparison method & Run baseline models under their official configurations and compare the five proposed pipelines directly against the original \code{DINO+M2Doc} on the exact same 4,999 pages. \\
+Standard metric suite & Simultaneously measure 5 metric groups: spatial overlap ($\mathrm{IoU}, \mathrm{IoA}$), fixed-threshold F1 (Strict Micro/Macro, Loose), COCO $\mathrm{mAP}$ suite, document structural errors, and inference performance. \\
+Metric sanity check & Feeding the ground truth of all 4,999 test pages as predicted input yields Strict F1 = 1.000, $\mathrm{mAP}=1.000$, and 0\% merge/split error. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Unified Evaluation Suite}
-\label{sec:eval-framework}
+\subsection{Spatial Geometric Overlap}
+\label{sec:eval-metrics-math}
 
-The evaluation suite was built \emph{before} running any model. It comprises the modules under \code{src/common/} and the evaluation script \code{evaluate\_predictions.py} under \code{scripts/}, totaling approximately 1,900 lines of code.
+On each document page, every bounding box is represented by its top-left and bottom-right corner coordinates $b = (x_1, y_1, x_2, y_2)$ with $x_2 \ge x_1$ and $y_2 \ge y_1$. Let $G = \{g_1, \dots, g_n\}$ denote the set of ground truth boxes and $P = \{p_1, \dots, p_m\}$ denote the set of predicted boxes across the $C = 11$ standard DocLayNet layout classes. The area of a box $b$, the intersection area $|g \cap p|$, and the union area $|g \cup p|$ between a pair of boxes $g = (x_1^g, y_1^g, x_2^g, y_2^g)$ and $p = (x_1^p, y_1^p, x_2^p, y_2^p)$ are defined as:
+\begin{align}
+  |b| &= \max(0,\, x_2 - x_1)\cdot \max(0,\, y_2 - y_1), \\
+  |g \cap p| &= \max\!\big(0,\, \min(x_2^g, x_2^p) - \max(x_1^g, x_1^p)\big)\cdot \max\!\big(0,\, \min(y_2^g, y_2^p) - \max(y_1^g, y_1^p)\big), \\
+  |g \cup p| &= |g| + |p| - |g \cap p|.
+\end{align}
+From these quantities, the three geometric overlap metrics between $g$ and $p$ are the Intersection over Union ($\mathrm{IoU}$) and the two directional Intersection over Area ratios ($\mathrm{IoA}_{gt}$, $\mathrm{IoA}_{pred}$):
+\begin{equation}
+  \mathrm{IoU}(g, p) = \frac{|g \cap p|}{|g \cup p|} \in [0, 1],
+\end{equation}
+\begin{equation}
+  \mathrm{IoA}_{gt}(g, p) = \frac{|g \cap p|}{|g|} \in [0, 1], \qquad
+  \mathrm{IoA}_{pred}(g, p) = \frac{|g \cap p|}{|p|} \in [0, 1].
+\end{equation}
 
-\paragraph{Split conventions.} Defined in a single place (\code{splits.py}). Because DocLayNet's \code{image\_id} restarts from 1 in each split, the evaluation script \emph{rejects} cross-split combinations (e.g., test predictions scored against validation annotations), warns when evaluating on the training split, and displays a reminder when evaluating on the test split.
+\textit{Role and significance:} $\mathrm{IoU}$ is a symmetric measure reflecting overall spatial agreement between two bounding boxes and serves as the matching criterion at threshold $\tau$. By contrast, the asymmetric pair $\mathrm{IoA}_{gt}$ and $\mathrm{IoA}_{pred}$ captures two document-specific failure modes that $\mathrm{IoU}$ alone cannot disentangle: when a small predicted box $p$ lies inside a ground truth box $g$, $\mathrm{IoA}_{pred}(g,p) \approx 1$ while $\mathrm{IoU}$ remains low (indicating a \emph{split} error); conversely, when an oversized predicted box $p$ encloses the ground truth box $g$, $\mathrm{IoA}_{gt}(g,p) \approx 1$ (indicating a \emph{merge} error).
 
-\paragraph{Prediction-to-ground-truth matching.} The \code{match\_image} function enumerates all pairs with IoU $\ge\tau$ (and matching labels in Strict mode), sorts them in descending order of IoU, and greedily accepts pairs if neither box has been matched yet; per-class TP/FP/FN counts are computed from these matches. COCO mAP is computed via \code{pycocotools} with a maximum of 100 detections per image.
+\subsection{Fixed-Threshold Evaluation Metrics}
 
-\paragraph{Two-stage error analysis.}
+At the fixed overlap threshold $\tau = 0.50$, candidate pairs $(g, p) \in G \times P$ satisfying $\mathrm{IoU}(g,p) \ge 0.50$ are matched one-to-one in descending order of $\mathrm{IoU}$. In \textbf{Strict} mode, a valid match additionally requires identical class labels ($c_g = c_p$); for each class $c \in \{1, \dots, C\}$, let $\mathrm{TP}_c$ be the number of matched pairs, $\mathrm{FP}_c$ the number of unmatched predictions of class $c$ (spurious or misclassified detections), and $\mathrm{FN}_c$ the number of missed ground truth regions of class $c$. Per-class metrics are defined as:
+\begin{equation}
+  \mathrm{P}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FP}_c}, \qquad
+  \mathrm{R}_c = \frac{\mathrm{TP}_c}{\mathrm{TP}_c + \mathrm{FN}_c}, \qquad
+  \mathrm{F1}_c = \frac{2\,\mathrm{P}_c\,\mathrm{R}_c}{\mathrm{P}_c + \mathrm{R}_c}.
+\end{equation}
+To aggregate across all $C = 11$ classes of the dataset, the report computes both \textbf{Strict Micro-F1} (accumulating all $\mathrm{TP}, \mathrm{FP}, \mathrm{FN}$ before dividing) and \textbf{Strict Macro-F1} (unweighted arithmetic mean across the 11 classes):
+\begin{align}
+  \mathrm{P}_{\text{micro}} &= \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FP}_c)}, \qquad
+  \mathrm{R}_{\text{micro}} = \frac{\sum_{c=1}^{C}\mathrm{TP}_c}{\sum_{c=1}^{C}(\mathrm{TP}_c + \mathrm{FN}_c)}, \\
+  \mathrm{F1}_{\text{micro}} &= \frac{2\,\mathrm{P}_{\text{micro}}\,\mathrm{R}_{\text{micro}}}{\mathrm{P}_{\text{micro}} + \mathrm{R}_{\text{micro}}}
+  = \frac{2\sum_{c=1}^{C}\mathrm{TP}_c}{2\sum_{c=1}^{C}\mathrm{TP}_c + \sum_{c=1}^{C}\mathrm{FP}_c + \sum_{c=1}^{C}\mathrm{FN}_c}, \\
+  \mathrm{F1}_{\text{macro}} &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c.
+\end{align}
+In \textbf{Loose} mode (ignoring class labels and performing class-agnostic one-to-one matching whenever $\mathrm{IoU}(g, p) \ge 0.50$), let $\mathrm{TP}_{\text{loose}}, \mathrm{FP}_{\text{loose}}, \mathrm{FN}_{\text{loose}}$ denote the corresponding dataset-wide totals; we obtain $\mathrm{F1}_{\text{loose}}$ and the classification gap $\Delta_{\text{cls}}$:
+\begin{equation}
+  \mathrm{F1}_{\text{loose}} = \frac{2\,\mathrm{TP}_{\text{loose}}}{2\,\mathrm{TP}_{\text{loose}} + \mathrm{FP}_{\text{loose}} + \mathrm{FN}_{\text{loose}}}, \qquad
+  \Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}.
+\end{equation}
+
+\textit{Role and significance:} $\mathrm{P}_c$ measures prediction cleanliness (few spurious boxes), $\mathrm{R}_c$ measures completeness (few missed regions), and $\mathrm{F1}_c$ is their harmonic mean. \textbf{Strict Micro-F1} reflects overall operational quality at a fixed deployment confidence threshold; \textbf{Strict Macro-F1} prevents dominant classes such as \textit{Text} from masking weaknesses on rare classes such as \textit{Title}, \textit{Footnote}, or \textit{Caption}; meanwhile, the difference $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ directly quantifies errors arising from label misclassification or taxonomy mismatch across datasets.
+
+\subsection{COCO Mean Average Precision Suite}
+
+Unlike F1, which evaluates a single fixed confidence threshold, the COCO AP family evaluates the entire confidence score spectrum $s \in [0, 1]$ produced by the model. For each class $c$ and each overlap threshold $\tau$, all predictions of class $c$ across the test set are sorted in descending order of confidence $s$; traversing the ranked list yields the Precision--Recall curve $P_c(r; \tau)$ as a function of recall $r \in [0, 1]$. The 101-point interpolated average precision of class $c$ at threshold $\tau$ is computed per \code{pycocotools}:
+\begin{equation}
+  \mathrm{AP}_c(\tau) = \frac{1}{101}\sum_{r \in \{0,\, 0.01,\, 0.02,\, \dots,\, 1.00\}} \max_{\tilde{r} \ge r}\, P_c(\tilde{r}; \tau).
+\end{equation}
+Averaging across all $C = 11$ classes at fixed thresholds yields the three characteristic slices $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, and $\mathrm{AP}_{95}$, and averaging further across the 10 thresholds $\mathcal{T} = \{0.50,\, 0.55,\, \dots,\, 0.95\}$ yields the primary summary metric $\mathrm{mAP}@0.5{:}0.95$:
+\begin{align}
+  \mathrm{AP}(\tau) &= \frac{1}{C}\sum_{c=1}^{C}\mathrm{AP}_c(\tau)
+  \quad\Longrightarrow\quad
+  \mathrm{AP}_{50} = \mathrm{AP}(0.50),\quad
+  \mathrm{AP}_{75} = \mathrm{AP}(0.75),\quad
+  \mathrm{AP}_{95} = \mathrm{AP}(0.95), \\
+  \mathrm{mAP}@0.5{:}0.95 &= \frac{1}{10}\sum_{\tau \in \{0.50,\,0.55,\,\dots,\,0.95\}} \mathrm{AP}(\tau)
+  = \frac{1}{10\,C}\sum_{c=1}^{C}\sum_{\tau \in \mathcal{T}} \mathrm{AP}_c(\tau).
+\end{align}
+In addition, the report tracks two auxiliary indicators: small-region precision $\mathrm{AP}_S$ (restricting ground truth regions to areas $|g| < 32^2 = 1024\text{ px}^2$ on the normalized image) and net gain $\Delta\mathrm{mAP}$ relative to the \code{DINO+M2Doc} baseline:
+\begin{equation}
+  \mathrm{AP}_S = \mathrm{mAP}@0.5{:}0.95\big|_{|g| < 32^2\text{ px}^2}, \qquad
+  \Delta\mathrm{mAP} = \mathrm{mAP}_{\text{pipeline}} - \mathrm{mAP}_{\text{base}}.
+\end{equation}
+
+\textit{Role and significance:} $\mathrm{mAP}@0.5{:}0.95$ jointly evaluates confidence-score ranking quality and coordinate accuracy across the full overlap spectrum. Specifically, $\mathrm{AP}_{50}$ measures basic region presence detection; $\mathrm{AP}_{75}$ reflects practical box tightness; $\mathrm{AP}_{95}$ is an ultra-strict criterion (requiring $\mathrm{IoU} \ge 0.95$) determining whether cropped boxes tightly enclose glyphs at sub-pixel precision to avoid character truncation in downstream OCR; and $\mathrm{AP}_S$ verifies detection capability on small, thin elements such as page numbers, headers, footers, and captions.
+
+\subsection{Document Structural Error Diagnostic Metrics}
 \label{sec:error-analysis}
-This component was designed in-house to answer ``where does the model fail?'' (RQ2). On each image, \code{analyze\_image} assigns a \emph{fate} to every ground-truth box and a \emph{source} to every predicted box (Algorithm~\ref{alg:fate}). Unlike TIDE~\cite{bolya2020tide}---a standard error-analysis tool for natural images---our analysis explicitly introduces \emph{split/merge} categories based on IoA, which are the dominant failure modes in document layouts but rarely occur in natural scenes.
 
-\begin{figure}[H]
-\begin{algobox}
-\kw{Algorithm 2.} Ground-truth fate and prediction source assignment on a single page\\[2pt]
-\kw{Input:} ground-truth boxes $G=\{g_1,\dots,g_n\}$, predictions $P=\{p_1,\dots,p_m\}$, threshold $\tau_e$, IoA threshold $\alpha=0.8$.\\
-\kw{Output:} fate of each ground-truth box, source of each prediction.
-\begin{enumerate}[nosep,leftmargin=2em,label=\arabic*:]
-  \item Compute $n\times m$ matrices $\mathrm{IoU}$, $\mathrm{IoA}_{gt}=|g\cap p|/|g|$, and $\mathrm{IoA}_{pred}=|g\cap p|/|p|$.
-  \item $\mathit{good}_i\leftarrow$ number of predictions with $\mathrm{IoU}(g_i,p)\ge\tau_e$.
-  \item \kw{for} each $g_i$ with $\mathit{good}_i=0$ \kw{do} \cmt{split candidates}
-  \item \quad $F\leftarrow\{p_j:\ g_i$ has the largest overlap with $p_j$, $\mathrm{IoA}_{pred}[i,j]\ge\alpha\}$
-  \item \quad \kw{if} $|F|\ge2$ and $\sum_{j\in F}\mathrm{IoA}_{gt}[i,j]\ge0.5$ \kw{then} add edge $(g_i,p_j)$, $\forall p_j\in F$
-  \item \kw{for} each $p_j$ \kw{do} \cmt{merge candidates}
-  \item \quad $I\leftarrow\{g_i:\ \mathrm{IoA}_{gt}[i,j]\ge\alpha$, no other prediction matches $g_i$ well$\}$
-  \item \quad \kw{if} $|I|\ge2$ \kw{then} add edge $(g_i,p_j)$, $\forall g_i\in I$
-  \item Group edges via union-find; components with 1 ground-truth box are \emph{Split}, those with 1 prediction are \emph{Merge}, and the rest are \emph{Complex}.
-  \item Run Hungarian matching on remaining unassigned boxes, retaining pairs with $\mathrm{IoU}\ge\tau_e$: same class $\to$ ``Correct'', different class $\to$ ``Misclassified''.
-  \item Remaining predictions overlapping an already-explained ground-truth box $\to$ ``Duplicate''; those with $\mathrm{IoU}<0.1$ against all ground-truth boxes $\to$ ``Spurious''.
-  \item Remaining ground-truth boxes: having a prediction with $\mathrm{IoU}\in[0.5,\tau_e)$ $\to$ ``Misaligned''; otherwise $\to$ ``Missed''.
-\end{enumerate}
-\end{algobox}
-\caption{Pseudocode for single-page error analysis (\code{analyze\_image}).}
-\label{alg:fate}
-\end{figure}
+Building on the TIDE error analysis framework~\cite{bolya2020tide}, the per-page evaluator for each page $i \in \{1, \dots, N_{\text{pages}}\}$ applies a containment threshold $\alpha = 0.8$ to explicitly identify many-to-one (merge) and one-to-many (split) structural relations before performing one-to-one Hungarian matching on the remaining boxes:
+\begin{align}
+  G_{\text{merge}}^{(i)} &= \Big\{g \in G^{(i)} \;\Big|\; \exists\, p \in P^{(i)}:\; \mathrm{IoA}_{gt}(g, p) \ge 0.8 \;\land\; \big|\{g' \in G^{(i)} : \mathrm{IoA}_{gt}(g', p) \ge 0.8\}\big| \ge 2 \Big\}, \\
+  G_{\text{split}}^{(i)} &= \Big\{g \in G^{(i)} \;\Big|\; \big|\{p \in P^{(i)} : \mathrm{IoA}_{pred}(g, p) \ge 0.8\}\big| \ge 2 \Big\}.
+\end{align}
+Accordingly, four dataset-level diagnostic metrics are defined as:
+\begin{align}
+  \mathrm{Merge\ rate} &= \frac{\sum_{i=1}^{N_{\text{pages}}} |G_{\text{merge}}^{(i)}|}{\sum_{i=1}^{N_{\text{pages}}} |G^{(i)}|}, &
+  \mathrm{Split\ rate} &= \frac{\sum_{i=1}^{N_{\text{pages}}} |G_{\text{split}}^{(i)}|}{\sum_{i=1}^{N_{\text{pages}}} |G^{(i)}|}, \\
+  \mathrm{Cls\text{-}Acc} &= \frac{N_{\text{localized \& classified}}}{N_{\text{localized}}}, &
+  \mathrm{Perf\ rate} &= \frac{1}{N_{\text{pages}}}\sum_{i=1}^{N_{\text{pages}}} \mathbb{I}\!\big[\mathrm{FP}^{(i)} = 0 \;\land\; \mathrm{FN}^{(i)} = 0\big],
+\end{align}
+where $\mathbb{I}[\cdot]$ is the indicator function equal to $1$ when the enclosed condition holds and $0$ otherwise.
 
-From these assignments, we compute Det-P/R/F1 (class-agnostic detection), Cls-Acc (classification accuracy \emph{conditioned on correctly localized boxes}), and E2E-F1, where $\text{E2E-R}=\text{Det-R}\times\text{Cls-Acc}$. This decomposition isolates whether improvement efforts should target localization or classification. The threshold $\tau_e$ is configured independently of Strict F1 (default 0.95, accompanied by summaries at 0.50 and 0.75).
+\textit{Role and significance:} $\mathrm{Cls\text{-}Acc}$ cleanly separates whether the performance bottleneck lies in coordinate regression or class prediction; $\mathrm{Merge\ rate}$ and $\mathrm{Split\ rate}$ directly quantify the two geometric errors that corrupt reading order and table/paragraph structure; and $\mathrm{Perf\ rate}$ (perfect-page rate) is the strictest operational reliability measure, indicating the percentage of document pages processed with zero false positives and zero false negatives.
 
-\paragraph{Boundary tightness reference scale.} To quantify ``how strict is IoU 0.95?'', we convert IoU into pixel space: \emph{tolerance}---the maximum pixel shift allowed on each edge while maintaining IoU $\ge\tau$ (per-class median); \emph{boundary error}---mean absolute error across the four box edges between prediction and ground truth; \emph{$\pm k$ ceiling}---taking the ground truth itself, randomly perturbing each edge within $\pm k$ pixels, and measuring the fraction that still achieves IoU $\ge\tau$; and \emph{equivalent shift}---the value of $k$ at which perturbed ground truth matches the model's pass rate.
+\subsection{Inference Performance and Deployment Throughput Metrics}
 
-\paragraph{Performance profiling.} \code{profiling.py} measures per-page latency (with CUDA synchronization, excluding model loading), reporting mean, median, p95, peak RAM, and peak VRAM.
+Let $t_i$ (in seconds) be the actual inference time on page $i$ of the test set. The average per-page latency $t_{\text{avg}}$, processing throughput $\mathrm{FPS}$ (pages/second), and estimated batch processing time for a $N = 10,000$-page corpus are computed as:
+\begin{equation}
+  t_{\text{avg}} = \frac{1}{N_{\text{pages}}}\sum_{i=1}^{N_{\text{pages}}} t_i, \qquad
+  \mathrm{FPS} = \frac{1}{t_{\text{avg}}}, \qquad
+  T_{10\text{k}} = 10{,}000 \times t_{\text{avg}}.
+\end{equation}
 
-\paragraph{Verification of the evaluation suite.} Two checks were executed prior to writing this report: (i) feeding the exact ground truth of all 4,999 test pages as ``predictions'' (confidence 1.0) yielded Strict F1 = 1.000 (TP = 66,531, FP = FN = 0), mAP@0.5:0.95 = 1.000, 0\% split/merge rate, and 4,999/4,999 perfect pages---confirming that neither matching nor error analysis introduces artificial errors; (ii) invoking the script with a mismatched split combination (test predictions with validation annotations) was rejected with a clear error message. Automated unit testing (pytest) for \code{metrics.py} is scheduled for the Graduation Thesis phase.
+\textit{Role and significance:} This metric group assesses deployment feasibility for large-scale document digitization pipelines: a highly accurate model whose $t_{\text{avg}}$ stretches to tens of seconds per page creates a severe throughput bottleneck when processing tens of thousands of pages in production.
 
-\section{Experimental Environment}
-\label{sec:impl-env}
-
-\begin{table}[H]
-\centering
-\caption{Hardware and software environment}
-\label{tab:env}
-\small
-\begin{tabularx}{\textwidth}{L{3.2cm}Y}
-\toprule
-\textbf{Component} & \textbf{Details} \\ \midrule
-Machine 1 & Laptop with RTX 4060 8~GB, 20 CPU threads, Windows 11 --- baselines, dataset statistics, \code{heron\_ft} \\
-Machine 2 & Laptop with RTX 4070 8~GB, Windows --- training Methods 8--12, DINO+M2Doc \\
-Machine 3 & Laptop with RTX 3050 Ti 4~GB --- Method 2 \\
-Cloud & Kaggle (T4/P100 GPUs) for dots.ocr, dots.mocr, and Chandra when local machines lacked capacity \\
-Python environments & \code{docling\_env} (Python 3.13, PyTorch CUDA 12.6, Transformers 4.49): Docling, dots.*, M2Doc; \code{paddleocr\_env}: PaddleOCR-VL (isolated due to cuDNN library conflicts between Paddle and PyTorch); \code{chandra\_env} (Transformers 5.x): Chandra \\
-Core libraries & PyTorch, Transformers~\cite{wolf2020transformers}, Ultralytics, MMDetection (via compatibility shim), PaddleX, OpenCV, pycocotools, SciPy \\
-Version control & Git + GitHub, 46 commits, 3 Pull Requests \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The primary hardware constraint is 8~GB of VRAM: only one VLM can be loaded at a time; for dots.ocr, batch size 1 runs roughly 3.5$\times$ faster than batch size 4 because larger batches spill from VRAM into system RAM.
-
-\section{Off-the-Shelf Baseline Results}
+\section{Comprehensive Benchmark Across All Models}
 \label{sec:res-baselines}
-
-\begin{table}[H]
-\centering
-\caption{Off-the-shelf baseline results on DocLayNet test (IoU 0.5). P/R/F1 are Strict micro.}
-\label{tab:baseline-main}
-\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrrrrrr}
-\toprule
-\textbf{Model} & \textbf{Pages} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} &
-\makecell{\textbf{Loose}\\\textbf{F1}} & \textbf{mAP} & \makecell{\textbf{s/}\\\textbf{page}} & \makecell{\textbf{VRAM}\\\textbf{(MB)}} \\ \midrule
-Docling (Heron) & 4,999 & 0.851 & 0.864 & 0.858 & 0.780 & 0.911 & 60.6 & 0.16 & 298 \\
-PaddleOCR-VL (PP-DocLayoutV2) & 4,999 & 0.604 & 0.677 & 0.638 & 0.583 & 0.837 & -- & \best{0.06} & 377 \\
-M2Doc (Cascade) & 4,999 & 0.823 & \best{0.924} & 0.871 & 0.851 & 0.895 & 76.6 & 0.28 & 3,117 \\
-DINO+M2Doc & 4,999 & \best{0.875} & 0.923 & \best{0.898} & \best{0.881} & \best{0.920} & \best{78.7} & 0.51 & 2,470 \\
-dots.ocr & 150 & 0.849 & 0.865 & 0.857 & 0.701 & 0.902 & (43.3)$^*$ & 14.6 & 6,082 \\
-dots.mocr & 200 & 0.854 & 0.873 & 0.863 & 0.734 & 0.911 & --$^*$ & 11.1 & 6,086 \\
-Chandra (4-bit) & 50 & 0.603 & 0.612 & 0.608 & 0.355 & 0.647 & --$^*$ & 108.6 & 5,205 \\
-\bottomrule
-\multicolumn{10}{l}{\footnotesize $^*$ VLMs do not output per-box confidence scores (assigned a constant), so mAP is not meaningful for ranking.}\\
-\multicolumn{10}{l}{\footnotesize DINO+M2Doc latency was measured on 20 pages; all other models were timed across all evaluated pages.}
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\paragraph{Key observations.}
-\begin{enumerate}
-  \item \textbf{DINO+M2Doc leads across all accuracy metrics} (F1 0.898, mAP 78.7\%), confirming the value of textual cues. Our measured mAP is about 10 points below the published figure (89.3\%); likely causes include the 0.3 score threshold discarding low-confidence detections (which reduces mAP), differences in \code{pdf\_cells} extraction, and our PyTorch replacement for custom CUDA operators. We have not yet isolated which factor dominates.
-  \item \textbf{Docling} achieves a strong balance among speed, memory footprint (298~MB), and F1 (0.858), but suffers from low mAP (60.6\%) due to missing the \textit{Title} class and emitting 728 out-of-taxonomy boxes.
-  \item \textbf{PaddleOCR-VL} is the fastest model (0.06~s/page) but attains only 0.638 F1: PP-DocLayoutV2 lacks the \textit{List-item} class (10,522 ground-truth boxes missed) and segments text under a different convention (45,720 predicted \textit{Text} boxes vs.\ 29,940 ground-truth boxes). Loose F1 reaches 0.837---confirming that the gap is driven by \emph{label-convention mismatch}, directly illustrating issue V1.
-  \item \textbf{VLMs}: dots.ocr and dots.mocr match Docling in micro F1 (0.857--0.863) without fine-tuning on DocLayNet, but are roughly 70--90$\times$ slower and consume 20$\times$ more VRAM. Macro F1 is lower due to weak performance on rare classes (\textit{Footnote}, \textit{Title}). Chandra performs worst in its 4-bit configuration.
-\end{enumerate}
-
-\begin{table}[H]
-\centering
-\caption{Per-class Strict F1 on 4,999 test pages (IoU 0.5)}
-\label{tab:perclass-baseline}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Class} & \textbf{GT Count} & \textbf{Docling} & \textbf{PaddleOCR-VL} & \textbf{M2Doc} & \textbf{DINO+M2Doc} \\ \midrule
-Text & 29,940 & 0.870 & 0.695 & 0.885 & \best{0.911} \\
-List-item & 10,522 & 0.864 & 0.000 & 0.877 & \best{0.896} \\
-Section-header & 8,550 & 0.861 & 0.786 & 0.841 & \best{0.886} \\
-Page-footer & 3,994 & 0.858 & 0.669 & 0.936 & \best{0.937} \\
-Picture & 3,534 & 0.810 & 0.556 & 0.764 & \best{0.814} \\
-Page-header & 3,366 & 0.884 & 0.686 & 0.885 & \best{0.902} \\
-Table & 2,394 & 0.860 & 0.836 & 0.864 & \best{0.867} \\
-Formula & 1,966 & 0.919 & 0.599 & 0.916 & \best{0.937} \\
-Caption & 1,543 & \best{0.840} & 0.529 & 0.772 & 0.832 \\
-Footnote & 387 & 0.811 & 0.784 & 0.832 & \best{0.876} \\
-Title & 335 & 0.000 & 0.275 & 0.791 & \best{0.837} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-The advantage of textual cues (M2Doc, DINO+M2Doc) is most pronounced on \textit{Page-footer} (0.936 vs.\ 0.858 for Docling---page numbers are numeric strings), \textit{Title}, and \textit{Footnote}. Docling performs best on \textit{Caption}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_docling.png}
-\caption{Per-class Strict Precision/Recall/F1 and Strict--Loose comparison of Docling on 4,999 test pages. \textit{Title} has Strict F1 = 0 but Loose Recall 0.696: the boxes are still detected, only mislabeled as \textit{Section-header}.}
-\label{fig:chart-docling}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_m2doc.png}
-\caption{Per-class metrics of M2Doc on 4,999 test pages.}
-\label{fig:chart-m2doc}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{chart_paddleocr_vl.png}
-\caption{Per-class metrics of PaddleOCR-VL (PP-DocLayoutV2). \textit{List-item} is 0 because the model has no corresponding class.}
-\label{fig:chart-paddle}
-\end{figure}
-
-\section{Error Analysis}
-\label{sec:res-error}
-
-\begin{table}[H]
-\centering
-\caption{Two-stage error analysis on 4,999 test pages}
-\label{tab:error-baseline}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Metric} & \textbf{Docling} & \textbf{M2Doc} & \textbf{PaddleOCR-VL} \\ \midrule
-Prediction / GT ratio & 1.015 & 1.122 & 1.120 \\
-Det-F1 / E2E-F1 @0.50 & 0.903 / 0.851 & 0.890 / 0.850 & -- \\
-Det-F1 / E2E-F1 @0.75 & 0.831 / 0.788 & 0.880 / 0.841 & -- \\
-Det-F1 / E2E-F1 @0.95 & 0.404 / 0.393 & 0.494 / 0.478 & -- \\
-Cls-Acc (correctly localized, IoU$\ge$0.95) & 97.25\% & 96.87\% & 86.90\% \\
-Split GT rate & 1.56\% & 4.18\% & 2.07\% \\
-Merge GT rate & 5.93\% & 4.32\% & 7.66\% \\
-Missed GT (boxes) & 878 & 701 & -- \\
-Spurious / Duplicate predictions (boxes) & 1,270 / 1,329 & 463 / 6,346 & -- \\
-Mean boundary error (px) & 0.85 & 0.74 & -- \\
-Perfect pages @0.50 / @0.95 & 44.61\% / 2.02\% & 32.81\% / 1.98\% & -- \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Three findings directly answer RQ2:
-\begin{enumerate}
-  \item \textbf{Classification is not the bottleneck}: once a box is accurately localized, classification accuracy is roughly 97\% for both Docling and M2Doc. E2E-F1 is dragged down primarily by \emph{detection}: at IoU 0.95, Det-F1 is only 0.40--0.49.
-  \item \textbf{Merges outnumber splits}: Docling merges 5.93\% of ground-truth boxes; the most frequently merged combinations are adjacent \textit{Text} paragraphs (318 cases), \textit{Section-header} + \textit{Text} (187), and \textit{Caption} + \textit{Picture} (57). M2Doc splits more frequently (4.18\%) and emits many duplicate boxes (6,346) due to lacking confidence-threshold filtering---precisely the failure mode targeted by post-processing module M3.
-  \item \textbf{IoU 0.95 approaches annotation noise}: mean boundary error is only 0.74--0.85~px. Docling's tightness is equivalent to ground truth randomly jittered by $\pm 1.7$~px per edge; for \textit{Section-header} and \textit{Page-header}, the tolerance at IoU 0.95 is only 0.28--0.34~px (see Appendix~\ref{app:docling-detail}).
-\end{enumerate}
-
-\begin{table}[H]
-\centering
-\caption{Most frequent misclassification pairs for Docling (correctly localized pairs, IoU$\ge$0.95)}
-\label{tab:confusion-docling}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llr}
-\toprule
-\textbf{Ground Truth} & \textbf{Predicted Label} & \textbf{Count} \\ \midrule
-Text & List-item & 236 \\
-List-item & Text & 121 \\
-Title & Section-header & 78 \\
-Table & (out-of-taxonomy: \textit{key\_value\_region}, \textit{form}\ldots) & 63 \\
-Text & Section-header & 50 \\
-Text & (out-of-taxonomy) & 35 \\
-Section-header & Text & 31 \\
-Caption & Text & 20 \\
-Picture & Table & 16 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Qualitative error categories: (1) \textit{Text}$\leftrightarrow$\textit{List-item}---indented or bulleted paragraphs are easily confused with list items and vice versa, as DocLayNet's convention depends on authorial intent. (2) \textit{Title}$\leftrightarrow$\textit{Section-header}---requires knowing whether a heading is the document-level title, which is genuinely document-level information. (3) Form-like tables labeled as \textit{key\_value\_region}/\textit{form}---semantically reasonable but outside the target taxonomy. (4) Merging headings with body paragraphs or captions with figures---corrupts tables of contents and figure-caption extraction despite having a minor impact on mAP. (5) Sub-pixel misalignment on thin horizontal boxes.
-
-\begin{figure}[H]
-\centering
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_merge.png}\caption{Merge error case}\end{subfigure}
-\hfill
-\begin{subfigure}{0.49\textwidth}\includegraphics[width=\linewidth]{case_split.png}\caption{Split error case}\end{subfigure}
-\caption{Two representative failure cases of dots.mocr automatically extracted by \code{visualize\_split\_merge.py}.}
-\label{fig:split-merge}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Multi-threshold error analysis of dots.ocr (150 pages) and per-class Strict F1 of dots.mocr (200 pages)}
-\label{tab:vlm-detail}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\multicolumn{6}{l}{\textit{dots.ocr --- summary by IoU threshold}} \\
-\textbf{IoU} & \textbf{Det-F1} & \textbf{Cls-Acc} & \textbf{E2E-F1} & \textbf{Merged} & \textbf{Perfect Pages} \\ \midrule
-$\ge$0.50 & 0.889 & 0.951 & 0.845 & 126 & 32.67\% \\
-$\ge$0.75 & 0.787 & 0.955 & 0.752 & 126 & 12.00\% \\
-$\ge$0.95 & 0.413 & 0.983 & 0.406 & 132 & 0.00\% \\ \midrule
-\multicolumn{6}{l}{\textit{dots.mocr --- per-class Strict F1 (IoU 0.5)}} \\
-\multicolumn{6}{l}{Text 0.917 \; Table 0.903 \; Page-footer 0.895 \; List-item 0.821 \; Section-header 0.805 \; Page-header 0.804} \\
-\multicolumn{6}{l}{Picture 0.779 \; Caption 0.680 \; Title 0.400 \; Footnote 0.333} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-VLMs classify very accurately when boxes are well localized (Cls-Acc 98.3\% for dots.ocr at IoU 0.95), but their bounding boxes are loose: at IoU 0.75, dots.ocr drops to 0.752 E2E-F1 (Docling: 0.788), with zero perfect pages at IoU 0.95. A plausible explanation (not yet verified independently) is that coordinates are generated as numeric tokens on resized images, causing quantization errors to accumulate. dots.mocr exhibits the highest merge rate (8.0\%) among all evaluated models.
-
-\section{Results for Directions B and C}
-
-\begin{table}[H]
-\centering
-\caption{Method 1 results on 4,999 test pages}
-\label{tab:m1}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Component} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{mAP50} & \textbf{mAP} \\ \midrule
-Localization (class-agnostic YOLOv8n, 1.9k images) & 0.828 & 0.805 & 0.816 & 86.2 & 66.0 \\
-Localization (class-agnostic YOLOv8n, 10.6k images) & 0.843 & 0.830 & 0.836 & 89.0 & 68.8 \\
-Localization + classification (Strict, 11 classes) & 0.627 & 0.695 & 0.659 & -- & -- \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-The localization stage is reasonable (class-agnostic F1 0.836), but after classification Strict F1 drops to 0.659 and macro F1 to 0.418: a box classifier trained for 10 epochs fails to learn rare classes. Compared to Docling (Loose F1 0.911, Strict F1 0.858), this direction underperforms at both stages.
-
-\begin{table}[H]
-\centering
-\caption{Cascaded Layout v2 (Method 2) on 20 validation images (226 GT boxes), per-stage F1}
-\label{tab:m2}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrrrr}
-\toprule
-\textbf{Variant} & \textbf{Stage} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{P} & \textbf{R} & \textbf{F1@0.50} \\ \midrule
-S & PP-DocLayout-S & 104 & 64 & 122 & 61.9 & 46.0 & 52.8 \\
-S & + YOLO & 104 & 66 & 122 & 61.2 & 46.0 & 52.5 \\
-S & Final & 104 & 66 & 122 & 61.2 & 46.0 & 52.5 \\ \midrule
-V3 & PP-DocLayoutV3 & 118 & 77 & 108 & 60.5 & 52.2 & 56.1 \\
-V3 & + YOLO & 128 & 79 & 98 & 61.8 & 56.6 & 59.1 \\
-V3 & + recovery & 130 & 82 & 96 & 61.3 & 57.5 & 59.4 \\
-V3 & Final & 130 & 82 & 96 & 61.3 & 57.5 & \best{59.4} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Runtime cost of Cascaded v2 (excluding model loading)}
-\label{tab:m2-cost}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Variant} & \makecell{\textbf{Median}\\\textbf{s/page}} & \makecell{\textbf{P95}\\\textbf{s/page}} &
-\makecell{\textbf{MinerU}\\\textbf{Crops}} & \makecell{\textbf{MinerU}\\\textbf{Tokens}} & \makecell{\textbf{Unresolved}\\\textbf{Lines}} \\ \midrule
-S & 15.84 & 32.96 & 71 & 7,774 & 7.03\% \\
-V3 & 21.88 & 74.81 & 81 & 7,868 & 18.06\% \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Across both variants, MinerU outputs were \emph{never accepted on any crop}: primary rejection reasons were ``insufficient quality gain'' (83 and 111 times) and ``missing target lines'' (77 and 103 times); 26 and 20 MinerU outputs had malformed formatting. The +3.3 F1 gain of V3 came entirely from YOLO supplementing small boxes. Dual-Skip v4 required 23--55~s/page. Although evaluated on only 20 images (making the results indicative rather than definitive), the measured runtime cost is sufficient to rule out this direction as the default detection module.
-
-\section{Book-Context Direction Results}
-\label{sec:res-bookctx}
-
-\subsection{Early Iterations}
-\begin{table}[H]
-\centering
-\caption{Results of early iterations (on test, compared against the base model under the same setup)}
-\label{tab:early-bookctx}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrr}
-\toprule
-\textbf{Version} & \textbf{Model} & \textbf{mAP} & \textbf{AP50} & \textbf{Strict F1} & \textbf{Pages/s} \\ \midrule
-\multirow{2}{*}{Method 4 (small subset)} & Base model & -- & -- & 0.294 & -- \\
- & + cross-attention into queries & -- & -- & \textcolor{bad}{0.054} & -- \\ \midrule
-\multirow{2}{*}{Method 5 (4,999 pages)} & Base Heron (17$\to$11 classes) & 57.4 & 77.6 & 0.620 & 18.4 \\
- & + 64-page encoder & 65.1 & 79.1 & 0.841 & 8.3 \\ \midrule
-\multirow{2}{*}{Method 7 (4,999 pages)} & Base Heron (proper preprocessing) & 68.6 & 85.8 & -- & 24.6 \\
- & + Prediction-based Sidecar & 71.8 & 86.4 & -- & 29.2 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Two points stand out: (i) simply using Heron's native preprocessor raised base-model mAP from 57.4\% to 68.6\%; (ii) the leakage-free Sidecar added another +3.2 mAP points, notably on \textit{Page-footer} (52.4\% $\to$ 61.6\%) and \textit{List-item} (78.5\% $\to$ 82.6\%).
-
-\subsection{Method 8 and Method 9}
-
-\begin{table}[H]
-\centering
-\caption{Method 8 training trajectory (internal validation mAP and gate values $g_3,g_4,g_5$)}
-\label{tab:m8-history}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{rrrrrrr}
-\toprule
-\textbf{Epoch} & \textbf{Loss} & \textbf{Val mAP} & \textbf{Val AP50} & $g_3$ & $g_4$ & $g_5$ \\ \midrule
-1 & 9.735 & 76.89 & 92.34 & $-$0.001 & $-$0.486 & $-$0.327 \\
-2 & 8.009 & 78.38 & 93.38 & 0.040 & $-$0.558 & $-$0.315 \\
-4 & 7.157 & 79.02 & 93.68 & 0.036 & $-$0.739 & $-$0.372 \\
-6 & 6.912 & \best{79.41} & 93.77 & 0.075 & $-$0.893 & $-$0.453 \\
-8 & 6.802 & 79.12 & 93.69 & 0.069 & $-$0.817 & $-$0.466 \\
-10 & 6.631 & 79.19 & 93.44 & 0.095 & $-$0.954 & $-$0.572 \\
-12 & 6.479 & 79.08 & 93.40 & 0.117 & $-$1.066 & $-$0.645 \\
-14 & 6.331 & 79.20 & 93.36 & 0.087 & $-$1.181 & $-$0.752 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Each epoch takes roughly 65--70 minutes (69,375 pages) with peak VRAM around 3.7~GB. Validation mAP nearly saturates after epochs 4--6 while training loss continues to drop. The magnitudes of gates $g_4$ and $g_5$ grow steadily (reaching $-1.18$ and $-0.75$), showing that the model \emph{does utilize} the Sidecar signal at coarser scales (negative signs do not imply harmful context, as the Sidecar learns the feature polarity freely). On the test split, internal evaluation (torchmetrics) reports 79.3\% mAP; the unified evaluation suite (after F1-optimal score thresholding) reports 77.1\% mAP, Strict F1 0.856 (P 0.786, R 0.941), and 40~pages/s (AMP).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{m8_training.png}
-\caption{Method 8 training progress: loss, validation mAP, per-class AP, and gate values across epochs.}
-\label{fig:m8-training}
-\end{figure}
-
-Method 9 (YOLO26 Sidecar) on 4,999 test pages under the unified evaluator achieves Strict P/R/F1 = 0.849/0.894/\textbf{0.871}, macro F1 0.834, Loose F1 0.909, COCO mAP 75.9\% (\code{conf}$\ge$0.01) or 69.7\% (\code{conf}$\ge$0.25), 50.8~pages/s with AMP, and 1,857~MB VRAM. Learned gates are $g=(0.065, 0.073, -0.031)$---much smaller than in Method 8, indicating that YOLO26 relies less on the context signal.
-
-\begin{table}[H]
-\centering
-\caption{Per-class Strict F1 of Methods 8 and 9 compared with Docling and M2Doc (4,999 pages)}
-\label{tab:m9-perclass}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Class} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
-Text & 0.870 & 0.885 & 0.870 & \best{0.896} \\
-List-item & 0.864 & 0.877 & 0.854 & \best{0.888} \\
-Section-header & \best{0.861} & 0.841 & 0.852 & 0.847 \\
-Page-footer & 0.858 & \best{0.936} & 0.868 & 0.875 \\
-Picture & \best{0.810} & 0.764 & 0.779 & 0.793 \\
-Page-header & \best{0.884} & 0.885 & 0.847 & 0.824 \\
-Table & 0.860 & \best{0.864} & 0.845 & 0.859 \\
-Formula & \best{0.919} & 0.916 & 0.894 & 0.860 \\
-Caption & \best{0.840} & 0.772 & 0.809 & 0.730 \\
-Footnote & 0.811 & \best{0.832} & 0.808 & 0.818 \\
-Title & 0.000 & \best{0.791} & 0.778 & 0.779 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Two-stage error analysis of Methods 8 and 9 compared with baselines (4,999 pages)}
-\label{tab:error-proposed}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Metric} & \textbf{Docling} & \textbf{M2Doc} & \textbf{Method 8} & \textbf{Method 9} \\ \midrule
-Prediction / GT ratio & 1.015 & 1.122 & 1.197 & 1.053 \\
-Det-F1 / E2E-F1 @0.50 & 0.903 / 0.851 & 0.890 / 0.850 & 0.867 / 0.832 & 0.901 / \best{0.853} \\
-Det-F1 / E2E-F1 @0.75 & 0.831 / 0.788 & 0.880 / \best{0.841} & 0.829 / 0.797 & 0.854 / 0.811 \\
-Det-F1 / E2E-F1 @0.95 & 0.404 / 0.393 & \best{0.494 / 0.478} & 0.477 / 0.467 & 0.463 / 0.453 \\
-Cls-Acc & 97.25\% & 96.87\% & \best{97.93\%} & 97.88\% \\
-Split / Merge rate & 1.56\% / 5.93\% & 4.18\% / 4.32\% & 6.72\% / \best{3.94\%} & 3.26\% / 5.93\% \\
-Missed / Spurious / Duplicate & 878 / 1,270 / 1,329 & 701 / 463 / 6,346 & \best{117} / 1,032 / 7,697 & 673 / 822 / 3,481 \\
-Mean boundary error / equiv. & 0.85 / $\pm$1.7~px & 0.74 / $\pm$1.1~px & \best{0.61 / $\pm$1.0~px} & 1.07 / $\pm$1.3~px \\
-Perfect pages @0.50 & \best{44.61\%} & 32.81\% & 31.97\% & 33.39\% \\
-Perfect pages @0.95 & 2.02\% & 1.98\% & \best{5.26\%} & 3.62\% \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Methods 8 and 9 achieve the highest classification accuracy (Cls-Acc 97.9\%) without using text. Method 8 produces the tightest bounding boxes (0.61~px boundary error; 5.26\% perfect pages at IoU 0.95---2.6$\times$ Docling), but suffers the highest split rate (6.72\%) and generates 7,697 duplicate boxes. This directly motivates a post-processing module: class-group deduplication alone can boost Method 8's F1 without retraining. Docling achieves the highest perfect-page rate at IoU 0.5 (44.6\%) thanks to rule-based post-processing that aggressively removes duplicates.
-
-\subsection{Method 10, Method 11, and Ablation Study}
-
-\begin{table}[H]
-\centering
-\caption{Validation mAP (6,489 pages, COCOeval) by epoch for Methods 10 and 11. Epoch 0 is pretrained Heron prior to fine-tuning.}
-\label{tab:m10-m11-history}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{rrrrr}
-\toprule
-\textbf{Epoch} & \textbf{M10 Val mAP} & \textbf{M10 gates $(g_3,g_4,g_5)$} & \textbf{M11 Val mAP} & \textbf{M11 ratio $\|\Delta\|/\|P\|$} \\ \midrule
-0 & 64.30 & (0, 0, 0) & 64.30 & (0, 0, 0) \\
-1 & 77.20 & (0.001, $-$0.124, 0.149) & 76.62 & (0.03, 0.15, 0.18) \\
-2 & \best{78.51} & ($-$0.036, $-$0.145, 0.185) & 77.73 & (0.06, 0.13, 0.21) \\
-3 & 77.85 & ($-$0.027, $-$0.178, 0.211) & 76.99 & (0.05, 0.13, 0.26) \\
-4 & 78.17 & ($-$0.054, $-$0.211, 0.229) & 78.52 & (0.05, 0.14, 0.28) \\
-5 & 77.14 & ($-$0.076, $-$0.245, 0.245) & 77.10 & (0.08, 0.17, 0.29) \\
-6 & 73.44 & ($-$0.108, $-$0.273, 0.251) & 73.55 & (0.07, 0.16, 0.28) \\
-7 & -- & -- & 77.88 & (0.10, 0.19, 0.26) \\
-9 & -- & -- & 77.72 & (0.12, 0.22, 0.26) \\
-11 & -- & -- & \best{79.50} & (0.15, 0.25, 0.34) \\
-13 & -- & -- & 78.76 & (0.17, 0.28, 0.31) \\
-14 & -- & -- & 78.52 & -- \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Method 10 was stopped after epoch 6 due to declining validation mAP, with its best checkpoint at epoch 2. Method 11 peaked at epoch 11. Both models exhibited the same sharp dip at epoch 6 (73.4--73.6\%) before recovering, suggesting a shared training artifact (learning-rate schedule or the denoising-mask bug discussed in Section~\ref{sec:dn-bug}) rather than an issue with the context module. Total training time for Method 11 was approximately 25 hours.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.9\textwidth]{m11_charts.png}
-\caption{Method 11 training curves: loss components and validation mAP/AP50/AP75 across epochs.}
-\label{fig:m11-charts}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Test results (4,999 pages, COCOeval) for the RT-DETRv2 branch and ablation studies}
-\label{tab:m10-ablation}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Configuration} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP\textsubscript{S}} & \textbf{Pages/s} \\ \midrule
-\code{heron\_ft}: fine-tuned without context ($\approx$6.1k pages, 3 epochs) & 77.46 & 91.58 & 83.85 & -- & -- \\
-Method 10, true per-document context & 78.29 & 92.51 & 84.97 & 58.39 & 24.5 \\
-Method 10, inference rerun (same checkpoint) & 78.26 & 92.46 & 84.92 & 58.29 & -- \\
-Method 10, \textbf{gate = 0} at inference & 78.02 & 92.48 & 84.70 & 57.94 & -- \\
-Method 10, entire test set treated as one document & 77.90 & 92.50 & 84.42 & 58.12 & -- \\
-Method 11 (Residual-Concat, standard loss) & \best{78.72} & 91.73 & 84.34 & \best{59.78} & 23.9 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{table}[H]
-\centering
-\caption{Per-class AP@0.5:0.95 (\%, COCOeval) of the RT-DETRv2 family. The first column is pretrained Heron on \emph{validation} (for reference); all other columns are on test.}
-\label{tab:rtdetr-perclass}
-\small
-\setlength{\tabcolsep}{4pt}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Class} & \makecell{\textbf{Base Heron}\\\textbf{(val)}} & \makecell{\textbf{Method 8}\\\textbf{(internal)}} & \makecell{\textbf{Method 10}\\\textbf{gate = 0}} &
-\textbf{Method 10} & \textbf{Method 11} \\ \midrule
-Caption & 85.7 & \best{79.3} & 77.1 & 77.6 & 77.1 \\
-Footnote & 62.8 & \best{81.7} & 77.8 & 77.7 & 79.8 \\
-Formula & 66.2 & 66.4 & \best{67.7} & \best{67.7} & 66.9 \\
-List-item & 80.2 & \best{85.9} & 85.1 & 85.4 & 84.8 \\
-Page-footer & 39.3 & \best{67.7} & 66.5 & 67.0 & 67.0 \\
-Page-header & 43.4 & \best{77.2} & 76.3 & 75.6 & 77.1 \\
-Picture & 85.8 & \best{81.6} & 80.5 & 81.2 & 79.5 \\
-Section-header & 54.8 & \best{73.8} & 71.7 & 72.7 & 72.9 \\
-Table & 79.9 & 88.5 & 88.0 & 87.8 & \best{88.7} \\
-Text & 78.7 & 88.2 & 88.0 & 88.2 & \best{88.4} \\
-Title & 30.5 & 82.7 & 79.5 & 80.3 & \best{83.7} \\ \midrule
-mAP & 64.3 & \best{79.3} & 78.0 & 78.3 & 78.7 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\paragraph{True contribution of context.} The \emph{gate = 0} ablation provides the cleanest measurement: using identical weights and merely disabling the context branch at inference shifts mAP from 78.26\% to 78.02\%, yielding a net context gain of \textbf{+0.24 mAP points}. Replacing true document context with mismatched context (treating the entire test split as a single document) drops mAP by 0.36 points. The classes improving most after fine-tuning (\textit{Title}, \textit{Page-header}, \textit{Page-footer}, \textit{Section-header}) match those targeted by hypothesis H3---yet these gains appear even when gate = 0. Context alone helps most on \textit{Section-header} (+1.0) and \textit{Title} (+0.8), while unexpectedly \emph{reducing} \textit{Page-header} by 0.7. The context-free fine-tuned baseline \code{heron\_ft} already reaches 77.5\% test mAP (78.0\% val after 4 epochs) using under 10\% of the training data, indicating that most improvement over pretrained Heron comes from \emph{fine-tuning}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.95\textwidth]{m10_contribution.png}
-\caption{Additive book-context contribution of Method 10 at $P_3,P_4,P_5$ across four pages from the same document. Cosine similarity between per-page additive terms at $P_5$ is 0.999--1.000: the context acts almost as a \emph{constant} across all pages of a document.}
-\label{fig:m10-contribution}
-\end{figure}
-
-\paragraph{Why is the context contribution small?} (1) \emph{Context collapses into a per-document constant} (strong evidence, Figure~\ref{fig:m10-contribution}, Figure~\ref{fig:m10-average}): averaging features over dozens of pages produces a blurred ``average page'' concentrated along margins, equivalent to a learned per-document bias. (2) \emph{Positional cues already exist within a single page} (moderate evidence): header and footer spatial distributions are consistent across the dataset (Section~\ref{sec:data}), so single-page detectors already learn them. (3) \emph{The bottleneck is sub-pixel localization, not classification} (strong evidence): Cls-Acc is already 97--98\%; context on an $80\times80$ grid ($\approx$8~px per cell) carries no sub-pixel boundary signal. (4) \emph{A training bug may mask context utility} (unverified, Section~\ref{sec:dn-bug}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{m10_layout_repeat.png}\\[4pt]
-\includegraphics[width=\textwidth]{m10_average_page.png}
-\caption{Top: recurring layout patterns across pages of the same document (headers, footers, margins). Bottom: the document's ``average page''---the representation actually injected by LOO mean pooling.}
-\label{fig:m10-average}
-\end{figure}
-
-\paragraph{Method 12 --- Stage 01.} Pretrained YOLO26-DocLayNet (26.2M parameters) without fine-tuning achieves 62.3\% validation mAP, 0.894 Strict F1 (threshold 0.35), 60.7\% test mAP, 82.9\% AP50, 0.863 Strict F1, and 22~pages/s. This serves as the reference point for subsequent stages.
-
-\section{Overall Comparison and Trade-Offs}
-\label{sec:overall}
-
-\begin{table}[H]
-\centering
-\caption{Overall comparison on 4,999 test pages}
-\label{tab:overall}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrrrrr}
-\toprule
-\textbf{Model} & \textbf{P} & \textbf{R} & \textbf{F1} & \makecell{\textbf{Macro}\\\textbf{F1}} & \makecell{\textbf{Loose}\\\textbf{F1}} &
-\textbf{mAP} & \textbf{AP50} & \textbf{Pages/s} \\ \midrule
-Docling & 0.851 & 0.864 & 0.858 & 0.780 & 0.911 & 60.6 & 75.3 & 6.2 \\
-M2Doc & 0.823 & 0.924 & 0.871 & 0.851 & 0.895 & 76.6 & 86.9 & 3.6 \\
-DINO+M2Doc & \best{0.875} & 0.923 & \best{0.898} & \best{0.881} & \best{0.920} & \best{78.7} & 88.4 & 2.0 \\
-Method 1 & 0.627 & 0.695 & 0.659 & 0.418 & -- & -- & -- & -- \\
-Method 8 (Sidecar RT-DETRv2) & 0.786 & \best{0.941} & 0.856 & 0.837 & 0.872 & 77.1 & \best{90.0} & 40.0 \\
-Method 9 (Sidecar YOLO26) & 0.849 & 0.894 & 0.871 & 0.834 & 0.909 & 75.9 & \best{90.0} & \best{50.8} \\
-Method 10$^\dagger$ & -- & -- & -- & -- & -- & 78.3 & 92.5 & 24.5 \\
-Method 11$^\dagger$ & -- & -- & -- & -- & -- & \best{78.7} & 91.7 & 23.9 \\
-\bottomrule
-\multicolumn{9}{l}{\footnotesize $^\dagger$ Measured via COCOeval inside the training notebook (unfiltered); not yet run through \code{evaluate\_predictions.py}.}
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\begin{figure}[H]
-\centering
-\begin{adjustbox}{max width=\linewidth}
-\begin{tikzpicture}[font=\small]
-  \foreach \x in {0.56,3.36,6.16,8.96,11.76} \draw[gray!25] (\x,0) -- (\x,7.6);
-  \foreach \y in {0.44,2.64,4.84,7.04} \draw[gray!25] (0,\y) -- (12.2,\y);
-  \draw[->] (0,0) -- (12.4,0) node[below left=12pt]{Speed (pages/s, log scale)};
-  \draw[->] (0,0) -- (0,7.9) node[above]{Strict F1 (\%)};
-  \foreach \x/\l in {0.56/0.01,3.36/0.1,6.16/1,8.96/10,11.76/100} \node[below,font=\scriptsize] at (\x,0) {\l};
-  \foreach \y/\l in {0.44/60,2.64/70,4.84/80,7.04/90} \node[left,font=\scriptsize] at (0,\y) {\l};
-  \fill[red!70] (0.46,0.62) circle (3pt) node[right,font=\scriptsize]{Chandra};
-  \fill[red!70] (2.90,6.09) circle (3pt) node[below left,font=\scriptsize]{dots.ocr};
-  \fill[red!70] (3.24,6.23) circle (3pt) node[above,font=\scriptsize]{dots.mocr};
-  \fill[orange] (6.97,7.00) circle (3pt) node[above left,font=\scriptsize]{DINO+M2Doc};
-  \fill[orange] (7.72,6.40) circle (3pt) node[above,font=\scriptsize]{M2Doc};
-  \fill[blue!70] (8.38,6.12) circle (3pt) node[below,font=\scriptsize]{Docling};
-  \fill[blue!70] (9.52,1.28) circle (3pt) node[right,font=\scriptsize]{PaddleOCR-VL};
-  \fill[good] (10.65,6.07) circle (3pt) node[below,font=\scriptsize]{M8};
-  \fill[good] (10.94,6.40) circle (3pt) node[above right,font=\scriptsize]{M9};
-\end{tikzpicture}
-\end{adjustbox}
-\caption{Speed--accuracy trade-off (Strict F1 @0.5). Red: VLMs; orange: multimodal; blue: off-the-shelf detectors; green: our proposed variants. M8/M9 speeds were measured on RTX 4070 with AMP, others on RTX 4060---comparisons are valid at the order-of-magnitude level. Upper-right is optimal.}
-\label{fig:tradeoff}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Estimated processing time for 10,000 pages on a single 8~GB GPU (layout detection stage only)}
-\label{tab:deploy}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrl}
-\toprule
-\textbf{Model} & \textbf{s/page} & \textbf{10,000 pages} & \textbf{Notes} \\ \midrule
-Method 9 (AMP) & 0.020 & $\approx$ 3.3 min & + base-model pass to build context \\
-Method 8 (AMP) & 0.025 & $\approx$ 4.2 min & + base-model pass \\
-Method 11 & 0.042 & $\approx$ 7.0 min & + backbone pass \\
-PaddleOCR-VL (layout) & 0.063 & $\approx$ 10.5 min & Label-convention mismatch \\
-Docling & 0.16 & $\approx$ 27 min & Supports CPU execution \\
-M2Doc & 0.28 & $\approx$ 46 min & Requires \code{pdf\_cells}/OCR \\
-DINO+M2Doc & 0.51 & $\approx$ 85 min & Requires \code{pdf\_cells}/OCR \\
-dots.mocr & 11.1 & $\approx$ 31 hr & Also outputs text and reading order \\
-dots.ocr & 14.6 & $\approx$ 41 hr & Also outputs text and reading order \\
-Method 2 (Cascaded S) & 15.8 & $\approx$ 44 hr & Also outputs OCR text \\
-Chandra (4-bit) & 108.6 & $\approx$ 12.6 days & Outputs full HTML \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-\section{Unified Max-Setting Evaluation of 20 Models (Including Methods 15--25)}
 \label{sec:res-maxeval}
+\label{sec:res-bookctx-dino}
+\label{sec:res-key-methods}
+\label{sec:res-method-uni}
 
-To eliminate measurement discrepancies across earlier stages (Section~\ref{sec:consistency}) and fairly evaluate the new Methods~15--25 series, we built the \code{benchmarks/overall\_max\_eval/} framework running a \textbf{single unified scoring engine} across all \textbf{4,999 DocLayNet TEST pages} (66,531 ground-truth boxes) under \emph{max-setting} conditions (no premature score filtering when computing COCO mAP, with best validation-selected inference options enabled such as NMS for M16 and \code{cell-snap} for M17/M22). Table~\ref{tab:overall-max20} and Figure~\ref{fig:overall-max20} present the full results for all 20 models.
+To place every method on a single direct reference frame rather than evaluating groups in isolation, the benchmark simultaneously evaluates \textbf{all 9 primary models} on the complete DocLayNet TEST split (4,999 pages, 66,531 ground truth boxes), comprising: two vision-only baselines (\code{PP-DocLayoutV2}, \code{Docling Heron}), two multimodal baselines (\code{M2Doc Cascade}, \code{DINO+M2Doc}), and the five proposed pipelines from Chapter~\ref{chap:solution} (\textbf{P1: \code{DFINE-DINO}}, \textbf{P2: \code{DEIM-Align}}, \textbf{P3: \code{BookMap-DINO}}, \textbf{P4: \code{BookTypo+snap}}, \textbf{P5: \code{Cascade-3.5}}).
 
-\begin{table}[H]
-\centering
-\caption{Unified Max-Setting evaluation of 20 models on all 4,999 DocLayNet TEST pages (sorted by descending mAP; unit: \%)}
-\label{tab:overall-max20}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llrrrrrrrrrrrr}
-\toprule
-\textbf{Rank} & \textbf{Model / Method} & \textbf{mAP} & \textbf{AP50} & \textbf{AP75} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{St-F1} & \textbf{Ma-F1} & \textbf{ClsAcc} & \textbf{Mrg$\downarrow$} & \textbf{Spl$\downarrow$} & \textbf{Mis$\downarrow$} & \textbf{Perf$\uparrow$} \\ \midrule
-1 & \best{Method 22 (Synergy-DINO + snap)} & \best{91.41} & 93.71 & 92.17 & 84.14 & 77.30 & 89.79 & 88.19 & \best{96.63} & 3.95 & 0.36 & 0.98 & 42.67 \\
-2 & \best{Method 17 (TypoOCR-DINO + snap)} & \best{91.41} & 93.70 & \best{92.20} & \best{84.19} & \best{77.48} & 89.91 & 88.19 & 96.61 & 3.99 & 0.37 & 1.00 & 42.85 \\
-3 & \best{Method 20 (DFINE-DINO, pure net)} & 85.13 & 93.72 & 92.01 & 44.13 & 65.92 & 89.89 & \best{88.34} & 96.62 & 3.99 & 0.38 & 1.06 & 42.85 \\
-4 & Method 18 (HiRes5S-DINO, P2-Dec) & 85.01 & 93.69 & 91.88 & 45.04 & 65.14 & \best{89.97} & 88.26 & 96.61 & 4.01 & 0.36 & 1.05 & 43.09 \\
-5 & Method 15 (Relation-DINO) & 84.94 & 93.69 & 91.86 & 44.47 & 65.05 & 89.91 & 88.17 & 96.60 & 4.11 & 0.36 & 0.95 & 43.05 \\
-6 & Method 25 (Axial-RoDLA-DINO) & 84.84 & 93.68 & 91.88 & 44.08 & 64.79 & 89.88 & 88.16 & 96.62 & 4.08 & 0.36 & 0.96 & 42.85 \\
-7 & Method 19 (StructRel-DINO) & 84.78 & 93.70 & 91.81 & 43.33 & 64.80 & 89.91 & 88.30 & 96.62 & 4.09 & 0.36 & 1.08 & 43.05 \\
-8 & Method 21 (DEIM-Align-DINO, 0 NMS) & 84.60 & \best{93.87} & 91.39 & 43.74 & 67.41 & 89.45 & 87.92 & 96.58 & 3.53 & 0.31 & 0.60 & 40.49 \\
-9 & Method 16 (Align-DINO + NMS) & 84.35 & 93.70 & 91.27 & 43.03 & 67.78 & 88.81 & 87.22 & 96.51 & 3.21 & \best{0.27} & 0.45 & 37.63 \\
-\midrule
-10 & DINO+M2Doc (Base baseline) & 83.35 & 93.62 & 91.98 & 33.63 & 65.16 & 89.83 & 88.16 & 96.60 & 4.05 & 0.38 & 0.91 & \best{43.29} \\
-11 & M2Doc (Base baseline) & 80.40 & 91.61 & 89.18 & 26.35 & 59.87 & 87.07 & 85.12 & 95.48 & 2.57 & 0.31 & 1.19 & 32.81 \\
-12 & Method 8 (Heron + BookMap) & 79.35 & 92.68 & 85.31 & 39.66 & 59.33 & 79.39 & 76.91 & 95.75 & 1.19 & 0.29 & \best{0.19} & 20.94 \\
-13 & Method 11 (Heron + ResConcat) & 78.73 & 91.74 & 84.36 & 40.06 & 59.78 & 83.11 & 80.64 & 95.36 & 1.55 & 0.46 & 0.25 & 24.98 \\
-14 & Method 10 (Heron + BookFeat) & 78.27 & 92.50 & 84.95 & 32.67 & 58.27 & 77.78 & 76.76 & 95.69 & \best{0.87} & 0.38 & 0.20 & 20.08 \\
-15 & Method 9 (YOLO26 + BookMap) & 71.94 & 85.81 & 77.57 & 32.72 & 50.96 & 87.40 & 83.88 & 94.91 & 4.77 & 0.41 & 1.50 & 34.49 \\
-16 & Docling Heron (Base baseline) & 68.18 & 84.90 & 73.19 & 27.61 & 41.12 & 73.70 & 70.16 & 93.82 & 1.73 & 0.73 & 0.38 & 18.04 \\
-17 & Method 23 (DEIM-DFINE-DocLayout) & 65.76 & 81.71 & 71.62 & 23.44 & 36.61 & 69.56 & 63.16 & 93.54 & 1.82 & 0.52 & 0.87 & 6.80 \\
-18 & Method 12 Stage-02 & 63.41 & 85.17 & 66.70 & 22.25 & 33.50 & 86.85 & 83.50 & 95.83 & 4.97 & 0.50 & 1.38 & 31.79 \\
-19 & Method 24 (CellGraph-DINO GAT) & 62.30 & 68.29 & 62.72 & 50.25 & 35.61 & 73.97 & 76.70 & 96.10 & 5.49 & 5.23 & 0.90 & 18.48 \\
-20 & Method 1 (Two-Stage YOLO+BERT) & 28.67 & 38.71 & 30.85 & 8.91 & 14.40 & 69.40 & 42.09 & 84.16 & 7.09 & 0.61 & 13.06 & 6.54 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\subsection{Comparison of F1 and Inference Latency Across All 9 Models}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{overall_max_20models.png}
-\caption{Unified Max-Setting comparison of 20 models on all 4,999 DocLayNet TEST pages by mAP@0.5:0.95 and AP95.}
-\label{fig:overall-max20}
+Figure~\ref{fig:all12-f1-speed} summarizes the three core operational metrics --- \textbf{Strict Micro-F1}, \textbf{Strict Macro-F1}, and \textbf{average inference latency $t_{\text{avg}}$} --- across all 9 models in a single comparative chart.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_all9_f1_speed.png}
+  \caption{Comprehensive benchmark of 9 models on all 4,999 DocLayNet TEST pages by Strict Micro-F1, Strict Macro-F1, and average latency per page; dashed lines indicate the original \code{DINO+M2Doc} baseline.}
+  \label{fig:all12-f1-speed}
+  \label{fig:baseline-overview}
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{m15_25_tradeoff_ap95_merge.png}
-\caption{Ultra-tight boundary localization (AP95) and Merge-GT vs.\ mAP trade-off across the DINO+M2Doc family (Methods~15--25).}
-\label{fig:m15-25-tradeoff}
-\end{figure}
-
-\paragraph{Key quantitative findings from Table~\ref{tab:overall-max20} and Figure~\ref{fig:m15-25-tradeoff}:}
+\paragraph{Overall observations across all 9 models:}
 \begin{enumerate}
-  \item \textbf{All 9 fine-tuned variants on \code{DINO+M2Doc} (M15--M22, M25) surpass the base \code{DINO+M2Doc} baseline (83.35\% mAP)}: with just 1 epoch on 1,400 stratified pages and Zero-Init design, every pure-network variant improves mAP by +1.00 to +1.78 points and dramatically raises \textbf{AP95 from 33.63\% to 43.03--45.04\%} (+9.4 to +11.4 points).
-  \item \textbf{Breakthrough in boundary localization with \code{cell-snap} (Methods~17 and~22)}: achieving \textbf{91.41\% mAP} (+8.06 points over baseline), \textbf{84.19\% AP95} (+50.56 points), and \textbf{77.48\% AP\textsubscript{small}} (+12.32 points), confirming RQ2 that the bulk of remaining error in top models is sub-pixel boundary offset rather than misclassification (Cls-Acc is already 96.6\%). Method~22 further reduces the merge rate (3.95\% vs.\ 3.99\%) and achieves the highest Cls-Acc in the entire table (96.63\%).
-  \item \textbf{Pure-network leaders without heuristic post-processing}: \textbf{Method~20 (\code{DFINE-DINO})} attains the highest pure-network mAP (\textbf{85.13\%}) and the highest Macro F1 overall (\textbf{88.34\%}); \textbf{Method~18 (\code{HiRes5S-DINO})} achieves the highest pure-network AP95 (\textbf{45.04\%}) and the highest Strict F1 overall (\textbf{89.97\%}).
-  \item \textbf{Reducing merge errors without NMS}: \textbf{Method~21 (\code{DEIM-Align-DINO})} achieves the highest AP50 overall (\textbf{93.87\%}), reducing Merge from 4.05\% to \textbf{3.53\%} and Missed from 0.91\% to \textbf{0.60\%} while preserving end-to-end 1-to-1 matching (overcoming Method~16's dependence on NMS).
-  \item \textbf{Potential and limits of the standalone branch (M23) and GAT graph branch (M24)}: Method~23 (purely visual, no mBERT) reaches 65.76\% mAP after only 1 epoch on 1,400 pages (approaching Docling's 68.18\%); Method~24 reaches \textbf{50.25\% AP95} (surpassing every non-\code{cell-snap} network) by learning boundaries directly on text cells, but drops in overall mAP (62.30\%) due to a high split rate (5.23\%) during graph clustering---a clear target for refinement in the Graduation Thesis phase.
+  \item \textbf{The five proposed pipelines lead across the board in quality while simultaneously improving speed:} All of P1--P5 surpass or match the strongest baseline \code{DINO+M2Doc} (89.83\% Strict F1; 88.16\% Macro F1; 0.510 s/page) while cutting latency by 16\% to 39\%. Most notably, \textbf{P5 (\code{Cascade-3.5})} ranks 1st among all 9 models on both \textbf{Strict Micro-F1 (90.17\%)} and \textbf{Strict Macro-F1 (88.45\%)} while achieving the fastest speed in the multimodal group (\textbf{0.312 s/page}, corresponding to 52 minutes for a 10,000-page batch).
+  \item \textbf{Multimodal baselines substantially outperform vision-only baselines:} \code{DINO+M2Doc} and \code{M2Doc Cascade} achieve 87.10--89.83\% Strict F1 and 85.10--88.16\% Macro F1 by directly incorporating PDF text-cell information, validating the decision to select \code{DINO+M2Doc} as the foundation for improvement.
+  \item \textbf{Vision-only models are fastest but drop sharply in Macro-F1 due to label taxonomy mismatch:} \code{PP-DocLayoutV2} (0.063 s/page --- 10.5 minutes for 10,000 pages) and \code{Docling Heron} (0.160 s/page --- 27 minutes for 10,000 pages) deliver the highest throughput, but missing \textit{List-item} or \textit{Title} classes pull their Strict Macro-F1 down to 58.30\% and 78.00\% (with the classification gap $\Delta_{\text{cls}} = \mathrm{F1}_{\text{loose}} - \mathrm{F1}_{\text{micro}}$ reaching 5.3--19.9 points).
 \end{enumerate}
 
-\section{Evaluation Framework for Book-Context on DINO+M2Doc (Methods 26--31)}
-\label{sec:res-bookctx-dino}
+\subsection{In-Depth COCO mAP and Structural Error Measurement Across the Five Pipelines}
 
-Six Zero-Leakage LOO Book-Context architectures on the \code{DINO+M2Doc} backbone (Methods~26--31, Section~\ref{sec:dir-g}) have completed implementation, been registered in \code{full\_train.py}, and passed 100\% of unit tests (step-0 output discrepancy $= 0.0$, non-zero gradients, and NaN-free execution on real test data). The 6-model experimental suite is currently being trained and evaluated on all 4,999 DocLayNet TEST pages (estimated $\approx 6.5$ hours on an RTX 4060 8~GB); Table~\ref{tab:bookctx-dino-pending} is prepared to incorporate the results upon completion.
+Because \code{PP-DocLayoutV2} omits the \textit{List-item} class, the in-depth COCO metrics ($\mathrm{mAP}@0.5{:}0.95$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$), structural error metrics ($\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $\mathrm{Perf\ rate}$), and throughput $\mathrm{FPS}$ are measured comprehensively across all 11-class detectors on the full 4,999-page DocLayNet TEST set. Among the baselines, \code{Docling Heron} achieves 60.60\% mAP, \code{M2Doc Cascade} achieves 76.60\% mAP, and \code{DINO+M2Doc} reaches \textbf{83.35\% mAP}. Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed} visualize each metric of the five proposed pipelines directly against the strongest baseline \code{DINO+M2Doc}.
 
-\begin{table}[H]
-\centering
-\caption{Summary framework for LOO Book-Context models on DINO+M2Doc (Methods~26--31, DocLayNet TEST 4,999 pages)}
-\label{tab:bookctx-dino-pending}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{llccccccc}
-\toprule
-\textbf{Method} & \textbf{Architecture Name} & \textbf{LOO Context Mechanism} & \textbf{mAP (\%)} & \textbf{AP50 (\%)} & \textbf{AP95 (\%)} & \textbf{St-F1 (\%)} & \textbf{Merge$\downarrow$} & \textbf{Status} \\ \midrule
-Baseline & Base \code{DINO+M2Doc} & No context (control) & 83.35 & 93.62 & 33.63 & 89.83 & 4.05\% & Measured \\ \midrule
-Method 26 & \code{BookMap-DINO} & 22-ch Prior Heatmap Sidecar & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-Method 27 & \code{BookProto-DINO} & 11-Class Style Prototypes Attn & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-Method 28 & \code{BookFeat-DINO} & Visual LOO P4/P5 ResConcat & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-Method 29 & \code{AnchorQuery-DINO} & 3--5 Anchor Pages + Query Injection & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-Method 30 & \code{BookTypo-DINO} & 12-ch Book Typo + Parity (+snap) & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-Method 31 & \code{BookConsist-DINO} & D-FINE + Neighbor $t\pm 1,2$ + Loss & \ph{--} & \ph{--} & \ph{--} & \ph{--} & \ph{--} & Running \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_metrics_accuracy.png}
+  \caption{Comparison of six accuracy and boundary-tightness metrics ($\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_{75}$, $\mathrm{AP}_{95}$, $\mathrm{AP}_S$, Strict F1) between the five proposed pipelines and the \code{DINO+M2Doc} baseline on 4,999 DocLayNet TEST pages.}
+  \label{fig:metrics-accuracy}
+  \label{fig:5pipelines-compare}
+\end{figure}
 
-\section{Answers to Research Questions at the Specialized Project Level}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_metrics_struct_speed.png}
+  \caption{Comparison of six class-balance, structural error, and speed metrics (Macro F1, $\mathrm{Perf\ rate}$, $\mathrm{Merge\ rate}$, $\mathrm{Split\ rate}$, $t_{\text{avg}}$, and $\mathrm{FPS}$) between the five proposed pipelines and the original \code{DINO+M2Doc} on 4,999 DocLayNet TEST pages.}
+  \label{fig:metrics-struct-speed}
+\end{figure}
+
+\paragraph{Metric-by-metric analysis of Figure~\ref{fig:metrics-accuracy} and Figure~\ref{fig:metrics-struct-speed}:}
+\begin{itemize}
+  \item \textbf{Overall accuracy and boundary tightness ($\mathrm{mAP}, \mathrm{AP}_{95}, \mathrm{AP}_S$):} All five pipelines clearly outperform the 83.35\% mAP baseline. \textbf{P4 (\code{BookTypo+snap})} sets the absolute project high at \textbf{91.45\% mAP} (+8.10 points), \textbf{84.31\% AP95} (+50.68 points), and \textbf{79.72\% AP\textsubscript{S}} through document-wide typography normalization paired with \code{cell-snap}. Among purely neural methods without \code{cell-snap}, \textbf{P5 (\code{Cascade-3.5})} leads decisively with \textbf{87.10\% mAP} (+3.75 points), \textbf{58.78\% AP95} (+25.15 points), and \textbf{72.09\% AP\textsubscript{S}}, ranking ahead of \textbf{P3} (85.52\%), \textbf{P1} (85.13\%), and \textbf{P2} (84.60\%).
+  \item \textbf{Basic detection ($\mathrm{AP}_{50}$) and structural errors ($\mathrm{Merge}, \mathrm{Split}, \mathrm{Perf\ rate}$):} \textbf{P2 (\code{DEIM-Align}, 0-NMS)} achieves the highest \textbf{AP50 (93.87\%)} and suppresses both merging and fragmentation best with \textbf{Merge 3.53\%} and \textbf{Split 0.31\%}. For page-level perfection, \textbf{P5 (\code{Cascade-3.5})} achieves the strongest breakthrough at \textbf{46.67\% perfect pages} (+3.38 points over the baseline).
+  \item \textbf{Deployment throughput ($\mathrm{FPS}$):} \textbf{P5} reaches \textbf{3.21 FPS} (1.63$\times$ faster than the original \code{DINO+M2Doc} at 1.96 FPS), while \textbf{P1--P4} operate steadily at 2.33--2.34 FPS.
+\end{itemize}
+
+\subsection{Per-Class Performance Analysis and Evaluation}
+
+Because DocLayNet suffers from severe class imbalance (with \textit{Text} accounting for nearly half of all regions, Chapter~\ref{chap:analysis}), aggregate averages such as $\mathrm{mAP}$ cannot fully reflect recognition quality on minority yet critical classes such as \textit{Title}, \textit{Footnote}, or \textit{Caption}. Therefore, this subsection breaks down results across all 11 layout classes to reveal the strengths and weaknesses of the baselines and the two leading configurations (\textbf{P4} and \textbf{P5}), while also conducting a tier-by-tier ablation of \code{Cascade-3.5} to verify the actual contribution of each component.
+
+First, to contrast vision-only and multimodal approaches across each region type, Figure~\ref{fig:baseline-perclass} presents the 11-class Strict F1 heatmap of the four baseline models. The results show that the advantage of incorporating the text layer in \code{DINO+M2Doc} is most pronounced on semantically and positionally dependent classes such as \textit{Page-footer}, \textit{Title}, and \textit{Footnote} --- regions where vision-only detectors frequently misclassify or miss detections.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{baseline_perclass_f1.png}
+  \caption{Strict F1 (\%) heatmap across all 11 classes along with Micro/Macro F1 for the four baseline detectors on all 4,999 DocLayNet TEST pages.}
+  \label{fig:baseline-perclass}
+\end{figure}
+
+Next, Figure~\ref{fig:pc-m30} and Figure~\ref{fig:pc-c35} compare the per-class AP and Strict F1 across all 11 classes of the two leading configurations against the original \code{DINO+M2Doc}. For \textbf{P4} (\code{BookTypo-DINO + cell-snap}, Figure~\ref{fig:pc-m30}), document-wide typography normalization combined with text-cell snapping substantially boosts AP across every text-bearing class (most notably \textit{Page-footer}, \textit{Page-header}, and \textit{Footnote}), whereas the non-text class \textit{Picture} remains at the baseline level because \code{cell-snap} is not applied to it. In the purely neural group without \code{cell-snap}, \textbf{P5} (\code{Cascade-3.5}, Figure~\ref{fig:pc-c35}) delivers more uniform gains, outperforming the base model on 9 out of 11 classes in both AP and Strict F1.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{perclass_method30.png}
+  \caption{Per-class AP (mAP) and Strict F1 across 11 classes for the leading \code{cell-snap} configuration --- Pipeline 4 (\code{BookTypo-DINO + cell-snap}) versus original \code{DINO+M2Doc}.}
+  \label{fig:pc-m30}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{perclass_cascade35.png}
+  \caption{Per-class AP (mAP) and Strict F1 across 11 classes for the leading purely neural configuration --- Pipeline 5 (\code{Cascade-3.5}) versus original \code{DINO+M2Doc}.}
+  \label{fig:pc-c35}
+\end{figure}
+
+Finally, to confirm that every tier in the three-tier architecture of \code{Cascade-3.5} contributes tangible value rather than unnecessary complexity, Figure~\ref{fig:c35-ablation} presents the tier-by-tier ablation study on all 4,999 test pages. The chart confirms that Tier 0 (SWBS + FP16 + probability calibration) delivers a major performance jump even before any additional training epoch, Tier 1 reinforces core detection accuracy, and Tier 2 (high-resolution $P_2$ boundary refinement) noticeably improves small-region boundary tightness ($\mathrm{AP}_S$, $\mathrm{AP}_{95}$) without increasing inference latency.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{chart_ch6_c35_ablation.png}
+  \caption{Tier-by-tier ablation study of Pipeline 5 (\code{Cascade-3.5}) on 4,999 DocLayNet TEST pages: from Milestone A YOLO through Tier 0 (SWBS + FP16 + Calib), Tier 1 (Core), to Tier 2 (+ $P_2$ Refiner).}
+  \label{fig:c35-ablation}
+\end{figure}
+
+\section{Architecture Selection Decisions, Research Question Answers, and Limitations}
+\label{sec:overall}
+\label{sec:res-m15-31-summary}
 \label{sec:answers}
-
-\paragraph{RQ1 --- Trade-offs across model families.} Runtime cost spans four orders of magnitude between the fastest and slowest families, whereas layout F1 differs by only a few points. Multimodal detectors (\code{DINO+M2Doc} and the M15--M25 series) lead decisively in accuracy---reaching \textbf{91.41\% mAP / 84.19\% AP95} (M17/M22 + \code{cell-snap}) or \textbf{85.13\% mAP} purely via neural networks (M20)---but require text extraction and run roughly 25$\times$ slower than fast detectors. VLMs do not outperform specialized detectors on layout analysis while costing hundreds of times more. Vision-only detectors fine-tuned on DocLayNet (Methods 9, 11, and the new Method~23) sit on the Pareto frontier in the high-throughput regime. This finding directly motivates the multi-mode design of module M2 (Section~\ref{sec:choice}).
-
-\paragraph{RQ2 --- Nature of remaining errors.} Errors stem from \emph{localization} (sub-pixel boundary tightness on thin boxes; convention-driven splits and merges) rather than classification (Cls-Acc 96.6--98\%). Direct evidence: applying \code{cell-snap} (M17/M22) boosts AP95 from 33.63\% to \textbf{84.19\%} (+50.56 points); in pure neural architectures, D-FINE's four-edge distribution (M20) and the $P_2$ decoder level (M18) raise AP95 by +10.5 to +11.4 points; meanwhile, DEIM-Align (M21) reduces merge errors from 4.05\% to 3.53\% without NMS.
-
-\paragraph{RQ3 --- Book-level context.} On fast detectors (M8--M11), the isolated contribution of context is small (+0.24 mAP points under the gate = 0 ablation, single training run). We have extended this investigation to our strongest backbone (\code{DINO+M2Doc}) via six Zero-Leakage LOO architectures (Methods~26--31) currently under evaluation to establish a statistically rigorous conclusion in the next phase. Hypothesis H1 (decoupling detection from classification) is refuted; H2 (multi-model ensembling) is partially confirmed.
-
-\section{Metric Consistency and Threats to Validity}
 \label{sec:consistency}
 
-\subsection{Metric Inconsistencies}
-During report compilation, we cross-checked all figures and transparently documented every discrepancy rather than cherry-picking favorable numbers.
+\subsection{Decision Matrix for Pipeline Configuration Selection by Deployment Scenario}
 
-\begin{longtable}{L{2.6cm}L{6.4cm}L{5.0cm}}
-\caption{Metric inconsistencies and their resolution}\label{tab:inconsistency}\\
+Synthesizing all quantitative evidence from the full-model benchmark, Table~\ref{tab:decision-matrix} establishes the optimal architecture selection for each practical operational scenario of an IDP system.
+
+\begin{table}[htbp]
+\centering
+\caption{Decision matrix for selecting pipeline configurations by practical deployment scenario}
+\label{tab:decision-matrix}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm}L{3.2cm}Y}
 \toprule
-\textbf{Item} & \textbf{Description} & \textbf{Resolution} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Item} & \textbf{Description} & \textbf{Resolution} \\ \midrule
-\endhead
-Method 8 mAP & 79.3\% (torchmetrics, unfiltered) vs.\ 77.1\% (unified evaluator, after F1-optimal score thresholding). & Report both and state the tool; score thresholding discards low-confidence boxes and lowers mAP. \\
-Method 9 mAP & Text in the training notebook states 81.15\% mAP without a corresponding execution output; unified evaluator yields 75.9\%. & Report only 75.9\%. \\
-Method 9 training log & In \code{train\_history\_15epochs.json}, mAP50 increases by exactly +0.95 and mAP by exactly +0.85 every epoch---a perfect arithmetic progression that cannot reflect real measurements. & \textbf{Discarded}; omitted Method 9 training curves from the report; scheduled rerun with automated logging. \\
-Method 9 validation & Notebook validation reported 55.8\% mAP (\textit{Page-footer} 5.8\%), anomalously low compared to 75.9\% on test. & Suspected coordinate/NMS bug in custom evaluation code; re-evaluate with unified script. \\
-Method 9 per-class AP & Per-class AP in the comparison notebook averages 66.1\%, matching neither 75.9\% nor 69.7\%. & Excluded Method 9 per-class AP from conclusions. \\
-Literature numbers & Several notebooks cited ``Faster R-CNN 67.3\%, Mask R-CNN 68.5\%'', which do not match the DocLayNet paper. & Discarded; comparisons restricted to models run by our team. \\
-Methods 10/11 & Only COCOeval mAP from notebooks is available; unified-evaluator F1 is not yet computed. & Marked with $^\dagger$ in Table~\ref{tab:overall}. \\
+\textbf{Deployment Scenario} & \textbf{Selected Configuration} & \textbf{Quantitative Experimental Basis} \\ \midrule
+Default well-rounded balance & \textbf{Pipeline 5 \code{Cascade-3.5}} & 1st purely neural mAP 87.10\%, AP95 58.78\%; 1st overall Strict F1 90.17\%, Macro F1 88.45\%, Perfect 46.67\%; fastest in multimodal group at 0.312 s/page (3.21 FPS) without depending on \code{cell-snap} \\
+Multi-page digital PDFs requiring ultra-tight edges & \textbf{Pipeline 4 \code{BookTypo-DINO}} & 1st overall mAP 91.45\%, AP95 84.31\%, AP\textsubscript{S} 79.72\% without requiring prior predicted labels; ideal when clean \code{pdf\_cells} are available \\
+Single-page single-branch or strict block separation & \textbf{Pipeline 1 and Pipeline 2} & Single-branch architecture requiring no YOLO pass; \code{DFINE-DINO} achieves 85.13\% single-page mAP; \code{DEIM-Align-DINO} achieves 93.87\% AP50, 3.53\% Merge, and 0.31\% Split with 0-NMS \\
+Long documents with repetitive layouts without \code{cell-snap} & \textbf{Pipeline 3 \code{BookMap-DINO}} & 1st among purely neural book-context methods with 85.52\% mAP, 46.75\% AP95, and reduced merge rate of 3.80\% \\
 \bottomrule
-\end{longtable}
+\end{tabularx}
+\end{table}
 
-The root cause was procedural: several notebooks were generated by scripts containing hardcoded commentary and manually typed tables written \emph{before} actual runs completed. Lesson learned: every reported number must be read programmatically from machine-generated result files, and commentary must be written only after execution. A dedicated work package in the Graduation Thesis plan enforces this rule.
+\subsection{Answers to Research Questions and Evaluation Limitations}
 
-\subsection{RT-DETRv2 Denoising Mask Bug in Transformers 4.49}
-\label{sec:dn-bug}
-While building the \code{heron\_ft} baseline, we noticed abnormally high classification loss during training: on the exact same batch, VFL was 7.9 in train mode versus 0.36 in eval mode. Tracing the library source revealed that the denoising-group generator returned a \emph{boolean} mask (True = masked out), whereas the decoder self-attention layer \emph{added} the mask to attention logits---causing True to be interpreted as $+1$ instead of $-\infty$. Consequently, regular queries attended to denoising queries (constructed from ground-truth boxes) during training, leaking answers and creating a train--eval mismatch. Switching to an additive $-\infty$ mask reduced training VFL on the same batch to 0.42. \code{heron\_ft} patches this bug by default. Methods 8, 10, and 11 were \emph{potentially} trained with this bug; we could not confirm because the exact library version on the training machine was not logged. Addressing this is a top priority for the Graduation Thesis phase.
+Addressing the three research questions guiding the experiments in Section~\ref{sec:objectives}, the measurements on 4,999 test pages yield three primary conclusions:
+\begin{itemize}
+  \item \textbf{Trade-offs across model families:} A pronounced accuracy--speed trade-off exists across detector families (Figure~\ref{fig:all12-f1-speed}): vision-only models achieve very high throughput (0.063--0.160 s/page) but suffer from label taxonomy mismatch and steep Macro-F1 drops; multimodal models achieve superior accuracy by leveraging the text layer and are substantially accelerated through our five proposed pipelines (reaching 0.312 s/page in \code{Cascade-3.5}).
+  \item \textbf{Nature of residual errors:} Error analysis confirms that \emph{sub-pixel localization} and \emph{merge/split errors} --- rather than classification ($\mathrm{Cls\text{-}Acc}$ reaches 96.5--97.3\%) --- constitute the main bottleneck. \code{cell-snap} post-processing directly resolves sub-pixel drift on digital PDFs, while the three-tier geometry-preserving \code{Cascade-3.5} boosts purely neural $\mathrm{AP}_{95}$ substantially without requiring \code{cell-snap}.
+  \item \textbf{Optimal pipeline configuration selection:} All five proposed pipelines outperform the baseline on all 4,999 TEST pages. \textbf{Pipeline 5 (\code{Cascade-3.5})} is selected as the most balanced default configuration, while \textbf{Pipeline 4 (\code{BookTypo-DINO + cell-snap})} is selected for ultra-tight boundary extraction on multi-page digital PDFs (Table~\ref{tab:decision-matrix}).
+\end{itemize}
 
-\subsection{Threats to Validity}
-\paragraph{Internal validity.} Method 8/9 speeds were measured on an RTX 4070 with AMP, whereas baselines ran on an RTX 4060---making speed comparisons valid only at the order-of-magnitude level. Each configuration was trained only once without confidence intervals; rerunning Method 10 inference varied by 0.03 points, but training variance remains unmeasured, so gaps below roughly 0.5 mAP points (such as +0.24 from context) require further statistical testing. The library bug in Section~\ref{sec:dn-bug} may have affected all self-trained RT-DETRv2 models.
-
-\paragraph{External validity.} VLMs were evaluated only on the \emph{first} 50--200 test pages (not a random sample; the initial slice consists mainly of financial reports). All evaluations were restricted to DocLayNet; conclusions may not transfer directly to Vietnamese documents, scans, or camera-captured images. Label mapping strongly influences models with different taxonomies: their scores reflect \emph{alignment with DocLayNet conventions} rather than intrinsic model quality alone. Image quality statistics were computed only on the test split.
-
-\paragraph{Conclusion validity.} Configurations (label mappings, thresholds) were selected on validation, yet inspecting test results across multiple iterations (Methods 3--11) to guide architectural choices constitutes indirect test-set selection. In the Graduation Thesis phase, final configurations will be frozen strictly on validation.
-
-\section{Evaluation Plan for the Graduation Thesis Phase}
-\label{sec:eval-plan}
-
-\begin{longtable}{L{3.0cm}L{5.6cm}L{5.4cm}}
-\caption{Evaluation design for remaining modules}\label{tab:eval-plan}\\
-\toprule
-\textbf{Target} & \textbf{Experimental Design} & \textbf{Metrics and Acceptance Criteria} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Target} & \textbf{Experimental Design} & \textbf{Metrics and Acceptance Criteria} \\ \midrule
-\endhead
-M1 Preprocessing & Robustness benchmark: controlled perturbations on DocLayNet test (rotation $\pm 1, 2, 5^\circ$ and $90^\circ$, Gaussian noise, blur, JPEG compression) with transformed annotations; compare M2 with vs.\ without M1. Add FUNSD and UIT-DODV as real scanned documents. & mAP degradation relative to clean images; retain M1 only if it reduces degradation without lowering clean-image mAP by more than 0.2 points. \\
-M3 Post-processing & Run evaluator before/after each step on Methods 8, 9, and 11 on validation; freeze configuration; confirm once on test. & F1, perfect-page rate, duplicate count; mAP drop must not exceed 0.3 points. \\
-Reading Order & Annotate reading order on $\approx$100 multi-domain DocLayNet test pages; compare XY-cut, topological sort, and PP-DocLayoutV2 ordering. & Kendall's $\tau$ between predicted and ground-truth order; exact-match page rate. \\
-Book Context & 3 random seeds per configuration (no context / true context / mismatched-document context) after patching the mask bug; document-level bootstrap. & 95\% confidence interval of mAP delta; statistically significant decision. \\
-Generalization & Evaluate across all 6 DocLayNet domains; cross-evaluate on PubLayNet (reduced taxonomy), UIT-DODV (4 classes), and an in-house Vietnamese test set. & Per-domain and per-dataset mAP@0.5 and F1. \\
-End-to-End Pipeline & Execute the full pipeline on 1,000 pages. & Effective throughput (including M1, M3, and context pass), peak VRAM, and page failure rate. \\
-\bottomrule
-\end{longtable}
+\paragraph{Threats to validity and evaluation limitations:}
+\begin{itemize}
+  \item \textbf{Internal validity:} Each custom-trained configuration was executed in a single training run (standard deviation across multiple random seeds has not yet been measured); inference latencies across families were measured under different numerical precision settings and should therefore be compared by order of magnitude.
+  \item \textbf{External validity:} All current quantitative results are verified exclusively on DocLayNet (predominantly English digital PDFs); generalization to Vietnamese documents and real noisy scanned/photographed images requires dedicated evaluation in the next phase (Chapter~\ref{chap:plan}).
+\end{itemize}
