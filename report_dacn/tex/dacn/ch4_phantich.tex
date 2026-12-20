@@ -1,200 +1,161 @@
 \chapter{Problem, Data, and Requirements Analysis}
 \label{chap:analysis}
 
-This chapter translates problems V1–V5 (Section~\ref{sec:problem}) and gaps K1–K4 (Section~\ref{sec:rel-summary}) into concrete specifications for system design and evaluation: a formal problem statement, quantitative dataset characterization, a normalized label taxonomy and data format, and a list of requirements with acceptance criteria.
+Building on the research gaps identified in Chapter~\ref{chap:related}, this chapter analyzes the nature of Document Layout Analysis (DLA) from the perspective of mathematical formulation and geometric error sensitivity (Section~\ref{sec:formal}), summarizes the core quantitative characteristics of the DocLayNet benchmark dataset (Section~\ref{sec:data}), and finalizes the functional and non-functional requirements specification for the pipeline design in Chapter~\ref{chap:solution} (Section~\ref{sec:requirements}).
 
-\section{Formal Problem Statement}
+\section{Problem Analysis and Mathematical Formulation}
 \label{sec:formal}
 
-\paragraph{Input.} A document $D$ consists of pages $\{p_1,\dots,p_N\}$; each page is a raster image $I_i\in\{0,\dots,255\}^{H\times W\times 3}$.
-Depending on the source, a page may be accompanied by a PDF text layer (\code{pdf\_cells}: bounding boxes and text content of character/word spans). The pipeline must operate even \emph{without} a text layer.
+\subsection{Formal End-to-End Problem Statement}
 
-\paragraph{Output.} For each page, an ordered list of layout regions
-$\hat{\mathcal{B}}_i=\big[(\hat b_k,\hat c_k,\hat s_k,\hat o_k)\big]_{k=1}^{K}$, where $\hat b_k=(x,y,w,h)$ is the bounding box in original image coordinates,
-$\hat c_k\in\mathcal{C}$ is the class label, $\hat s_k\in[0,1]$ is the confidence score, and $\hat o_k$ is the reading-order rank (for textual regions only).
+Given a corpus of multi-page documents, each page $i$ is represented by a color image $I_i \in \{0,\dots,255\}^{H\times W\times 3}$, accompanied by optional auxiliary information $\mathcal{X}_i$ (the set of digital text cells $\{(t_j, u_j)\}_{j=1}^{L_i}$ consisting of character strings $t_j$ and bounding coordinates $u_j$ extracted from a digital PDF, or $\mathcal{X}_i = \varnothing$ for scanned/photographed pages). Let $\mathcal{B}(i)$ denote the set of all pages belonging to the same source document as page $i$; the leakage-free cross-page reference set excluding the current page is defined as $\mathcal{R}_i = \mathcal{B}(i)\setminus\{i\}$.
 
-\paragraph{Pipeline structure.} The pipeline is a composition of mappings
+The end-to-end document layout analysis pipeline is modeled as the composition of three sequential mappings---conditional preprocessing $\mathcal{P}_{\text{pre}}$, layout detection $\mathcal{M}_{\text{det}}$, and spatial geometric post-processing $\mathcal{P}_{\text{post}}$:
 \begin{equation}
-\hat{\mathcal{B}}_i = \mathrm{Post}\Big(\mathrm{Det}\big(\mathrm{Pre}(I_i),\; \mathcal{X}_{D\setminus i}\big)\Big),
-\label{eq:pipeline}
+  \hat{\mathcal{B}}_i = \mathcal{P}_{\text{post}}\!\Big(\mathcal{M}_{\text{det}}\big(\mathcal{P}_{\text{pre}}(I_i),\,\mathcal{X}_i,\,\mathcal{R}_i\big)\Big) = \big[(\hat b_k,\,\hat c_k,\,\hat s_k,\,\hat r_k)\big]_{k=1}^{K_i},
+  \label{eq:pipeline}
 \end{equation}
-where $\mathrm{Pre}$ is preprocessing (returning the normalized image and a geometric transform $T_i$ to map boxes back to the original image), $\mathrm{Det}$ is the layout detector (optionally incorporating auxiliary context $\mathcal{X}_{D\setminus i}$ from other pages of the same document—the focus of RQ3), and $\mathrm{Post}$ is spatial postprocessing (filtering, box refinement, reading-order sorting, and applying $T_i^{-1}$).
+where each output element consists of a bounding box $\hat b_k = (x_k, y_k, w_k, h_k)$ in original image coordinates, a semantic label $\hat c_k \in \mathcal{C}$ ($|\mathcal{C}| = 11$ standard classes), a confidence score $\hat s_k \in [0, 1]$, and a reading-order index $\hat r_k \in \{1,\dots,K_i\}$. Thus, the system must jointly solve two tightly coupled sub-problems: accurate geometric localization over the continuous domain $\mathbb{R}^4$ and discrete semantic classification over $\mathcal{C}$, whether the input is a multimodal digital PDF or a vision-only scanned image.
 
-\paragraph{Constraints.} (i) Hardware: a single 8~GB GPU; (ii) no ground-truth labels of the target page may be used at any stage (labels are unavailable at deployment); (iii) test-set pages must never be used for training or hyperparameter selection.
+\subsection{Multimodal Characteristics and Cross-Page Spatial Structure}
 
-\paragraph{Evaluation criteria.} Accuracy against ground truth $\mathcal{B}_i$ is measured by mAP@0.5, mAP@0.5:0.95, and per-class Precision/Recall/F1 (Section~\ref{sec:th-metrics}); computational cost is measured by per-page latency and peak memory. Both groups of criteria carry equal weight given the personal-workstation deployment target.
+Unlike object detection on natural images---where local pixel appearance is usually sufficient to distinguish object classes---document layout analysis is simultaneously governed by three sources of statistical dependency:
+\begin{enumerate}
+  \item \textit{Local semantic and typographic dependency:} many class pairs such as \textit{Text} vs.\ \textit{Caption}, or \textit{Section-header} vs.\ \textit{Title}, share nearly identical pixel morphology. When normalized textual and typographic features from $\mathcal{X}_i$ are incorporated, the posterior distribution $P(c \mid I_i, \mathcal{X}_i)$ exhibits substantially lower uncertainty (entropy) than the vision-only posterior $P(c \mid I_i)$:
+  \begin{equation}
+    H\!\big(C \mid I_i, \mathcal{X}_i\big) \;\le\; H\!\big(C \mid I_i\big).
+  \end{equation}
+  \item \textit{Relative page-position dependency:} the semantic role of many classes is tightly coupled with normalized coordinates $(x/W, y/H)$ (for instance, \textit{Page-header} concentrates near the top edge $y/H \to 0$, whereas \textit{Page-footer} and \textit{Footnote} concentrate near the bottom edge $y/H \to 1$).
+  \item \textit{Cross-page structural repetition within a document:} pages within the same document $\mathcal{B}(i)$ share column margins, base font sizes, running headers, and footers. Conditioning page $i$'s prediction on the reference set $\mathcal{R}_i$ yields a spatial prior $P(c \mid x, y, \mathcal{R}_i)$ that is far sharper than the dataset-wide average prior, reducing confusion among classes that are ambiguous at the single-page level.
+\end{enumerate}
 
-\section{Primary Dataset: DocLayNet}
-\label{sec:data}
+\subsection{Multi-Objective Optimization and Boundary Error Sensitivity}
 
-\subsection{Scale and Splits}
-\begin{table}[H]
-\centering
-\caption{DocLayNet split sizes (measured directly from annotation files)}
-\label{tab:splits}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrl}
-\toprule
-\textbf{Split} & \textbf{Pages} & \textbf{Documents} & \textbf{Boxes} & \textbf{Role in this project} \\ \midrule
-Train & 69,375 & 2,587 & 941,123 & Training Method 8–12 variants \\
-Validation & 6,489 & 160 & 99,816 & Checkpoint, threshold, and label-mapping selection \\
-Test & 4,999 & 196 & 66,531 & Reporting only \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
+From an optimization standpoint, pipeline training and design seek parameters $\theta$ balancing multi-class detection quality against operational speed constraints:
+\begin{equation}
+  \min_{\theta}\;\; \mathcal{L}_{\text{loc}}(\theta) + \lambda_{\text{cls}}\,\mathcal{L}_{\text{cls}}^{\text{bal}}(\theta) + \lambda_{\text{struct}}\,\mathcal{L}_{\text{struct}}(\theta)
+  \qquad \text{subject to} \qquad t_{\text{avg}}(\theta) \le T_{\max},
+  \label{eq:multiobj}
+\end{equation}
+where $\mathcal{L}_{\text{loc}}$ optimizes bounding-box localization accuracy, $\mathcal{L}_{\text{cls}}^{\text{bal}}$ is a classification loss with minority-class balancing, $\mathcal{L}_{\text{struct}}$ penalizes spatial structural errors (confidence--IoU misalignment, merging, or splitting), and $T_{\max}$ is the acceptable latency budget for batch processing.
 
-The three splits share no overlapping documents (verified by original PDF filenames). One practical caveat: on Machine~1, the test and validation annotation files lacked the \code{original\_filename} field, causing the document-grouping function to return an empty string and treat the entire split as a single document. Experiments that exploit document-level context must therefore use the patched test annotations with this field restored; the impact of using the unpatched file is quantified in Section~\ref{sec:res-bookctx}.
+A pivotal mathematical property of documents is the \textit{extreme sensitivity of $\mathrm{IoU}$ to vertical boundary errors on thin text blocks}. Consider a rectangular box of dimensions $w \times h$ whose width greatly exceeds its height ($w \gg h$). Suppose the two vertical sides are predicted exactly, while the predicted box is shifted vertically by a small amount $\delta \in (0, h)$ pixels (or its top/bottom edges shrink/expand by a total of $\delta$ pixels). The overlap $\mathrm{IoU}$ then degrades as:
+\begin{equation}
+  \mathrm{IoU}_{\text{shift}}(\delta) = \frac{w(h - \delta)}{w(h + \delta)} = \frac{1 - \delta/h}{1 + \delta/h}, \qquad
+  \mathrm{IoU}_{\text{shrink}}(\delta) = 1 - \frac{\delta}{h}.
+  \label{eq:iou-sensitivity}
+\end{equation}
+By~\eqref{eq:iou-sensitivity}, for a large table or figure with $h = 150\text{ px}$, an error of $\delta = 1.5\text{ px}$ still maintains $\mathrm{IoU}_{\text{shift}} \approx 0.980$ (passing $\mathrm{AP}_{95}$). In contrast, for a thin heading or running header/footer only $h = 15\text{ px}$ tall, the same $\delta = 1.5\text{ px}$ offset drops $\mathrm{IoU}_{\text{shift}}$ sharply to $0.818$---immediately failing $\mathrm{AP}_{95}$ and risking character truncation during downstream OCR. Consequently, any detector regressing coordinates solely on low-resolution feature maps (stride 8--32) hits a boundary-tightness ceiling; overcoming it requires combining high-resolution features (stride 4), boundary distribution refinement, or text-cell snapping.
 
-\subsection{Class Distribution}
-Exploratory data analysis (EDA) was conducted on the initially downloaded 10,604 training pages and all 4,999 test pages, totaling 198,817 bounding boxes (notebook \code{eda/doclaynet\_eda.ipynb}).
+\subsection{Structural Error Modes and Validity Constraints}
 
-\begin{table}[H]
-\centering
-\caption{Distribution of the 11 classes (EDA over 15,603 pages)—severe class imbalance}
-\label{tab:class-dist}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrr}
-\toprule
-\textbf{Class} & \textbf{Boxes} & \textbf{Share (\%)} & \textbf{Imbalance Ratio} & \textbf{Pages Containing Class} \\ \midrule
-Text & 97,688 & 49.13 & 1.0 & 10,583 \\
-Section-header & 32,793 & 16.49 & 3.0 & 9,191 \\
-List-item & 18,823 & 9.47 & 5.2 & 2,553 \\
-Page-footer & 12,789 & 6.43 & 7.6 & 8,865 \\
-Table & 10,434 & 5.25 & 9.4 & 5,737 \\
-Page-header & 9,766 & 4.91 & 10.0 & 6,324 \\
-Picture & 9,602 & 4.83 & 10.2 & 4,344 \\
-Caption & 3,739 & 1.88 & 26.1 & 2,027 \\
-Formula & 1,966 & 0.99 & 49.7 & 476 \\
-Footnote & 645 & 0.32 & 151.5 & 292 \\
-Title & 572 & 0.29 & 170.8 & 357 \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Key observations and design implications:
+Analyzing detector outputs reveals four document-specific error modes that must be addressed directly in pipeline design:
 \begin{itemize}
-  \item \textbf{Class imbalance}: \textit{Text} is 171 times more frequent than \textit{Title}. Micro-averaged metrics are dominated by \textit{Text}, \textit{List-item}, and \textit{Section-header}; consequently, the evaluation suite must also report macro F1 and per-class AP. During training, class-weighted losses can be used (tested in Methods 5, 8, and 10), though overly aggressive weights degrade frequent classes (Section~\ref{sec:method10-11}).
-  \item \textbf{Region density}: mean 12.77 boxes/page, median 11, maximum 176; 95\% of pages have fewer than 28 boxes. Both the COCO limit of 100 detections/page and RT-DETR's 300 queries are sufficient.
-  \item \textbf{Test-set document domains}: financial reports (1,755 pages, 35\%), scientific articles (943), manuals (802), laws and regulations (784), patents (442), and tenders (273). The initially downloaded training subset contained only financial reports—a primary reason why retrained models must use the full training split.
-  \item \textbf{Spatial priors}: \textit{Page-header} concentrates in the top 10\% of the page, \textit{Page-footer} in the bottom 8\%, and \textit{Footnote} immediately above the footer. These highly consistent spatial distributions motivate the book-context hypothesis (Section~\ref{sec:hypotheses}), while also indicating that a single-page detector can learn strong positional priors on its own.
+  \item \textit{Classification--localization misalignment:} a loosely localized box carries a higher confidence score $\hat s_k$ than a tightly localized one, degrading Precision--Recall ranking and causing NMS to retain the inferior box.
+  \item \textit{Block Merge and Split errors:} two adjacent paragraphs or headings are merged into one large box, or a single paragraph is fragmented into multiple small boxes, directly disrupting OCR reading flow.
+  \item \textit{Invalid nested boxes:} a small \textit{Text} box nested inside a large \textit{Table} or \textit{Picture} has very low $\mathrm{IoU}$ and therefore bypasses standard NMS, causing OCR to read table contents twice.
+  \item \textit{Drift on non-textual regions:} multimodal models with rigid text-branch coupling can skew boundaries on \textit{Picture} or \textit{Table} regions where character density is zero or sparse.
 \end{itemize}
 
-\subsection{Geometry of Annotated Regions}
-\label{sec:class-geometry}
-The script \code{data\_quality\_stats.py} in \code{eda/} (developed during this phase) computes bounding-box geometry across all 4,999 test pages (Table~\ref{tab:class-geometry}); results are stored in \code{outputs/reports/data\_quality\_test.json}.
+To guarantee objectivity and generalization, the problem enforces two mandatory constraints: (i) strict document-level separation across training, validation, and test splits ($\mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{val}} = \mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{test}} = \mathcal{B}_{\text{val}} \cap \mathcal{B}_{\text{test}} = \varnothing$); and (ii) zero access to any ground-truth information of the target page at inference time.
 
-\begin{table}[H]
-\centering
-\caption{Per-class bounding-box geometry on DocLayNet test ($1025\times1025$ images)}
-\label{tab:class-geometry}
-\small
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{lrrrrr}
-\toprule
-\textbf{Class} & \textbf{Boxes} & \makecell{\textbf{Median Area}\\\textbf{(\% of page)}} & \makecell{\textbf{Median Height}\\\textbf{(px)}} &
-\makecell{\textbf{Median $w/h$}\\\textbf{Aspect Ratio}} & \makecell{\textbf{Small Boxes}\\\textbf{$<32^2$ px}} \\ \midrule
-Text & 29,940 & 2.38 & 44.1 & 10.7 & 2.9\% \\
-List-item & 10,522 & 0.93 & 20.8 & 18.5 & 1.4\% \\
-Section-header & 8,550 & 0.29 & 14.4 & 15.1 & 8.5\% \\
-Page-footer & 3,994 & 0.07 & 13.5 & 2.6 & \textbf{53.1\%} \\
-Picture & 3,534 & 4.41 & 147.0 & 2.0 & 2.0\% \\
-Page-header & 3,366 & 0.19 & 13.4 & 7.6 & \textbf{31.4\%} \\
-Table & 2,394 & 10.49 & 163.1 & 3.7 & 0.0\% \\
-Formula & 1,966 & 1.51 & 39.0 & 10.2 & 0.2\% \\
-Caption & 1,543 & 0.43 & 14.6 & 16.3 & 7.2\% \\
-Footnote & 387 & 0.86 & 16.4 & 27.5 & 4.1\% \\
-Title & 335 & 0.67 & 18.0 & 15.1 & 0.6\% \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\end{table}
-
-Three implications follow: (i) \textit{Page-footer} and \textit{Page-header} are \emph{small-object} classes (53\% and 31\% of boxes are smaller than $32\times32$ px—the COCO ``small'' threshold); when images are downscaled from 1025 to 640 px for detection, the median height of \textit{Page-footer} shrinks to roughly 8 px, making detector input resolution a critical hyperparameter; (ii) textual classes form \emph{highly elongated} boxes (median $w/h$ ratio of 10–28) with heights of only 13–20 px: for a 14 px-tall box, a 1 px vertical shift reduces IoU to $13/15\approx0.87$, capping mAP@0.5:0.95 by sub-pixel localization accuracy (Section~\ref{sec:res-error}); (iii) \textit{Table} and \textit{Picture} are large regions that are comparatively insensitive to downscaling.
-
-\section{Image Quality and Preprocessing Decisions}
+\section{DocLayNet Benchmark Data Analysis}
+\label{sec:data}
 \label{sec:data-quality}
 
-The project specification requires measuring image resolution, skew, and noise to inform preprocessing design. We measured the following quantities across all 4,999 test pages using \code{eda/data\_quality\_stats.py} across 16 parallel workers (approximately one minute):
-\begin{itemize}
-  \item \textbf{Skew angle}: computed via~\eqref{eq:skew} on Otsu-binarized images downscaled to $512\times512$, using a coarse search over $[-5^\circ, 5^\circ]$ with step $0.25^\circ$ followed by refinement at step $0.05^\circ$. Validating the estimator on 8 randomly rotated pages ($0.5^\circ$, $1^\circ$, $2^\circ$, $-3^\circ$) yielded a mean absolute error of $0.05^\circ$ and maximum error of $0.4^\circ$; angles below $\approx0.15^\circ$ are indistinguishable at 512 px resolution. Pages with ink ratio below 0.5\% (69 nearly blank pages) were skipped.
-  \item \textbf{Noise}: noise level $\hat\sigma$ via~\eqref{eq:noise}, alongside the count of connected components with area $\le4$ px in the binary image.
-  \item \textbf{Background and color}: median grayscale intensity of background pixels; pages with identical RGB channels are classified as grayscale.
-\end{itemize}
+\subsection{Scale, Class Distribution, and Geometric Characteristics}
 
-\begin{table}[H]
+Among the datasets surveyed in Chapter~\ref{chap:related}, DocLayNet~\cite{pfitzmann2022doclaynet} is selected as the primary benchmark owing to its multi-domain coverage across six real-world document categories (financial reports, scientific articles, manuals, laws/regulations, patents, and government tenders), its 11-class manual annotation tightly snapped to text cells, and its digital text layer enabling fair evaluation of both vision-only and multimodal models. The corpus is strictly partitioned at the document level into 69,375 training pages (2,587 documents, 941,123 boxes), 6,489 validation pages (160 documents, 99,816 boxes), and 4,999 test pages (196 documents, 66,531 boxes).
+
+Table~\ref{tab:class-geometry} summarizes class imbalance and geometric characteristics across all 4,999 test pages (normalized resolution $1025\times 1025\text{ px}$).
+
+\begin{table}[htbp]
 \centering
-\caption{Image quality statistics on DocLayNet test (4,999 pages)}
-\label{tab:data-quality}
+\caption{Class distribution and ground-truth box geometry across 4,999 DocLayNet TEST pages ($1025\times 1025\text{ px}$)}
+\label{tab:class-geometry}
+\label{tab:class-dist}
+\label{tab:splits}
 \small
-\begin{tabularx}{\textwidth}{L{5.2cm}Y}
+\begin{tabular}{lrrrrr}
 \toprule
-\textbf{Metric} & \textbf{Measured Result} \\ \midrule
-Resolution & 100\% at $1025\times1025$ (pre-normalized by DocLayNet; source pages are scaled and padded into a square canvas) \\
-Grayscale pages & 32.2\% overall; by domain: patents 99.1\%, laws 78.2\%, tenders 38.5\%, scientific 15.8\%, manuals 13.0\%, financial 11.5\% \\
-Skew angle (4,818 pages with ink ratio $<50\%$) & 96.9\% have $|\theta|<0.2^\circ$; 36 pages (0.75\%) have $|\theta|\ge0.5^\circ$; 9 pages (0.19\%) have $|\theta|\ge1^\circ$; highest rate of $\ge0.5^\circ$ is in laws (3.0\%) \\
-Nearly full-image pages & 112 pages (2.2\%) have ink ratio $\ge50\%$ after binarization (full-page photographs, dark backgrounds) \\
-Non-white background & 4.2\% of pages have median background intensity $<235$ \\
-Noise index $\hat\sigma$ & median 2.12; 95th percentile 5.14; 277 pages $>5$. By domain (median): laws 2.96, tenders 2.54, patents 2.46, financial 2.17, scientific 2.03, manuals 1.35 \\
-Connected components $\le4$ px & median 270/page, 95th percentile 1,532/page \\
+\textbf{Class} & \textbf{Boxes} & \textbf{Share (\%)} & \makecell{\textbf{Median}\\\textbf{Height (px)}} & \makecell{\textbf{Median}\\\textbf{$w/h$ Ratio}} & \makecell{\textbf{Small Boxes}\\\textbf{$<32^2\text{ px}^2$}} \\ \midrule
+Text & 29,940 & 45.00 & 44.1 & 10.7 & 2.9\% \\
+List-item & 10,522 & 15.82 & 20.8 & 18.5 & 1.4\% \\
+Section-header & 8,550 & 12.85 & 14.4 & 15.1 & 8.5\% \\
+Page-footer & 3,994 & 6.00 & 13.5 & 2.6 & 53.1\% \\
+Picture & 3,534 & 5.31 & 147.0 & 2.0 & 2.0\% \\
+Page-header & 3,366 & 5.06 & 13.4 & 7.6 & 31.4\% \\
+Table & 2,394 & 3.60 & 163.1 & 3.7 & 0.0\% \\
+Formula & 1,966 & 2.96 & 39.0 & 10.2 & 0.2\% \\
+Caption & 1,543 & 2.32 & 14.6 & 16.3 & 7.2\% \\
+Footnote & 387 & 0.58 & 16.4 & 27.5 & 4.1\% \\
+Title & 335 & 0.50 & 18.0 & 15.1 & 0.6\% \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{dq_hist.png}
-\caption{(a) Distribution of estimated skew angles (log scale) on text-dominant pages; (b) noise index $\hat\sigma$ by document domain (outliers omitted). Source: \code{outputs/reports/data\_quality\_test.json}.}
-\label{fig:dq-hist}
-\end{figure}
+The statistics in Table~\ref{tab:class-geometry} directly corroborate the theoretical analysis in Section~\ref{sec:formal}:
+\begin{itemize}
+  \item \textit{Severe class imbalance:} \textit{Text} accounts for 45.00\% of all test boxes (nearly 90$\times$ more frequent than \textit{Title} at 0.50\% and 77$\times$ more than \textit{Footnote} at 0.58\%; on the broader EDA sample the imbalance ratio reaches 171:1), necessitating joint tracking of Macro-F1 and per-class confidence calibration.
+  \item \textit{Extreme geometric span:} over 53\% of \textit{Page-footer} boxes and 31\% of \textit{Page-header} boxes fall in the small-object regime ($<32^2\text{ px}^2$); meanwhile, headings, captions, and footnotes have median heights of only 13.4--18.0 px with $w/h$ ratios up to 27.5, placing them squarely in the high-sensitivity regime predicted by~\eqref{eq:iou-sensitivity}.
+\end{itemize}
 
-\paragraph{Outlier inspection.} We manually inspected 16 pages with $|\theta|\ge1^\circ$, revealing two distinct phenomena (Figure~\ref{fig:dq-outliers}): (i) financial-report pages consisting of full-page photographs—the estimated ``skew'' reflects edges within the photo rather than text, constituting a \emph{false alarm}; (ii) scanned technical manual pages \emph{rotated by $90^\circ$} (landscape orientation) with vertical text—a coarse orientation issue that small-angle deskew estimators cannot resolve.
+\subsection{Image Quality and Conditional Preprocessing Principle}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{dq_outliers.png}
-\caption{Four representative DocLayNet test pages: (a) clean digital financial report, (b) two-column scientific article, (c) grayscale scanned patent with elevated noise ($\hat\sigma=6.24$), and (d) dark-background/high-ink outlier triggering false alarms in skew estimators.}
-\label{fig:dq-outliers}
-\end{figure}
+Quantitative auditing across all 4,999 DocLayNet TEST pages using the skew~\eqref{eq:skew} and noise~\eqref{eq:noise} indicators confirms uniform $1025\times 1025\text{ px}$ resolution and overwhelmingly clean digital PDFs: 96.9\% of pages exhibit skew $|\theta| < 0.2^\circ$, median noise standard deviation is just $\hat\sigma = 2.12$ (only 277 pages exceed 5, mostly grayscale-scanned patents and legal documents), and 2.2\% of pages feature dark backgrounds that can trigger false positives in skew estimators. Accordingly, the system adopts a \textit{conditional OpenCV preprocessing} principle: no forced deskewing, denoising, or binarization is applied to already clean digital pages so that fine glyph strokes and 3-channel RGB color information remain intact; orientation correction, deskewing, and denoising activate only when input quality indicators exceed clean-image thresholds.
 
-\paragraph{Implications for preprocessing design.}
-\begin{enumerate}
-  \item DocLayNet consists predominantly of \emph{born-digital} document images with negligible skew and low noise. \textbf{Deskewing and denoising must not be applied unconditionally} to such inputs—doing so adds latency and risks degrading fine text strokes.
-  \item Preprocessing must be \textbf{conditional}: apply deskewing only when measured skew exceeds a threshold on text-dominant pages (skipping full-image pages), and apply denoising only when the noise index exceeds a threshold. Thresholds should be calibrated on genuinely scanned datasets (FUNSD, UIT-DODV, Vietnamese scans) rather than on DocLayNet.
-  \item Coarse \textbf{page orientation} ($0^\circ/90^\circ/180^\circ/270^\circ$) must be resolved prior to fine deskewing via an orientation classifier.
-  \item Because evaluating on clean DocLayNet cannot quantify preprocessing gains, the Graduation Thesis phase requires a \textbf{robustness benchmark}: applying controlled synthetic degradations (rotations of $\pm1$–$5^\circ$, Gaussian noise, blur, JPEG compression) to DocLayNet test with matching label transforms to measure detector degradation with and without preprocessing.
-\end{enumerate}
-Indirect evidence that ``correct preprocessing'' matters more than ``heavy preprocessing'': simply using the exact image preprocessor (resizing and normalization) expected by Heron raised its mAP from 57.4\% to 68.6\% (Table~\ref{tab:early-bookctx}).
-
-\section{Project Requirements Specification}
+\section{Pipeline System Requirements and Technical Constraints}
 \label{sec:requirements}
 
-Aligned directly with the three official requirement groups registered for the Specialized Project phase (establishing the theoretical and empirical foundation), Table~\ref{tab:requirements} specifies nine concrete, verifiable requirements alongside their current completion status.
+Grounded in the mathematical formulation in Section~\ref{sec:formal} and the quantitative data evidence in Section~\ref{sec:data}, this section establishes an objective, verifiable specification organized into three pillars: end-to-end functional requirements, non-functional requirements for quality, performance, and architecture, and scientific constraints ensuring experimental validity.
 
-\begin{longtable}{C{1.0cm}L{6.8cm}C{1.4cm}L{4.7cm}}
-\caption{Official Specialized Project requirements and fulfillment status}\label{tab:requirements}\\
+\subsection{End-to-End Functional Requirements}
+
+Following the three-stage composition in~\eqref{eq:pipeline}, the system must ensure seamless data consistency from raw document pages to structured outputs serving downstream modules. At the ingestion and preprocessing stage, the pipeline must uniformly handle both real-world input scenarios: digital PDFs with an accompanying text layer ($\mathcal{X}_i \neq \varnothing$) and vision-only scanned or photographed images ($\mathcal{X}_i = \varnothing$). This stage must operate conditionally---activating orientation correction, deskewing, or denoising only when image quality indicators breach clean-page thresholds---while preserving all three RGB color channels to retain visual cues from colored headings, tables, and fine text strokes.
+
+At the core layout detection and classification stage, the module must accurately localize bounding boxes and assign semantic labels across all 11 standard multi-domain classes, simultaneously addressing the two geometric challenges proven in Sections~\ref{sec:formal} and~\ref{sec:data}: reliably detecting tiny margin elements ($<32^2\text{ px}^2$) and maintaining minimal vertical boundary error on thin, high-aspect-ratio text lines so as not to breach the $\mathrm{IoU}$ sensitivity limit in~\eqref{eq:iou-sensitivity}.
+
+At the spatial post-processing and interface standardization stage, the system must directly resolve the four analyzed structural error modes: eliminating duplicate boxes without blurring boundaries, filtering redundant text boxes nested inside tables or figures via $\mathrm{IoA}$ containment, minimizing block merge and split errors, and refining boundary tightness when auxiliary cues are available. Final outputs must conform to the central COCO JSON exchange format in original image coordinates (with lossless conversion to Pascal VOC and YOLO per~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}), embedding semantic region-routing tags (tables, formulas, body text, headers/footers) and a reading-order index interface for downstream OCR and knowledge extraction.
+
+\subsection{Non-Functional Requirements on Quality, Performance, and Architecture}
+
+In terms of prediction quality, given the severe class imbalance of multi-domain documents, the system must not optimize solely for micro-averaged accuracy; instead, it must sustain balanced performance across frequent and structurally critical minority classes such as \textit{Title}, \textit{Footnote}, and \textit{Caption} (verified via Macro-F1 and per-class AP), alongside tight localization at strict thresholds ($\mathrm{AP}_{95}$) and small-object recall ($\mathrm{AP}_S$).
+
+In terms of operational performance, consistent with the constrained optimization in~\eqref{eq:multiobj}, the system must maintain average latency $t_{\text{avg}}$ and throughput $\mathrm{FPS}$ viable for large-scale batch digitization without creating a bottleneck at the layout detection stage. Rather than imposing a single rigid configuration, the architecture must expose an objective accuracy--speed trade-off curve to flexibly match diverse deployment scenarios.
+
+In terms of architectural engineering, the entire pipeline must be modularized into three independent stages communicating via a unified schema. This design allows plug-and-play swapping of detectors across different architectural families (vision-only, multimodal, multi-stage, or cross-page context-aware) without modifying preprocessing or post-processing code, while remaining ready to attach downstream specialist modules such as table structure extraction or extend to Vietnamese documents.
+
+\subsection{Scientific Constraints and Validity Verification Standards}
+
+To ensure that all experimental conclusions and architectural choices in subsequent chapters remain objective, the system must adhere to three strict scientific constraints. First is absolute document-level leakage prevention: training, validation, and test splits must be strictly disjoint by document identifier ($\mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{val}} = \mathcal{B}_{\text{train}} \cap \mathcal{B}_{\text{test}} = \mathcal{B}_{\text{val}} \cap \mathcal{B}_{\text{test}} = \varnothing$), and any multi-page context mechanism may reference only $\mathcal{R}_i = \mathcal{B}(i)\setminus\{i\}$, with zero access to ground-truth annotations of the target page at inference time.
+
+Second is measurement uniformity and reproducibility: all baseline models and proposed pipelines must be evaluated by the exact same scoring suite on the entire fixed test set, eliminating discrepancies from differing evaluation tools or thresholding conventions. Third is multi-domain stability and determinism: the system must maintain consistent quality across all six document domains with varying text densities and layout styles, remain immune to false alarms on dark-background or image-heavy pages, and yield deterministic results across runs.
+
+Table~\ref{tab:requirements} concisely maps these requirements (FR1--FR5, NFR1--NFR4) to their technical rationale and verification criteria.
+
+{\small
+\begin{longtable}{C{1.1cm}L{7.5cm}L{5.2cm}}
+\caption{Summary of functional and non-functional requirements of the pipeline system}\label{tab:requirements}\\
 \toprule
-\textbf{ID} & \textbf{Requirement and Verification Criteria} & \textbf{Objective} & \textbf{Status / Evidence} \\ \midrule
+\textbf{ID} & \textbf{Core Requirement} & \textbf{Rationale and Verification Standard} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{ID} & \textbf{Requirement and Verification Criteria} & \textbf{Objective} & \textbf{Status / Evidence} \\ \midrule
+\textbf{ID} & \textbf{Core Requirement} & \textbf{Rationale and Verification Standard} \\ \midrule
 \endhead
-\multicolumn{4}{l}{\textit{Group 1: Data Research \& Standardization}} \\
-R1 & \textbf{Benchmark dataset survey}: analyze and compare public DLA datasets (PubLayNet, DocBank, DocLayNet, IIIT-AR-13K, FUNSD, CORD, and Vietnamese UIT-DODV) to select the primary dataset. & O1 & Met — Chapter~\ref{chap:related}, Section~\ref{sec:data} \\
-R2 & \textbf{Label taxonomy \& format standardization}: evaluate the 6 target labels (Text Block, Title, Table, Figure, List, Formula), map to DocLayNet's 11 classes, and standardize exchange formats (COCO JSON, YOLO; Pascal VOC planned). & O1 & Met — Section~\ref{sec:th-formats} (VOC in Thesis) \\
-R3 & \textbf{Image quality \& noise profiling}: quantify resolution, class imbalance, skew, and scan noise to specify appropriate OpenCV preprocessing. & O2 & Met across 4,999 test pages — Section~\ref{sec:data-quality} \\
+\multicolumn{3}{l}{\textit{Functional Requirements}} \\*
+FR1 & Ingest multi-source images and execute conditional preprocessing preserving 3 RGB channels. & Based on Section~\ref{sec:data-quality} (96.9\% clean pages); verify input stability. \\
+FR2 & Accurately detect and classify 11 multi-domain classes, including small margin objects and thin text lines. & Based on Table~\ref{tab:class-geometry}; measured by $\mathrm{mAP}$, $\mathrm{AP}_{50}$, $\mathrm{AP}_S$, and per-class $\mathrm{AP}/\mathrm{F1}$. \\
+FR3 & Perform geometric post-processing for deduplication, $\mathrm{IoA}$ containment filtering, boundary refinement, and merge/split reduction. & Based on~\eqref{eq:iou-sensitivity}; measured by $\mathrm{AP}_{95}$, $\mathrm{Merge/Split\ rate}$, and $\mathrm{Perf\ rate}$. \\
+FR4 & Route output regions by semantic role and standardize the reading-order index interface. & Based on IDP goals (Chapter~\ref{chap:intro}); verify structural output integrity. \\
+FR5 & Export unified COCO JSON and support lossless conversion to Pascal VOC and YOLO. & Based on Section~\ref{sec:th-formats}; verify conversions via~\eqref{eq:coco2voc}--\eqref{eq:coco2yolo}. \\
 \midrule
-\multicolumn{4}{l}{\textit{Group 2: Solution Exploration \& Evaluation}} \\
-R4 & \textbf{Survey of main model families}: study Vision-only detectors (YOLO, Faster R-CNN, Deformable DETR/RT-DETR), Multimodal/Layout-VLMs (LayoutLMv3, DocFormer, M2Doc, DINO+M2Doc, VLMs), and table specialists (Table-Transformer, Cascade R-CNN). & O4 & Met — Chapters~\ref{chap:theory} and~\ref{chap:related} \\
-R5 & \textbf{Trade-off evaluation}: quantitatively compare accuracy (mAP), speed (FPS), compute resources (RAM/VRAM on an 8~GB GPU), and pipeline scalability. & O4 & Met — Chapter~\ref{chap:eval} \\
-R6 & \textbf{Baseline POC experiments}: minimum requirement of evaluating 1--2 baseline models on a small subset to establish initial benchmarks. & O4 & \textbf{Exceeded} — unified 20-model Max-Setting benchmark across all 4,999 test pages (Methods~1--25) plus Methods~26--31 \\
-\midrule
-\multicolumn{4}{l}{\textit{Group 3: Approach Formulation \& Pipeline Design}} \\
-R7 & \textbf{End-to-end pipeline architecture}: detailed block diagram comprising \emph{Image Preprocessing (Deskew/Denoise)} $\to$ \emph{Layout Detection/Parsing} $\to$ \emph{Spatial Post-processing (box refinement, reading order)} with standardized JSON interfaces. & O5 & Met — Chapter~\ref{chap:solution} (M3 prototype in Method~2) \\
-R8 & \textbf{Evaluation metrics suite}: unify mAP@0.5, mAP@0.5:0.95, IoU, Precision, and Recall per layout class (extended with AP95 and IoA split/merge diagnostics). & O3 & Met — \code{src/common/metrics.py}, Section~\ref{sec:eval-framework} \\
-R9 & \textbf{Implementation roadmap}: define scope boundaries, technical risks, and a detailed plan (work packages, Gantt schedule, staffing, milestones) for the Graduation Thesis. & O5 & Met — Chapter~\ref{chap:plan} (16 weeks, WP1--WP9, M1--M5) \\
+\multicolumn{3}{l}{\textit{Non-Functional Requirements and Scientific Constraints}} \\*
+NFR1 & Balance accuracy across frequent and rare classes with sub-pixel boundary tightness. & Based on class imbalance (Table~\ref{tab:class-geometry}); monitor Macro-F1 and $\mathrm{AP}_{95}$. \\
+NFR2 & Maintain inference performance viable for batch processing with transparent speed--accuracy trade-offs. & Based on~\eqref{eq:multiobj}; measure average latency $t_{\text{avg}}$ and throughput $\mathrm{FPS}$. \\
+NFR3 & Modular three-stage architecture enabling plug-and-play detectors and downstream specialist extensions. & Verified via the unified architectural framework in Chapter~\ref{chap:solution}. \\
+NFR4 & Strict document-level leakage prevention, determinism, and stability across all six domains. & Verified via document-level splitting and full 4,999-page TEST evaluation. \\
 \bottomrule
 \end{longtable}
+}
 
-All 9/9 official Specialized Project requirements have been fulfilled—with R6 substantially exceeding the minimum 1--2 baseline POC scope through a unified 20-model Max-Setting evaluation on all 4,999 DocLayNet test pages—providing a solid foundation for the Graduation Thesis phase.
+This mathematical analysis, data characterization, and technical requirements specification directly guide the overall architectural framework and the five core pipelines designed in Chapter~\ref{chap:solution}.

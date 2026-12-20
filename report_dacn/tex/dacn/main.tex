@@ -1,7 +1,6 @@
 % !TEX program = lualatex
-% Specialized Project Report (Semester 261) — Document Layout Analysis Pipeline
-% Compile (from template root): lualatex -output-directory=tex/dacn tex/dacn/main.tex
-%   then: BIBINPUTS=".;tex/dacn;" bibtex tex/dacn/main && lualatex x2
+% Specialized Project Report (Semester 261) -- Document Layout Analysis Pipeline
+% Compile (from report_dacn root): latexmk -lualatex tex/dacn/main.tex
 \documentclass[11pt,defaultfont]{nguyenpandaReport}
 
 % ---------------- Additional Packages ----------------
@@ -16,7 +15,7 @@
 \usepackage{xurl}
 \usepackage{adjustbox}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
-\graphicspath{{media/}{media/figures/}}
+\graphicspath{{media/}{media/figures_en/}{media/figures/}}
 
 \counterwithin{section}{chapter}
 \setcounter{tocdepth}{2}
@@ -24,9 +23,16 @@
 \captionsetup{font=small,labelfont=bf,labelsep=period}
 \captionsetup[table]{position=top}
 \setlength{\parskip}{3pt}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.32}
+\setlength{\extrarowheight}{2pt}
 \setlength{\tabcolsep}{4pt}
 \setlength{\emergencystretch}{3em}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus1ex \@minus.2ex}%
+  {-0.4em}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
 
 % ---------------- Helper Commands ----------------
 \definecolor{good}{RGB}{0,110,60}
@@ -57,7 +63,7 @@
 \newcommand{\institution}{HCMUT}
 
 % ---------------- Cover Page ----------------
-\coverTitle{\docTitle}
+\coverTitle{\LARGE Building a Pipeline for\\Document Layout Analysis}
 \coverType{SPECIALIZED PROJECT -- SEMESTER 261}
 \reportPlace{Ho Chi Minh City}
 \coverHeader{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\\
@@ -77,23 +83,37 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
     pdftitle    ={\docTitle},
     pdfauthor   ={\docAuthor},
     pdfsubject  ={Specialized Project},
-    pdfkeywords ={Document Layout Analysis, Pipeline, DocLayNet, DINO, M2Doc},
+    pdfkeywords ={Document Layout Analysis, pipeline, DocLayNet},
     pdfcreator  ={\docAuthor},
 }
 
 %%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\textsc{Specialized Project -- HK261}}
-\rhead{\textsc{\docDate}}
-\lfoot{\textsc{\institution}}
-\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}
-\rfoot{\textit{Last modified: \today}}
+\lhead{\footnotesize\textsc{Ho Chi Minh City University of Technology -- VNU-HCM}}
+\rhead{\footnotesize\textsc{\docDate}}
+\lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}
+\rfoot{\footnotesize\textit{Page \thepage\ / \pageref{LastPage}}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\cfoot{\textit{Page \thepage\ of \pageref{LastPage}}}%
-  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}%
+  \lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}%
+  \rfoot{\footnotesize\textit{Page \thepage\ / \pageref{LastPage}}}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Optimize float placement to avoid large trailing whitespace and top-align float-only pages
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
 \begin{document}
     \coverpage
@@ -103,7 +123,43 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
 
     \chapter*{Declaration of Authorship}
     \addcontentsline{toc}{chapter}{Declaration of Authorship}
-    We declare that this report represents our original work conducted during Semester 261. All experimental metrics are extracted directly from program-generated result files (\code{*.json} and executed notebooks) stored in the project repository; all third-party models, source code, datasets, and publications are properly cited. Any discrepancies across early measurement rounds are explicitly documented (Section~\ref{sec:consistency}) rather than selectively omitted. All document page visualizations in this report originate from DocLayNet~\cite{pfitzmann2022doclaynet}; no AI-generated images are used.
+    We hereby declare that the content presented in this Specialized Project report is the result of our own research
+    and implementation, conducted under the supervision of Dr.~Tran Tuan Anh at the Faculty of Computer Science and
+    Engineering, Ho Chi Minh City University of Technology -- Vietnam National University Ho Chi Minh City.
+
+    All experimental figures and evaluation results reported herein are truthful and were independently implemented and
+    evaluated by our team. All literature, datasets, and source code referenced from external works have been properly
+    acknowledged and cited in full.
+
+    We assume full responsibility for any violations related to plagiarism or copyright. Ho Chi Minh City University of
+    Technology -- Vietnam National University Ho Chi Minh City bears no responsibility for any copyright infringements
+    (if any) arising during the execution of this project.
+
+    \vspace{1.5\baselineskip}
+    \begin{flushright}
+      \textit{Ho Chi Minh City, December \dots{}, 2026}\\[0.8\baselineskip]
+      \textbf{Project Team}\\[0.5\baselineskip]
+      Nguyen Thien Minh\\
+      Nguyen Dang The Hoang\\
+      Nguyen Van Xuan
+    \end{flushright}
+
+    \chapter*{Acknowledgements}
+    \addcontentsline{toc}{chapter}{Acknowledgements}
+    First and foremost, we would like to express our sincere and profound gratitude to Dr.~Tran Tuan Anh for his
+    dedicated guidance and close mentorship throughout the execution of this Specialized Project. From framing the
+    problem and selecting the research approach to running experiments and finalizing this report, his clear technical
+    direction, detailed feedback, and timely support helped us overcome numerous obstacles and steadily elevate the
+    quality of our work. We deeply appreciate the time, dedication, and invaluable research experience he shared with
+    us.
+
+    In addition, we would like to extend our thanks to M.Sc.~Mai Xuan Toan and M.Sc.~Tran Hong Tai for their support
+    and the time they dedicated to discussing the project with us. Their practical suggestions provided valuable
+    perspectives and helped us refine our solution more effectively.
+
+    Finally, we would like to thank all faculty members of the Faculty of Computer Science and Engineering, Ho Chi Minh
+    City University of Technology -- Vietnam National University Ho Chi Minh City, for imparting essential foundational
+    knowledge and providing the conditions that enabled us to successfully complete this project.
 
     \input{tex/dacn/abstract}
 
@@ -134,7 +190,7 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
     GT & Ground Truth \\
     IoU / IoA & Intersection over Union / Intersection over Area \\
     NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
-    FPS & Pages processed per second (pages/sec) \\
+    FPS & Frames / pages processed per second (in this report: pages/sec) \\
     VFL & Varifocal Loss \\
     GIoU & Generalized IoU \\
     LOO & Leave-One-Out (strictly excluding the current page when aggregating document context) \\
@@ -158,8 +214,5 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
     \input{tex/dacn/ch8_ketluan}
 
     \printbibliography[heading=bibintoc, title={References}]
-
-    \appendix
-    \input{tex/dacn/appendix}
 
 \end{document}

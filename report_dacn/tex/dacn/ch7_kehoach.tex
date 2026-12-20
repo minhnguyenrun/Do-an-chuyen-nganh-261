@@ -1,168 +1,179 @@
-\chapter{Implementation Progress and Graduation Thesis Plan}
+\chapter{Implementation Progress and Deployment Roadmap}
 \label{chap:plan}
 
-\section{Specialized Project Implementation Progress}
+This chapter summarizes the implementation progress of the Specialized Project phase (Section~\ref{sec:dacn-progress}), analyzes current technical limitations and risks (Section~\ref{sec:limits-risks}), and establishes a detailed 16-week deployment roadmap for the Graduation Thesis phase (Section~\ref{sec:next-plan}) directly bridging the gap between the current state and the complete end-to-end pipeline system.
 
-The project is managed on GitHub with 46 commits from October 9, 2026 to November 21, 2026, and 3 Pull Requests merged from personal branches (full list in Appendix~\ref{app:commits}). Table~\ref{tab:timeline} summarizes the major milestones, cross-referenced against the Git history.
+\section{Current Phase Implementation Progress}
+\label{sec:dacn-progress}
 
-\begin{longtable}{L{2.4cm}L{7.6cm}L{4.0cm}}
-\caption{Specialized Project implementation milestones (from Git history)}\label{tab:timeline}\\
-\toprule
-\textbf{Period} & \textbf{Key Deliverables} & \textbf{Lead Members} \\ \midrule
-\endfirsthead
-\toprule
-\textbf{Period} & \textbf{Key Deliverables} & \textbf{Lead Members} \\ \midrule
-\endhead
-Oct 09--13 & Initialized repository structure; download scripts for DocLayNet, PubLayNet, and DocBank; first version of metrics; initial Docling run. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh \\
-Oct 13--14 & Docling and PaddleOCR-VL report notebooks; refactored \code{metrics.py}; MMDetection loader for M2Doc; dots.ocr pipeline. & Nguyễn Thiện Minh, Nguyễn Đặng Thế Hoàng \\
-Oct 18--22 & Performance profiling (\code{profiling.py}); split-wise dataset downloads; Kaggle setup; dots.mocr and Chandra weights. & Nguyễn Đặng Thế Hoàng, Nguyễn Vạn Xuân \\
-Oct 23--24 & Text provider and inference for M2Doc; dots.ocr/dots.mocr runs; Method 1. & Nguyễn Thiện Minh \\
-Oct 25 & Method 2 --- Dual-Skip v4, design document, and implementation plan. & Nguyễn Vạn Xuân \\
-Oct 27--28 & Baseline audit and fixes: EOS and token limits for dots.*, Chandra EOS, PaddleOCR-VL layout model, and M2Doc \code{pdf\_cells} data. & Nguyễn Thiện Minh \\
-Oct 31 & OCR evaluation; updated Kaggle inference scripts; code refactoring. & Nguyễn Đặng Thế Hoàng \\
-Nov 01--07 & Methods 3--9, DINO+M2Doc, EDA notebook; Cascaded v2/v2.1 and validation on 20 images. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân \\
-Nov 08--18 & Cascaded v3 (geometric refinement, reading order, CPU semantic classifier) with test suite (PR \#3); full-dataset training of Method 10. & Nguyễn Vạn Xuân, Nguyễn Thiện Minh \\
-Nov 19--21 & Methods 11 and 12; \code{heron\_ft} baseline; discovery of the denoising-mask bug. & Nguyễn Thiện Minh \\
-Nov 22--Dec 02 & Overall comparison notebook; metric audit; image quality statistics; first-draft report. & All members \\
-Dec 03--05 & Designed, trained, and evaluated the Method~15--25 series on \code{DINO+M2Doc}; ran unified Max-Setting evaluation of 20 models on 4,999 test pages; designed and launched Book-Context Methods~26--31; finalized report and defense slides. & Nguyễn Thiện Minh (ideation, architecture, report), Nguyễn Đặng Thế Hoàng (training, evaluation), Nguyễn Vạn Xuân (integration, slides) \\
-\bottomrule
-\end{longtable}
+Over the 12 weeks of the Specialized Project phase, the team executed the work across four sequential stages, progressing from dataset exploration and baseline evaluation to building five core detection pipelines, conducting controlled benchmarks, and finalizing the report. Table~\ref{tab:timeline} and Table~\ref{tab:roles} summarize the completed weekly milestones and the actual areas of responsibility of the three team members.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Task allocation during the Specialized Project phase (summarized from commit history)}
-\label{tab:roles}
+\caption{Major work packages completed during the Specialized Project phase}
+\label{tab:timeline}
 \small
-\begin{tabularx}{\textwidth}{L{3.3cm}C{1.3cm}Y}
+\begin{tabularx}{\textwidth}{L{2.2cm}Y L{3.6cm}}
 \toprule
-\textbf{Member} & \textbf{Commits} & \textbf{Areas of Responsibility} \\ \midrule
-Nguyễn Thiện Minh & 21+ & Baselines (Docling, PaddleOCR-VL, M2Doc, dots.*); Methods 1, 3--12; DINO+M2Doc; architecture design, implementation, and reporting for Methods~15--25 and Book-Context Methods~26--31; EDA; main branch management. \\
-Nguyễn Đặng Thế Hoàng & 17+ & Project framework and data (download scripts, split conventions); metrics and evaluation suite; profiling; Kaggle infrastructure; OCR evaluation; training and evaluation for Methods~15--25 and Methods~26--31. \\
-Nguyễn Vạn Xuân & 10+ & Chandra; dataset download options; Method 2 (Dual-Skip v4, Cascaded v1--v3: geometric post-processing, reading order) with test suite; Pull Request management and pipeline integration. \\
+\textbf{Timeline} & \textbf{Key Completed Deliverables} & \textbf{Lead Members} \\ \midrule
+Weeks 1--3 & Surveyed benchmark datasets; built data loaders, split conventions, the unified evaluation suite, and ran vision-only baseline models. & Nguyen Dang The Hoang, Nguyen Thien Minh \\
+Weeks 4--6 & Completed experiments on multimodal baselines \code{M2Doc}, \code{DINO+M2Doc}, and full-page VLM baselines; compiled image quality statistics on 4,999 test pages. & All members \\
+Weeks 7--10 & Designed the 3-module pipeline framework; fully implemented the five pipelines \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO}, and \code{Cascade-3.5}. & Nguyen Thien Minh, Nguyen Van Xuan, Nguyen Dang The Hoang \\
+Weeks 11--12 & Ran unified evaluation on all 4,999 DocLayNet TEST pages; analyzed performance trade-offs and finalized the report and defense slides. & All members \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Commit counts do not directly reflect workload (a single commit may contain executed notebooks with hundreds of thousands of lines); the table serves solely for traceability.
 
-\paragraph{Comparison against objectives.} MT1 is largely achieved (pending the VOC converter and round-trip tests); MT2 is achieved for DocLayNet; MT3 is achieved; MT4 is achieved at the scenario-selection level, though the default candidate requires reproducible measurements; MT5 is achieved at the design level, while M1, M3, and M4 are not yet packaged as shared modules. The gap between the current state and the full project objectives forms the basis for the plan below.
+\begin{table}[htbp]
+\centering
+\caption{Actual task allocation among the three team members during the Specialized Project phase}
+\label{tab:roles}
+\small
+\begin{tabularx}{\textwidth}{L{3.5cm}C{1.8cm}Y}
+\toprule
+\textbf{Member} & \textbf{Student ID} & \textbf{Primary Contributions} \\ \midrule
+\textbf{Nguyen Thien Minh} & 2312097 & Surveyed baseline model families; designed the pipeline architecture, the Method 15--31 improvement series, and document-context mechanisms; conducted EDA and synthesized the report. \\
+\textbf{Nguyen Dang The Hoang} & 2311051 & Built the data framework, split conventions, unified evaluation suite, and performance profiling; conducted image quality analysis; led training and evaluation on 4,999 test pages. \\
+\textbf{Nguyen Van Xuan} & 2314019 & Conducted VLM comparative experiments; developed the three-tier geometry-preserving \code{Cascade-3.5} architecture; designed post-processing, code integration, and defense slides. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-\section{Graduation Thesis Plan}
-\label{sec:next-plan}
+\paragraph{Assessment against Specialized Project objectives.} All three core objectives of the Specialized Project phase have achieved a clear quantitative foundation: for data standardization, the team completed the 11-class label taxonomy mapping, COCO/YOLO formatting, and image quality statistics on 4,999 test pages (leaving the round-trip Pascal VOC converter for the Graduation Thesis); for solution evaluation, the team exceeded the minimum POC requirement by uniformly benchmarking 3 model families alongside 5 improved pipelines; and for system design, the team finalized the 3-module pipeline architecture framework, validated the unified evaluation suite, and established the 16-week roadmap for the Graduation Thesis phase presented below.
 
-\subsection{Objectives}
-\begin{enumerate}[label=(G\arabic*)]
-  \item \textbf{Complete executable pipeline}: all four modules M1--M4 under a unified interface, running end-to-end on arbitrary PDFs or images on an 8~GB GPU.
-  \item \textbf{Evidence-backed module retention}: preprocessing and post-processing steps are retained only when they yield measurable gains under the protocol in Section~\ref{sec:eval-plan}.
-  \item \textbf{Reproducible metrics}: every table in the final thesis report is generated automatically from machine-written result files.
-  \item \textbf{Definitive conclusion on RQ3}: isolated contribution of book-level context with confidence intervals, after patching the library bug.
-  \item \textbf{Controlled generalization}: evaluation on scanned images and Vietnamese documents, plus an optional table-structure recognition module.
+\section{Problem Limitations and Technical Risks}
+\label{sec:limits-risks}
+
+\paragraph{Current limitations to address in the Graduation Thesis phase:}
+\begin{enumerate}
+  \item \textbf{Incomplete end-to-end integration of all three modules:} Module 1 (conditional OpenCV preprocessing), Module 3 (general spatial post-processing and reading-order recovery), and the specialized table-structure extraction branch (such as Table-Transformer or a suitable VLM) remain at the design and partial-verification stage (e.g., \code{cell-snap}); end-to-end throughput and accuracy of the coupled pipeline have not yet been measured.
+  \item \textbf{Scope of evaluation data:} All current quantitative results are measured solely on DocLayNet (predominantly English digital PDFs); robustness on real skewed/noisy scanned or photographed images and Vietnamese documents (administrative forms, invoices, scientific articles) has not yet been verified.
+  \item \textbf{Speed optimization, merge-error reduction, and core architecture extensibility:} Although \code{Cascade-3.5} leads the purely neural group in the Specialized Project phase, its merge rate (4.43\%) still leaves room for improvement; in the Graduation Thesis phase, the core detector retains an open interface to either further optimize the multi-tier detector backbone or transition toward a lightweight/staged VLM approach if it yields a better accuracy--speed trade-off.
 \end{enumerate}
 
-The quantitative targets below are anchored to the baselines measured in Chapter~\ref{chap:eval}, rather than chosen arbitrarily.
+Table~\ref{tab:risks} summarizes the key technical risks that may arise during the Graduation Thesis phase along with their corresponding mitigation strategies.
 
-\subsection{Work Packages}
-
-\begin{longtable}{C{0.9cm}L{5.1cm}C{1.2cm}L{2.3cm}L{3.9cm}}
-\caption{Graduation Thesis work packages: scope, schedule, staffing, and verifiable deliverables}\label{tab:wp}\\
+\begin{table}[htbp]
+\centering
+\caption{Key technical risks and mitigation strategies for the Graduation Thesis phase}
+\label{tab:risks}
+\small
+\begin{tabularx}{\textwidth}{L{4.8cm}Y}
 \toprule
-\textbf{ID} & \textbf{Scope} & \textbf{Weeks} & \textbf{Staffing} & \textbf{Expected Deliverable (Verifiable)} \\ \midrule
+\textbf{Technical Risk} & \textbf{Prevention and Mitigation Strategy} \\ \midrule
+Block-merging errors or throughput drop when attaching the table branch & Tighten block-separation thresholds in spatial post-processing for the core detector and trigger the table-structure extraction branch only on high-confidence \textit{Table} regions. \\
+OpenCV preprocessing degrading mAP on clean images & Build a controlled robustness test suite; activate deskew and denoise only when measured metrics on scanned images exceed thresholds, keeping them disabled by default on clean digital PDFs. \\
+Scarcity of labeled Vietnamese layout data & Use predictions from the strongest model as initial pre-annotations, then manually refine 150--200 multi-domain pages with cross-annotator agreement checks. \\
+Library dependency conflicts when packaging the pipeline & Package each module behind a standardized JSON interface or run conflicting modules in isolated subprocesses. \\
+Schedule slippage during examination periods & Assign one primary owner and one backup contributor per deliverable; review progress weekly against scheduled milestone checkpoints. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Next-Phase Deployment Roadmap}
+\label{sec:next-plan}
+\label{sec:eval-plan}
+
+\subsection{Implementation Objectives}
+
+Building on the foundation established in the Specialized Project phase (DocLayNet data standardization, the unified evaluation suite, and five quantitatively verified core detection pipelines), the Graduation Thesis phase focuses on closing the gap to a complete production-ready system through four primary objectives:
+\begin{itemize}
+  \item \textbf{Implement and integrate all 3 modules of the end-to-end pipeline:} finalize conditional OpenCV preprocessing, lock in the core layout detector architecture suited to practical deployment (extending the multi-tier detector or transitioning to a staged/lightweight VLM if it achieves a superior trade-off) paired with a specialized table-structure extraction branch, and complete spatial post-processing and reading-order recovery.
+  \item \textbf{Quantitatively prove the contribution of each module:} every preprocessing and post-processing step is retained in the default configuration only if it demonstrates measurable improvement under the verification criteria in Table~\ref{tab:eval-plan}.
+  \item \textbf{Verify generalization beyond DocLayNet:} expand evaluation to noisy scanned images (FUNSD and controlled synthetic degradation sets), cross-dataset international benchmarks (PubLayNet, IIIT-AR-13K), and Vietnamese documents (UIT-DODV plus a custom-annotated set of administrative documents and invoices).
+  \item \textbf{System packaging and demonstration (Demo):} deliver both a user interface and a command-line tool executing end-to-end from PDF or image files to standardized JSON output ready for OCR/IDP integration.
+\end{itemize}
+
+\subsection{Work Plan and Task Allocation}
+
+\begin{longtable}{C{1.5cm}L{5.5cm}L{2.5cm}L{4.0cm}}
+\caption{Graduation Thesis work plan by week, responsible members, and expected deliverables}\label{tab:wp}\\
+\toprule
+\textbf{Weeks} & \textbf{Work Description} & \textbf{Owner} & \textbf{Expected Deliverable} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{ID} & \textbf{Scope} & \textbf{Weeks} & \textbf{Staffing} & \textbf{Expected Deliverable (Verifiable)} \\ \midrule
+\textbf{Weeks} & \textbf{Work Description} & \textbf{Owner} & \textbf{Expected Deliverable} \\ \midrule
 \endhead
-WP1 & \textbf{Metric standardization \& Methods~26--31 integration}: freeze library versions; incorporate Book-Context Methods~26--31 into the Max-Setting benchmark; automate all \LaTeX\ table generation. & 1--2 & Hoàng (lead), Minh & Auto-generated 26-model summary table; unified latency/VRAM measurements completed. \\
-WP2 & \textbf{Finalize multi-mode detection module}: train Method~23 (\code{DEIM-DFINE-DocLayout}) and \code{heron\_ft} on all 69,375 pages to finalize the fast OCR-free mode; freeze the high-accuracy mode (M20/M22/M30--M31) on validation. & 2--5 & Minh, Hoàng & Fast mode achieves Strict F1 $\ge$ 0.871 at $\ge$20~pages/s; high-accuracy mode sustains $\ge$91.4\% mAP. \\
-WP3 & \textbf{Preprocessing module M1} and \textbf{robustness suite}: page-orientation classifier (off-the-shelf), deskewing, conditional denoising; controlled perturbation suite with label transforms (RoDLA standard). & 3--7 & Hoàng & mAP degradation table by noise type/severity, with/without M1; thresholds tuned on scanned data. \\
-WP4 & \textbf{Shared post-processing module M3}: per-class thresholds, IoU/IoA deduplication, conflict rules, \code{cell-snap}, and improved GAT clustering for Method~24; refactored from Method 2. & 4--9 & Xuân (lead), Minh & Before/after metrics per step; $\ge$50\% reduction in duplicates and Method~24 Split rate reduced below 1.5\%. \\
-WP5 & \textbf{Reading order}: annotate reading order on $\approx$100 multi-domain pages; compare XY-cut, topological sort, PP-DocLayoutV2 ordering, and Method~23's reading-order head. & 7--10 & Xuân & Annotated reading-order set; Kendall's $\tau$ per method; selected default algorithm. \\
-WP6 & \textbf{Book-level context (RQ3 study)}: 3-seed evaluation for the top Book-Context models among Methods~26--31; document-level bootstrap; statistical significance testing. & 5--10 & Minh, Hoàng & 95\% confidence interval of context gain on DINO+M2Doc; keep/drop decision for default mode. \\
-WP7 & \textbf{Generalization}: VOC converter + round-trip tests; evaluate PubLayNet (reduced taxonomy), UIT-DODV, IIIT-AR-13K; annotate 100--200 Vietnamese pages (administrative documents, invoices) under the 11-class schema. & 8--12 & Hoàng, Xuân & Per-dataset and per-domain mAP@0.5/F1 table; labeled Vietnamese dataset and annotation guidelines. \\
-WP8 & \textbf{Integration and packaging}: unify M0--M4 behind a single CLI; JSON + cropped-region export; default/high-accuracy modes; optional Table Transformer for table regions; lightweight demo. & 10--14 & Xuân (lead), Minh & End-to-end pipeline verified on 1,000 pages; full-pipeline throughput reported; demo running on 8~GB GPU. \\
-WP9 & \textbf{Thesis report, slides, and defense}: evolve the Specialized Project report into the final Graduation Thesis, replacing plans with verified results. & 13--16 & All members & Consistent thesis report, defense slides, and tagged release repository. \\
+Weeks 1--2 & \textbf{Format standardization and automated testing:} complete round-trip COCO, Pascal VOC, and YOLO converters and a pytest suite for the evaluator. & Nguyen Dang The Hoang & 100\% lossless round-trip conversions with zero coordinate drift; 100\% passing evaluator pytest suite. \\
+Weeks 2--6 & \textbf{Complete Module 1 OpenCV preprocessing:} implement conditional orientation detection, deskewing, denoising, and a noisy-image robustness benchmark. & Nguyen Dang The Hoang & mAP degradation table across rotation and noise levels with preprocessing enabled vs. disabled. \\
+Weeks 3--8 & \textbf{Complete Module 2 and table extraction branch:} evaluate and finalize the core detector architecture (optimizing the existing detector or integrating a suitable VLM) and attach table-structure extraction for \textit{Table} regions. & Nguyen Thien Minh, Nguyen Van Xuan & Stable core detector meeting accuracy--speed criteria; integrated row--column table extraction demo. \\
+Weeks 5--9 & \textbf{Complete Module 3 spatial post-processing:} optimize per-class thresholding, IoU/IoA deduplication, merge/split reduction, and general boundary alignment. & Nguyen Van Xuan, Nguyen Thien Minh & Before-and-after ablation report for each post-processing step on validation and test sets. \\
+Weeks 7--10 & \textbf{Reading-order recovery:} annotate a 100-page multi-domain DocLayNet reading-order benchmark; compare geometric methods (XY-cut, DAG topological sort) against learned or VLM-based approaches where applicable. & Nguyen Van Xuan & Standard reading-order benchmark; comparison table of Kendall $\tau$ and exact-page order accuracy. \\
+Weeks 8--12 & \textbf{Generalization and Vietnamese documents:} run cross-dataset evaluation on PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV, and 150--200 custom-annotated Vietnamese pages. & Nguyen Dang The Hoang, Nguyen Thien Minh & Per-domain mAP and F1 table; standardized 11-class Vietnamese document dataset. \\
+Weeks 10--14 & \textbf{End-to-end pipeline integration and Demo:} couple all three modules with the table branch; benchmark throughput on 1,000 pages and build the demo interface. & Nguyen Van Xuan, All members & Stable end-to-end pipeline; full throughput report and interactive demo. \\
+Weeks 13--16 & \textbf{Report, slides, and code release:} update all experimental results, cross-check against objectives, and finalize defense materials. & All members & Complete thesis report, defense slides, and fully reproducible source code release. \\
 \bottomrule
 \end{longtable}
 
-\paragraph{Dependencies.} WP4 depends on WP2's finalized default detector; WP5 consumes WP4's outputs; WP8 requires WP2--WP5. WP1 precedes all other packages because WP2 decisions must rest on verified, reproducible figures. WP6 is an independent research track; if compute or time becomes constrained, WP6 will be scaled down before WP3--WP5, as the latter form the core registered pipeline.
+\subsection{Module Verification Plan}
 
-\subsection{Schedule}
-The Graduation Thesis phase spans 16 working weeks starting December 7, 2026, excluding the two-week Lunar New Year break. Figure~\ref{fig:gantt} illustrates the Gantt chart.
+\begin{longtable}{L{2.8cm}L{5.8cm}L{5.2cm}}
+\caption{Verification experiment design for modules completed during the Graduation Thesis phase}\label{tab:eval-plan}\\
+\toprule
+\textbf{Module} & \textbf{Verification Experiment Design} & \textbf{Acceptance Criteria} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Module} & \textbf{Verification Experiment Design} & \textbf{Acceptance Criteria} \\ \midrule
+\endhead
+OpenCV Preprocessing & Controlled synthetic degradation on DocLayNet test (skew rotation, Gaussian noise, blur, JPEG compression) plus scanned FUNSD and UIT-DODV images. & Clear mAP improvement on noisy images while losing no more than 0.2 mAP points on clean images. \\
+Spatial Post-processing & Measure before and after each step (IoU/IoA deduplication, merge/split handling, boundary alignment) on validation, then confirm on test. & Higher Strict F1 and perfect-page rate; lower merge rate with mAP drop no greater than 0.3 points. \\
+Reading Order & Compare reading-order recovery methods (XY-cut, DAG topological sort, learned ranking, or VLM) on 100 multi-domain pages with ground truth order labels. & Evaluated via Kendall $\tau$ rank correlation and exact full-page order accuracy. \\
+Table Structure Branch & Evaluate row--column recognition on \textit{Table} regions cropped from Module 2 outputs (e.g., Table-Transformer or a specialized VLM). & Evaluated via TEDS and GriTS table-structure accuracy on the test sample. \\
+Vietnamese Generalization & Evaluate across all 6 DocLayNet domains, PubLayNet, IIIT-AR-13K, UIT-DODV, and the custom-annotated Vietnamese dataset. & Evaluated via mAP@0.5, mAP@0.5:0.95, and F1 per class and per domain. \\
+End-to-End Pipeline & Execute all three coupled modules sequentially on 1,000 mixed pages comprising digital PDFs and scanned images. & Evaluated via mAP, F1, FPS throughput, peak VRAM, and 0\% page failure rate. \\
+\bottomrule
+\end{longtable}
 
-\begin{figure}[H]
+\subsection{Schedule and Deliverable Milestones}
+
+The Graduation Thesis phase spans 16 working weeks (excluding holidays), with parallelized progress illustrated in the Gantt chart in Figure~\ref{fig:gantt} and tracked through five deliverable milestones in Table~\ref{tab:milestones}.
+
+\begin{figure}[htbp]
 \centering
-\begin{adjustbox}{max width=\linewidth}
 \begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
   \foreach \w in {1,...,16} {
     \node at (\w-0.5,0.6) {\w};
-    \draw[gray!25] (\w,0.2) -- (\w,-9.2);
+    \draw[gray!25] (\w,0.2) -- (\w,-8.2);
   }
-  \draw[gray!25] (0,0.2) -- (0,-9.2);
+  \draw[gray!25] (0,0.2) -- (0,-8.2);
   \node[anchor=east] at (-0.2,0.6) {\textbf{Week}};
-  \fill[red!15] (8,0.2) rectangle (8.08,-9.2);
-  \node[font=\scriptsize, red!70!black] at (8,-9.6) {(Tet break after week 8)};
+  \fill[red!15] (8,0.2) rectangle (8.08,-8.2);
+  \node[font=\scriptsize, red!70!black] at (8,-8.6) {(midterm after Week 8)};
   \newcommand{\task}[5]{%
     \node[anchor=east] at (-0.2,-#1+0.5) {#2};
     \fill[#5, rounded corners=1pt] (#3-1,-#1+0.15) rectangle (#4,-#1+0.85);}
-  \task{1}{WP1 Reproducible Metrics}{1}{2}{blue!45}
-  \task{2}{WP2 Detection Module}{2}{5}{orange!55}
-  \task{3}{WP3 Preprocessing}{3}{7}{teal!40}
-  \task{4}{WP4 Post-processing}{4}{9}{green!45}
-  \task{5}{WP5 Reading Order}{7}{10}{green!30}
-  \task{6}{WP6 Book Context}{5}{10}{red!35}
-  \task{7}{WP7 Generalization}{8}{12}{violet!35}
-  \task{8}{WP8 Integration}{10}{14}{cyan!40}
-  \task{9}{WP9 Thesis Report}{13}{16}{gray!50}
-  \foreach \m/\l in {2/M1,5/M2,10/M3,14/M4,16/M5} {
-    \draw[thick] (\m,-9.2) -- (\m,-9.45);
-    \node[below, font=\scriptsize] at (\m,-9.9) {\l};
+  \task{1}{Format \& Testing}{1}{2}{blue!45}
+  \task{2}{OpenCV Preprocessing}{2}{6}{teal!45}
+  \task{3}{Core Model \& Tables}{3}{8}{orange!55}
+  \task{4}{Spatial Post-processing}{5}{9}{green!45}
+  \task{5}{Reading Order}{7}{10}{green!30}
+  \task{6}{VN \& Generalization}{8}{12}{violet!40}
+  \task{7}{Integration \& Demo}{10}{14}{cyan!45}
+  \task{8}{Report \& Defense}{13}{16}{gray!50}
+  \foreach \m/\l in {2/W2,6/W6,10/W10,14/W14,16/W16} {
+    \draw[thick] (\m,-8.2) -- (\m,-8.45);
+    \node[below, font=\scriptsize] at (\m,-8.9) {\l};
   }
 \end{tikzpicture}
-\end{adjustbox}
-\caption{Gantt chart for the Graduation Thesis phase (16 working weeks). M1--M5 denote advisor review checkpoints.}
+\caption{Gantt schedule for the Graduation Thesis phase (16 working weeks) with five milestone checkpoints at the end of Weeks 2, 6, 10, 14, and 16.}
 \label{fig:gantt}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Review checkpoints and deliverables}
+\caption{Milestone checkpoints and deliverables for the Graduation Thesis phase}
 \label{tab:milestones}
 \small
-\begin{tabularx}{\textwidth}{C{1cm}C{1.6cm}Y}
+\begin{tabularx}{\textwidth}{C{2.4cm}Y}
 \toprule
-\textbf{Milestone} & \textbf{End of Week} & \textbf{Deliverables / Verification Criteria} \\ \midrule
-M1 & 2 & Auto-generated v2 metric tables; changelog of metrics updated since the Specialized Project report. \\
-M2 & 5 & Default detection module frozen on validation with test metrics; quantified impact of the denoising-mask bug. \\
-M3 & 10 & Before/after tables for M1 and M3; selected reading-order algorithm; RQ3 conclusion with confidence intervals. \\
-M4 & 14 & End-to-end pipeline benchmarked on 1,000 pages; cross-dataset generalization table; working demo. \\
-M5 & 16 & Final Graduation Thesis report, defense slides, and tagged source-code release. \\
+\textbf{Checkpoint} & \textbf{Deliverables and Verification Criteria} \\ \midrule
+End of Week 2 & 100\% lossless round-trip COCO, VOC, and YOLO converters and evaluator pytest suite. \\
+End of Week 6 & Conditional OpenCV preprocessing module with a robustness report on noisy and skewed images. \\
+End of Week 10 & Finalized core detector architecture (multi-tier detector or suitable VLM) with table-structure extraction branch, completed spatial post-processing module, and reading-order recovery mechanism. \\
+End of Week 14 & End-to-end pipeline benchmarked on 1,000 pages, Vietnamese generalization table, and interactive demo. \\
+End of Week 16 & Complete thesis report, defense slides, and fully reproducible source code release. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\subsection{Staffing and Resources}
-\begin{itemize}
-  \item \textbf{Nguyễn Thiện Minh} --- detection module architecture, DINO/Book-Context improvement series, and reporting (WP2, WP6); $\approx$15~hours/week; RTX 4070 workstation.
-  \item \textbf{Nguyễn Đặng Thế Hoàng} --- data management, large-scale training, unified evaluation, and preprocessing (WP1, WP2, WP3, WP7); $\approx$12~hours/week; RTX 4060 workstation.
-  \item \textbf{Nguyễn Vạn Xuân} --- post-processing, reading order, pipeline integration, and demo (WP4, WP5, WP8); $\approx$12~hours/week; RTX 3050 Ti workstation and Kaggle.
-  \item \textbf{Compute}: WP2 and WP6 are estimated to require 200--250 GPU-hours (one full-dataset RT-DETRv2 epoch takes $\approx$1.2 hours); two 8~GB GPUs running in parallel can meet this budget within 10 weeks with proper prioritization; Kaggle remains available for VLM inference if needed.
-  \item \textbf{Data governance}: verify dataset licenses prior to inclusion; self-collected Vietnamese documents will be restricted strictly to public sources containing no personal data.
-  \item \textbf{Workflow}: weekly team meetings; dedicated Git branch per work package with peer-reviewed Pull Requests; automated tests for \code{metrics.py} executed before every merge.
-\end{itemize}
-
-\subsection{Risks and Mitigation Plan}
-\begin{table}[H]
-\centering
-\caption{Key risks for the Graduation Thesis phase}
-\label{tab:risks}
-\small
-\begin{tabularx}{\textwidth}{L{4.4cm}C{1.6cm}Y}
-\toprule
-\textbf{Risk} & \textbf{Severity} & \textbf{Prevention / Contingency} \\ \midrule
-Failure to reproduce Method 9/11 metrics & Medium & Fall back to pretrained YOLO26-DocLayNet or full-dataset \code{heron\_ft} as the default detector; both are already verified with the unified script. \\
-Insufficient GPU hours for WP6 & High & Run ablations on a 20k-page subset; use epoch-2 checkpoints (already saturated); scale back WP6 before core pipeline packages. \\
-Preprocessing yields no gain on scans & Medium & Still constitutes a valid empirical finding (verified negative result); keep M1 disabled by default. \\
-Vietnamese annotation takes too long & Medium & Reduce scope to 100 pages; pre-label with model predictions and manually correct; two annotators cross-check 20 pages to measure inter-annotator agreement. \\
-Library conflicts (Paddle/PyTorch, Transformers 4.x/5.x) & High & Maintain isolated virtual environments as in the Specialized Project phase; invoke Paddle models in a subprocess. \\
-Exam schedule conflicts & Medium & Assign both a primary owner and a backup for every work package; document each module in its local README. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\paragraph{Resource allocation and workflow.} Each team member maintains an average of 12--15 hours/week aligned with their assigned roles in Table~\ref{tab:wp}, holding weekly progress review meetings and following a Git branch + Pull Request workflow with peer code review prior to merging. All supplementary datasets (including custom-collected Vietnamese documents) are audited for licensing compliance and restricted strictly to public documents containing no sensitive personal data.
