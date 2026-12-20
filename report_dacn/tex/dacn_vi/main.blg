@@ -1,69 +1,66 @@
-This is BibTeX, Version 0.99d
+This is BibTeX, Version 0.99e (TeX Live 2026)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
-The top-level auxiliary file: tex/dacn_vi/main.aux
-Reallocating 'name_of_file' (item size: 1) to 9 items.
+The top-level auxiliary file: main.aux
 The style file: biblatex.bst
-Reallocating 'name_of_file' (item size: 1) to 9 items.
-Reallocating 'name_of_file' (item size: 1) to 10 items.
-Reallocating 'glb_str_end' (item size: 4) to 20 items.
-Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
-Reallocating 'global_strs' (item size: 1) to 4000000 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'wiz_functions' (item size: 4) to 6000 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-Reallocating 'field_info' (item size: 4) to 15220 items.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated field_info (elt_size=4) to 12560 items from 5000.
 Database file #1: main-blx.bib
 Database file #2: refs/dacn.bib
-Biblatex version: 3.19
-Reallocating 'wiz_functions' (item size: 4) to 9000 items.
-Reallocating 'singl_function' (item size: 4) to 100 items.
-You've used 73 entries,
-            6399 wiz_defined-function locations,
-            1542 strings with 21940 characters,
-and the built_in function-call counts, 671320 in all, are:
-= -- 56981
-> -- 8238
-< -- 1631
-+ -- 23360
-- -- 3604
-* -- 47197
-:= -- 84175
+Biblatex version: 3.21
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+You've used 54 entries,
+            6402 wiz_defined-function locations,
+            1461 strings with 19011 characters,
+and the built_in function-call counts, 531249 in all, are:
+= -- 45680
+> -- 6319
+< -- 1239
++ -- 18788
+- -- 2780
+* -- 37554
+:= -- 67371
 add.period$ -- 0
-call.type$ -- 73
-change.case$ -- 539
+call.type$ -- 54
+change.case$ -- 406
 chr.to.int$ -- 42
-cite$ -- 144
-duplicate$ -- 76491
-empty$ -- 54437
-format.name$ -- 5869
-if$ -- 130272
+cite$ -- 106
+duplicate$ -- 60362
+empty$ -- 42657
+format.name$ -- 4549
+if$ -- 102649
 int.to.chr$ -- 0
-int.to.str$ -- 151
+int.to.str$ -- 113
 missing$ -- 0
-newline$ -- 2630
-num.names$ -- 2789
-pop$ -- 28174
+newline$ -- 2058
+num.names$ -- 2067
+pop$ -- 21181
 preamble$ -- 1
-purify$ -- 1166
+purify$ -- 903
 quote$ -- 0
-skip$ -- 11968
+skip$ -- 9023
 stack$ -- 0
-substring$ -- 102877
-swap$ -- 10607
-text.length$ -- 1893
+substring$ -- 83143
+swap$ -- 8132
+text.length$ -- 1446
 text.prefix$ -- 0
 top$ -- 1
-type$ -- 2470
+type$ -- 1824
 warning$ -- 0
-while$ -- 10982
+while$ -- 8796
 width$ -- 0
-write$ -- 2558
+write$ -- 2005

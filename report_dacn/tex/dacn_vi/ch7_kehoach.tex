@@ -18,7 +18,7 @@ Trong 12 tuần thực hiện giai đoạn ĐACN, nhóm triển khai công việ
 \textbf{Thời gian} & \textbf{Nội dung chính đã hoàn thành} & \textbf{Phụ trách chính} \\ \midrule
 Tuần 1--3 & Khảo sát bộ dữ liệu chuẩn; xây dựng bộ tải dữ liệu, quy ước chia tập, bộ đánh giá thống nhất và chạy các mô hình nền thuần thị giác. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh \\
 Tuần 4--6 & Hoàn tất thực nghiệm trên nhóm đa phương thức \code{M2Doc}, \code{DINO+M2Doc} và nhóm VLM toàn trang; thống kê chất lượng ảnh trên 4.999 trang test. & Cả nhóm \\
-Tuần 7--10 & Thiết kế khung pipeline 3 module; triển khai hoàn chỉnh năm pipeline \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO} và \code{Cascade-3.5}. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân, Nguyễn Đặng Thế Hoàng \\
+Tuần 7--10 & Thiết kế khung pipeline 3 module; triển khai hoàn chỉnh năm pipeline \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO} và \code{Cascade-3.5}. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân \\
 Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TEST; đối chiếu đánh đổi hiệu năng, hoàn thiện báo cáo và slide bảo vệ. & Cả nhóm \\
 \bottomrule
 \end{tabularx}
@@ -46,9 +46,9 @@ Tuần 11--12 & Chạy đánh giá thống nhất trên 4.999 trang DocLayNet TE
 
 \paragraph{Các giới hạn hiện tại cần khắc phục ở giai đoạn ĐATN:}
 \begin{enumerate}
-  \item \textbf{Chưa tích hợp hoàn chỉnh đầu-cuối ba module:} Module 1 (tiền xử lý OpenCV có điều kiện) và Module 3 (hậu xử lý tổng quát, khôi phục thứ tự đọc) mới ở mức thiết kế và kiểm chứng từng phần (như \code{cell-snap}), chưa đo thông lượng và độ chính xác toàn pipeline ghép nối.
-  \item \textbf{Phạm vi dữ liệu đánh giá:} Mọi kết quả định lượng hiện tại mới đo trên DocLayNet (chủ yếu PDF số tiếng Anh); chưa kiểm chứng độ bền trên ảnh quét/chụp có nghiêng nhiễu thật và tài liệu tiếng Việt (hành chính, hóa đơn, bài báo khoa học).
-  \item \textbf{Tối ưu tốc độ, giảm lỗi gộp và mở rộng kiến trúc lõi:} \code{Cascade-3.5} dù dẫn đầu nhóm thuần mạng ở giai đoạn ĐACN nhưng tỉ lệ gộp hộp (4,43\%) vẫn còn dư địa cải thiện; sang giai đoạn ĐATN, bộ phát hiện lõi vẫn giữ giao diện mở để tiếp tục tối ưu trên nền detector đa tầng hoặc chuyển dịch sang hướng VLM gọn nhẹ/tách tầng nếu đáp ứng tốt hơn bài toán đánh đổi độ chính xác--tốc độ.
+  \item \textbf{Chưa tích hợp hoàn chỉnh end-to-end pipeline:} các khâu tiền xử lý có điều kiện, hậu xử lý và khôi phục thứ tự đọc mới ở mức thiết kế và kiểm chứng rời rạc (như \code{cell-snap}), chưa đo thông lượng và độ chính xác khi ghép nối trọn vẹn từ tệp đầu vào tới dữ liệu có cấu trúc.
+  \item \textbf{Phạm vi dữ liệu đánh giá:} mọi kết quả định lượng hiện tại mới đo trên DocLayNet (chủ yếu PDF số tiếng Anh); chưa kiểm chứng độ bền trên ảnh quét/chụp có nghiêng nhiễu thật và tài liệu tiếng Việt (hành chính, hóa đơn, bài báo khoa học).
+  \item \textbf{Tối ưu đánh đổi độ chính xác--tốc độ và tính mở của kiến trúc lõi:} \code{Cascade-3.5} dù dẫn đầu nhóm thuần mạng ở giai đoạn ĐACN nhưng tỉ lệ gộp hộp (4,43\%) vẫn còn dư địa cải thiện; sang giai đoạn ĐATN, hệ thống giữ thiết kế mở để tiếp tục tối ưu trên nền detector đa tầng hoặc chuyển dịch sang hướng VLM end-to-end nếu đạt đánh đổi tốt hơn giữa độ chính xác, tốc độ và chi phí vận hành.
 \end{enumerate}
 
 Bảng~\ref{tab:risks} tổng hợp các rủi ro kỹ thuật trọng yếu có thể phát sinh trong giai đoạn ĐATN cùng phương án phòng ngừa tương ứng.
@@ -61,10 +61,10 @@ Bảng~\ref{tab:risks} tổng hợp các rủi ro kỹ thuật trọng yếu có
 \begin{tabularx}{\textwidth}{L{4.8cm}Y}
 \toprule
 \textbf{Rủi ro kỹ thuật} & \textbf{Phương án phòng ngừa và xử lý} \\ \midrule
-Lỗi gộp khối hoặc suy giảm tốc độ khi ghép nối đầu-cuối & Siết ngưỡng tách khối trong hậu xử lý không gian cho bộ phát hiện lõi và tối ưu quy trình suy luận (chẳng hạn bán chính xác chọn lọc BF16/FP16) để giữ ổn định thông lượng. \\
-Tiền xử lý OpenCV làm giảm mAP trên ảnh sạch & Xây bộ kiểm tra độ bền có kiểm soát; chỉ kích hoạt deskew và denoise khi vượt ngưỡng đo trên ảnh quét, tắt mặc định trên PDF số sạch. \\
+Lỗi gộp khối hoặc giảm tốc độ khi tối ưu kiến trúc lõi và VLM & Siết ngưỡng tách khối ở khâu hậu xử lý; với detector đa tầng thì tối ưu suy luận bán chính xác chọn lọc (BF16/FP16), còn nếu chuyển sang VLM thì áp dụng lượng tử hóa và giới hạn độ phân giải đầu vào. \\
+Tiền xử lý làm giảm mAP trên trang PDF số sạch & Xây bộ kiểm tra độ bền có kiểm soát; chỉ kích hoạt deskew và khử nhiễu khi vượt ngưỡng đo trên ảnh quét/chụp, tắt mặc định trên PDF số sạch. \\
 Thiếu dữ liệu gán nhãn bố cục tiếng Việt & Dùng dự đoán từ mô hình mạnh nhất làm nhãn khởi tạo rồi hiệu chỉnh tay cho 150--200 trang đa miền kèm kiểm tra chéo đồng thuận. \\
-Xung đột phụ thuộc thư viện khi đóng gói pipeline & Đóng gói từng module qua giao diện JSON chuẩn hóa hoặc chạy tách tiến trình con cho các module xung đột thư viện. \\
+Xung đột phụ thuộc thư viện khi đóng gói hệ thống & Đóng gói từng thành phần qua giao diện JSON chuẩn hóa hoặc chạy tách tiến trình con khi các thư viện suy luận xung đột phiên bản. \\
 Rủi ro tiến độ trong giai đoạn thi cử & Phân công một người phụ trách chính và một người hỗ trợ chéo cho mỗi hạng mục; rà soát tiến độ định kỳ theo các mốc tuần bàn giao. \\
 \bottomrule
 \end{tabularx}
@@ -76,12 +76,12 @@ Rủi ro tiến độ trong giai đoạn thi cử & Phân công một người p
 
 \subsection{Mục tiêu triển khai}
 
-Trên nền tảng đã đạt được ở giai đoạn ĐACN (chuẩn hóa dữ liệu DocLayNet, bộ đánh giá thống nhất và năm pipeline phát hiện lõi đã được kiểm chứng định lượng), giai đoạn ĐATN tập trung khép kín khoảng cách tới hệ thống hoàn chỉnh với bốn mục tiêu trọng tâm:
+Trên nền tảng đã đạt được ở giai đoạn ĐACN (chuẩn hóa dữ liệu, bộ đánh giá thống nhất và năm pipeline phát hiện lõi đã được kiểm chứng định lượng), giai đoạn ĐATN tập trung khép kín khoảng cách tới hệ thống hoàn chỉnh với bốn mục tiêu trọng tâm:
 \begin{itemize}
-  \item \textbf{Hiện thực và ghép nối đủ 3 module của pipeline đầu-cuối:} hoàn thiện tiền xử lý OpenCV có điều kiện, chốt kiến trúc bộ phát hiện bố cục lõi phù hợp với kịch bản triển khai thực tế (kế thừa hướng detector đa tầng hoặc chuyển dịch sang VLM tách tầng/gọn nhẹ nếu đạt đánh đổi tốt hơn), và hoàn thiện hậu xử lý không gian cùng khôi phục thứ tự đọc.
-  \item \textbf{Chứng minh định lượng đóng góp của từng module:} mọi bước tiền xử lý và hậu xử lý chỉ được đưa vào cấu hình mặc định khi chứng minh cải thiện thực tế theo tiêu chí kiểm chứng ở Bảng~\ref{tab:eval-plan}.
-  \item \textbf{Kiểm chứng khả năng tổng quát hóa ngoài DocLayNet:} mở rộng đánh giá trên ảnh quét nhiễu (FUNSD và tập làm nhiễu có kiểm soát), đánh giá chéo bộ chuẩn quốc tế (PubLayNet, IIIT-AR-13K) và tài liệu tiếng Việt (UIT-DODV cùng tập văn bản hành chính/hóa đơn tự gán nhãn).
-  \item \textbf{Đóng gói hệ thống và xây dựng bản trình diễn (Demo):} cung cấp giao diện và công cụ dòng lệnh chạy đầu-cuối từ tệp PDF hoặc ảnh sang cấu trúc JSON chuẩn sẵn sàng kết nối OCR/IDP.
+  \item \textbf{Hoàn thiện và tích hợp trọn vẹn end-to-end pipeline:} hoàn thiện tiền xử lý, chốt kiến trúc lõi phù hợp với kịch bản triển khai thực tế (tiếp tục tối ưu hướng detector đa tầng hoặc chuyển dịch sang hướng VLM end-to-end xử lý gộp bố cục--thứ tự đọc nếu đạt hiệu quả cao hơn), đồng thời hoàn thiện hậu xử lý và khôi phục thứ tự đọc.
+  \item \textbf{Chứng minh định lượng đóng góp của từng thành phần:} mọi bước tiền xử lý, hậu xử lý hay thay đổi kiến trúc chỉ được đưa vào cấu hình mặc định khi chứng minh cải thiện thực tế theo tiêu chí kiểm chứng ở Bảng~\ref{tab:eval-plan}.
+  \item \textbf{Mở rộng đánh giá ngoài DocLayNet:} đánh giá trên ảnh quét nhiễu (FUNSD và tập làm nhiễu có kiểm soát), đánh giá chéo bộ chuẩn quốc tế (PubLayNet, IIIT-AR-13K) và tài liệu tiếng Việt (UIT-DODV cùng tập văn bản hành chính/hóa đơn tự gán nhãn).
+  \item \textbf{Triển khai:} cung cấp giao diện trực quan và công cụ dòng lệnh chạy end-to-end từ tệp PDF hoặc ảnh sang cấu trúc JSON chuẩn sẵn sàng kết nối OCR/IDP.
 \end{itemize}
 
 \subsection{Kế hoạch công việc và phân công nhân sự}
@@ -94,32 +94,32 @@ Trên nền tảng đã đạt được ở giai đoạn ĐACN (chuẩn hóa d�
 \toprule
 \textbf{Tuần} & \textbf{Nội dung công việc} & \textbf{Phụ trách} & \textbf{Kết quả mong đợi} \\ \midrule
 \endhead
-Tuần 1--2 & \textbf{Chuẩn hóa định dạng và kiểm thử tự động:} hoàn thiện bộ chuyển đổi khứ hồi COCO, Pascal VOC, YOLO và bộ kiểm thử pytest cho bộ đánh giá. & Nguyễn Đặng Thế Hoàng & 100\% phép chuyển khứ hồi không lệch tọa độ; pytest bộ đo đạt 100\%. \\
-Tuần 2--6 & \textbf{Hoàn thiện Module 1 tiền xử lý OpenCV:} hiện thực phát hiện hướng trang, deskew, denoise có điều kiện và bộ kiểm tra độ bền ảnh nhiễu. & Nguyễn Đặng Thế Hoàng & Bảng suy giảm mAP theo mức xoay và nhiễu khi bật và tắt tiền xử lý. \\
-Tuần 3--8 & \textbf{Hoàn thiện Module 2 phát hiện bố cục lõi:} đánh giá, tinh chỉnh và chốt kiến trúc cho bộ phát hiện lõi (tối ưu nền detector hiện có hoặc tích hợp hướng VLM gọn nhẹ phù hợp) cho cả chế độ PDF số và ảnh quét. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Kiến trúc phát hiện lõi ổn định đáp ứng tiêu chí độ chính xác--tốc độ trên cả hai chế độ vận hành. \\
-Tuần 5--9 & \textbf{Hoàn thiện Module 3 hậu xử lý không gian:} tối ưu lọc ngưỡng theo lớp, khử trùng IoU/IoA, giảm lỗi gộp/tách và căn biên tổng quát. & Nguyễn Vạn Xuân, Nguyễn Thiện Minh & Báo cáo đo trước và sau từng bước hậu xử lý trên validation và test. \\
-Tuần 7--10 & \textbf{Khôi phục thứ tự đọc:} xây tập 100 trang DocLayNet có nhãn thứ tự đọc đa miền; so sánh các phương pháp hình học (XY-cut, DAG topological sort) với phương pháp học hoặc VLM nếu áp dụng. & Nguyễn Vạn Xuân & Tập nhãn thứ tự đọc chuẩn; bảng so sánh Kendall $\tau$ và tỉ lệ trang đúng. \\
-Tuần 8--12 & \textbf{Tổng quát hóa và tài liệu tiếng Việt:} đánh giá chéo trên PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và 150--200 trang tiếng Việt tự gán nhãn. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh & Bảng mAP và F1 theo từng miền; tập mẫu tiếng Việt chuẩn 11 lớp. \\
-Tuần 10--14 & \textbf{Tích hợp Pipeline đầu-cuối và Demo:} ghép nối hoàn chỉnh ba module; đo thông lượng trên 1.000 trang và xây giao diện demo. & Nguyễn Vạn Xuân, Cả nhóm & Pipeline chạy đầu-cuối ổn định; báo cáo thông lượng tổng và bản demo. \\
-Tuần 13--16 & \textbf{Báo cáo, slide và phát hành mã nguồn:} cập nhật toàn bộ kết quả thực nghiệm, đối chiếu mục tiêu và hoàn thiện hồ sơ bảo vệ. & Cả nhóm & Báo cáo hoàn chỉnh, slide thuyết trình và mã nguồn tái lập đầy đủ. \\
+Tuần 1--2 & \textbf{Chuẩn hóa định dạng dữ liệu và kiểm thử:} hoàn thiện bộ chuyển đổi khứ hồi COCO, Pascal VOC, YOLO và bộ kiểm thử pytest cho bộ đánh giá. & Nguyễn Đặng Thế Hoàng & 100\% phép chuyển khứ hồi không lệch tọa độ; pytest bộ đo đạt 100\%. \\
+Tuần 2--6 & \textbf{Tiền xử lý:} hiện thực phát hiện hướng trang, căn thẳng (deskew), khử nhiễu có điều kiện (dùng kỹ thuật xử lý ảnh truyền thống hoặc mô hình nhẹ phù hợp) và bộ kiểm tra độ bền ảnh nhiễu. & Nguyễn Đặng Thế Hoàng & Bảng suy giảm mAP theo mức xoay và nhiễu khi bật và tắt tiền xử lý. \\
+Tuần 3--8 & \textbf{Chốt kiến trúc lõi:} đối chứng và lựa chọn giữa hướng detector đa tầng tối ưu hoặc hướng VLM end-to-end đáp ứng tốt hơn bài toán độ chính xác--tốc độ cho cả PDF số và ảnh quét. & Nguyễn Thiện Minh, Nguyễn Vạn Xuân & Kiến trúc lõi ổn định đạt tiêu chí độ chính xác--tốc độ trên cả hai chế độ vận hành. \\
+Tuần 5--9 & \textbf{Hậu xử lý:} tối ưu lọc ngưỡng theo lớp, khử trùng IoU/IoA, giảm lỗi gộp/tách và chuẩn hóa định dạng đầu ra thống nhất cho bước hạ nguồn. & Nguyễn Vạn Xuân, Nguyễn Thiện Minh & Báo cáo đo trước và sau từng bước hậu xử lý trên tập validation và test. \\
+Tuần 7--10 & \textbf{Khôi phục thứ tự đọc:} xây dựng tập kiểm thử thứ tự đọc đa miền (gồm tài liệu nhiều cột, tài liệu tiếng Việt và mẫu chuẩn công khai); so sánh các thuật toán hình học (XY-cut, DAG topological sort) với hướng học máy hoặc đầu ra trực tiếp từ VLM. & Nguyễn Vạn Xuân & Tập kiểm thử thứ tự đọc đa miền; bảng so sánh Kendall $\tau$ và tỉ lệ trang đúng thứ tự. \\
+Tuần 8--12 & \textbf{Đánh giá:} đánh giá chéo trên PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và 150--200 trang tài liệu tiếng Việt tự gán nhãn. & Nguyễn Đặng Thế Hoàng, Nguyễn Thiện Minh & Bảng mAP và F1 theo từng bộ dữ liệu; tập mẫu tiếng Việt chuẩn 11 lớp. \\
+Tuần 10--14 & \textbf{Tích hợp end-to-end pipeline và Demo:} ghép nối trọn vẹn các thành phần từ đầu vào PDF/ảnh đến đầu ra JSON chuẩn; đo thông lượng trên 1.000 trang và xây giao diện trình diễn. & Nguyễn Vạn Xuân, Cả nhóm & End-to-end pipeline vận hành ổn định; báo cáo thông lượng tổng và bản Demo. \\
+Tuần 13--16 & \textbf{Hoàn thiện báo cáo, slide và mã nguồn:} cập nhật toàn bộ kết quả thực nghiệm, đối chiếu mục tiêu và hoàn thiện hồ sơ bảo vệ. & Cả nhóm & Báo cáo hoàn chỉnh, slide thuyết trình và mã nguồn tái lập đầy đủ. \\
 \bottomrule
 \end{longtable}
 
-\subsection{Kế hoạch kiểm chứng các module}
+\subsection{Kế hoạch kiểm chứng các thành phần}
 
-\begin{longtable}{L{2.8cm}L{5.8cm}L{5.2cm}}
-\caption{Thiết kế kiểm chứng cho các module hoàn thiện ở giai đoạn ĐATN}\label{tab:eval-plan}\\
+\begin{longtable}{L{3.1cm}L{5.5cm}L{5.2cm}}
+\caption{Thiết kế kiểm chứng cho các thành phần hoàn thiện ở giai đoạn ĐATN}\label{tab:eval-plan}\\
 \toprule
-\textbf{Module} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
+\textbf{Thành phần} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
 \endfirsthead
 \toprule
-\textbf{Module} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
+\textbf{Thành phần} & \textbf{Thiết kế thí nghiệm kiểm chứng} & \textbf{Tiêu chí chấp nhận} \\ \midrule
 \endhead
-Tiền xử lý OpenCV & Làm nhiễu có kiểm soát trên DocLayNet test gồm xoay nghiêng, nhiễu Gauss, mờ và nén JPEG kèm ảnh quét FUNSD, UIT-DODV. & Cải thiện rõ mAP trên ảnh nhiễu và không giảm quá 0,2 điểm mAP trên ảnh sạch. \\
-Hậu xử lý không gian & Đo trước và sau từng bước khử trùng IoU/IoA, tách/gộp và căn biên trên validation rồi xác nhận trên test. & Tăng Strict F1 và tỉ lệ trang hoàn hảo; giảm lỗi gộp trong khi mAP không giảm quá 0,3 điểm. \\
-Thứ tự đọc & So sánh các phương pháp khôi phục thứ tự đọc (XY-cut, DAG topological sort, thứ hạng học được hoặc VLM) trên 100 trang đa miền có nhãn thứ tự chuẩn. & Đánh giá bằng hệ số tương quan Kendall $\tau$ và tỉ lệ trang đúng thứ tự hoàn toàn. \\
-Tổng quát hóa tiếng Việt & Đánh giá trên 6 miền DocLayNet, PubLayNet, IIIT-AR-13K, UIT-DODV và tập tiếng Việt tự gán nhãn. & Đánh giá bằng mAP@0,5, mAP@0,5:0,95 và F1 theo từng lớp và từng miền. \\
-Pipeline đầu-cuối & Chạy liên hoàn cả ba module trên 1.000 trang tài liệu hỗn hợp gồm PDF số và ảnh quét. & Đánh giá mAP, F1, thông lượng FPS, VRAM đỉnh và tỉ lệ trang lỗi bằng 0\%. \\
+Tiền xử lý & Làm nhiễu có kiểm soát trên ảnh tài liệu gồm xoay nghiêng, nhiễu Gauss, mờ và nén JPEG kèm ảnh quét thực tế FUNSD, UIT-DODV. & Cải thiện rõ mAP trên ảnh nhiễu và không giảm quá 0,2 điểm mAP trên ảnh sạch. \\
+Hậu xử lý & Đo trước và sau từng bước khử trùng IoU/IoA, giảm lỗi gộp/tách và căn biên trên validation rồi xác nhận trên test. & Tăng Strict F1 và tỉ lệ trang hoàn hảo; giảm lỗi gộp trong khi mAP không giảm quá 0,3 điểm. \\
+Khôi phục thứ tự đọc & So sánh các phương pháp khôi phục thứ tự đọc (XY-cut, DAG topological sort, hướng học máy hoặc VLM) trên tập kiểm thử đa miền có nhãn thứ tự chuẩn. & Đánh giá bằng hệ số tương quan Kendall $\tau$ và tỉ lệ trang đúng thứ tự hoàn toàn. \\
+Đánh giá & Đánh giá chéo trên 6 miền DocLayNet, PubLayNet, IIIT-AR-13K, FUNSD, UIT-DODV và tập tài liệu tiếng Việt tự gán nhãn. & Đánh giá bằng mAP@0,5, mAP@0,5:0,95 và F1 theo từng lớp và từng bộ dữ liệu. \\
+End-to-end pipeline & Chạy liên hoàn toàn bộ hệ thống trên 1.000 trang tài liệu hỗn hợp gồm PDF số và ảnh quét. & Đánh giá mAP, F1, thông lượng FPS, VRAM đỉnh và tỉ lệ trang lỗi bằng 0\%. \\
 \bottomrule
 \end{longtable}
 
@@ -129,7 +129,7 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[x=0.78cm,y=0.62cm,font=\footnotesize]
+\begin{tikzpicture}[x=0.71cm,y=0.62cm,font=\footnotesize]
   \foreach \w in {1,...,16} {
     \node at (\w-0.5,0.6) {\w};
     \draw[gray!25] (\w,0.2) -- (\w,-8.2);
@@ -142,13 +142,13 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
     \node[anchor=east] at (-0.2,-#1+0.5) {#2};
     \fill[#5, rounded corners=1pt] (#3-1,-#1+0.15) rectangle (#4,-#1+0.85);}
   \task{1}{Chuẩn hóa \& Kiểm thử}{1}{2}{blue!45}
-  \task{2}{Tiền xử lý OpenCV}{2}{6}{teal!45}
-  \task{3}{Chốt mô hình lõi}{3}{8}{orange!55}
-  \task{4}{Hậu xử lý không gian}{5}{9}{green!45}
-  \task{5}{Thứ tự đọc}{7}{10}{green!30}
-  \task{6}{Tiếng Việt \& Tổng quát}{8}{12}{violet!40}
+  \task{2}{Tiền xử lý}{2}{6}{teal!45}
+  \task{3}{Chốt kiến trúc lõi}{3}{8}{orange!55}
+  \task{4}{Hậu xử lý}{5}{9}{green!45}
+  \task{5}{Khôi phục thứ tự đọc}{7}{10}{green!30}
+  \task{6}{Đánh giá}{8}{12}{violet!40}
   \task{7}{Tích hợp \& Demo}{10}{14}{cyan!45}
-  \task{8}{Báo cáo \& Bảo vệ}{13}{16}{gray!50}
+  \task{8}{Báo cáo, slide \& mã nguồn}{13}{16}{gray!50}
   \foreach \m/\l in {2/T2,6/T6,10/T10,14/T14,16/T16} {
     \draw[thick] (\m,-8.2) -- (\m,-8.45);
     \node[below, font=\scriptsize] at (\m,-8.9) {\l};
@@ -167,10 +167,10 @@ Giai đoạn ĐATN kéo dài 16 tuần làm việc (không tính thời gian ngh
 \toprule
 \textbf{Thời điểm} & \textbf{Sản phẩm bàn giao và điều kiện kiểm tra} \\ \midrule
 Cuối tuần 2 & Bộ chuyển đổi COCO, VOC, YOLO khứ hồi đạt 100\% và bộ kiểm thử pytest cho bộ đánh giá. \\
-Cuối tuần 6 & Module tiền xử lý OpenCV có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu và nghiêng. \\
-Cuối tuần 10 & Chốt kiến trúc bộ phát hiện lõi (detector đa tầng hoặc VLM phù hợp), hoàn thiện module hậu xử lý không gian và cơ chế khôi phục thứ tự đọc. \\
-Cuối tuần 14 & Pipeline đầu-cuối chạy thực tế trên 1.000 trang, bảng tổng quát hóa tiếng Việt và bản demo trực quan. \\
-Cuối tuần 16 & Báo cáo hoàn chỉnh, slide bảo vệ và bản phát hành mã nguồn tái lập đầy đủ. \\
+Cuối tuần 6 & Thành phần tiền xử lý có điều kiện kèm báo cáo kiểm tra độ bền trên ảnh nhiễu và nghiêng. \\
+Cuối tuần 10 & Chốt kiến trúc lõi (hướng detector đa tầng tối ưu hoặc hướng VLM end-to-end), hoàn thiện hậu xử lý và khôi phục thứ tự đọc. \\
+Cuối tuần 14 & End-to-end pipeline chạy thực tế trên 1.000 trang, bảng kết quả đánh giá trên các bộ dữ liệu và bản Demo trực quan. \\
+Cuối tuần 16 & Hoàn thiện báo cáo, slide và phát hành mã nguồn tái lập đầy đủ. \\
 \bottomrule
 \end{tabularx}
 \end{table}
