@@ -85,17 +85,23 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 }
 
 %%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textsc{Trường Đại học Bách khoa -- ĐHQG TP.HCM}}
-\rhead{\footnotesize\textsc{\docDate}}
-\lfoot{\footnotesize Đồ án chuyên ngành -- \docTitle\ -- 261}
-\rfoot{\footnotesize\textit{Trang \thepage\ / \pageref{LastPage}}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}%
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}%
+  \lhead{\footnotesize\textsc{Trường Đại học Bách khoa -- ĐHQG TP.HCM}}%
+  \rhead{\footnotesize\textsc{\docDate}}%
+  \lfoot{\footnotesize Đồ án chuyên ngành -- \docTitle\ -- 261}%
+  \rfoot{\footnotesize\textit{Trang \thepage}}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{body}{%
+  \fancyhf{}%
+  \lhead{\footnotesize\textsc{Trường Đại học Bách khoa -- ĐHQG TP.HCM}}%
+  \rhead{\footnotesize\textsc{\docDate}}%
   \lfoot{\footnotesize Đồ án chuyên ngành -- \docTitle\ -- 261}%
   \rfoot{\footnotesize\textit{Trang \thepage\ / \pageref{LastPage}}}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}%
+  \lfoot{\footnotesize Đồ án chuyên ngành -- \docTitle\ -- 261}%
+  \rfoot{\footnotesize\textit{Trang \thepage}}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -117,6 +123,7 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 
     \pagenumbering{roman}
     \setcounter{page}{2}
+    \pagestyle{frontmatter}
 
     \chapter*{Lời cam đoan}
     \addcontentsline{toc}{chapter}{Lời cam đoan}
@@ -167,38 +174,60 @@ KHOA KHOA HỌC VÀ KỸ THUẬT MÁY TÍNH}
 
     \chapter*{Danh mục từ viết tắt}
     \addcontentsline{toc}{chapter}{Danh mục từ viết tắt}
-    \begin{longtable}{L{3cm}L{12cm}}
+    \begin{longtable}{L{3.2cm}L{11.8cm}}
     \toprule
     \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Viết tắt} & \textbf{Ý nghĩa} \\ \midrule
+    \endhead
     AP / mAP & Average Precision / mean Average Precision (chuẩn COCO, trung bình IoU 0,50:0,95) \\
-    AP50, AP75, AP95 & AP tại các ngưỡng IoU 0,50, 0,75 và 0,95 (độ khít biên siêu chặt) \\
-    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation (D-FINE) \\
-    MAL & Matchability-Aware Loss (DEIM) \\
-    GAT & Graph Attention Network — mạng chú ý trên đồ thị \\
-    DLA & Document Layout Analysis — phân tích bố cục tài liệu \\
-    IDP & Intelligent Document Processing — xử lý tài liệu thông minh \\
-    OCR & Optical Character Recognition — nhận dạng ký tự quang học \\
-    DETR & DEtection TRansformer \\
-    RT-DETR & Real-Time DETR (bản v2 là nền của mô hình Docling Heron) \\
+    $\mathrm{AP}_{50}, \mathrm{AP}_{75}, \mathrm{AP}_{95}$ & AP tại các ngưỡng IoU 0,50, 0,75 và 0,95 (độ khít biên siêu chặt) \\
+    BF16 / FP16 / FP32 & BFloat16 / Float16 / Float32 — các định dạng số thực dấu phẩy động 16-bit và 32-bit \\
+    CDN & Contrastive DeNoising — cơ chế khử nhiễu đối lập trong DINO \\
+    CIoU / GIoU & Complete IoU / Generalized IoU — các hàm mất mát hồi quy hộp bao \\
+    CNN & Convolutional Neural Network — mạng nơ-ron tích chập \\
+    COCO & Common Objects in Context — chuẩn định dạng và bộ đo phát hiện vật thể \\
+    DETR & DEtection TRansformer — mô hình phát hiện vật thể dựa trên Transformer \\
+    DFL & Distribution Focal Loss — hàm mất mát phân phối cạnh rời rạc \\
     DINO & DETR with Improved deNoising anchOr boxes \\
-    VLM & Vision-Language Model — mô hình thị giác–ngôn ngữ \\
-    GT & Ground Truth — nhãn thật \\
-    IoU / IoA & Intersection over Union / Intersection over Area \\
-    NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
-    FPS & Số trang xử lý mỗi giây (trong báo cáo: trang/giây) \\
-    VFL & Varifocal Loss \\
-    GIoU & Generalized IoU \\
-    LOO & Leave-One-Out — loại trừ chính trang đang xét khi tính ngữ cảnh \\
-    E2E & End-to-end: đúng vị trí và đúng nhãn \\
-    TP / FP / FN & True Positive / False Positive / False Negative \\
-    POC & Proof of Concept — thực nghiệm kiểm chứng khả thi \\
+    DLA & Document Layout Analysis — phân tích bố cục ảnh tài liệu \\
     ĐACN / ĐATN & Đồ án chuyên ngành / Đồ án tốt nghiệp \\
-    VRAM & Bộ nhớ GPU \\
+    EDA & Exploratory Data Analysis — phân tích khám phá dữ liệu \\
+    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation \\
+    FPN & Feature Pyramid Network — mạng kim tự tháp đặc trưng đa tỉ lệ \\
+    FPS & Frames / Pages Per Second — thông lượng xử lý (trang/giây) \\
+    IDP & Intelligent Document Processing — xử lý tài liệu thông minh \\
+    IoU / IoA & Intersection over Union / Intersection over Area \\
+    KL & Kullback--Leibler divergence — phân kỳ KL đo sai khác hai phân phối \\
+    LOO & Leave-One-Out — quy tắc loại trừ chính trang đang xét khi tổng hợp ngữ cảnh \\
+    LoRA & Low-Rank Adaptation — thích ứng trọng số bậc thấp cho mạng nơ-ron \\
+    MAL & Matchability-Aware Loss — hàm mất mát căn chỉnh chất lượng của DEIM \\
+    MPDIoU & Minimum Point Distance IoU — hàm mất mát khoảng cách cặp góc tối thiểu \\
+    NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
+    OCR & Optical Character Recognition — nhận dạng ký tự quang học \\
+    PDF & Portable Document Format — định dạng tài liệu điện tử \\
+    POC & Proof of Concept — thực nghiệm kiểm chứng khả thi \\
+    RAM / VRAM & Random Access Memory / Video Random Access Memory — bộ nhớ hệ thống và GPU \\
+    RGB & Red--Green--Blue — không gian màu ba kênh \\
+    RoI / RPN & Region of Interest / Region Proposal Network \\
+    TAL & Task-Aligned Assigner — bộ gán nhãn động căn chỉnh tác vụ \\
+    TIDE & Toolbox for Identifying Object Detection Errors — khung phân tích lỗi phát hiện \\
+    TP / FP / FN & True Positive / False Positive / False Negative \\
+    VFL & Varifocal Loss — hàm mất mát phân loại theo chất lượng IoU \\
+    VLM & Vision--Language Model — mô hình thị giác--ngôn ngữ \\
+    VOC & Pascal Visual Object Classes — chuẩn tọa độ hộp bao hai góc đối diện \\
+    YOLO & You Only Look Once — họ mô hình phát hiện vật thể một giai đoạn \\
     \bottomrule
     \end{longtable}
 
     \cleardoublepage
     \pagenumbering{arabic}
+    \pagestyle{body}
+    \fancypagestyle{plain}{\fancyhf{}%
+      \lfoot{\footnotesize Đồ án chuyên ngành -- \docTitle\ -- 261}%
+      \rfoot{\footnotesize\textit{Trang \thepage\ / \pageref{LastPage}}}%
+      \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 
     \input{tex/dacn_vi/ch1_gioithieu}
     \input{tex/dacn_vi/ch2_cosolythuyet}

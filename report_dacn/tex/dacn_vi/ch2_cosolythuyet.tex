@@ -1,7 +1,7 @@
 \chapter{Cơ sở lý thuyết}
 \label{chap:theory}
 
-Chương này hệ thống hóa các khái niệm, nguyên lý và công thức nền tảng của bài toán phân tích bố cục ảnh tài liệu (Document Layout Analysis -- DLA). Nội dung bao gồm năm phần chính: đặc trưng ảnh tài liệu và chuẩn biểu diễn dữ liệu (mục~\ref{sec:th-layout}); các chỉ báo đánh giá chất lượng ảnh và chuẩn hóa đầu vào (mục~\ref{sec:th-preproc}); cơ sở lý thuyết của bốn họ mô hình phát hiện và phân tích bố cục phổ biến (mục~\ref{sec:th-detection}); nguyên lý hòa trộn đa phương thức và điều kiện hóa trung hòa (mục~\ref{sec:th-multimodal}); cùng các kỹ thuật hậu xử lý hình học và hiệu chỉnh xác suất (mục~\ref{sec:th-postproc}). Riêng hệ thống công thức đo lường hiệu năng được trình bày tập trung cùng giao thức thực nghiệm tại Chương~\ref{chap:eval}.
+Chương này trình bày các khái niệm và công thức nền tảng phục vụ thiết kế pipeline: đặc điểm ảnh tài liệu và định dạng dữ liệu (mục~\ref{sec:th-layout}), đánh giá chất lượng ảnh và chuẩn hóa đầu vào (mục~\ref{sec:th-preproc}), bốn họ mô hình phân tích bố cục chính (mục~\ref{sec:th-detection}), hòa trộn đa phương thức và điều kiện hóa trung hòa (mục~\ref{sec:th-multimodal}), cùng hậu xử lý không gian (mục~\ref{sec:th-postproc}). Hệ thống công thức đo hiệu năng được trình bày tập trung cùng giao thức thực nghiệm ở Chương~\ref{chap:eval}.
 
 \section{Ảnh tài liệu, hệ nhãn và định dạng dữ liệu}
 \label{sec:th-layout}
@@ -14,10 +14,10 @@ Chương này hệ thống hóa các khái niệm, nguyên lý và công thức 
   \item \textbf{Tài liệu quét hoặc chụp (scanned/captured):} ảnh thu qua máy quét hoặc camera; thường chịu nghiêng nhỏ, xoay $90^\circ/180^\circ$, nhiễu hạt, độ sáng nền không đều và không có sẵn lớp văn bản số.
 \end{itemize}
 
-Về cấu trúc, \emph{bố cục vật lý} mô tả phân bố hình học của cột, khối và dòng trên trang, còn \emph{bố cục logic} gán vai trò ngữ nghĩa cho từng khối. Bố cục \emph{Manhattan} cho phép tách các vùng bằng các đường cắt ngang--dọc xuyên suốt; ngược lại, bố cục \emph{phi Manhattan} (chữ bọc quanh hình, hộp lồng nhau, biểu mẫu nhiều tầng) đòi hỏi các mô hình học sâu có khả năng suy luận ngữ cảnh không gian hai chiều.
+Về cấu trúc, bố cục vật lý mô tả phân bố hình học của cột, khối và dòng trên trang, còn bố cục logic gán vai trò ngữ nghĩa cho từng khối. Bố cục Manhattan có thể tách vùng bằng các đường cắt ngang--dọc toàn trang; trái lại, bố cục phi Manhattan có chữ bọc quanh hình, hộp lồng nhau hoặc biểu mẫu nhiều tầng đòi hỏi mô hình học sâu suy luận ngữ cảnh hai chiều.
 
 \subsection{Hệ nhãn bố cục mục tiêu}
-Một hệ nhãn bố cục là tập các lớp $\mathcal{C}$ định nghĩa ranh giới ngữ nghĩa cho từng vùng trên trang. Từ sáu nhóm vùng cơ bản thường gặp (\textit{Text Block, Title, Table, Figure, List, Formula}), các bộ dữ liệu đa miền hiện đại như DocLayNet~\cite{pfitzmann2022doclaynet} mở rộng thành hệ 11 lớp chuẩn hóa (Bảng~\ref{tab:doclaynet-classes}) nhằm phân biệt đầy đủ các thành phần cấu trúc trang.
+Một hệ nhãn bố cục là tập các lớp $\mathcal{C}$ định nghĩa ranh giới ngữ nghĩa cho từng vùng trên trang. Từ sáu nhóm vùng cơ bản thường gặp (Text Block, Title, Table, Figure, List, Formula), các bộ dữ liệu đa miền hiện đại như DocLayNet~\cite{pfitzmann2022doclaynet} mở rộng thành hệ 11 lớp chuẩn hóa (Bảng~\ref{tab:doclaynet-classes}) nhằm phân biệt đầy đủ các thành phần cấu trúc trang.
 
 \begin{table}[htbp]
 \centering
@@ -65,7 +65,7 @@ Trong xử lý ảnh tài liệu, việc áp dụng các bộ lọc hình học 
 \begin{equation}
   t^* = \arg\max_t\; \omega_0(t)\,\omega_1(t)\,\big[\mu_0(t)-\mu_1(t)\big]^2,
 \end{equation}
-trong đó $\omega_k$ và $\mu_k$ lần lượt là xác suất và cường độ trung bình của lớp $k$. Từ ảnh nhị phân, phương pháp \emph{projection profile}~\cite{postl1986,hull1998skew} tính tổng điểm mực theo từng hàng ngang $p_\theta(y)$ khi xoay thử ảnh theo góc $\theta$ và tìm góc nghiêng tối ưu $\theta^*$ tối đa hóa độ tương phản giữa các dòng chữ và khe trắng:
+trong đó $\omega_k$ và $\mu_k$ lần lượt là xác suất và cường độ trung bình của lớp $k$. Từ ảnh nhị phân, phương pháp projection profile~\cite{postl1986,hull1998skew} tính tổng điểm mực theo từng hàng ngang $p_\theta(y)$ khi xoay thử ảnh theo góc $\theta$ và tìm góc nghiêng tối ưu $\theta^*$ tối đa hóa độ tương phản giữa các dòng chữ và khe trắng:
 \begin{equation}
   \theta^* = \arg\max_{\theta\in[-\theta_{\max},\,\theta_{\max}]} \sum_y \big(p_\theta(y+1) - p_\theta(y)\big)^2.
   \label{eq:skew}
@@ -81,25 +81,25 @@ trong đó $\omega_k$ và $\mu_k$ lần lượt là xác suất và cường đ�
 Kết hợp với mật độ thành phần liên thông siêu nhỏ ($\le 4\text{ px}$), hai chỉ báo~\eqref{eq:skew} và~\eqref{eq:noise} cung cấp cơ sở định lượng khách quan để quyết định ngưỡng kích hoạt deskew và denoise theo điều kiện chất lượng thực tế của dữ liệu.
 
 \subsection{Chuẩn hóa ảnh đầu vào}
-Trước khi đưa vào mạng nơ-ron tích chập hoặc Transformer, ảnh tài liệu được chuẩn hóa thống nhất theo cấu hình tiền huấn luyện của từng kiến trúc: giải mã ảnh màu, thống nhất thứ tự kênh ($\text{BGR}\leftrightarrow\text{RGB}$), thu phóng về độ phân giải mục tiêu (giữ tỉ lệ qua đệm viền \emph{letterbox} hoặc thu phóng cố định), và chuẩn hóa cường độ điểm ảnh theo trung bình và độ lệch chuẩn chuẩn hóa.
+Trước khi đưa vào mạng tích chập hoặc Transformer, ảnh được chuẩn hóa khớp với cấu hình tiền huấn luyện của từng kiến trúc: giải mã màu RGB, thu phóng về kích thước mục tiêu bằng đệm viền letterbox hoặc thu phóng cố định, và chuẩn hóa cường độ điểm ảnh theo trung bình và độ lệch chuẩn.
 
 \section{Các họ mô hình phát hiện và phân tích bố cục}
 \label{sec:th-detection}
 
-Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ (kèm thông tin bổ sung nếu có) sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ bounding box, nhãn lớp và điểm tin cậy. Một mạng phát hiện hiện đại nhìn chung gồm ba khối: \textbf{Backbone} (như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp), \textbf{Neck} (như Feature Pyramid Network -- FPN~\cite{lin2017fpn} hợp nhất bản đồ đặc trưng đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel; trong đó tầng độ phân giải cao $P_2$ stride 4 đóng vai trò quan trọng trong việc bảo toàn chi tiết các vùng nhỏ như \textit{Footnote}, \textit{Page-header} và \textit{Caption}) và \textbf{Head} dự đoán hộp cùng lớp. Dưới đây là cơ sở lý thuyết của bốn nhóm mô hình tiêu biểu cho bài toán phân tích bố cục tài liệu.
+Bài toán phát hiện bố cục ánh xạ ảnh trang $I$ và các tín hiệu phụ trợ sang tập dự đoán $\{(\hat{\mathbf{b}}_k, \hat{c}_k, \hat{s}_k)\}$ gồm tọa độ hộp bao, nhãn lớp và điểm tin cậy. Một mạng phát hiện hiện đại gồm ba khối: Backbone như ResNet~\cite{he2016resnet} trích đặc trưng phân cấp, Neck như mạng kim tự tháp đặc trưng (FPN)~\cite{lin2017fpn} hợp nhất các bản đồ đa tỉ lệ $\{P_2, P_3, P_4, P_5, P_6\}$ với bước nhảy từ $4$ đến $64$ pixel, và Head dự đoán hộp cùng lớp. Trên trang tài liệu, tầng phân giải cao $P_2$ (stride 4) đặc biệt quan trọng để giữ chi tiết các vùng mảnh như Footnote, Page-header và Caption. Dưới đây là bốn nhóm mô hình tiêu biểu cho DLA.
 
 \subsection{Mô hình phát hiện hai giai đoạn}
-Họ R-CNN tách bài toán phát hiện thành hai giai đoạn nối tiếp -- \emph{đề xuất vùng ứng viên} và \emph{phân loại, tinh chỉnh tọa độ} -- nhằm đạt độ chính xác định vị cao:
+Họ R-CNN tách bài toán phát hiện thành hai giai đoạn nối tiếp -- đề xuất vùng ứng viên và phân loại, tinh chỉnh tọa độ -- nhằm đạt độ chính xác định vị cao:
 
 \begin{itemize}
-  \item \textbf{Giai đoạn 1 -- Mạng đề xuất vùng (RPN) và hộp neo (Anchor Boxes):} Trong Faster R-CNN~\cite{ren2017faster}, tại mỗi điểm trên bản đồ đặc trưng FPN, RPN đặt sẵn $k$ hộp neo có nhiều diện tích và tỉ số khung hình ($w/h$) khác nhau để thích ứng với các vùng tài liệu có hình dáng đa dạng (từ tiêu đề dẹt đến bảng biểu lớn). Với mỗi hộp neo $\mathbf{a}=(x_a, y_a, w_a, h_a)$, RPN dự đoán xác suất chứa đối tượng (\emph{objectness}) và vector độ lệch bất biến tỉ lệ $\mathbf{t}=(t_x, t_y, t_w, t_h)$:
+  \item \textbf{Giai đoạn 1 -- Mạng đề xuất vùng (RPN) và hộp neo (Anchor Boxes):} Trong Faster R-CNN~\cite{ren2017faster}, tại mỗi điểm trên bản đồ đặc trưng FPN, RPN đặt sẵn $k$ hộp neo có nhiều diện tích và tỉ số khung hình ($w/h$) khác nhau để thích ứng với các vùng tài liệu có hình dáng đa dạng (từ tiêu đề dẹt đến bảng biểu lớn). Với mỗi hộp neo $\mathbf{a}=(x_a, y_a, w_a, h_a)$, RPN dự đoán xác suất chứa đối tượng (objectness) và vector độ lệch bất biến tỉ lệ $\mathbf{t}=(t_x, t_y, t_w, t_h)$:
   \begin{equation}
     t_x = \frac{x - x_a}{w_a},\quad t_y = \frac{y - y_a}{h_a},\quad
     t_w = \log\!\left(\frac{w}{w_a}\right),\quad t_h = \log\!\left(\frac{h}{h_a}\right).
     \label{eq:rcnn-param}
   \end{equation}
   Tập hộp đề xuất được lọc bằng NMS trước khi chuyển sang giai đoạn hai.
-  \item \textbf{Giai đoạn 2 -- Trích đặc trưng vùng (RoI Align) và hàm mất mát đa nhiệm:} Để đưa các hộp đề xuất có kích thước bất kỳ về lưới cố định $m\times m$, Mask R-CNN~\cite{he2017mask} thay RoI Pooling bằng \textbf{RoI Align} dùng nội suy song tuyến tính tại các tọa độ lấy mẫu thực, loại bỏ sai số lượng tử hóa tọa độ vốn dễ làm lệch biên dòng chữ mảnh. Đầu phát hiện tối ưu đồng thời phân loại $C+1$ lớp và hồi quy biên hộp theo hàm mất mát đa nhiệm:
+  \item \textbf{Giai đoạn 2 -- Trích đặc trưng vùng (RoI Align) và hàm mất mát đa nhiệm:} Để đưa các hộp đề xuất có kích thước bất kỳ về lưới cố định $m\times m$, Mask R-CNN~\cite{he2017mask} thay RoI Pooling bằng RoI Align dùng nội suy song tuyến tính tại các tọa độ lấy mẫu thực, loại bỏ sai số lượng tử hóa tọa độ vốn dễ làm lệch biên dòng chữ mảnh. Đầu phát hiện tối ưu đồng thời phân loại $C+1$ lớp và hồi quy biên hộp theo hàm mất mát đa nhiệm:
   \begin{equation}
     \mathcal{L}_{\text{R-CNN}} = \mathcal{L}_{\text{cls}}(p, u) + \lambda\,\mathbb{I}[u \ge 1]\sum_{i\in\{x,y,w,h\}}\mathrm{Smooth}_{L_1}\!\big(t_i^u - v_i\big),
     \label{eq:rcnn-loss}
@@ -116,39 +116,39 @@ Họ R-CNN tách bài toán phát hiện thành hai giai đoạn nối tiếp --
 \paragraph{Đặc trưng khi áp dụng cho DLA.} Họ R-CNN cho biên hộp ổn định nhờ RoI Align và cơ chế tinh chỉnh nhiều tầng, nhưng phụ thuộc mạnh vào thiết kế tập hộp neo, bắt buộc dùng NMS (dễ xóa nhầm hộp lồng nhau trong bảng hoặc biểu mẫu) và chủ yếu khai thác ngữ cảnh cục bộ trong từng vùng RoI thay vì toàn trang.
 
 \subsection{Mô hình phát hiện một giai đoạn}
-Khác với R-CNN, họ YOLO~\cite{redmon2016yolo} loại bỏ hoàn toàn bước sinh đề xuất vùng RPN và dự đoán trực tiếp xác suất lớp lẫn tọa độ hộp trên toàn bộ lưới bản đồ đặc trưng đa tỉ lệ $\{P_3, P_4, P_5\}$ chỉ trong một lượt lan truyền thuận, đạt tốc độ xử lý rất cao.
+Họ YOLO~\cite{redmon2016yolo} bỏ hoàn toàn bước đề xuất vùng RPN, dự đoán trực tiếp xác suất lớp và tọa độ hộp trên lưới đa tỉ lệ $\{P_3, P_4, P_5\}$ chỉ trong một lượt lan truyền thuận để đạt tốc độ cao.
 
 \begin{itemize}
-  \item \textbf{Chuyển dịch sang Anchor-free và hồi quy phân phối (DFL):} Các thế hệ YOLO hiện đại (như YOLOv8/v10~\cite{wang2024yolov10} và các biến thể chuyên biệt tài liệu như \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo}) bỏ hoàn toàn hộp neo. Thay vào đó, mỗi điểm lưới $(x_c, y_c)$ dự đoán trực tiếp khoảng cách tới bốn cạnh $(l, t, r, b)$ dưới dạng phân phối xác suất rời rạc trên $n+1$ mốc nguyên $\{0, 1, \dots, n\}$ thông qua \textbf{Distribution Focal Loss (DFL)}:
+  \item \textbf{Thiết kế không hộp neo và hồi quy phân phối (DFL):} Các thế hệ mới như YOLOv8/v10~\cite{wang2024yolov10} và biến thể tài liệu \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} bỏ hẳn hộp neo. Mỗi điểm lưới $(x_c, y_c)$ dự đoán khoảng cách tới bốn cạnh $(l, t, r, b)$ dưới dạng phân phối xác suất rời rạc trên $n+1$ mốc nguyên $\{0, 1, \dots, n\}$ qua Distribution Focal Loss (DFL):
   \begin{equation}
     \hat{d} = \sum_{k=0}^{n} k \cdot P_k, \qquad
     \mathcal{L}_{\text{DFL}}(P, y) = -\Big[(y_{i+1}-y)\log P_i + (y - y_i)\log P_{i+1}\Big],
     \label{eq:yolo-dfl}
   \end{equation}
   với $y_i \le y \le y_{i+1}$ là hai mốc kề giá trị thật $y$. Biểu diễn phân phối giúp mô hình xử lý hiệu quả sự mơ hồ ranh giới giữa vùng chữ và khoảng trắng lề trên trang tài liệu.
-  \item \textbf{Gán nhãn động căn chỉnh tác vụ (TAL) và hàm mất mát tổng hợp:} Thay vì gán mẫu dương tĩnh theo ngưỡng IoU hộp neo, YOLO hiện đại dùng \emph{Task-Aligned Assigner} chọn top-$m$ điểm lưới có chỉ số căn chỉnh $t = s^\alpha \cdot u^\beta$ cao nhất (với $s$ là điểm phân loại dự đoán và $u=\mathrm{IoU}$ với hộp thật), sau đó tối ưu tổng hợp ba thành phần:
+  \item \textbf{Gán nhãn động căn chỉnh tác vụ (TAL) và hàm mất mát tổng hợp:} Vượt khỏi luật gán tĩnh theo IoU hộp neo, YOLO hiện đại dùng Task-Aligned Assigner chọn top-$m$ điểm lưới tối đa hóa $t = s^\alpha \cdot u^\beta$ (với $s$ là điểm phân loại và $u=\mathrm{IoU}$ với hộp thật), rồi tối ưu hàm mất mát ba thành phần:
   \begin{equation}
     \mathcal{L}_{\text{YOLO}} = \lambda_{\text{box}}\,\mathcal{L}_{\text{CIoU}}(\hat{\mathbf{b}}, \mathbf{b}) + \lambda_{\text{cls}}\,\mathcal{L}_{\text{BCE/VFL}}(s, t) + \lambda_{\text{dfl}}\,\mathcal{L}_{\text{DFL}}(P, y),
     \label{eq:yolo-loss}
   \end{equation}
-  trong đó $\mathcal{L}_{\text{CIoU}} = 1 - \mathrm{IoU} + \frac{\rho^2(\hat{\mathbf{c}},\mathbf{c})}{d^2} + \alpha v$ đồng thời tối ưu diện tích chồng lấp, khoảng cách tâm và sự đồng nhất tỉ lệ khung hình.
-  \item \textbf{Gán nhãn kép hướng tới 0-NMS và mở rộng trường tiếp nhận:} YOLOv10~\cite{wang2024yolov10} đưa vào chiến lược \emph{Consistent Dual Assignments} kết hợp nhánh một--nhiều khi huấn luyện với nhánh một--một khi suy luận để loại bỏ NMS. Các biến thể cho tài liệu như \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} bổ sung khối tích chập đa tỉ lệ phân cấp (\emph{Global-to-Local Controllable Receptive Module}) nhằm thích ứng tốt hơn với sự biến thiên kích thước lớn giữa các vùng trên trang.
+  trong đó $\mathcal{L}_{\text{CIoU}} = 1 - \mathrm{IoU} + \frac{\rho^2(\hat{\mathbf{c}},\mathbf{c})}{d^2} + \alpha v$ với $\rho(\hat{\mathbf{c}},\mathbf{c})$ là khoảng cách Euclidean giữa tâm hai hộp, $d$ là đường chéo hộp bao nhỏ nhất chứa cả hai hộp, $v = \frac{4}{\pi^2}\big(\arctan\frac{w}{h} - \arctan\frac{\hat{w}}{\hat{h}}\big)^2$ đo độ lệch tỉ lệ khung hình và $\alpha = \frac{v}{(1-\mathrm{IoU})+v}$ là hệ số cân bằng.
+  \item \textbf{Gán nhãn kép hướng tới 0-NMS và mở rộng trường tiếp nhận:} YOLOv10~\cite{wang2024yolov10} đưa vào chiến lược Consistent Dual Assignments kết hợp nhánh một--nhiều khi huấn luyện với nhánh một--một khi suy luận để loại bỏ NMS. Các biến thể cho tài liệu như \code{DocLayout-YOLO}~\cite{zhao2024doclayoutyolo} bổ sung khối tích chập đa tỉ lệ phân cấp (Global-to-Local Controllable Receptive Module) nhằm thích ứng tốt hơn với sự biến thiên kích thước lớn giữa các vùng trên trang.
 \end{itemize}
 
-\paragraph{Đặc trưng khi áp dụng cho DLA.} Họ YOLO nổi bật về tốc độ suy luận thời gian thực và độ phủ hình học tốt trên các vùng rõ rệt về thị giác. Tuy nhiên, do bản chất thuần thị giác và trường tiếp nhận toàn cục hạn chế hơn Transformer, các mô hình một giai đoạn thường khó phân biệt chính xác các lớp có hình thái gần giống nhau nhưng khác vai trò ngữ nghĩa (như \textit{Title} với \textit{Section-header}, hay \textit{Caption} với \textit{Text}).
+\paragraph{Đặc trưng khi áp dụng cho DLA.} Họ YOLO nổi bật về tốc độ suy luận thời gian thực và độ phủ hình học tốt trên các vùng rõ rệt về thị giác. Tuy nhiên, do bản chất thuần thị giác và trường tiếp nhận toàn cục hạn chế hơn Transformer, các mô hình một giai đoạn thường khó phân biệt chính xác các lớp có hình thái gần giống nhau nhưng khác vai trò ngữ nghĩa (như Title với Section-header, hay Caption với Text).
 
 \subsection{Mô hình phát hiện dựa trên Transformer}
 Họ DETR (DEtection TRansformer) mở ra hướng tiếp cận phát hiện vật thể đầu-cuối dưới dạng bài toán dự đoán tập hợp, loại bỏ sự phụ thuộc vào hộp neo và cho phép mô hình hóa quan hệ không gian toàn cục trên toàn bộ trang tài liệu.
 
 \begin{itemize}
-  \item \textbf{Dự đoán tập hợp và ghép một--một Hungarian (DETR):} DETR~\cite{carion2020detr} ánh xạ trực tiếp đặc trưng ảnh sang một tập hợp cố định $N$ truy vấn đối tượng (\emph{object queries}) qua kiến trúc Encoder--Decoder Transformer. Trong lúc huấn luyện, mỗi hộp thật $y_i=(c_i, \mathbf{b}_i)$ được ghép duy nhất với một dự đoán $\hat{y}_{\sigma(i)}$ bằng thuật toán Hungarian~\cite{kuhn1955hungarian} tối thiểu hóa chi phí ghép toàn cục:
+  \item \textbf{Dự đoán tập hợp và ghép một--một Hungarian (DETR):} DETR~\cite{carion2020detr} ánh xạ trực tiếp đặc trưng ảnh sang một tập hợp cố định $N$ truy vấn đối tượng (object queries) qua kiến trúc Encoder--Decoder Transformer. Trong lúc huấn luyện, tập nhãn thật được đệm thêm lớp nền $\varnothing$ cho đủ $N$ phần tử, và mỗi phần tử $y_i=(c_i, \mathbf{b}_i)$ được ghép duy nhất với một dự đoán $\hat{y}_{\sigma(i)}$ bằng thuật toán Hungarian~\cite{kuhn1955hungarian} tối thiểu hóa chi phí ghép toàn cục:
   \begin{equation}
-    \hat\sigma = \arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i=1}^{N} \Big[-\lambda_{c}\,\hat p_{\sigma(i)}(c_i) + \lambda_{1}\,\|\mathbf{b}_i-\hat{\mathbf{b}}_{\sigma(i)}\|_1 + \lambda_{g}\,\mathcal{L}_{\mathrm{GIoU}}(\mathbf{b}_i,\hat{\mathbf{b}}_{\sigma(i)})\Big],
+    \hat\sigma = \arg\min_{\sigma\in\mathfrak{S}_N}\sum_{i=1}^{N} \mathbb{I}_{[c_i \neq \varnothing]} \Big[-\lambda_{c}\,\hat p_{\sigma(i)}(c_i) + \lambda_{1}\,\|\mathbf{b}_i-\hat{\mathbf{b}}_{\sigma(i)}\|_1 + \lambda_{g}\,\mathcal{L}_{\mathrm{GIoU}}(\mathbf{b}_i,\hat{\mathbf{b}}_{\sigma(i)})\Big],
     \label{eq:hungarian}
   \end{equation}
-  trong đó $\mathcal{L}_{\mathrm{GIoU}} = 1 - \mathrm{IoU} + \frac{|C\setminus(\mathbf{b}\cup\hat{\mathbf{b}})|}{|C|}$~\cite{rezatofighi2019giou} giữ gradient khác không ngay cả khi hai hộp không giao nhau. Cơ chế tự chú ý toàn cục cho phép mỗi truy vấn quan sát đồng thời cấu trúc cả trang (ví dụ phân biệt \textit{Page-header} ở đỉnh trang với \textit{Section-header} giữa trang), còn ghép một--một loại bỏ về nguyên lý cả hộp neo lẫn NMS.
+  trong đó $\mathbb{I}_{[c_i \neq \varnothing]}$ chỉ kích hoạt chi phí ghép hộp trên các đối tượng thật, còn $\mathcal{L}_{\mathrm{GIoU}} = 1 - \mathrm{IoU} + \frac{|B_{\text{enc}}\setminus(\mathbf{b}\cup\hat{\mathbf{b}})|}{|B_{\text{enc}}|}$~\cite{rezatofighi2019giou} (với $B_{\text{enc}}$ là hộp chữ nhật bao nhỏ nhất chứa cả $\mathbf{b}$ và $\hat{\mathbf{b}}$) giữ gradient khác không ngay cả khi hai hộp không giao nhau. Cơ chế tự chú ý toàn cục cho phép mỗi truy vấn quan sát đồng thời cấu trúc cả trang (ví dụ phân biệt Page-header ở đỉnh trang với Section-header giữa trang), còn ghép một--một loại bỏ về nguyên lý cả hộp neo lẫn NMS.
 
-  \item \textbf{Chú ý biến dạng đa tỉ lệ (Deformable DETR):} Tự chú ý đầy đủ trong DETR gốc có độ phức tạp $O((HW)^2)$ nên khó mở rộng lên bản đồ đặc trưng phân giải cao cho vùng nhỏ. Deformable DETR~\cite{zhu2021deformable} thay thế bằng \textbf{Multi-Scale Deformable Attention}, trong đó mỗi truy vấn $\mathbf{z}_q$ gắn với điểm tham chiếu $\hat{\mathbf{p}}_q \in [0,1]^2$ chỉ lấy mẫu tại $K$ điểm lệch học được trên $L$ tầng đặc trưng $\{\mathbf{F}_l\}_{l=1}^{L}$:
+  \item \textbf{Chú ý biến dạng đa tỉ lệ (Deformable DETR):} Tự chú ý đầy đủ trong DETR gốc có độ phức tạp $O((HW)^2)$ nên khó mở rộng lên bản đồ đặc trưng phân giải cao cho vùng nhỏ. Deformable DETR~\cite{zhu2021deformable} thay thế bằng Multi-Scale Deformable Attention, trong đó mỗi truy vấn $\mathbf{z}_q$ gắn với điểm tham chiếu $\hat{\mathbf{p}}_q \in [0,1]^2$ chỉ lấy mẫu tại $K$ điểm lệch học được trên $L$ tầng đặc trưng $\{\mathbf{F}_l\}_{l=1}^{L}$:
   \begin{equation}
     \mathrm{MSDeformAttn}\big(\mathbf{z}_q, \hat{\mathbf{p}}_q, \{\mathbf{F}_l\}_{l=1}^{L}\big) =
     \sum_{m=1}^{M}\mathbf{W}_m \left[\sum_{l=1}^{L}\sum_{k=1}^{K} A_{mlqk}\,\mathbf{W}'_m\,\mathbf{F}_l\!\big(\phi_l(\hat{\mathbf{p}}_q)+\Delta\mathbf{p}_{mlqk}\big)\right],
@@ -156,39 +156,41 @@ Họ DETR (DEtection TRansformer) mở ra hướng tiếp cận phát hiện v�
   \end{equation}
   với $A_{mlqk}$ là trọng số chú ý chuẩn hóa và $\Delta\mathbf{p}_{mlqk}$ là độ lệch không gian học được. Độ phức tạp giảm xuống tuyến tính $O(N\cdot L\cdot K)$, giúp khai thác hiệu quả đồng thời nhiều mức phân giải đặc trưng.
 
-  \item \textbf{Cải tiến hội tụ và ổn định ghép cặp:} Các biến thể DETR thế hệ sau như DINO~\cite{zhang2023dino} nâng cao tốc độ hội tụ và độ chính xác nhờ ba cơ chế chính: (i) \textbf{Contrastive DeNoising (CDN)} bổ sung các cặp truy vấn dương/âm từ hộp thật bị làm nhiễu tọa độ để ổn định ghép Hungarian và dạy mạng chủ động từ chối hộp gần đúng nhưng thừa; (ii) \textbf{Mixed Query Selection} khởi tạo tọa độ tham chiếu từ top-$K$ vị trí nổi bật nhất của bộ mã hóa trong khi giữ phần nội dung truy vấn học được; và (iii) \textbf{Look Forward Twice} cho phép gradient từ tầng giải mã sau truyền ngược tinh chỉnh cả tọa độ hộp của tầng trước.
+  \item \textbf{Cải tiến hội tụ và ổn định ghép cặp:} Các biến thể DETR thế hệ sau như DINO~\cite{zhang2023dino} nâng cao tốc độ hội tụ và độ chính xác nhờ ba cơ chế chính: (i) Contrastive DeNoising (CDN) bổ sung các cặp truy vấn dương/âm từ hộp thật bị làm nhiễu tọa độ để ổn định ghép Hungarian và dạy mạng chủ động từ chối hộp gần đúng nhưng thừa; (ii) Mixed Query Selection khởi tạo tọa độ tham chiếu từ top-$K$ vị trí nổi bật nhất của bộ mã hóa trong khi giữ phần nội dung truy vấn học được; và (iii) Look Forward Twice cho phép gradient từ tầng giải mã sau truyền ngược tinh chỉnh cả tọa độ hộp của tầng trước.
 
   \item \textbf{Các hướng cải tiến hàm mất mát và tinh chỉnh biên trên nền DETR:}
   \begin{itemize}
-    \item \emph{Căn chỉnh chất lượng phân loại -- định vị (VFL / MAL):} Để giảm lệch pha giữa điểm phân loại và độ khớp IoU, Varifocal Loss~\cite{zhang2021varifocal} và Matchability-Aware Loss (MAL)~\cite{huang2025deim} dùng trực tiếp $\mathrm{IoU}$ làm mục tiêu phân loại mềm $q$:
+    \item \textbf{Căn chỉnh chất lượng phân loại -- định vị (VFL / MAL):} Để giảm lệch pha giữa điểm phân loại và độ khớp IoU, Varifocal Loss~\cite{zhang2021varifocal} và Matchability-Aware Loss (MAL)~\cite{huang2025deim} dùng trực tiếp $\mathrm{IoU}$ làm mục tiêu phân loại mềm $q \in [0,1]$ với tham số điều biến mũ $\gamma_+ > 0$ cho mẫu dương và hệ số phạt mẫu âm $(\alpha, \gamma_-)$:
     \begin{equation}
       \mathcal{L}_{\text{MAL}}(p, q) =
       \begin{cases}
-        -q^\gamma\log p - (1-q^\gamma)\log(1-p), & q>0, \\
-        -p^\gamma\log(1-p), & q=0.
+        -q^{\gamma_+}\log p - (1-q^{\gamma_+})\log(1-p), & q>0, \\
+        -\alpha\,p^{\gamma_-}\log(1-p), & q=0,
       \end{cases}
       \label{eq:mal-theory}
     \end{equation}
-    \item \emph{Minimum Point Distance IoU (MPDIoU):} Được đề xuất trong~\cite{ma2023mpdiou} và thường kết hợp cùng Align-DETR~\cite{cai2024aligndetr}, hàm mất mát MPDIoU tối thiểu hóa trực tiếp khoảng cách Euclidean giữa hai cặp góc trên-trái và dưới-phải của hộp dự đoán và hộp thật:
+    trong đó $p \in (0,1)$ là xác suất dự đoán. Dạng gốc của DEIM đặt $\alpha=1$ và $\gamma_+=\gamma_-=\gamma$, còn khi triển khai có thể tách riêng $\gamma_+$ và $\gamma_-$ để kiểm soát chặt hơn mẫu dương giả.
+    \item \textbf{Minimum Point Distance IoU (MPDIoU):} Được đề xuất trong~\cite{ma2023mpdiou} và thường kết hợp cùng Align-DETR~\cite{cai2024aligndetr}, hàm mất mát MPDIoU tối thiểu hóa trực tiếp khoảng cách Euclidean chuẩn hóa theo đường chéo ảnh kích thước $W\times H$ giữa hai cặp góc trên-trái ($d_1 = \|(x_1^p, y_1^p)-(x_1^g, y_1^g)\|_2$) và dưới-phải ($d_2 = \|(x_2^p, y_2^p)-(x_2^g, y_2^g)\|_2$) của hộp dự đoán và hộp thật:
     \begin{equation}
       \mathcal{L}_{\text{MPDIoU}} = 1 - \mathrm{IoU} + \frac{d_1^2 + d_2^2}{W^2 + H^2},
       \label{eq:mpdiou-theory}
     \end{equation}
     khắc phục hiện tượng bão hòa gradient của GIoU khi hai hộp bố cục lồng nhau hoặc đồng tâm.
-    \item \emph{Tinh chỉnh phân phối biên (FDR) và tự chưng cất (GO-LSD):} Theo tinh thần D-FINE~\cite{peng2025dfine}, thay vì hồi quy một giá trị tọa độ vô hướng duy nhất, mỗi tầng giải mã tinh chỉnh lặp phân phối xác suất rời rạc của độ lệch bốn cạnh $\Delta e^{(\ell)} = \sum_{k} W_k\,\mathrm{pr}_k^{(\ell)}(e)$, đồng thời dùng tầng giải mã cuối làm ``thầy'' tự chưng cất phân phối về các tầng trước qua phân kỳ KL có trọng số IoU.
+    \item \textbf{Tinh chỉnh phân phối biên (FDR) và tự chưng cất (GO-LSD):} Theo D-FINE~\cite{peng2025dfine}, mỗi tầng giải mã tinh chỉnh lặp phân phối xác suất rời rạc cho độ lệch bốn cạnh $\Delta e^{(\ell)} = \sum_{k} W_k\,\mathrm{pr}_k^{(\ell)}(e)$ thay cho hồi quy vô hướng, đồng thời dùng tầng cuối làm mạng thầy tự chưng cất phân phối về các tầng trước qua phân kỳ KL có trọng số IoU.
   \end{itemize}
 \end{itemize}
 
 \subsection{Mô hình thị giác -- ngôn ngữ}
-Khác với ba họ bộ phát hiện chuyên biệt ở trên, mô hình thị giác -- ngôn ngữ (Vision--Language Model -- VLM) thống nhất quá trình hiểu ảnh và sinh cấu trúc tài liệu vào một kiến trúc tự hồi quy đầu-cuối duy nhất, gồm ba thành phần nối tiếp:
+Mô hình thị giác -- ngôn ngữ (VLM) hợp nhất quá trình đọc hiểu ảnh và sinh cấu trúc tài liệu vào một kiến trúc tự hồi quy gồm ba thành phần nối tiếp:
 \begin{itemize}
-  \item \textbf{Bộ mã hóa thị giác và bộ chiếu đa phương thức:} Ảnh trang $I$ được chia thành lưới các mảnh ảnh (\emph{patches}) hoặc lát cắt đa độ phân giải động, trích đặc trưng qua bộ mã hóa Vision Transformer thành chuỗi vector thị giác $\mathbf{E}_v(I) \in \mathbb{R}^{M \times d_v}$, sau đó chiếu qua tầng thích ứng (\emph{Projector / MLP Adapter}) sang cùng không gian nhúng với mô hình ngôn ngữ lớn (LLM).
-  \item \textbf{Bộ giải mã tự hồi quy theo cơ chế tự chú ý nhân quả:} Chuỗi token thị giác được ghép với câu lệnh nhắc (\emph{prompt}) $x$ và đưa qua các tầng Transformer giải mã sử dụng tự chú ý có mặt nạ nhân quả $M$:
+  \item \textbf{Bộ mã hóa thị giác và bộ chiếu đa phương thức:} Ảnh trang $I$ được chia thành các mảnh ảnh hoặc lát cắt đa độ phân giải động, trích đặc trưng qua Vision Transformer thành chuỗi vector $\mathbf{E}_v(I) \in \mathbb{R}^{M \times d_v}$, rồi chiếu qua tầng MLP thích ứng vào không gian nhúng của mô hình ngôn ngữ lớn (LLM).
+  \item \textbf{Bộ giải mã tự hồi quy theo cơ chế tự chú ý nhân quả:} Chuỗi token thị giác được ghép với câu lệnh nhắc (prompt) $x$ và đưa qua các tầng Transformer giải mã sử dụng tự chú ý có mặt nạ nhân quả $M$:
   \begin{equation}
-    \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V.
+    \mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right)V,
     \label{eq:vlm-attn}
   \end{equation}
-  \item \textbf{Mô hình hóa bố cục thành bài toán sinh chuỗi rời rạc:} Tọa độ liên tục của từng vùng bố cục được lượng tử hóa thành các token số nguyên trong hệ quy chiếu chuẩn hóa (ví dụ lưới $0\text{--}1000$) và xếp tuần tự cùng nhãn lớp thành chuỗi có cấu trúc (JSON, HTML hoặc Markdown). Mô hình tối ưu hàm mất mát \emph{Cross-Entropy} dự đoán token kế tiếp trên toàn chuỗi đầu ra $y_{1:T}$:
+  trong đó $Q, K, V$ lần lượt là các ma trận truy vấn (query), khóa (key) và giá trị (value) có chiều khóa $d_k$, còn ma trận mặt nạ nhân quả $M$ thỏa $M_{ij}=0$ khi $i \ge j$ và $M_{ij}=-\infty$ khi $i < j$ nhằm ngăn token hiện tại nhìn thấy các token tương lai.
+  \item \textbf{Mô hình hóa bố cục thành bài toán sinh chuỗi rời rạc:} Tọa độ liên tục của từng vùng bố cục được lượng tử hóa thành các token số nguyên trong hệ quy chiếu chuẩn hóa (ví dụ lưới $0\text{--}1000$) và xếp tuần tự cùng nhãn lớp thành chuỗi có cấu trúc (JSON, HTML hoặc Markdown). Mô hình tối ưu hàm mất mát Cross-Entropy dự đoán token kế tiếp trên toàn chuỗi đầu ra $y_{1:T}$:
   \begin{equation}
     P_\theta(y_{1:T} \mid I, x) = \prod_{t=1}^{T} P_\theta\!\big(y_t \mid y_{<t},\, \mathbf{E}_v(I),\, x\big), \qquad
     \mathcal{L}_{\text{VLM}} = -\sum_{t=1}^{T}\log P_\theta\!\big(y_t \mid y_{<t},\, \mathbf{E}_v(I),\, x\big).
@@ -197,6 +199,8 @@ Khác với ba họ bộ phát hiện chuyên biệt ở trên, mô hình thị 
 \end{itemize}
 
 \paragraph{Đặc trưng khi áp dụng cho DLA.} VLM có ưu thế đọc hiểu trực tiếp ngữ nghĩa mà không cần lớp văn bản trích sẵn và có thể xuất đồng thời cả nội dung chữ lẫn cấu trúc. Tuy nhiên, cơ chế sinh tuần tự từng token khiến độ trễ tăng tuyến tính theo mật độ chữ trên trang (chậm hơn đáng kể so với bộ phát hiện chuyên biệt), quá trình lượng tử hóa tọa độ làm giảm độ khít biên ở ngưỡng khắt khe, không xuất điểm tin cậy xếp hạng chuẩn hóa cho từng hộp nên khó đo $\mathrm{mAP}$, và dễ gặp lỗi lặp hoặc bỏ sót vùng trên trang dài.
+
+Bảng~\ref{tab:3families-theory} đối chiếu cơ chế, ưu điểm và hạn chế chính của bốn nhóm mô hình trên.
 
 \begin{table}[htbp]
 \centering
@@ -221,10 +225,10 @@ Hạn chế chính & Phụ thuộc hộp neo, thiếu ngữ cảnh toàn trang &
 \label{sec:th-multimodal}
 
 \subsection{Hòa trộn đặc trưng đa phương thức}
-Trang tài liệu đồng thời mang thông tin thị giác và thông tin văn bản hai chiều. Thay vì dùng mô hình ngôn ngữ sinh chuỗi nặng nề, hướng hòa trộn ở mức đặc trưng (tiêu biểu là kiến trúc \code{M2Doc}~\cite{zhang2024m2doc}) mã hóa tọa độ và đặc trưng ngữ nghĩa của các ô văn bản thành bản đồ không gian 2D cùng kích thước rồi hòa trộn trực tiếp vào các tầng đặc trưng thị giác của bộ phát hiện (thông qua hòa trộn sớm ở các tầng đặc trưng và hòa trộn muộn vào truy vấn giải mã). Cách tiếp cận này giữ được tốc độ và độ sắc nét tọa độ của bộ phát hiện đối tượng, đồng thời khai thác tín hiệu văn bản để tách bạch các lớp gần nghĩa như \textit{Title}, \textit{Section-header}, \textit{Caption} và \textit{Footnote}.
+Trang tài liệu đồng thời mang tín hiệu thị giác và văn bản hai chiều. Hướng hòa trộn mức đặc trưng như \code{M2Doc}~\cite{zhang2024m2doc} tránh gánh nặng của mô hình ngôn ngữ sinh chuỗi bằng cách mã hóa tọa độ và đặc trưng ô chữ thành bản đồ 2D rồi hòa trộn thẳng vào các tầng đặc trưng thị giác và truy vấn giải mã. Cách làm này giữ trọn tốc độ và độ sắc nét tọa độ của bộ phát hiện, đồng thời tận dụng văn bản để phân biệt các lớp gần nghĩa như Title, Section-header, Caption và Footnote.
 
 \subsection{Nguyên lý điều kiện hóa trung hòa}
-Khi bổ sung nhánh đặc trưng mới vào một mạng phát hiện đã tiền huấn luyện, việc khởi tạo ngẫu nhiên dễ làm nhiễu phân phối đặc trưng và phá vỡ trạng thái hội tụ sẵn có. Kỹ thuật khởi tạo cổng hoặc lớp chiếu cuối bằng 0 (theo tinh thần ControlNet~\cite{zhang2023controlnet} và Flamingo~\cite{alayrac2022flamingo}):
+Việc bổ sung nhánh đặc trưng khởi tạo ngẫu nhiên vào mạng tiền huấn luyện dễ làm nhiễu phân phối đã hội tụ. Theo tinh thần ControlNet~\cite{zhang2023controlnet} và Flamingo~\cite{alayrac2022flamingo}, khởi tạo cổng hoặc lớp chiếu cuối bằng 0:
 \begin{equation}
   \tilde{\mathbf{F}} = \mathbf{F} + \tanh(\alpha)\,\psi(\text{điều kiện}), \qquad \alpha^{(0)} = 0,
   \label{eq:zerogate}
@@ -238,7 +242,7 @@ bảo đảm mô hình mở rộng khớp chính xác với mạng nền tại b
 Đầu ra thô từ các mô hình phát hiện bố cục thường cần thêm tầng hậu xử lý hình học và xác suất để nâng cao độ khít biên và độ tin cậy của dự đoán:
 
 \begin{itemize}
-  \item \textbf{Khử trùng lặp, hợp nhất hộp (NMS / WBF) và lọc bao phủ theo IoA:} \textbf{NMS} loại bỏ hộp trùng dựa trên ngưỡng $\mathrm{IoU}$, nhưng trên tài liệu dễ gây mất hộp đúng khi các vùng lồng nhau hoặc khó kết hợp ưu điểm của nhiều bộ phát hiện. \textbf{Weighted Boxes Fusion (WBF)}~\cite{solovyev2021wbf} khắc phục bằng cách hợp nhất các cụm hộp trùng theo trung bình tọa độ có trọng số tin cậy. Ngoài ra, lọc bao phủ theo tỉ lệ diện tích giao trên diện tích hộp nhỏ hơn $\mathrm{IoA}(\mathbf{b}_1,\mathbf{b}_2) = \frac{|\mathbf{b}_1\cap \mathbf{b}_2|}{\min(|\mathbf{b}_1|,|\mathbf{b}_2|)}$ cho phép loại bỏ hộp thừa bị nuốt gọn mà vẫn bảo toàn cấu trúc lồng nhau hợp lệ giữa các vùng tài liệu.
-  \item \textbf{Hiệu chỉnh xác suất đơn điệu (Isotonic Calibration):} Điểm tin cậy đầu ra từ mạng nơ-ron sâu thường bị lệch chuẩn (\emph{miscalibrated}) giữa các lớp có tần suất chênh lệch lớn. Hồi quy đơn điệu (\emph{Isotonic Regression})~\cite{zadrozny2002calibration} học một hàm ánh xạ đơn điệu tăng không tham số $\hat{p} = g_c(s)$ cho từng lớp $c$ sao cho tối thiểu hóa sai số bình phương với nhãn khớp thực tế, bảo đảm điểm tin cậy phản ánh trung thực xác suất đúng trước khi xếp hạng AP và hợp nhất hộp.
-  \item \textbf{Căn chỉnh biên hộp theo ô chữ điện tử:} Với tài liệu số có sẵn tọa độ các ô chữ trích từ PDF, biên của các hộp dự đoán thuộc nhóm lớp văn bản có thể được kéo khớp về bao lồi của các ô chữ nằm bên trong (thỏa ngưỡng chồng lấn diện tích $\mathrm{IoA}$). Kỹ thuật này giúp triệt tiêu sai lệch biên mức dưới pixel và giảm nguy cơ cắt cụt ký tự khi chuyển vùng cắt sang module OCR.
+  \item \textbf{Khử trùng lặp, hợp nhất hộp (NMS / WBF) và lọc bao phủ theo IoA:} NMS loại bỏ hộp trùng dựa trên ngưỡng $\mathrm{IoU}$, nhưng trên tài liệu dễ gây mất hộp đúng khi các vùng lồng nhau hoặc khó kết hợp ưu điểm của nhiều bộ phát hiện. Weighted Boxes Fusion (WBF)~\cite{solovyev2021wbf} khắc phục bằng cách hợp nhất các cụm hộp trùng theo trung bình tọa độ có trọng số tin cậy. Ngoài ra, lọc bao phủ theo tỉ lệ diện tích giao trên diện tích hộp nhỏ hơn $\mathrm{IoA}(\mathbf{b}_1,\mathbf{b}_2) = \frac{|\mathbf{b}_1\cap \mathbf{b}_2|}{\min(|\mathbf{b}_1|,|\mathbf{b}_2|)}$ cho phép loại bỏ hộp thừa bị nuốt gọn mà vẫn bảo toàn cấu trúc lồng nhau hợp lệ giữa các vùng tài liệu.
+  \item \textbf{Hiệu chỉnh xác suất đơn điệu (Isotonic Calibration):} Điểm tin cậy từ mạng nơ-ron sâu thường bị lệch chuẩn giữa các lớp có tần suất chênh lệch lớn. Hồi quy đơn điệu~\cite{zadrozny2002calibration} học một ánh xạ đơn điệu tăng không tham số $\hat{p} = g_c(s)$ cho từng lớp $c$ nhằm tối thiểu hóa sai số bình phương với nhãn khớp thực tế, giúp điểm tin cậy phản ánh trung thực xác suất đúng trước khi xếp hạng AP và hợp nhất hộp.
+  \item \textbf{Căn chỉnh biên hộp theo ô chữ điện tử:} Với tài liệu số có sẵn tọa độ các ô chữ trích từ PDF, biên của các hộp dự đoán thuộc nhóm lớp văn bản có thể được kéo khớp về bao lồi của các ô chữ nằm bên trong (thỏa ngưỡng chồng lấn diện tích $\mathrm{IoA}$). Kỹ thuật này giúp triệt tiêu sai lệch biên mức dưới pixel và giảm nguy cơ cắt cụt ký tự khi chuyển vùng cắt sang mô-đun OCR.
 \end{itemize}

@@ -1,7 +1,7 @@
 \chapter{Pipeline Architecture Design and Proposed Solutions}
 \label{chap:solution}
 
-Guided by the objective of constructing an end-to-end Document Layout Analysis (DLA) system, this chapter presents our architectural design and implementation methodology. Rather than training a monolithic detector from scratch, our technical strategy centers on \emph{systematically augmenting the conventional DETR-based detection paradigm}---specifically the multimodal \code{DINO+M2Doc} architecture---by integrating targeted, plug-in components that address its empirical bottlenecks while preserving its global-context modeling and end-to-end set-prediction strengths. First, Section~\ref{sec:architecture} establishes the shared three-module sequential pipeline framework and articulates the architectural rationale for building upon DETR. Next, Sections~\ref{sec:pipe1}--\ref{sec:pipe5} detail the mathematical formulations and modular extensions of five complete pipelines, each targeting a distinct limitation of conventional DETR detectors. Finally, Section~\ref{sec:choice} contrasts their structural characteristics and delineates inherited components from our original contributions. All quantitative benchmarks and scenario-driven selection decisions are presented in Chapter~\ref{chap:eval}.
+This chapter details our pipeline architecture and detection solutions. Our strategy augments the conventional multimodal DETR detector---\code{DINO+M2Doc}---with modular plug-in components targeting its empirical bottlenecks while keeping its global-context modeling and one-to-one set prediction intact. Section~\ref{sec:architecture} defines the shared three-module framework and our rationale for extending DETR. Sections~\ref{sec:pipe1}--\ref{sec:pipe5} formulate five complete pipelines addressing distinct failure modes, and Section~\ref{sec:choice} compares their design trade-offs and separates inherited components from our own contributions. All quantitative benchmarks follow in Chapter~\ref{chap:eval}.
 
 \section{Overall Pipeline Architecture Framework}
 \label{sec:idea}
@@ -20,26 +20,50 @@ Guided by the objective of constructing an end-to-end Document Layout Analysis (
 
 \subsection{Conditional Sequential Three-Module Structure}
 
-Rather than relying rigidly on a monolithic model, the system is organized into a modular three-stage sequential pipeline framework with standardized exchange interfaces (Figure~\ref{fig:ch5-overall}). By decoupling preprocessing, a \emph{pluggable} detection module, and spatial post-processing, all five proposed pipelines in the subsequent sections share a common input/output contract and differ only in their core processing mechanisms:
+To keep preprocessing, detection, and post-processing independently swappable, we organize the system into three sequential modules sharing a fixed input/output contract (Figure~\ref{fig:ch5-overall}). All five proposed pipelines plug into Module~2 without modifying the surrounding stages:
 
 \begin{itemize}
-  \item \textbf{Module 1 -- Conditional Image Preprocessing:} Based on the image quality evidence from Section~\ref{sec:data-quality}, this module inspects input quality (measuring skew angle via~\eqref{eq:skew} and noise level via~\eqref{eq:noise}) so that page orientation correction, deskewing, or denoising is activated only on scanned/photographed images exceeding predefined thresholds. On the standard DocLayNet benchmark (clean PDF-rendered images), the deskew/denoise branch is bypassed (\emph{bypass}) to preserve fine glyph strokes, and all five pipelines proceed directly to resizing, RGB color-space normalization, and input tensor formatting required by the detector.
-  \item \textbf{Module 2 -- Layout Detection and Analysis:} Receives the normalized image (together with the \code{pdf\_cells} text-cell layer or document context when available) and outputs a list of regions belonging to the exact 11 DocLayNet classes. The module interface allows flexible hot-swapping among the five complete pipelines in Sections~\ref{sec:pipe1}--\ref{sec:pipe5}, where \textit{Table} regions are accurately detected and segmented at the bounding-box level (ready to be routed to downstream table-extraction applications if needed).
-  \item \textbf{Module 3 -- Spatial Geometric Post-processing:} Performs per-class confidence thresholding, duplicate and containment suppression based on both $\mathrm{IoU}$ and $\mathrm{IoA}$, applies geometry-preserving or boundary-alignment mechanisms (such as \code{SWBS}, monotonic probability calibration, or \code{cell-snap} depending on the pipeline), and exports the final output in an extended COCO JSON format ready for OCR and IDP systems.
+  \item \textbf{Module 1 -- Conditional Image Preprocessing:} Measures skew via~\eqref{eq:skew} and noise via~\eqref{eq:noise}, triggering orientation correction, deskewing, or denoising only when input scans exceed clean-image thresholds. On clean DocLayNet renders, those filters are bypassed to protect fine strokes, proceeding directly to RGB resizing and tensor normalization.
+  \item \textbf{Module 2 -- Layout Detection and Analysis:} Takes the normalized image---together with \code{pdf\_cells} or document context when available---and predicts 11-class layout regions. Outer Table bounding boxes are segmented here for optional downstream parsing.
+  \item \textbf{Module 3 -- Spatial Geometric Post-processing:} Applies per-class thresholding, $\mathrm{IoU}$/$\mathrm{IoA}$ deduplication and containment filtering, and optional \code{cell-snap} alignment before exporting extended COCO JSON.
 \end{itemize}
 
-\subsection{Augmenting the Conventional DETR Paradigm: Five Targeted Directions and Zero-Init}
+Algorithm~\ref{alg:preproc} formalizes the conditional decision flow of Module~1 based on the DocLayNet quality audit in Section~\ref{sec:data-quality}. Checking the ink ratio first prevents dark full-image covers ($\text{ink} \ge 0.50$) and nearly blank pages ($\text{ink} < 0.005$) from triggering erroneous rotation, while restricting deskewing and denoising strictly to degraded scans avoids smoothing clean digital strokes.
 
-Within the modular framework above, our core research focus in Module~2 is the systematic enhancement of the conventional DETR-based detector family (\code{DINO+M2Doc}). Adopting a DETR-based foundation offers well-established advantages for document layouts---notably global self-attention across full-page spatial relationships, end-to-end one-to-one set prediction without hand-crafted anchors, and clean compatibility with multimodal text-grid fusion. Objectively, however, standard DETR variants exhibit four recurring bottlenecks on complex multi-domain documents: (i)~\emph{coarse spatial granularity and scalar box regression}, where operating exclusively on $P_3$--$P_6$ feature maps induces multi-pixel vertical drift on thin text lines; (ii)~\emph{classification--localization misalignment}, where confidence scores poorly reflect actual IoU tightness and permit adjacent-block merging or fragmentation; (iii)~\emph{page-independent inference}, which discards strong cross-page structural and typographic regularities within multi-page documents; and (iv)~\emph{computational overhead and query-initialization inefficiency}, resulting in higher inference latency than one-stage detectors and suboptimal boundary sharpness on visually dominant regions.
+\begin{figure}[htbp]
+\centering
+\refstepcounter{algnum}\label{alg:preproc}%
+\begin{algobox}
+\textbf{Algorithm \thealgnum: Conditional Document Image Preprocessing (Module 1)} \\[-2pt]
+\rule{\linewidth}{0.4pt}\\[2pt]
+\kw{Input:} Raw page image $I_{\text{raw}}$, thresholds $\tau_{\theta} = 0.5^\circ$, $\tau_{\sigma} = 5.0$, $\tau_{\text{ink}}^{\min} = 0.005$, $\tau_{\text{ink}}^{\max} = 0.50$ \\
+\kw{Output:} Normalized 3-channel RGB tensor $\tilde{I}$, quality audit record $q$ \\[3pt]
+1.\ Decode $I \leftarrow \mathrm{DecodeRGB}(I_{\text{raw}})$ and compute grayscale $G \leftarrow \mathrm{RGB2Gray}(I)$. \\
+2.\ Compute Otsu binary ink mask $B$ and foreground ratio $r_{\text{ink}} \leftarrow \mathrm{mean}(B)$. \\
+3.\ Estimate Immerk\ae r noise $\hat\sigma \leftarrow \mathrm{NoiseSigma}(G)$ via~\eqref{eq:noise}; initialize $\mathrm{ops} \leftarrow [\;]$. \\
+4.\ \kw{if} $\tau_{\text{ink}}^{\min} \le r_{\text{ink}} < \tau_{\text{ink}}^{\max}$ \kw{then} \cmt{skip blank or dark full-image covers} \\
+5.\ \quad Estimate $\hat\theta \leftarrow \mathrm{ProjectionProfileSkew}(\mathrm{Resize}_{512}(B))$ via~\eqref{eq:skew}. \\
+6.\ \quad \kw{if} $|\hat\theta| \ge \tau_{\theta}$ \kw{then} $I \leftarrow \mathrm{RotateRGB}(I, -\hat\theta)$; append \code{"deskew"} to $\mathrm{ops}$. \\
+7.\ \kw{else} set $\hat\theta \leftarrow \mathrm{null}$. \\
+8.\ \kw{if} $\hat\sigma \ge \tau_{\sigma}$ \kw{then} \cmt{triggered on noisy scans, e.g., Patents / Laws} \\
+9.\ \quad $I \leftarrow \mathrm{EdgePreservingDenoise}(I)$; append \code{"denoise"} to $\mathrm{ops}$. \\
+10.\ $\tilde{I} \leftarrow \mathrm{NormalizeRGB}(\mathrm{Resize}(I))$; $q \leftarrow \{\hat\theta, \hat\sigma, r_{\text{ink}}, \mathrm{ops}\}$. \\
+11.\ \kw{return} $(\tilde{I}, q)$.
+\end{algobox}
+\end{figure}
 
-To address these bottlenecks incrementally and verifiably without destabilizing pretrained representations, we augment the base DETR architecture along five complementary axes:
+\subsection{Augmenting the Conventional DETR Paradigm: Four Complementary Axes and Neutral Initialization}
+
+In Module~2, we focus on extending \code{DINO+M2Doc}. A DETR backbone naturally fits document layouts through full-page self-attention, anchor-free set prediction, and clean multimodal text-grid fusion, yet standard DETR detectors exhibit four recurring bottlenecks on DocLayNet: coarse $P_3$--$P_6$ features and scalar box regression that cause vertical drift on thin lines; classification--localization misalignment causing merge and split errors; page-independent inference that ignores document-wide repetition; and slow query convergence with higher baseline compute than one-stage detectors.
+
+We address these four bottlenecks incrementally across five pipelines:
 \begin{itemize}
-  \item \textbf{Feature and regression-head augmentation (Pipeline 1, \code{DFINE-DINO}):} injects high-resolution stride-4 $P_2$ features into the decoder and replaces direct scalar coordinate regression with fine-grained discrete boundary distributions (FDR) trained via self-distillation (GO-LSD).
-  \item \textbf{Objective and matching alignment (Pipeline 2, \code{DEIM-Align-DINO}):} couples quality-aligned classification loss (MAL), $\mathrm{IoA}$-based merge/split regularization, and one-to-one mosaic mixing (Dense-O2O) to strengthen strict NMS-free inference.
-  \item \textbf{Document-level context injection (Pipelines 3 and 4, \code{BookMap-DINO} and \code{BookTypo-DINO}):} attaches lightweight multi-scale sidecar encoders to fuse leakage-free Leave-One-Out (LOO) cross-page spatial priors or document-normalized typography grids, optionally paired with text-cell boundary snapping (\code{cell-snap}) for digital PDFs.
-  \item \textbf{Proposal-guided query initialization and geometry-preserving refinement (Pipeline 5, \code{Cascade-3.5}):} supplies DETR queries with sharp proposals from a lightweight one-stage detector, modulates visual--textual reliance via a text-density gate, refines top predictions on $P_2$ features, and applies calibrated geometry-preserving fusion (SWBS).
+  \item \textbf{High-resolution features and distributional boundaries (Pipeline 1, \code{DFINE-DINO}):} adds stride-4 $P_2$ features to the decoder and replaces scalar regression with discrete edge distributions (FDR) trained via self-distillation (GO-LSD).
+  \item \textbf{Classification--localization alignment (Pipeline 2, \code{DEIM-Align-DINO}):} combines MAL, an $\mathrm{IoA}$ merge/split penalty, and Dense-O2O mosaic mixing during one-to-one training, paired with lightweight class-wise NMS at $\mathrm{IoU}=0.50$ during inference.
+  \item \textbf{Document-level context (Pipelines 3 and 4, \code{BookMap-DINO} and \code{BookTypo-DINO}):} fuses leakage-free LOO cross-page prior maps or document-normalized typography grids through sidecar CNNs, optionally paired with \code{cell-snap}.
+  \item \textbf{Proposal-guided queries and $P_2$ refinement (Pipeline 5, \code{Cascade-3.5}):} appends lightweight one-stage proposals to pretrained DINO queries, refines top candidates on $P_2$, and applies geometry-preserving post-processing.
 \end{itemize}
-Across all five pipelines, every newly introduced branch adheres strictly to the \emph{Zero-Initialization} (Zero-Init) principle: projection weights and residual gates are initialized to zero so that, at optimization step $t=0$, each augmented pipeline reduces identically to the converged \code{DINO+M2Doc} baseline. This design ensures stable fine-tuning, prevents catastrophic forgetting of pretrained multimodal features, and provides an objective basis for attributing subsequent empirical gains (Chapter~\ref{chap:eval}) to each added component while transparently retaining the inherent trade-offs of a DETR-based backbone (such as higher baseline compute than pure one-stage CNNs and dependence on input text layers for peak semantic accuracy).
+Every added module follows a neutral initialization principle: projection weights and residual gates start at zero (Zero-Init), and calibration heads keep neutral biases so that at step $t=0$ each augmented model matches the converged \code{DINO+M2Doc} baseline. This stabilizes fine-tuning, prevents catastrophic forgetting, and lets Chapter~\ref{chap:eval} attribute gains cleanly to each extension while retaining the transparent compute and text-layer trade-offs of multimodal DETR.
 
 % =====================================================================
 % PIPELINE 1
@@ -56,11 +80,11 @@ Across all five pipelines, every newly introduced branch adheres strictly to the
 
 \subsection{Design Objective and Scope}
 
-Thin text blocks on document pages (\textit{Page-header}, \textit{Page-footer}, \textit{Section-header}, \textit{Caption}) have very small median heights; standard scalar coordinate regression on coarse feature levels ($P_3$--$P_6$) easily drifts vertically by several pixels. Pipeline 1 (\code{DFINE-DINO}, implemented in \code{methods/method20/models/dfine\_dino.py}) retains independent single-page processing (requiring neither multi-page context nor \code{cell-snap} post-processing) and upgrades boundary localization directly inside the network via two mechanisms: adding high-resolution $P_2$ features (stride 4) to the decoder, and reformulating boundary regression into discrete probability distribution prediction following D-FINE~\cite{peng2025dfine}.
+Thin text blocks such as headers, footers, and captions have very small median heights, so scalar regression on coarse $P_3$--$P_6$ features easily drifts vertically by several pixels. Pipeline 1 (\code{DFINE-DINO}, Figure~\ref{fig:ch5-pipe1}) stays strictly single-page and purely neural, tightening boundaries inside the detector via two additions: injecting stride-4 $P_2$ features into the decoder and reformulating edge regression as discrete probability distributions following D-FINE~\cite{peng2025dfine}.
 
-\subsection{$P_2$ Feature Expansion and Discrete Boundary Distribution Head}
+\subsection{\texorpdfstring{$P_2$}{P2} Feature Expansion and Discrete Boundary Distribution Head}
 
-To avoid quadratic computational overhead in the encoder, the pipeline keeps the original 4 feature levels ($P_3$--$P_6$) in the encoder and injects the $P_2$ level (stride 4) exclusively into the decoder's deformable cross-attention branch with zero-initialized projection weights ($\mathbf{W}_{P_2}^{(0)}=\mathbf{0}$). In parallel, at each decoder layer $\ell$, the \code{FDRDistributionHead} predicts a probability distribution over $n+1=17$ non-uniform offset bins $W_k$ (quadratically spaced and denser near 0 for sub-pixel refinement) for the four bounding-box edges $e\in\{x_1, y_1, x_2, y_2\}$:
+To avoid quadratic cost in the encoder, we keep the original four levels ($P_3$--$P_6$) in the encoder and inject $P_2$ solely into the decoder's deformable cross-attention with zero-initialized projection weights ($\mathbf{W}_{P_2}^{(0)}=\mathbf{0}$). At each decoder layer $\ell$, an FDR head predicts discrete distributions over $n+1=17$ non-uniform offset bins $W_k \in [-0.25,\, 0.25]$, spaced quadratically around 0 for sub-pixel precision, across the four box edges $e\in\{x_1, y_1, x_2, y_2\}$ with a learnable scale $s_{\text{fdr}}$ ($s_{\text{fdr}}^{(0)} = 0.5$):
 \begin{equation}
   \mathrm{pr}^{(\ell)}(e) = \mathrm{softmax}\!\Big(\mathrm{logits}^{(\ell)}(e)\Big), \qquad
   \Delta e^{(\ell)} = s_{\text{fdr}} \sum_{k=0}^{16} W_k\,\mathrm{pr}_k^{(\ell)}(e),
@@ -69,39 +93,40 @@ and updates each edge proportionally to the box dimensions (e.g., $x_1' = x_1 + 
 
 \subsection{Deep-Layer Self-Distillation During Training}
 
-During training, the GO-LSD component transfers the sharpest edge distributions from the final decoder layer $L$ back to intermediate decoder layers via an IoU-weighted KL divergence loss, and is completely removed at inference time so that it adds zero latency:
+During training, the GO-LSD component transfers the sharpest edge distributions (softened with temperature $T = 2.0$) from the final decoder layer $L$ back to intermediate decoder layers via an IoU-weighted KL divergence loss, and is completely removed at inference time so that it adds zero latency:
 \begin{equation}
-  \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e} w_{\text{IoU}}\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}^{(L)}(e)\big) \,\big\|\, \mathrm{pr}^{(\ell)}(e)\Big).
+  \mathcal{L}_{\text{GO-LSD}} = \sum_{\ell=1}^{L-1}\sum_{e} w_{\text{IoU}}\, T^2\,\mathrm{KL}\!\Big(\mathrm{sg}\big(\mathrm{pr}_T^{(L)}(e)\big) \,\big\|\, \mathrm{pr}_T^{(\ell)}(e)\Big),
 \end{equation}
+where $\mathrm{pr}_T^{(\ell)}(e) = \mathrm{softmax}(\mathrm{logits}^{(\ell)}(e)/T)$ and $\mathrm{sg}(\cdot)$ denotes the stop-gradient operator freezing the final-layer teacher distribution.
 
 % =====================================================================
 % PIPELINE 2
 % =====================================================================
-\section{Pipeline 2: NMS-Free Classification--Localization Alignment}
+\section{Pipeline 2: Classification--Localization Alignment and Merge/Split Suppression}
 \label{sec:pipe2}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch5_pipe2.png}
-  \caption{Processing flow of Pipeline 2 (\code{DEIM-Align-DINO}) with one-to-one matching and 0-NMS inference.}
+  \caption{Processing flow of Pipeline 2 (\code{DEIM-Align-DINO}) with MAL alignment, $\mathrm{IoA}$ merge/split supervision, and Dense-O2O augmentation.}
   \label{fig:ch5-pipe2}
 \end{figure}
 
 \subsection{Design Objective and Scope}
 
-Misalignment between classification scores and IoU localization quality causes loose bounding boxes to carry higher confidence scores than tight ones, while also inducing block-merging and duplicate errors. Pipeline 2 (\code{DEIM-Align-DINO}, implemented in \code{methods/method21/models/deim\_align\_dino.py}) preserves strict one-to-one matching for end-to-end NMS-free inference while redesigning the training objective following DEIM~\cite{huang2025deim}.
+Misalignment between classification scores and IoU localization quality causes loose bounding boxes to carry higher confidence scores than tight ones, while also inducing block-merging and duplicate errors. Pipeline 2 (\code{DEIM-Align-DINO}, Figure~\ref{fig:ch5-pipe2}) retains strict one-to-one Hungarian matching during training while redesigning the classification and structural losses following DEIM~\cite{huang2025deim}.
 
 \subsection{Quality-Aligned Classification Loss and Structural Error Penalty}
 
-For each positive query matched one-to-one with a ground truth box having actual overlap $q = \mathrm{IoU}(\hat{\mathbf{b}}, \mathbf{b})$, the \code{compute\_mal\_loss} function replaces binary targets with a power-scaled target $q^\gamma$ ($\gamma = 1.5$) to provide smooth gradients even for moderately localized boxes without inflating false positives:
+For each positive query matched one-to-one with a ground truth box at actual overlap $q = \mathrm{IoU}(\hat{\mathbf{b}}, \mathbf{b})$, our MAL objective implements~\eqref{eq:mal-theory} with positive exponent $\gamma_+ = 1.5$ and negative suppression $(\alpha = 0.75,\, \gamma_- = 2.0)$, giving smooth gradients on moderately localized boxes without inflating false positives:
 \begin{equation}
-  \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^\gamma \log p - (1-q^\gamma)\log(1-p), & q>0, \\ -\alpha\, p^2 \log(1-p), & q=0. \end{cases}
+  \mathcal{L}_{\text{MAL}}(p, q) = \begin{cases} -q^{\gamma_+} \log p - (1-q^{\gamma_+})\log(1-p), & q>0, \\ -\alpha\, p^{\gamma_-} \log(1-p), & q=0. \end{cases}
 \end{equation}
-Complementing MAL is a merge-and-split structural penalty $\mathcal{L}_{\text{MS}}$ based on the containment index $\mathrm{IoA}$: it actively penalizes negative boxes that either merge multiple ground truth regions or fragment a single ground truth region whenever $\mathrm{IoA} > 0.35$, forcing the decoder to cleanly separate adjacent headings and paragraphs.
+Alongside MAL, a structural penalty $\mathcal{L}_{\text{MS}}$ penalizes unmatched boxes that merge multiple ground truth regions or fragment a single region whenever $\mathrm{IoA} > 0.35$, pushing the decoder to separate adjacent headings and paragraphs cleanly.
 
-\subsection{Half-Page Mosaic Augmentation Preserving One-to-One Matching}
+\subsection{Half-Page Mosaic Augmentation and Post-Hoc Deduplication}
 
-During training, the \code{DocumentDenseO2O} module concatenates the upper half of page A with the lower half of page B with probability $0.35$ (synchronizing both the image and its associated text cells to preserve horizontal line structure and page aspect ratio). This augmentation increases supervisory density per optimization step while strictly maintaining one-to-one matching and incurring zero inference overhead.
+During training, half-page Dense-O2O augmentation concatenates the upper half of one page with the lower half of another with probability $0.35$, synchronizing both pixels and text cells to keep horizontal line structure intact. Because dense mosaic supervision slightly raises duplicate query activations under a fixed 0.30 score threshold (raw 0-NMS attains 83.43\% mAP and 83.89\% Strict F1 on DocLayNet TEST), validation checkpoint selection enables a lightweight class-wise NMS pass at $\mathrm{IoU}=0.50$ in Module~3, lifting mAP to 84.60\% and Strict F1 to 89.45\% at 1.7~ms/page.
 
 % =====================================================================
 % PIPELINE 3
@@ -119,25 +144,26 @@ During training, the \code{DocumentDenseO2O} module concatenates the upper half 
 
 \subsection{Layout Repetition Basis and Anti-Leakage LOO Principle}
 
-Pages within the same document (financial reports, technical manuals, research articles, legal statutes) share recurring layout templates for headers, footers, column margins, and heading hierarchies (Figure~\ref{fig:bookctx-repeat}). Pipeline 3 (\code{BookMap-DINO}, implemented in \code{methods/method26/models/book\_map\_dino.py}) injects document-wide spatial priors directly into the detector while guaranteeing strict anti-leakage via the Leave-One-Out (LOO) principle: for page $t$ in document $\mathcal{B}$, the reference page set is always $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$.
+Pages within the same document share recurring templates for headers, footers, column margins, and heading hierarchies (Figure~\ref{fig:bookctx-repeat}). Pipeline 3 (\code{BookMap-DINO}, Figure~\ref{fig:ch5-pipe3}) injects these document-wide spatial priors into the detector while preventing leakage via Leave-One-Out (LOO) aggregation: for page $t$ in document $\mathcal{B}$, only $\mathcal{R}_t = \mathcal{B}\setminus\{t\}$ contributes.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{m10_layout_repeat.png}
-  \caption{Illustration of layout repetition within a single document (\code{sg248459.pdf}): three sample pages with ground truth annotations (top-left: Page 5053; top-right: Page 5125; bottom-left: Page 5190) and the overlaid label map across all 55 pages (bottom-right, green border).}
+  \caption{Layout repetition within a single document (\code{sg248459.pdf}): three sample pages with ground truth annotations (image IDs 5053, 5125, and 5190) and the overlaid label map across all 55 pages (bottom-right, green border).}
   \label{fig:bookctx-repeat}
 \end{figure}
 
 \subsection{Construction of the 22-Channel Spatial Prior Map}
 
-Base-model predictions from the reference pages in $\mathcal{R}_t$ (cached in \code{BookContextStore}) are aggregated into a spatial density map $\mathbf{M}_t\in\mathbb{R}^{22\times 80\times 80}$, consisting of 11 per-class mean density channels and 11 squared channels to sharpen consistently recurring regions:
+Base-model predictions from $\mathcal{R}_t$ are cached and aggregated into a spatial density map $\mathbf{M}_t\in\mathbb{R}^{22\times 80\times 80}$ with 11 per-class mean channels and 11 squared channels that sharpen consistently recurring zones (defaulting to $\mathbf{M}_t = \mathbf{0}$ for single-page documents where $|\mathcal{R}_t|=0$):
 \begin{equation}
-  M_{t,c}(u,v) = \frac{1}{|\mathcal{R}_t|}\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], \qquad M_{t,c+11}(u,v) = \big(M_{t,c}(u,v)\big)^2.
+  M_{t,c}(u,v) = \begin{cases} \dfrac{1}{|\mathcal{R}_t|}\displaystyle\sum_{p\in\mathcal{R}_t}\sum_{\mathbf{b}\in\hat{\mathcal{D}}_{p,c}} s(\mathbf{b})\,\mathbb{I}[(u,v)\in \mathbf{b}], & |\mathcal{R}_t| > 0, \\ 0, & |\mathcal{R}_t| = 0, \end{cases}
+  \qquad M_{t,c+11}(u,v) = \big(M_{t,c}(u,v)\big)^2.
 \end{equation}
 
 \subsection{Context Feature Fusion into Neck Levels}
 
-The sidecar branch \code{BookHeatmapSidecarCNN} encodes $\mathbf{M}_t$ into 256-dimensional features and fuses them directly into the four neck feature levels $P_3$--$P_6$ of \code{DINO+M2Doc} through zero-initialized scalar gates:
+A lightweight sidecar CNN encodes $\mathbf{M}_t$ into 256-dimensional features and injects them into the four neck levels $P_3$--$P_6$ of \code{DINO+M2Doc} through zero-initialized scalar gates:
 \begin{equation}
   \tilde{\mathbf{F}}_s = \mathbf{F}_s + \alpha_s \cdot \mathrm{Conv}_{3\times 3}^{(s)}\!\big(\mathrm{Resize}_s(\psi_{\text{stem}}(\mathbf{M}_t))\big), \qquad \alpha_s^{(0)}=0.
 \end{equation}
@@ -157,15 +183,16 @@ The sidecar branch \code{BookHeatmapSidecarCNN} encodes $\mathbf{M}_t$ into 256-
 
 \subsection{Document-Level Typography Normalization Objective}
 
-Normalizing font sizes on a single isolated page is error-prone when the page contains little text (e.g., pages dominated by tables or figures), whereas Pipeline 3 requires a prior inference pass to construct the LOO prior map. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, implemented in \code{methods/method30/models/book\_typo\_dino.py}) completely eliminates the need for prior predicted labels by exploiting only unlabeled PDF text-cell coordinates across the entire document combined with page parity (even/odd), paired with geometric \code{cell-snap} post-processing in Module 3.
+Normalizing font sizes on a single page breaks down when a page contains mostly tables or figures, whereas Pipeline 3 pays for a prior inference pass to build its LOO map. Pipeline 4 (\code{BookTypo-DINO + cell-snap}, Figure~\ref{fig:ch5-pipe4}) removes the pre-pass completely by reading only unlabeled PDF text-cell coordinates across the document together with page parity, then snapping text-bearing predictions to enclosed text cells in Module 3.
 
 \subsection{12-Channel Typography Grid and Page Parity Representation}
 
-The input grid $\mathbf{T}_t^{\text{book}}\in\mathbb{R}^{12\times 128\times 128}$ comprises: 8 typographic feature channels normalized by the document-wide median ($f_{\text{med}}$) and 90th-percentile ($f_{90}$) font sizes of document $\mathcal{B}$; 3 Gaussian distance channels measuring proximity to the document's characteristic header, footer, and left-margin positions; and channel 11 encoding page parity to capture mirrored two-sided margins:
-\begin{equation}
-  T_{8..10}(u,v) = \Big[\exp\!\big(-\tfrac{|y-y_{\text{hdr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|y-y_{\text{ftr}}|}{\sigma_y}\big),\; \exp\!\big(-\tfrac{|x-x_{\text{lm}}|}{\sigma_x}\big)\Big], \qquad T_{11}(u,v) = \mathrm{page\_no}(t) \bmod 2.
-\end{equation}
-The \code{BookTypographySidecarCNN} branch encodes this 12-channel grid and fuses it into the 4 neck levels of \code{DINO+M2Doc} via Zero-Init gates ($\alpha_s^{(0)}=0$).
+The input grid $\mathbf{T}_t^{\text{book}}\in\mathbb{R}^{12\times 128\times 128}$ holds 8 typographic channels normalized by the document-wide median ($f_{\text{med}}$) and 90th-percentile ($f_{90}$) font sizes of $\mathcal{B}$, 3 Gaussian proximity channels measuring closeness to recurring header ($y_{\text{hdr}}$), footer ($y_{\text{ftr}}$), and left-margin ($x_{\text{lm}}$) positions, and channel 11 for even/odd page parity to capture mirrored margins. For each text cell with normalized vertical center $y_v$ and left edge $x_u$ projected onto grid cell $(u,v)$:
+\begin{align}
+  T_{8..10}(u,v) &= \left[\exp\!\left(-\frac{(y_v - y_{\text{hdr}})^2}{2\sigma_y^2}\right),\; \exp\!\left(-\frac{(y_v - y_{\text{ftr}})^2}{2\sigma_y^2}\right),\; \exp\!\left(-\frac{(x_u - x_{\text{lm}})^2}{2\sigma_x^2}\right)\right], \\
+  T_{11}(u,v) &= \mathrm{page\_no}(t) \bmod 2,
+\end{align}
+with Gaussian bandwidths $2\sigma_y^2 = 0.002$ and $2\sigma_x^2 = 0.004$. A matching sidecar CNN encodes this grid into the four neck levels of \code{DINO+M2Doc} through Zero-Init gates ($\alpha_s^{(0)}=0$).
 
 \subsection{Convex-Hull Boundary Snapping to Digital Text Cells}
 
@@ -184,50 +211,78 @@ In Module 3, each predicted bounding box belonging to a text-bearing class is sn
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch5_pipe5.png}
-  \caption{Three-tier processing flow of Pipeline 5 (\code{Cascade-3.5}) combining YOLO proposals, the $P_2$ Refiner, and SWBS.}
+  \caption{Three-tier processing flow of Pipeline 5 (\code{Cascade-3.5}) combining YOLO proposal queries (900+60), top-150 $P_2$ boundary refinement, and deduplication with 11-class threshold calibration.}
   \label{fig:ch5-pipe5}
 \end{figure}
 
-\subsection{Geometry-Preserving Design Objective Without Cell Snapping}
+\subsection{Motivation and Design Objective}
 
-When combining the speed and crisp bounding boxes of the YOLO family with the strong contextual classification of a multimodal Transformer, traditional Weighted Boxes Fusion (WBF) box averaging blurs the boundaries of small boxes; a static text gate pulls boundaries off-target on non-text regions (\textit{Picture}, \textit{Table}); and FP16 quantization in \code{GridSample} / \code{inverse\_sigmoid} operations introduces coordinate drift. Pipeline 5 (\code{Cascade-3.5}, implemented in \code{method\_slice/Cascade\_3\_5\_M2Doc\_DINO\_EndToEnd.ipynb}) is designed as a Proposal-Guided, Geometry-Preserving M2Doc-DINO architecture comprising three integrated tiers (with frozen ResNet-50 backbone, mBERT, Early Fusion, and DINO Encoder) to resolve all of these bottlenecks simultaneously without requiring \code{cell-snap}.
+\code{DocLayout-YOLO} delivers fast inference and sharp boxes on visually distinct regions, whereas \code{M2Doc-DINO} excels at multimodal semantic reasoning. Blending their outputs via post-hoc coordinate averaging tends to blur edges on small or graphical blocks, while hard \code{cell-snap} degrades on scans and non-textual regions.
 
-\subsection{Tier 1: Proposal Query Injection and Vision--Text Modality Gating}
+Pipeline 5 (\code{Cascade-3.5}, Figure~\ref{fig:ch5-pipe5}) therefore fuses both models directly inside the \code{M2Doc-DINO} decoder without relying on \code{cell-snap}. To protect pretrained features and control training cost, ResNet-50, mBERT, and the DINO encoder remain frozen; fine-tuning updates only Low-Rank Adaptation layers (LoRA~\cite{hu2022lora}, rank $r=8, \alpha=16$) in the decoder and compact add-on modules across three sequential tiers.
 
-The \code{ProposalGuidedQueryInjector} module injects the top 100--150 proposal boxes from the frozen 11-class \code{DocLayout-YOLO} branch directly into the coordinate space of the 300 decoder queries through a zero-initialized \code{ZeroInitBoxDeltaGate} (guaranteeing an exact coordinate deviation of $0.0$ at step 0):
+\subsection{Tier 1: Proposal Query Injection and Box Alignment Optimization}
+
+The base \code{M2Doc-DINO} decoder uses 900 learned object queries. To avoid hurting recall on minority classes by pruning native queries, our proposal injector keeps all 900 pretrained queries and appends up to 60 highest-confidence boxes from frozen \code{DocLayout-YOLO}, yielding 960 queries in total; unused slots are masked when fewer than 60 proposals exist.
+
+To refine YOLO proposals smoothly without distorting their initial coordinates, each decoder layer $\ell$ applies a zero-initialized residual gate strictly to the 60 proposal queries in inverse-sigmoid space:
 \begin{equation}
-  \mathbf{b}^{(\ell)} = \sigma\!\Big(\sigma^{-1}(\mathbf{b}^{(\ell-1)}) + \tanh(g_\ell)\,\Delta\mathbf{b}^{(\ell)}\Big), \qquad g_\ell^{(0)} = 0.
+  \mathbf{b}^{(\ell)} = \sigma\!\Big(\sigma^{-1}(\mathbf{b}^{(0)}) + \tanh(g_\ell)\,\Delta\mathbf{b}^{(\ell)}\Big), \qquad g_\ell^{(0)} = 0,
 \end{equation}
-During late fusion, the text-density-aware gate \code{TextDensityModalityGate} uses character density $\rho_{\text{text}}$ and a 4-dimensional geometric vector to dynamically modulate the weighting between visual and textual branches (closing the text gate on \textit{Picture} and \textit{Table} regions):
+where $\mathbf{b}^{(0)}$ is the initial anchor box and $\Delta\mathbf{b}^{(\ell)} = \sigma^{-1}(\tilde{\mathbf{b}}^{(\ell)}) - \sigma^{-1}(\mathbf{b}^{(0)})$ is the cumulative logit-space displacement at layer $\ell$; the 900 native queries retain their default update path. Setting $g_\ell^{(0)}=0$ preserves base accuracy at step 0 while speeding up convergence. Tier 1 also adds an IoU-aware scoring head predicting geometric overlap $\widehat{\mathrm{IoU}}$ alongside class probability $p_{\text{cls}}$:
 \begin{equation}
-  g_{\text{mod}} = \sigma\!\Big(\mathrm{MLP}\big([\mathbf{h}_q \,\|\, \rho_{\text{text}} \,\|\, \mathbf{geo}_4]\big)\Big), \qquad \tilde{\mathbf{h}}_q = \mathbf{h}_q^{\text{vis}} + g_{\text{mod}} \odot \mathbf{h}_q^{\text{text}}.
+  s_{\text{cal}} = p_{\text{cls}}^{1-\beta} \cdot \widehat{\mathrm{IoU}}^{\beta}, \qquad \beta = 0.25.
 \end{equation}
-The output integrates \code{IoUAwareScoreHead} ($s = p_{\text{cls}}^{1-\beta}\cdot \widehat{\mathrm{IoU}}^\beta$), trained with \code{Cascade35AlignMPDIoULoss} (Align-DETR $k=4$ on intermediate layers, one-to-one matching on the final layer, combined with $\mathcal{L}_1$ and $\mathcal{L}_{\text{MPDIoU}}$).
+Fine-tuning pairs Align-DETR~\cite{cai2024aligndetr} soft matching with $\mathcal{L}_1$ and MPDIoU~\cite{ma2023mpdiou} regression losses: intermediate decoder layers supervise multiple strong candidates before the final layer reverts to one-to-one matching to suppress duplicates.
 
-\subsection{Tier 2: Stride-4 High-Resolution Boundary Refinement}
+\subsection{Tier 2: High-Resolution Feature Map Boundary Refinement}
 
-The \code{P2BoxAlignedRefiner} module extracts $7\times 7$ \code{RoIAlign} features in FP32 precision from the frozen ResNet $P_2$ feature map (stride 4) exclusively for the final top-60 boxes, then refines their edges via a zero-initialized \code{Linear(256$\to$4)} layer, tightening boundary precision on thin regions without increasing inference latency.
+Because the base DINO decoder reads only features downsampled by at least $8\times$, small regions ($\mathrm{AP}_S$) and tight overlaps ($\mathrm{AP}_{95}$) suffer multi-pixel boundary drift. In Tier 2, all Tier 1 weights are frozen while a lightweight $P_2$ box refiner taps directly into the stride-4 $P_2$ map of frozen ResNet-50, picks the top-150 scoring boxes among the 960 queries, extracts aligned features via \code{RoIAlign}, and predicts a small zero-initialized offset to tighten all four edges with negligible runtime overhead.
 
-\subsection{Tier 3: Geometry-Preserving SWBS and 11-Class Probability Calibration}
+\subsection{Tier 3: Post-Processing and Per-Class Threshold Calibration}
 
-The geometry-preserving post-processing tier integrates four coordinated mechanisms: Selective FP16 (strictly enforcing FP32 for \code{GridSample}, \code{inverse\_sigmoid}, and box regression branches); Sharp-Weighted Box Selection (SWBS 85/15), which prioritizes crisp YOLO boundaries for visually dominant classes (\textit{Picture, Table, Page-header, Title, List-item}) while retaining class labels and calibrated probabilities from 11 \code{PerClassIsotonicCalibrator} models fitted on the validation set; decoupling top-100 outputs for COCO mAP ranking from the 11-class threshold vector $\tau_c$ used for binary classification; and a Non-Merge rule forbidding vertical merging of \textit{List-item} and \textit{Section-header} regions.
+Tier 3 keeps the box coordinates from Tiers 1--2 untouched and cleans outputs through three steps: same-class deduplication at $\mathrm{IoU}\ge 0.75$ on the COCO ranking branch to remove overlaps between native and YOLO queries; a vertical Non-Merge rule forbidding adjacent List-item and Section-header blocks from merging; and 11 validation-tuned per-class thresholds $\tau_1,\dots,\tau_{11}$. Algorithm~\ref{alg:cascade35} traces the complete three-tier inference procedure from raw page input to dual-branch evaluation outputs.
 
-To illustrate the architectural rationale behind this multi-tier design, Table~\ref{tab:c35-ablation} concisely summarizes the incremental gain as each component tier is integrated (comprehensive cross-pipeline benchmarking is presented in Chapter~\ref{chap:eval}). The geometry-preserving post-processing in Tier~3 provides the primary jump over standalone YOLO before any additional training, Tier~1 reinforces core localization through proposal-guided queries, and Tier~2 sharpens small-region boundaries without adding inference latency.
+\begin{figure}[htbp]
+\centering
+\refstepcounter{algnum}\label{alg:cascade35}%
+\begin{algobox}
+\textbf{Algorithm \thealgnum: Three-Tier Inference Flow of Pipeline 5 (\code{Cascade-3.5})} \\[-2pt]
+\rule{\linewidth}{0.4pt}\\[2pt]
+\kw{Input:} Normalized page image $\tilde{I}$, optional PDF text cells $\mathcal{X}$, frozen \code{DocLayout-YOLO}, calibrated thresholds $\{\tau_c\}_{c=1}^{11}$ \\
+\kw{Output:} Ranked COCO detections $\mathcal{D}_{\text{coco}}$ and operational detections $\mathcal{D}_{\text{strict}}$ \\[3pt]
+1.\ Run frozen \code{DocLayout-YOLO} at $1120\text{ px}$ to extract top $K \le 60$ proposals $\mathcal{Y}$ (score $\ge 0.05$). \\
+2.\ Extract frozen ResNet-50 features $\{P_2, P_3, P_4, P_5, P_6\}$ and mBERT text grid from $\mathcal{X}$. \\
+3.\ Fuse early multimodal grids and run the frozen DINO encoder over $\{P_3,\dots,P_6\}$. \\
+4.\ Concatenate 900 native queries with $K$ projected YOLO anchor queries (masking $60 - K$ unused slots). \\
+5.\ \kw{for} decoder layer $\ell = 1, \dots, 6$ \kw{do} \cmt{Tier 1: LoRA-adapted decoder} \\
+6.\ \quad Update native queries normally; update YOLO queries via $\sigma(\sigma^{-1}(\mathbf{b}^{(0)}) + \tanh(g_\ell)\Delta\mathbf{b}^{(\ell)})$. \\
+7.\ Compute calibrated scores $s_{\text{cal}} \leftarrow p_{\text{cls}}^{0.75} \cdot \widehat{\mathrm{IoU}}^{0.25}$ across all 960 final queries. \\
+8.\ Select top-150 queries by $\max_c s_{\text{cal}}$ and extract $7\times 7$ FP32 \code{RoIAlign} features on stride-4 $P_2$. \\
+9.\ Apply the zero-initialized $P_2$ refiner head to tighten box edges $\hat{\mathbf{b}} \leftarrow \hat{\mathbf{b}} + \Delta\hat{\mathbf{b}}_{P_2}$. \cmt{Tier 2} \\
+10.\ \textbf{COCO branch:} filter $s_{\text{cal}} \ge 0.001$, run same-class deduplication ($\mathrm{IoU} \ge 0.75$), keep top-100 $\to \mathcal{D}_{\text{coco}}$. \\
+11.\ \textbf{Strict branch:} enforce Non-Merge on List-item and Section-header, apply per-class $\tau_c \to \mathcal{D}_{\text{strict}}$. \cmt{Tier 3} \\
+12.\ \kw{return} $(\mathcal{D}_{\text{coco}}, \mathcal{D}_{\text{strict}})$.
+\end{algobox}
+\end{figure}
+
+Table~\ref{tab:c35-ablation} breaks down the incremental gain of each tier, while full comparisons against baselines and Pipelines 1--4 appear in Chapter~\ref{chap:eval}. Tier~1 drives the main jump in $\mathrm{mAP}$ and $\mathrm{AP}_{95}$. Adding Tier~3 same-class deduplication lifts $\mathrm{mAP}$ from 86.91\% to 86.98\% while trimming $\mathrm{AP}_{95}$ by $0.92$~pp when an occasional lower-scoring duplicate with ultra-tight edges is removed; Strict F1 and Perfect Page rate stay identical across rows 2--3 because both share the Strict post-processing branch (Non-Merge and the 11 calibrated thresholds $\tau_c$). Adding Tier~2 ($P_2$ refiner) restores $\mathrm{AP}_{95}$ to 58.78\% and pushes $\mathrm{mAP}$ to 87.10\% and $\mathrm{AP}_S$ to 72.09\%.
 
 \begin{table}[htbp]
 \centering
-\caption{Illustration of incremental contributions across architectural tiers in Pipeline 5 (\code{Cascade-3.5})}
+\caption{Incremental contributions across architectural tiers in Pipeline 5 (\code{Cascade-3.5}, unit: \%)}
 \label{tab:c35-ablation}
 \small
-\begin{tabular}{L{4.2cm}C{1.6cm}C{1.5cm}C{1.5cm}C{1.6cm}C{1.7cm}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{Y C{1.45cm} C{1.45cm} C{1.45cm} C{1.65cm} C{1.55cm}}
 \toprule
-\textbf{Integrated Configuration} & \textbf{mAP (\%)} & \textbf{AP95 (\%)} & \textbf{AP\textsubscript{S} (\%)} & \textbf{Strict F1 (\%)} & \textbf{Perfect (\%)} \\ \midrule
-DocLayout-YOLO          & 74.56 & 39.32 & 61.02 & 79.14 & 14.02 \\
-+ Tier 3 (SWBS + Calib) & 86.91 & \textbf{58.82} & 71.55 & \textbf{90.17} & \textbf{46.67} \\
-+ Tier 1 (Query + Gate) & 86.98 & 57.90 & 71.41 & \textbf{90.17} & \textbf{46.67} \\
-+ Tier 2 ($P_2$ Refiner)& \textbf{87.10} & 58.78 & \textbf{72.09} & \textbf{90.17} & \textbf{46.67} \\
+\textbf{Evaluated Configuration} & \textbf{mAP} & \textbf{AP95} & \textbf{AP\textsubscript{S}} & \textbf{Strict F1} & \textbf{Perfect} \\ \midrule
+\code{DocLayout-YOLO} (standalone proposal branch) & 74.56 & 39.32 & 61.02 & 79.14 & 14.02 \\
+\code{Cascade-3.5} (Tier 1: 900+60 queries, LoRA)  & 86.91 & \textbf{58.82} & 71.55 & \textbf{90.17} & \textbf{46.67} \\
+\code{Cascade-3.5} (Tier 1 and Tier 3: Post-proc.) & 86.98 & 57.90 & 71.41 & \textbf{90.17} & \textbf{46.67} \\
+\code{Cascade-3.5} full (Tiers 1, 2, and 3)        & \textbf{87.10} & 58.78 & \textbf{72.09} & \textbf{90.17} & \textbf{46.67} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 % =====================================================================
@@ -241,7 +296,7 @@ DocLayout-YOLO          & 74.56 & 39.32 & 61.02 & 79.14 & 14.02 \\
 
 Table~\ref{tab:5pipelines-arch} summarizes the technical characteristics and input requirements of the five designed pipelines to clarify the architectural role of each approach prior to the quantitative evaluation in Chapter~\ref{chap:eval}.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Comparison of architectural characteristics and deployment requirements of the five proposed pipelines}
 \label{tab:5pipelines-arch}
@@ -251,18 +306,46 @@ Table~\ref{tab:5pipelines-arch} summarizes the technical characteristics and inp
 \toprule
 \textbf{Pipeline} & \textbf{Processing Scope} & \textbf{Core Improvement Mechanism} & \textbf{Additional Input} & \textbf{Specific Post-processing} \\ \midrule
 Pipeline 1 \code{DFINE-DINO} & Single-page & Decoder $P_2$ level, FDR boundary distribution, and GO-LSD self-distillation & Current-page text layer & Direct purely neural output \\
-Pipeline 2 \code{DEIM-Align} & Single-page & MAL loss, Dense-O2O augmentation, and IoA merge/split penalty & Current-page text layer & Direct 0-NMS inference \\
+Pipeline 2 \code{DEIM-Align} & Single-page & MAL loss, Dense-O2O augmentation, and IoA merge/split penalty & Current-page text layer & Class-wise NMS ($\mathrm{IoU}=0.50$) \\
 Pipeline 3 \code{BookMap} & Cross-page & 22-channel LOO prior map fused via Zero-Init into 4 neck levels & Base predictions of other pages & Direct purely neural output \\
 Pipeline 4 \code{BookTypo} & Cross-page & 12-channel document-normalized typography grid and page parity & Book-wide \code{pdf\_cells} coordinates & Convex-hull \code{cell-snap} alignment \\
-Pipeline 5 \code{Cascade-3.5} & Single-page multi-branch & Zero-Init YOLO proposal query injection, Vision--Text gate, and $P_2$ Refiner & Current-page text layer & Selective FP16, SWBS, and 11 Isotonic Calibrators \\
+Pipeline 5 \code{Cascade-3.5} & Single-page multi-branch & 900+60 YOLO proposal queries, LoRA, Align-MPDIoU, and top-150 $P_2$ Refiner & Current-page text layer & Same-class dedup, Non-Merge, and 11 thresholds $\tau_c$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
+\subsection{Unified Training and Fine-Tuning Protocol}
+\label{sec:train-protocol}
+
+Every pipeline in this chapter warm-starts from the converged \code{DINO+M2Doc} ResNet-50 checkpoint (trained for 12 epochs on DocLayNet) so that optimization focuses exclusively on the newly introduced mechanisms without overwriting pretrained multimodal representations. Because our experiments span both single-GPU local fine-tuning (8~GB VRAM laptop GPU for P1--P4) and multi-tier adapter training (Colab L4 for P5), Table~\ref{tab:train-config} records the exact verified training configuration of each pipeline to guarantee experimental reproducibility.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified fine-tuning and calibration configurations across Pipelines 1--5 (all warm-started from \code{DINO+M2Doc} ResNet-50 with AdamW, weight decay $10^{-4}$)}
+\label{tab:train-config}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{L{2.2cm}L{2.8cm}L{2.6cm}L{2.9cm}L{3.5cm}}
+\toprule
+\textbf{Pipeline} & \textbf{Frozen vs.\ Trainable Scope} & \textbf{Data, Resolution \& Schedule} & \textbf{Differential LR \& Precision} & \textbf{Primary Training Objective} \\ \midrule
+P1: \code{DFINE-DINO} & ResNet-50 frozen; Transformer, $P_2$ neck, FDR heads trained & 1,400 strat.\ pages ($1025^2$), 1 pass, eff.\ BS $1\times 8$, best at 700 & TF $10^{-5}$, new $2\times 10^{-4}$; 10\% warmup + cosine; AMP BF16 / FP32 eval & Base DINO loss + FDR ($1.0$) + GO-LSD ($0.25$, $T=2.0$) \\
+P2: \code{DEIM-Align} & ResNet-50 frozen; Transformer trained & 1,400 strat.\ pages ($1025^2$), 1 pass, eff.\ BS $1\times 8$, best at 700 & TF $10^{-5}$, new $2\times 10^{-4}$; 10\% warmup + cosine; AMP BF16 / FP32 eval & MAL ($\gamma_+=1.5$) + IoA MS ($0.25$) + L1/GIoU + Dense-O2O ($p=0.35$) \\
+P3: \code{BookMap} & ResNet-50 frozen; Transformer + 22-ch sidecar \& gates trained & 700 strat.\ pages ($1025^2$), 1 pass, eff.\ BS $1\times 8$, best at 350 & TF $10^{-5}$, new $2\times 10^{-4}$; 10\% warmup + cosine; AMP BF16 / FP32 eval & Standard DINO detection loss with LOO prior map \\
+P4: \code{BookTypo} & ResNet-50 frozen; Transformer + 12-ch sidecar \& gates trained & 700 strat.\ pages ($1025^2$), 1 pass, eff.\ BS $1\times 8$, best at 350 & TF $10^{-5}$, new $2\times 10^{-4}$; 10\% warmup + cosine; AMP BF16 / FP32 eval & Standard DINO detection loss (\code{cell-snap} applied at inference) \\
+P5: \code{Cascade-3.5} (Tier 1) & ResNet-50, mBERT, Encoder \& YOLO frozen; 1.71~M params (LoRA $r=8,\alpha=16$ + gates/head) & 15,000 strat.\ pages ($768^2$ train, $1025^2$ eval), 3 epochs, best ep.\ 3 & LoRA $10^{-4}$, new gates $2\times 10^{-4}$; 5\% warmup + cosine; Selective BF16/FP32 & Align-DETR ($\alpha=0.25,\tau=1.5,k=4/1$) + L1 ($5.0$) + MPDIoU ($2.0$) + IoU ($1.0$) \\
+P5: \code{Cascade-3.5} (Tiers 2--3) & Tier 1 \& YOLO frozen; 0.33~M params ($P_2$ refiner, top-150) & Tier 2: 1 epoch ($P_2$ head); Tier 3: 0-epoch calibration on 500 val pages & $P_2$ refiner $2\times 10^{-4}$; FP32 \code{RoIAlign} & Tier 2: L1 + MPDIoU ($2.0$); Tier 3: dedup ($\mathrm{IoU}\ge 0.75$), Non-Merge, 11 $\tau_c$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+Two practical lessons emerge from Table~\ref{tab:train-config}. First, neutral Zero-Init allows P1--P4 to converge within a single stratified pass (700--1,400 pages, 15--25 minutes on an 8~GB GPU) using gradient checkpointing and a $20\times$ higher learning rate on new modules than on the pretrained Transformer, with checkpoint selection strictly isolated to a fixed 300-page validation split. Second, P5 decouples adaptation into a compact 1.71~M-parameter LoRA Tier~1 stage followed by an isolated 0.33~M-parameter $P_2$ refiner, keeping FP32 precision on deformable sampling and \code{RoIAlign} while preventing catastrophic forgetting across 3 epochs.
+
 \subsection{Delineation of Inherited Components and Original Team Contributions}
 
 \begin{itemize}
-  \item \textbf{Inherited components:} the DocLayNet dataset~\cite{pfitzmann2022doclaynet}, the standard COCO evaluation toolkit (\code{pycocotools}), publicly released pretrained weights of \code{DINO+M2Doc}, \code{DocLayout-YOLO}, \code{Docling Heron}, and \code{PP-DocLayoutV2}, along with published methodological principles (Zero-Init, D-FINE, DEIM, Align-DETR, MPDIoU, Isotonic Calibration).
-  \item \textbf{Original team design and implementation:} (1) the overall conditional three-module pipeline framework and unified JSON schema; (2) the image quality analyzer and unified evaluation suite integrating two-stage IoA-based structural error analysis; (3) the complete design, implementation, and integration of all five pipelines --- \code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO}, \code{BookTypo-DINO + cell-snap} with the LOO context store \code{BookContextStore}, and the three-tier geometry-preserving \code{Cascade-3.5} architecture featuring SWBS, \code{ZeroInitBoxDeltaGate}, \code{TextDensityModalityGate}, and \code{P2BoxAlignedRefiner}. All source code, evaluation scripts, and reproducible experimental results are archived at \url{https://github.com/minhnguyenrun/DO-AN-261}.
+  \item \textbf{Inherited components:} the DocLayNet dataset~\cite{pfitzmann2022doclaynet}, the standard COCO evaluation toolkit (\code{pycocotools}), publicly released pretrained weights of \code{DINO+M2Doc}, \code{DocLayout-YOLO}, and \code{Docling Heron}, along with published methodological principles (Zero-Init, LoRA~\cite{hu2022lora}, D-FINE, DEIM, Align-DETR, MPDIoU).
+  \item \textbf{Original team design and implementation:} (1) the conditional three-module pipeline framework and JSON interchange contract; (2) the image quality analyzer and unified evaluation suite with two-stage IoA structural error diagnosis; (3) the complete design and integration of all five pipelines---\code{DFINE-DINO}, \code{DEIM-Align-DINO}, \code{BookMap-DINO} with its LOO context cache, \code{BookTypo-DINO + cell-snap}, and the three-tier \code{Cascade-3.5} architecture with 900+60 proposal queries, zero-initialized residual gating, top-150 $P_2$ refinement, and 11-threshold calibration. All code and reproduction scripts are archived at \url{https://github.com/minhnguyenrun/DO-AN-261}.
 \end{itemize}

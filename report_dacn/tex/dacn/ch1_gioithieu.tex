@@ -3,44 +3,43 @@
 
 \section{Background and Motivation}
 
-In modern Intelligent Document Processing (IDP) systems, input data predominantly consists of PDF files or scanned images of documents, spanning financial reports, legal documents, tender dossiers, technical manuals, patents, and scientific papers.
-These formats store only vector drawing coordinates or raw pixel values without directly representing the geometric structure and semantic role of each content region.
-If a document page is fed directly into an Optical Character Recognition (OCR) engine in a naive top-to-bottom scanning order, the system easily mixes headings with body text, reads across multi-column boundaries, and completely breaks the row--column structure of tables.
+In modern Intelligent Document Processing (IDP) systems, inputs are predominantly PDF files or scanned images spanning financial reports, legal statutes, tender dossiers, technical manuals, patents, and scientific articles.
+These formats store raw vector paths or pixel arrays without exposing the geometric structure or semantic role of each page region.
+Feeding a page directly into an Optical Character Recognition (OCR) engine in naive top-to-bottom order mixes headings with body text, reads across column boundaries, and breaks tabular content.
 
-Document Layout Analysis (DLA) serves as the foundational pre-OCR module that addresses this problem: given an image of a document page, DLA automatically detects, localizes bounding boxes, classifies semantic roles, and crops individual spatial regions to serve downstream modules (Figure~\ref{fig:ch1-dla-demo}):
+Document Layout Analysis (DLA) addresses this pre-OCR bottleneck by detecting, classifying, and cropping spatial regions for downstream modules (Figure~\ref{fig:ch1-dla-demo}):
 \begin{itemize}
-  \item \texttt{Table} regions are routed to a dedicated table structure extraction component, \texttt{Formula} regions to a mathematical expression recognizer, and text blocks to the OCR engine;
-  \item Repetitive auxiliary regions (page headers and footers) are separated from the main content stream, and the remaining content blocks are ordered according to the natural reading order;
-  \item Intelligent archiving and knowledge retrieval systems preserve the structural integrity of headings, paragraphs, and tables.
+  \item Table regions are segmented as bounding boxes for optional downstream parsing, Formula regions are routed to mathematical recognizers, and text blocks go to OCR;
+  \item Repeating margin elements such as page headers and footers are separated from the main content stream;
+  \item Archiving and retrieval systems preserve the hierarchy of titles, paragraphs, and tables.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{fig_ch1_dla_demo.png}
-  \caption{Illustration of the Document Layout Analysis task: (a) original document page image, (b) detection and semantic bounding box labeling of layout regions, and (c) cropping of individual output regions for routing to downstream modules.}
+  \caption{Illustration of Document Layout Analysis: (a) input page image, (b) region detection and semantic labeling, and (c) cropping output regions for downstream modules.}
   \label{fig:ch1-dla-demo}
 \end{figure}
-Experiments on DocLayNet~\cite{pfitzmann2022doclaynet} show that models trained on narrow domains (such as scientific papers alone) suffer marked performance degradation when encountering multi-domain documents with complex layouts. Therefore, building an \emph{end-to-end Document Layout Analysis pipeline} with a solid theoretical foundation, rigorous data standardization, and quantitative benchmark evaluation is an essential requirement.
+Experiments on DocLayNet~\cite{pfitzmann2022doclaynet} show that detectors trained on narrow domains, such as scientific papers alone, degrade sharply on multi-domain layouts. Building a complete DLA pipeline with solid theoretical grounding, disciplined data analysis, and controlled benchmarking is therefore essential.
 
 \section{Problem Statement}
 \label{sec:problem}
 
-From our survey of current DLA system deployments and related research in Chapter~\ref{chap:related}, we identify five core practical problems that the pipeline must address:
+From practical DLA deployments and the literature reviewed in Chapter~\ref{chap:related}, we identify four core problems that our pipeline must address:
 
 \begin{enumerate}[label=(P\arabic*)]
-  \item \textbf{Fragmented datasets and label taxonomies:} Public datasets and models use disparate label sets and annotation formats (PubLayNet 5 classes~\cite{zhong2019publaynet}, DocLayNet 11 classes~\cite{pfitzmann2022doclaynet}, DocBank 12 classes~\cite{li2020docbank}, Docling Heron 17 classes, PP-DocLayoutV2 25 classes; COCO JSON, Pascal VOC, and YOLO formats). Without standardizing the label taxonomy and interchange format, models cannot be fairly compared or flexibly plugged into a unified pipeline.
-  \item \textbf{Lack of quantitative grounding for image preprocessing:} Blindly applying deskewing or denoising by default to already clean images can blur thin text strokes and increase latency. Quantitative statistics on resolution, class imbalance, skew angle, and noise level on standard datasets are needed to motivate an appropriate preprocessing strategy.
-  \item \textbf{Substantial trade-offs across detection model families:} The three major DLA model families---Vision-only Object Detection, Multimodal / Layout-VLM models, and specialized table models---differ dramatically in accuracy (mAP), inference speed (FPS), memory consumption (RAM/VRAM), and reliance on an input text layer.
-  \item \textbf{Lack of a unified evaluation suite reflecting document-specific errors:} Prior works report results on different datasets and protocols, making direct comparison difficult; alongside standard metrics (IoU, Precision, Recall, mAP@0.5, mAP@0.5:0.95), it is necessary to disentangle localization errors from classification errors as well as text-block merging and splitting errors.
-  \item \textbf{Raw detector outputs are not directly usable for OCR/IDP:} Raw predictions from object detectors still exhibit duplicate boxes, sub-pixel boundary offsets on slender text blocks, and no reading order---requiring tight integration of a spatial geometric post-processing module into the end-to-end pipeline.
+  \item \textbf{Class imbalance, thin-region geometry, and ungrounded preprocessing:} Multi-domain documents suffer from severe class imbalance and thin text blocks that are highly sensitive to vertical boundary drift. Meanwhile, applying deskewing or denoising unconditionally to clean pages blurs fine strokes and adds latency, so quantitative measurements of class counts, box geometry, skew, and noise are required first.
+  \item \textbf{Sharp trade-offs across model families:} Vision-only object detectors, multimodal detectors, and Layout-VLMs differ markedly in accuracy (mAP), speed (FPS), memory consumption (RAM/VRAM), and dependence on a PDF text layer.
+  \item \textbf{Fragmented evaluation lacking document-specific error diagnosis:} Prior studies evaluate on disparate datasets and protocols. Alongside standard detection metrics (IoU, Precision, Recall, mAP@0.5, mAP@0.5:0.95), an evaluation suite must separate localization errors from classification errors and quantify block merging and splitting.
+  \item \textbf{Raw detector outputs need geometric refinement:} Raw predictions still contain duplicate boxes, invalid nested regions, merge/split errors, and sub-pixel edge offsets on thin text lines, requiring a dedicated spatial post-processing stage before passing regions to OCR or IDP modules.
 \end{enumerate}
 
 \section{Purpose, Objectives, and Research Questions}
 \label{sec:objectives}
 
-\paragraph{Overall Purpose.} Automate the partitioning and geometric--semantic classification of document images through a reliable end-to-end processing pipeline, providing a foundation for IDP systems to optimize OCR accuracy, table extraction, and intelligent document archiving.
+\paragraph{Overall Purpose.} Automate the geometric partitioning and semantic classification of document images via a reliable layout pipeline, providing clean structured inputs for OCR, downstream tabular data extraction, and document archiving.
 
-\paragraph{Objectives of the Specialized Project Phase.} Serving as the theoretical and preliminary experimental foundation for the Graduation Thesis phase, the Specialized Project phase focuses on three verifiable objectives directly corresponding to the three registered requirement pillars (Table~\ref{tab:objectives}).
+\paragraph{Objectives of the Specialized Project Phase.} As the theoretical and experimental foundation for the upcoming Graduation Thesis, this phase targets three verifiable deliverables matching our registered requirements (Table~\ref{tab:objectives}).
 
 \begin{table}[htbp]
 \centering
@@ -49,51 +48,50 @@ From our survey of current DLA system deployments and related research in Chapte
 \small
 \begin{tabularx}{\textwidth}{YYY}
 \toprule
-\textbf{Target Objective} & \textbf{Core Tasks} & \textbf{Verification Criteria} \\ \midrule
-Standardize the dataset, label taxonomy, and preprocessing criteria & Survey benchmark datasets; map label taxonomies and interchange formats; compute image quality statistics & Primary dataset selected; explicit label mapping table; quantitative image quality statistics justifying preprocessing \\
-Benchmark model families and select the core architecture & Survey three main model families; conduct controlled experiments on baseline models and five proposed pipelines & Comparison tables and plots of mAP, F1, and speed under a unified protocol; scenario-based architecture justification \\
-Design the end-to-end pipeline architecture and implementation roadmap & Design a three-stage sequential architecture; unify evaluation metric formulas; formulate a 16-week follow-up plan & Clear architecture diagram with defined inputs and outputs; standardized metric suite; detailed staffing and milestone plan \\
+\textbf{Target Deliverable Objective} & \textbf{Core Tasks} & \textbf{Verification Criteria} \\ \midrule
+Standardized 11-class dataset and quantitative preprocessing criteria & Survey benchmark datasets; adopt the 11-class DocLayNet standard and interchange formats; compute class-distribution and image-quality statistics & Primary dataset and COCO JSON schema selected; class distribution, box geometry, and image-quality statistics justifying preprocessing \\
+Quantitative benchmark evidence across detector families and core architecture selection & Survey major model families; conduct controlled experiments on baseline models and five proposed pipelines & Comparison tables and plots of mAP, F1, speed, and memory under a unified protocol; scenario-based architecture justification \\
+Modular end-to-end pipeline architecture, standardized metric suite, and roadmap & Design a three-stage sequential architecture; unify evaluation metric formulas; formulate a 16-week follow-up plan & Clear architecture diagram with defined inputs and outputs; standardized metric suite; detailed staffing and milestone plan \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Research Questions Guiding the Experiments.}
 \begin{enumerate}
-  \item Under a unified evaluation protocol, how do DLA model families (vision-only, multimodal, and full-page VLM) trade off accuracy, inference speed, and memory consumption?
-  \item Do the remaining errors of the strongest detectors stem primarily from localization (boundary tightness, block splitting/merging) or classification, and can they be mitigated through model architecture or spatial post-processing?
-  \item When upgrading the pipeline's detection module (incorporating high-resolution features, boundary refinement, text-cell snapping, document context, or multi-stage architectures), which configuration achieves the best balance for each deployment scenario?
+  \item Under a unified protocol, how do vision-only and multimodal layout detectors trade off accuracy and inference speed, and how do memory footprints (RAM/VRAM) vary across our augmented multimodal pipelines?
+  \item Do residual errors in the strongest detectors arise mainly from localization (boundary drift, merging, splitting) or from classification, and can architecture upgrades or spatial post-processing mitigate them?
+  \item Among our proposed detection upgrades---high-resolution features, boundary distribution refinement, text-cell snapping, cross-page context, and a proposal-guided cascade---which configuration fits each deployment scenario best?
 \end{enumerate}
 
 \section{Project Type, Research Object, and Scope}
 \label{sec:scope}
 
-\paragraph{Project Type:} This project combines engineering application (designing an end-to-end document image processing pipeline to meet IDP system requirements) and research (conducting comparative surveys of deep learning model families and validating targeted improvement mechanisms for the detection module). Accordingly, evaluation criteria encompass both system architecture soundness and quantitative empirical evidence.
+\paragraph{Project Type:} This project combines system engineering and empirical research: we design a modular document layout pipeline for IDP workflows while benchmarking detector families and validating targeted upgrades to the detection stage. Evaluation therefore covers both architectural soundness and quantitative evidence.
 
-\paragraph{Research Object:} The geometric--semantic layout structure of document pages and an automated processing workflow comprising three sequential stages: image preprocessing, layout region detection/classification, and spatial geometric post-processing.
+\paragraph{Research Object:} Geometric--semantic page layout structure and a three-stage automated processing workflow: image preprocessing, layout detection, and spatial post-processing.
 
 \paragraph{Project Scope:}
 \begin{itemize}
-  \item \textbf{Core deliverables in the Specialized Project phase:} surveying and standardizing datasets and label taxonomies; measuring image quality statistics to ground preprocessing decisions; building a unified evaluation suite; surveying and conducting proof-of-concept (POC) experiments across model families and selected improvement directions; designing the overall pipeline architecture and establishing the Graduation Thesis roadmap.
-  \item \textbf{Full implementation deliverables in the Graduation Thesis phase:} implementing and stress-testing the preprocessing module on real-world scanned/noisy images; completing and quantitatively evaluating the spatial post-processing and reading-order module; evaluating generalization on Vietnamese documents and packaging the end-to-end pipeline.
-  \item \textbf{Out of scope:} internal row--column table structure extraction (this project focuses strictly on bounding-box detection and segmentation of \textit{Table} regions, serving as standardized input for downstream table extraction applications if needed), training an OCR character recognition engine from scratch, key--value pair extraction on forms (downstream post-DLA tasks such as FUNSD and CORD), and training full-page VLMs from scratch.
+  \item \textbf{Specialized Project deliverables:} benchmark selection and data quality analysis, a unified evaluation suite, proof-of-concept (POC) and controlled benchmarks across baselines and five improved detection pipelines, overall pipeline design, and the Graduation Thesis roadmap.
+  \item \textbf{Graduation Thesis deliverables:} implementing and stress-testing conditional preprocessing on real scanned images, completing general spatial post-processing, evaluating Vietnamese generalization, and packaging the full system.
+  \item \textbf{Out of scope:} internal row--column table structure extraction (we segment only outer Table bounding boxes), logical reading-order recovery, training OCR models from scratch, form key--value extraction such as FUNSD or CORD, and training full-page VLMs from scratch.
 \end{itemize}
 
 \section{Report Structure and Traceability Matrix}
 \label{sec:structure}
 
-This report is organized into eight chapters progressing from problem formulation to solution design and experimental validation:
+The remainder of this report proceeds from theory to design and evaluation across seven chapters:
 \begin{itemize}
-  \item \textbf{Chapter~\ref{chap:intro} (Introduction):} presents the background, five practical problems, purpose, objectives, scope, and traceability matrix.
-  \item \textbf{Chapter~\ref{chap:theory} (Theoretical Background):} systematizes foundational concepts supporting the three pipeline blocks (document images, label taxonomies and data formats, OpenCV preprocessing, detection/multimodal model families, spatial post-processing, and reading order).
-  \item \textbf{Chapter~\ref{chap:related} (Related Work):} surveys benchmark datasets, the three main model families, existing pipeline toolkits, and synthesizes research gaps.
-  \item \textbf{Chapter~\ref{chap:analysis} (Problem, Data, and Requirements Analysis):} provides the formal problem formulation, analyzes DocLayNet data and image quality, standardizes labels and formats, and specifies functional and non-functional pipeline requirements.
-  \item \textbf{Chapter~\ref{chap:solution} (Pipeline Architecture Design and Proposed Solutions):} designs the overall three-module sequential pipeline architecture, presents and justifies architectural choices for the detection module, and clearly delineates inherited components from original team contributions.
-  \item \textbf{Chapter~\ref{chap:eval} (Evaluation Methodology and Preliminary Experimental Results):} defines the unified evaluation metric suite, reports POC results across the three model families, presents results for key improvement pipelines, and synthesizes overall trade-offs.
-  \item \textbf{Chapter~\ref{chap:plan} (Implementation Process and Graduation Thesis Roadmap):} documents Specialized Project progress, technical limitations and risks, and the detailed 16-week plan for the Graduation Thesis.
-  \item \textbf{Chapter~\ref{chap:conclusion} (Conclusion):} summarizes the established foundations and outlines next steps.
+  \item \textbf{Chapter~\ref{chap:theory} (Theoretical Background):} covers document image formats, image quality assessment and preprocessing, the four layout model families, multimodal fusion, and spatial post-processing.
+  \item \textbf{Chapter~\ref{chap:related} (Related Work):} surveys benchmark datasets, representative models and toolkits, and open research gaps.
+  \item \textbf{Chapter~\ref{chap:analysis} (Problem, Data, and Requirements Analysis):} formalizes the problem, analyzes DocLayNet statistics and image quality, and specifies system requirements.
+  \item \textbf{Chapter~\ref{chap:solution} (Pipeline Architecture Design and Proposed Solutions):} defines the three-module framework, details the five detection pipelines, and separates inherited elements from our own work.
+  \item \textbf{Chapter~\ref{chap:eval} (Evaluation Methodology and Experimental Results):} formalizes the metric suite, benchmarks eight detectors uniformly, and derives scenario-based selection recommendations.
+  \item \textbf{Chapter~\ref{chap:plan} (Implementation Progress and Deployment Roadmap):} reports current progress, limitations, risks, and the 16-week Graduation Thesis plan.
+  \item \textbf{Chapter~\ref{chap:conclusion} (Conclusion):} summarizes key findings and outlines next steps.
 \end{itemize}
 
-Table~\ref{tab:traceability} provides an overarching traceability matrix linking each identified problem directly to its proposed design solution and verification outcome across the report.
+Table~\ref{tab:traceability} traces each problem from Section~\ref{sec:problem} to its design solution and verification section.
 
 \begin{table}[htbp]
 \centering
@@ -103,11 +101,10 @@ Table~\ref{tab:traceability} provides an overarching traceability matrix linking
 \begin{tabularx}{\textwidth}{L{3.5cm}YY}
 \toprule
 \textbf{Problem to Solve} & \textbf{Proposed Solution} & \textbf{Verification Outcome} \\ \midrule
-P1: Fragmented label taxonomies and formats & Map 6 target classes to the 11-class DocLayNet taxonomy and unify COCO, VOC, and YOLO & Completed mapping table and JSON interchange standard in Chapter~\ref{chap:analysis} \\
-P2: Lack of quantitative preprocessing basis & Quantitatively measure skew angle and noise level; propose conditional preprocessing & Completed statistics on 4,999 test pages in Section~\ref{sec:data-quality} \\
-P3: Large trade-offs across three model families & Survey three model families, benchmark baselines, and build five improved pipelines & Completed mAP, F1, and speed benchmarks on 4,999 pages in Chapter~\ref{chap:eval} \\
-P4: Lack of a unified evaluation suite & Build a common scorer with IoU/IoA, P/R/F1, mAP, and split/merge error analysis & Completed implementation and exact validation against ground truth in Section~\ref{sec:eval-framework} \\
-P5: Raw detector outputs require refinement & Design a 3-module pipeline integrating overlap filtering, edge snapping, and reading order & Completed framework design and edge-snapping verification in Chapter~\ref{chap:solution} \\
+P1: Class imbalance and lack of preprocessing basis & Compute class distribution, box geometry, skew angle, and noise level; propose conditional preprocessing & Completed quantitative analysis on 4,999 test pages in Section~\ref{sec:data-quality} \\
+P2: Large trade-offs across model families & Survey four theoretical families, benchmark baselines, and build five improved pipelines & Completed mAP, F1, speed, and memory benchmarks in Chapter~\ref{chap:eval} \\
+P3: Lack of a unified evaluation suite & Build a common scorer with IoU/IoA, P/R/F1, mAP, and split/merge error analysis & Completed implementation and exact validation against ground truth in Section~\ref{sec:eval-framework} \\
+P4: Raw detector outputs require refinement & Design a 3-module pipeline integrating overlap/containment filtering, Non-Merge rules, and edge snapping & Completed framework design in Chapter~\ref{chap:solution} and quantitative verification in Chapter~\ref{chap:eval} \\
 \bottomrule
 \end{tabularx}
 \end{table}

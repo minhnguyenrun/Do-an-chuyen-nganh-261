@@ -44,6 +44,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcounter{algnum}
 \newsavebox{\algsavebox}
 \newenvironment{algobox}{\begin{lrbox}{\algsavebox}\begin{minipage}{0.95\textwidth}\small\setstretch{1.1}}%
   {\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\algsavebox}}}
@@ -63,7 +64,7 @@
 \newcommand{\institution}{HCMUT}
 
 % ---------------- Cover Page ----------------
-\coverTitle{\LARGE Building a Pipeline for\\Document Layout Analysis}
+\coverTitle{\Huge Building a Pipeline for\\[4pt]Document Layout Analysis}
 \coverType{SPECIALIZED PROJECT -- SEMESTER 261}
 \reportPlace{Ho Chi Minh City}
 \coverHeader{VIETNAM NATIONAL UNIVERSITY HO CHI MINH CITY\\
@@ -88,17 +89,23 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
 }
 
 %%%%%%%%%%% HEADER / FOOTER %%%%%%%%%%%
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\footnotesize\textsc{Ho Chi Minh City University of Technology -- VNU-HCM}}
-\rhead{\footnotesize\textsc{\docDate}}
-\lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}
-\rfoot{\footnotesize\textit{Page \thepage\ / \pageref{LastPage}}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}%
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}%
+  \lhead{\footnotesize\textsc{Ho Chi Minh City University of Technology -- VNU-HCM}}%
+  \rhead{\footnotesize\textsc{\docDate}}%
+  \lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}%
+  \rfoot{\footnotesize\textit{Page \thepage}}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{body}{%
+  \fancyhf{}%
+  \lhead{\footnotesize\textsc{Ho Chi Minh City University of Technology -- VNU-HCM}}%
+  \rhead{\footnotesize\textsc{\docDate}}%
   \lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}%
   \rfoot{\footnotesize\textit{Page \thepage\ / \pageref{LastPage}}}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}%
+  \lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}%
+  \rfoot{\footnotesize\textit{Page \thepage}}%
   \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -120,6 +127,7 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
 
     \pagenumbering{roman}
     \setcounter{page}{2}
+    \pagestyle{frontmatter}
 
     \chapter*{Declaration of Authorship}
     \addcontentsline{toc}{chapter}{Declaration of Authorship}
@@ -172,37 +180,59 @@ FACULTY OF COMPUTER SCIENCE AND ENGINEERING}
 
     \chapter*{List of Abbreviations}
     \addcontentsline{toc}{chapter}{List of Abbreviations}
-    \begin{longtable}{L{3cm}L{12cm}}
+    \begin{longtable}{L{3.2cm}L{11.8cm}}
     \toprule
     \textbf{Abbreviation} & \textbf{Meaning} \\ \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Abbreviation} & \textbf{Meaning} \\ \midrule
+    \endhead
     AP / mAP & Average Precision / mean Average Precision (COCO standard, averaged over IoU 0.50:0.95) \\
-    AP50, AP75, AP95 & AP at IoU thresholds 0.50, 0.75, and 0.95 (ultra-tight boundary precision) \\
-    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation (D-FINE) \\
-    MAL & Matchability-Aware Loss (DEIM) \\
-    GAT & Graph Attention Network \\
-    DLA & Document Layout Analysis \\
-    IDP & Intelligent Document Processing \\
-    OCR & Optical Character Recognition \\
+    $\mathrm{AP}_{50}, \mathrm{AP}_{75}, \mathrm{AP}_{95}$ & AP at IoU thresholds 0.50, 0.75, and 0.95 (ultra-tight boundary precision) \\
+    BF16 / FP16 / FP32 & BFloat16 / Float16 / Float32 floating-point numerical precisions \\
+    CDN & Contrastive DeNoising (DINO query denoising mechanism) \\
+    CIoU / GIoU & Complete IoU / Generalized IoU bounding-box regression losses \\
+    CNN & Convolutional Neural Network \\
+    COCO & Common Objects in Context (dataset schema and evaluation standard) \\
     DETR & DEtection TRansformer \\
-    RT-DETR & Real-Time DETR (v2 serves as the backbone of Docling Heron) \\
+    DFL & Distribution Focal Loss \\
     DINO & DETR with Improved deNoising anchOr boxes \\
-    VLM & Vision-Language Model \\
-    GT & Ground Truth \\
+    DLA & Document Layout Analysis \\
+    EDA & Exploratory Data Analysis \\
+    FDR / GO-LSD & Fine-grained Distribution Refinement / Global Optimal Localization Self-Distillation \\
+    FPN & Feature Pyramid Network \\
+    FPS & Frames / Pages Per Second (in this report: pages/sec) \\
+    IDP & Intelligent Document Processing \\
     IoU / IoA & Intersection over Union / Intersection over Area \\
-    NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
-    FPS & Frames / pages processed per second (in this report: pages/sec) \\
-    VFL & Varifocal Loss \\
-    GIoU & Generalized IoU \\
+    KL & Kullback--Leibler divergence \\
     LOO & Leave-One-Out (strictly excluding the current page when aggregating document context) \\
-    E2E & End-to-End (both localization and classification correct) \\
-    TP / FP / FN & True Positive / False Positive / False Negative \\
+    LoRA & Low-Rank Adaptation \\
+    MAL & Matchability-Aware Loss (DEIM) \\
+    MPDIoU & Minimum Point Distance IoU \\
+    NMS / WBF & Non-Maximum Suppression / Weighted Boxes Fusion \\
+    OCR & Optical Character Recognition \\
+    PDF & Portable Document Format \\
     POC & Proof of Concept \\
-    VRAM & GPU Video Memory \\
+    RAM / VRAM & Random Access Memory / Video Random Access Memory (GPU memory) \\
+    RGB & Red--Green--Blue three-channel color space \\
+    RoI / RPN & Region of Interest / Region Proposal Network \\
+    TAL & Task-Aligned Assigner \\
+    TIDE & Toolbox for Identifying Object Detection Errors \\
+    TP / FP / FN & True Positive / False Positive / False Negative \\
+    VFL & Varifocal Loss \\
+    VLM & Vision--Language Model \\
+    VOC & Pascal Visual Object Classes (two-corner bounding-box coordinate format) \\
+    YOLO & You Only Look Once (one-stage object detector family) \\
     \bottomrule
     \end{longtable}
 
     \cleardoublepage
     \pagenumbering{arabic}
+    \pagestyle{body}
+    \fancypagestyle{plain}{\fancyhf{}%
+      \lfoot{\footnotesize Specialized Project -- \docTitle\ -- 261}%
+      \rfoot{\footnotesize\textit{Page \thepage\ / \pageref{LastPage}}}%
+      \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 
     \input{tex/dacn/ch1_gioithieu}
     \input{tex/dacn/ch2_cosolythuyet}
